@@ -1,0 +1,131 @@
+body {
+  margin: 0;
+  background: #f6f3ee;
+}
+
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  color: #1c1915;
+  background: #f6f3ee;
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+.kicker {
+  margin: 0 0 0.4rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6d645b;
+}
+
+.page h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.lede {
+  margin: 0 0 1.5rem;
+  font-size: 1.05rem;
+}
+
+.card {
+  background: #fffdf9;
+  border: 1px solid #e2dbd1;
+  border-radius: 12px;
+  padding: 1rem 1.1rem 1.15rem;
+  margin: 0 0 1rem;
+}
+
+.page h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.2rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.35rem 0.75rem;
+  margin: 0 0 0.85rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.92rem;
+}
+
+.row dt {
+  color: #6d645b;
+}
+
+.row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ok {
+  color: #1d6b3a;
+}
+
+.wait {
+  color: #8a5a12;
+}
+
+.list {
+  margin: 0.2rem 0 1rem;
+  padding-left: 1.15rem;
+}
+
+.page button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: #1c1915;
+  color: #fffdf9;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+
+.page button:disabled {
+  cursor: not-allowed;
+  background: #b7afa6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.page label {
+  display: block;
+  margin: 0 0 0.35rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.88rem;
+}
+
+.page input {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 0.85rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid #d9d0c6;
+  border-radius: 8px;
+  font: 0.95rem ui-monospace, monospace;
+  background: #fff;
+}
+
+.status {
+  margin: 0.85rem 0 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.page a {
+  color: #1c1915;
+}

@@ -1,0 +1,203 @@
+import { ethers } from "ethers";
+
+export const LUKSO_CHAIN_ID = BigInt(42);
+export const LUKSO_RPC = "https://rpc.mainnet.lukso.network";
+
+export const PROFILE = "0xa5118f0524c14EF9BFB7CeEC73D5CBDC2838DFe0";
+export const KEY_MANAGER = "0xe246E30775295EC158F8b803433b0Cbbe83aB53c";
+export const TOKEN = "0x7956f433F7e5A6e084E9A0B1C90958af0842f1Fb";
+export const TOKEN_ID =
+  "0x55f710a08312579d9377a506325df03ac4225849894077ebd973431dff43bef7";
+export const CHIP = "0x8958Af8E9F9721C52323882d6d18f13098E905e5";
+export const TOKEN_NAME = "Near Field Circuit";
+export const TOKEN_SYMBOL = "NFC1";
+
+const CONTROLLER_ARRAY_KEY =
+  "0xdf30dba06db6a30e65354d9a64c609861f089545ca58c6b4dbe31a5f338cb0e3";
+
+const PERMISSIONS = {
+  ADDCONTROLLER: BigInt(0x02),
+  EDITPERMISSIONS: BigInt(0x04),
+  TRANSFERVALUE: BigInt(0x200),
+  CALL: BigInt(0x800),
+  SETDATA: BigInt(0x40000),
+  EXECUTE_RELAY_CALL: BigInt(0x400000),
+};
+
+export const RECOVERY_PERMISSIONS = ethers.zeroPadValue(
+  ethers.toBeHex(
+    PERMISSIONS.ADDCONTROLLER |
+      PERMISSIONS.EDITPERMISSIONS |
+      PERMISSIONS.TRANSFERVALUE |
+      PERMISSIONS.CALL |
+      PERMISSIONS.SETDATA |
+      PERMISSIONS.EXECUTE_RELAY_CALL,
+  ),
+  32,
+);
+
+export const RECOVERY_PERMISSION_LABELS = [
+  "Add a controller",
+  "Edit a controller's permissions",
+  "Change profile data",
+  "Call contracts",
+  "Send LYX",
+  "Sign a relay call that another wallet can submit",
+];
+
+const PROFILE_ABI = [
+  "function getData(bytes32 dataKey) view returns (bytes)",
+  "function setDataBatch(bytes32[] dataKeys, bytes[] dataValues)",
+  "function owner() view returns (address)",
+];
+
+const TOKEN_ABI = [
+  "function tokenOwnerOf(bytes32 tokenId) view returns (address)",
+  "function tokenIdToChipId(bytes32 tokenId) view returns (address)",
+];
+
+const KEY_MANAGER_ABI = [
+  "function getNonce(address from, uint128 channelId) view returns (uint256)",
+  "function executeRelayCall(bytes signature, uint256 nonce, uint256 validityTimestamps, bytes payload) payable returns (bytes)",
+];
+
+export function permissionsKey(controller: string): string {
+  const first = ethers.dataSlice(
+    ethers.keccak256(ethers.toUtf8Bytes("AddressPermissions")),
+    0,
+    6,
+  );
+  const second = ethers.dataSlice(
+    ethers.keccak256(ethers.toUtf8Bytes("Permissions")),
+    0,
+    4,
+  );
+  return ethers.hexlify(
+    ethers.concat([first, second, "0x0000", ethers.getAddress(controller)]),
+  );
+}
+
+export function controllerSlotKey(index: number): string {
+  const prefix = ethers.dataSlice(CONTROLLER_ARRAY_KEY, 0, 16);
+  return ethers.hexlify(
+    ethers.concat([prefix, ethers.zeroPadValue(ethers.toBeHex(index), 16)]),
+  );
+}
+
+export function encodeControllerLength(length: number): string {
+  return ethers.zeroPadValue(ethers.toBeHex(length), 16);
+}
+
+export function lsp25Digest(args: {
+  keyManager: string;
+  nonce: bigint;
+  validityTimestamps: bigint;
+  value: bigint;
+  payload: string;
+}): string {
+  const message = ethers.solidityPacked(
+    ["uint256", "uint256", "uint256", "uint256", "uint256", "bytes"],
+    [
+      BigInt(25),
+      LUKSO_CHAIN_ID,
+      args.nonce,
+      args.validityTimestamps,
+      args.value,
+      args.payload,
+    ],
+  );
+  return ethers.keccak256(
+    ethers.solidityPacked(
+      ["bytes1", "bytes1", "address", "bytes"],
+      ["0x19", "0x00", args.keyManager, message],
+    ),
+  );
+}
+
+export function setDataBatchCalldata(keys: string[], values: string[]): string {
+  const iface = new ethers.Interface(PROFILE_ABI);
+  return iface.encodeFunctionData("setDataBatch", [keys, values]);
+}
+
+export function controllerUpdate(args: {
+  controllers: string[];
+  controller: string;
+}): { keys: string[]; values: string[] } {
+  const controller = ethers.getAddress(args.controller);
+  const controllers = args.controllers.map((item) => ethers.getAddress(item));
+  const existingIndex = controllers.findIndex(
+    (item) => item.toLowerCase() === controller.toLowerCase(),
+  );
+  if (existingIndex === -1) {
+    return {
+      keys: [
+        CONTROLLER_ARRAY_KEY,
+        controllerSlotKey(controllers.length),
+        permissionsKey(controller),
+      ],
+      values: [
+        encodeControllerLength(controllers.length + 1),
+        controller,
+        RECOVERY_PERMISSIONS,
+      ],
+    };
+  }
+  return {
+    keys: [permissionsKey(controller)],
+    values: [RECOVERY_PERMISSIONS],
+  };
+}
+
+export type CoinState = {
+  tokenOwner: string;
+  chip: string;
+  controllers: string[];
+  chipIsController: boolean;
+};
+
+export async function readCoinState(
+  provider: ethers.Provider,
+): Promise<CoinState> {
+  const profile = new ethers.Contract(PROFILE, PROFILE_ABI, provider);
+  const token = new ethers.Contract(TOKEN, TOKEN_ABI, provider);
+  const [tokenOwner, chip, lengthRaw] = await Promise.all([
+    token.tokenOwnerOf(TOKEN_ID) as Promise<string>,
+    token.tokenIdToChipId(TOKEN_ID) as Promise<string>,
+    profile.getData(CONTROLLER_ARRAY_KEY) as Promise<string>,
+  ]);
+  const length = Number(BigInt(lengthRaw));
+  const controllers: string[] = [];
+  for (let index = 0; index < length; index += 1) {
+    const raw = (await profile.getData(controllerSlotKey(index))) as string;
+    controllers.push(ethers.getAddress(raw));
+  }
+  const chipAddress = ethers.getAddress(chip);
+  return {
+    tokenOwner: ethers.getAddress(tokenOwner),
+    chip: chipAddress,
+    controllers,
+    chipIsController: controllers.some(
+      (controller) => controller.toLowerCase() === chipAddress.toLowerCase(),
+    ),
+  };
+}
+
+export function profileContract(
+  signerOrProvider: ethers.Signer | ethers.Provider,
+) {
+  return new ethers.Contract(PROFILE, PROFILE_ABI, signerOrProvider);
+}
+
+export function keyManagerContract(
+  signerOrProvider: ethers.Signer | ethers.Provider,
+) {
+  return new ethers.Contract(KEY_MANAGER, KEY_MANAGER_ABI, signerOrProvider);
+}
+
+export function shortAddress(address: string): string {
+  return `${address.slice(0, 6)}…${address.slice(-4)}`;
+}
+
+export function sameAddress(left: string, right: string): boolean {
+  return left.toLowerCase() === right.toLowerCase();
+}
