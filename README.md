@@ -1,16 +1,17 @@
 # Nearfield-circuit
 
-A public page for adding the Near Field Circuit coin on a Universal Profile as a recovery controller.
+A public page for adding Nearfield Circuit Genesis as a controller on a Universal Profile.
 
 Live page: https://ferroresonance.github.io/Nearfield-circuit/
 
 ## What it does
 
 - Reads the Near Field Circuit token held by `0xa5118f0524c14EF9BFB7CeEC73D5CBDC2838DFe0`.
-- The token contract already stores the coin's chip address, `0x8958Af8E9F9721C52323882d6d18f13098E905e5`.
-- Connects that profile and adds the chip address as a recovery controller.
-- After the coin is a controller, an Android phone in Chrome can hold the coin to the page and sign a relay call.
-- The signed call names a replacement controller. A separate LUKSO wallet with a little LYX submits it, because the chip cannot pay the fee.
+- The token contract already stores the chip address, `0x8958Af8E9F9721C52323882d6d18f13098E905e5`.
+- Connects that profile through the Universal Profile browser extension and adds the chip as a controller.
+- That controller can add other controllers, edit their permissions, change profile data, call contracts, and send LYX.
+- The chip signs those instructions. The browser extension pays the LYX fee, because the chip cannot send a transaction.
+- On an Android phone, Chrome can hold Nearfield Circuit Genesis to the page so the chip can sign. Submitting still uses a browser wallet with LYX. WalletConnect is not included.
 
 The page does not ask for a seed phrase. It does not change the profile owner, and it does not grant delegate call.
 

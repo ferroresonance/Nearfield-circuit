@@ -40,7 +40,7 @@ function pageRoot(): HTMLElement {
 }
 
 let state: CoinState | null = null;
-let status = "Reading the coin on your profile.";
+let status = "Reading Nearfield Circuit Genesis on your profile.";
 let account = "";
 let replacement = "";
 let prepared: PreparedRecovery | null = null;
@@ -65,7 +65,11 @@ async function connectOnLukso(): Promise<{
   account: string;
 }> {
   const injected = injectedProvider();
-  if (!injected) throw new Error("No wallet was found in this browser.");
+  if (!injected) {
+    throw new Error(
+      "This browser has no Universal Profile extension. WalletConnect is not available on this page.",
+    );
+  }
   const provider = new ethers.BrowserProvider(injected);
   let network = await provider.getNetwork();
   if (network.chainId !== LUKSO_CHAIN_ID) {
@@ -111,15 +115,15 @@ function render() {
       ? "Already added"
       : "Not added yet";
   const addLabel = state?.chipIsController
-    ? "Update the coin's permissions"
-    : "Add the coin as a recovery controller";
+    ? "Update permissions"
+    : "Add Nearfield Circuit Genesis as a controller";
   pageRoot().innerHTML = `
     <main class="page">
       <p class="kicker">Universal Profile</p>
-      <h1>Coin recovery</h1>
-      <p class="lede">${TOKEN_NAME} sits on your profile as ${TOKEN_SYMBOL}. Its chip address can be added as a recovery controller. The coin signs from an Android phone in Chrome. Until then, this page can add the address that is already written on the token.</p>
+      <h1>Nearfield Circuit Genesis</h1>
+      <p class="lede">${TOKEN_NAME} is the ${TOKEN_SYMBOL} token on this profile. Its chip can be a controller, with permission to add other controllers and act for the profile. The chip signs. The Universal Profile extension in this browser pays the LYX fee.</p>
       <section class="card">
-        <h2>The coin</h2>
+        <h2>Nearfield Circuit Genesis</h2>
         <dl class="row">
           <dt>Profile</dt>
           <dd><a href="https://universaleverything.io/${PROFILE}">${PROFILE}</a></dd>
@@ -134,20 +138,20 @@ function render() {
         </dl>
       </section>
       <section class="card">
-        <h2>Add the coin</h2>
-        <p>Connect the profile above. This gives the chip address a recovery set, and no permission to change the profile owner or to delegate call.</p>
+        <h2>Add it as a controller</h2>
+        <p>Connect the profile above with the Universal Profile browser extension. That extension pays the fee. The chip can then add controllers, edit their permissions, change profile data, call contracts, and send LYX. It cannot change the profile owner.</p>
         <ul class="list">${RECOVERY_PERMISSION_LABELS.map((label) => `<li>${label}</li>`).join("")}</ul>
         <div class="actions">
           <button type="button" id="add" ${busy || !state ? "disabled" : ""}>${addLabel}</button>
         </div>
       </section>
       <section class="card">
-        <h2>Sign with the coin</h2>
-        <p>After the coin is a controller, name the address that should take over and hold the coin to an Android phone in Chrome. The coin signs a relay call. Any LUKSO wallet with a little LYX can submit it, because the chip itself cannot pay the fee.</p>
+        <h2>Add another controller</h2>
+        <p>Type the address that should become a controller. On an Android phone, open this page in Chrome and hold Nearfield Circuit Genesis to the phone. The chip signs the instruction. Submit it from a browser that has the Universal Profile extension, or another LUKSO wallet extension, with a little LYX. This page has no WalletConnect, so the UP mobile app cannot pay the fee from here.</p>
         <label for="replacement">New controller</label>
         <input id="replacement" value="${escapeHtml(replacement)}" placeholder="0x" spellcheck="false" autocapitalize="none" autocorrect="off" />
         <div class="actions">
-          <button type="button" id="sign" ${busy || !state?.chipIsController ? "disabled" : ""}>Sign with the coin</button>
+          <button type="button" id="sign" ${busy || !state?.chipIsController ? "disabled" : ""}>Sign with Nearfield Circuit Genesis</button>
           <button type="button" id="submit" ${busy || !prepared || !state?.chipIsController ? "disabled" : ""}>Submit the signed call</button>
         </div>
         ${
@@ -178,8 +182,8 @@ async function refresh() {
   const provider = new ethers.JsonRpcProvider(LUKSO_RPC);
   state = await readCoinState(provider);
   status = state.chipIsController
-    ? "The coin is already a controller on this profile."
-    : "The coin is on the profile, and it is not a controller yet.";
+    ? "Nearfield Circuit Genesis is already a controller on this profile."
+    : "Nearfield Circuit Genesis is on the profile, and it is not a controller yet.";
   render();
   return state;
 }
@@ -207,12 +211,12 @@ async function addCoin() {
     render();
     const profile = profileContract(connected.signer);
     const tx = await profile.setDataBatch(update.keys, update.values);
-    status = "Waiting for the profile to accept the coin.";
+    status = "Waiting for the profile to accept Nearfield Circuit Genesis.";
     render();
     await tx.wait();
     prepared = null;
     await refresh();
-    status = "The coin is now a recovery controller.";
+    status = "Nearfield Circuit Genesis is now a controller.";
   } catch (error) {
     status = errorText(error);
   } finally {
@@ -224,7 +228,7 @@ async function addCoin() {
 async function signWithCoin() {
   const latest = await refresh();
   if (!latest.chipIsController) {
-    status = "Add the coin as a controller before asking it to sign.";
+    status = "Add Nearfield Circuit Genesis as a controller before asking it to sign.";
     render();
     return;
   }
@@ -237,13 +241,13 @@ async function signWithCoin() {
     return;
   }
   if (sameAddress(nextController, latest.chip)) {
-    status = "The new controller has to be a different address from the coin.";
+    status = "The new controller has to be a different address from Nearfield Circuit Genesis.";
     render();
     return;
   }
   busy = true;
   prepared = null;
-  status = "Hold the coin against the phone.";
+  status = "Hold Nearfield Circuit Genesis against the phone.";
   render();
   try {
     const haloModule = "https://esm.sh/@arx-research/libhalo@1.22.0/api/web";
@@ -261,7 +265,7 @@ async function signWithCoin() {
     const seen = ethers.getAddress(keys.etherAddresses[1]);
     if (!sameAddress(seen, latest.chip)) {
       throw new Error(
-        `This coin signs as ${shortAddress(seen)}. The token on your profile is bound to ${shortAddress(latest.chip)}.`,
+        `This device signs as ${shortAddress(seen)}. The token on your profile is bound to ${shortAddress(latest.chip)}.`,
       );
     }
     const update = controllerUpdate({
@@ -278,7 +282,7 @@ async function signWithCoin() {
       value: BigInt(0),
       payload,
     });
-    status = "Hold the coin against the phone again to sign.";
+    status = "Hold Nearfield Circuit Genesis against the phone again to sign.";
     render();
     const signed = await execHaloCmdWeb({
       name: "sign",
@@ -289,7 +293,7 @@ async function signWithCoin() {
     const recovered = ethers.recoverAddress(digest, signature);
     if (!sameAddress(recovered, latest.chip)) {
       throw new Error(
-        "The coin signed, but the signature does not recover to its on-chain address.",
+        "Nearfield Circuit Genesis signed, but the signature does not recover to its on-chain address.",
       );
     }
     prepared = {
@@ -300,7 +304,7 @@ async function signWithCoin() {
       digest,
       signature,
     };
-    status = "The coin signed. A wallet with LYX can submit it.";
+    status = "Nearfield Circuit Genesis signed. Submit it from a browser wallet that has LYX.";
   } catch (error) {
     status = errorText(error);
   } finally {
@@ -320,7 +324,7 @@ async function submitRecovery() {
     const reader = new ethers.JsonRpcProvider(LUKSO_RPC);
     const nonceNow = (await keyManagerContract(reader).getNonce(prepared.chip, 0)) as bigint;
     if (nonceNow !== prepared.nonce) {
-      throw new Error("The coin's nonce changed. Sign with the coin again.");
+      throw new Error("The signature is out of date. Sign with Nearfield Circuit Genesis again.");
     }
     status = "Confirm the relay call in the wallet.";
     render();
@@ -355,7 +359,7 @@ function normalizeSignature(
       : `0x${signature.ether}`;
     return ethers.Signature.from(hex).serialized;
   }
-  if (!signature.raw) throw new Error("The coin did not return a signature.");
+  if (!signature.raw) throw new Error("Nearfield Circuit Genesis did not return a signature.");
   return ethers.Signature.from(signature.raw).serialized;
 }
 

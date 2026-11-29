@@ -1,10 +1,28 @@
 var __defProp = Object.defineProperty;
+var __typeError = (msg) => {
+  throw TypeError(msg);
+};
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __export = (target, all) => {
   for (var name in all)
     __defProp(target, name, { get: all[name], enumerable: true });
 };
+var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+var __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg);
+var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
+var __privateWrapper = (obj, member, setter, getter) => ({
+  set _(value) {
+    __privateSet(obj, member, value, setter);
+  },
+  get _() {
+    return __privateGet(obj, member, getter);
+  }
+});
 
-// node_modules/ethers/lib.esm/ethers.js
+// ../node_modules/ethers/lib.esm/ethers.js
 var ethers_exports = {};
 __export(ethers_exports, {
   AbiCoder: () => AbiCoder,
@@ -202,10 +220,10 @@ __export(ethers_exports, {
   zeroPadValue: () => zeroPadValue
 });
 
-// node_modules/ethers/lib.esm/_version.js
+// ../node_modules/ethers/lib.esm/_version.js
 var version = "6.17.0";
 
-// node_modules/ethers/lib.esm/utils/properties.js
+// ../node_modules/ethers/lib.esm/utils/properties.js
 function checkType(value, type, name) {
   const types = type.split("|").map((t) => t.trim());
   for (let i = 0; i < types.length; i++) {
@@ -246,7 +264,7 @@ function defineProperties(target, values, types) {
   }
 }
 
-// node_modules/ethers/lib.esm/utils/errors.js
+// ../node_modules/ethers/lib.esm/utils/errors.js
 function stringify(value, seen) {
   if (value == null) {
     return "null";
@@ -405,7 +423,7 @@ function assertPrivate(givenGuard, guard, className) {
   }
 }
 
-// node_modules/ethers/lib.esm/utils/data.js
+// ../node_modules/ethers/lib.esm/utils/data.js
 function _getBytes(value, name, copy4) {
   if (value instanceof Uint8Array) {
     if (copy4) {
@@ -505,17 +523,17 @@ function zeroPadBytes(data, length) {
   return zeroPad(data, length, false);
 }
 
-// node_modules/ethers/lib.esm/utils/maths.js
+// ../node_modules/ethers/lib.esm/utils/maths.js
 var BN_0 = BigInt(0);
 var BN_1 = BigInt(1);
 var maxValue = 9007199254740991;
-function fromTwos(_value, _width) {
-  const value = getUint(_value, "value");
+function fromTwos(_value2, _width) {
+  const value = getUint(_value2, "value");
   const width = BigInt(getNumber(_width, "width"));
   assert(value >> width === BN_0, "overflow", "NUMERIC_FAULT", {
     operation: "fromTwos",
     fault: "overflow",
-    value: _value
+    value: _value2
   });
   if (value >> width - BN_1) {
     const mask2 = (BN_1 << width) - BN_1;
@@ -523,8 +541,8 @@ function fromTwos(_value, _width) {
   }
   return value;
 }
-function toTwos(_value, _width) {
-  let value = getBigInt(_value, "value");
+function toTwos(_value2, _width) {
+  let value = getBigInt(_value2, "value");
   const width = BigInt(getNumber(_width, "width"));
   const limit = BN_1 << width - BN_1;
   if (value < BN_0) {
@@ -532,7 +550,7 @@ function toTwos(_value, _width) {
     assert(value <= limit, "too low", "NUMERIC_FAULT", {
       operation: "toTwos",
       fault: "overflow",
-      value: _value
+      value: _value2
     });
     const mask2 = (BN_1 << width) - BN_1;
     return (~value & mask2) + BN_1;
@@ -540,13 +558,13 @@ function toTwos(_value, _width) {
     assert(value < limit, "too high", "NUMERIC_FAULT", {
       operation: "toTwos",
       fault: "overflow",
-      value: _value
+      value: _value2
     });
   }
   return value;
 }
-function mask(_value, _bits) {
-  const value = getUint(_value, "value");
+function mask(_value2, _bits) {
+  const value = getUint(_value2, "value");
   const bits = BigInt(getNumber(_bits, "bits"));
   return value & (BN_1 << bits) - BN_1;
 }
@@ -618,8 +636,8 @@ function getNumber(value, name) {
 function toNumber(value) {
   return getNumber(toBigInt(value));
 }
-function toBeHex(_value, _width) {
-  const value = getUint(_value, "value");
+function toBeHex(_value2, _width) {
+  const value = getUint(_value2, "value");
   let result = value.toString(16);
   if (_width == null) {
     if (result.length % 2) {
@@ -633,7 +651,7 @@ function toBeHex(_value, _width) {
     assert(width * 2 >= result.length, `value exceeds width (${width} bytes)`, "NUMERIC_FAULT", {
       operation: "toBeHex",
       fault: "overflow",
-      value: _value
+      value: _value2
     });
     while (result.length < width * 2) {
       result = "0" + result;
@@ -641,8 +659,8 @@ function toBeHex(_value, _width) {
   }
   return "0x" + result;
 }
-function toBeArray(_value, _width) {
-  const value = getUint(_value, "value");
+function toBeArray(_value2, _width) {
+  const value = getUint(_value2, "value");
   if (value === BN_0) {
     const width = _width != null ? getNumber(_width, "width") : 0;
     return new Uint8Array(width);
@@ -659,7 +677,7 @@ function toBeArray(_value, _width) {
     assert(width * 2 === hex.length, `value exceeds width (${width} bytes)`, "NUMERIC_FAULT", {
       operation: "toBeArray",
       fault: "overflow",
-      value: _value
+      value: _value2
     });
   }
   const result = new Uint8Array(hex.length / 2);
@@ -680,7 +698,7 @@ function toQuantity(value) {
   return "0x" + result;
 }
 
-// node_modules/ethers/lib.esm/utils/base58.js
+// ../node_modules/ethers/lib.esm/utils/base58.js
 var Alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 var Lookup = null;
 function getAlpha(letter) {
@@ -696,8 +714,8 @@ function getAlpha(letter) {
 }
 var BN_02 = BigInt(0);
 var BN_58 = BigInt(58);
-function encodeBase58(_value) {
-  const bytes2 = getBytes(_value);
+function encodeBase58(_value2) {
+  const bytes2 = getBytes(_value2);
   let value = toBigInt(bytes2);
   let result = "";
   while (value) {
@@ -721,7 +739,7 @@ function decodeBase58(value) {
   return result;
 }
 
-// node_modules/ethers/lib.esm/utils/base64-browser.js
+// ../node_modules/ethers/lib.esm/utils/base64-browser.js
 function decodeBase64(textData) {
   textData = atob(textData);
   const data = new Uint8Array(textData.length);
@@ -730,8 +748,8 @@ function decodeBase64(textData) {
   }
   return getBytes(data);
 }
-function encodeBase64(_data) {
-  const data = getBytes(_data);
+function encodeBase64(_data5) {
+  const data = getBytes(_data5);
   let textData = "";
   for (let i = 0; i < data.length; i++) {
     textData += String.fromCharCode(data[i]);
@@ -739,37 +757,39 @@ function encodeBase64(_data) {
   return btoa(textData);
 }
 
-// node_modules/ethers/lib.esm/utils/events.js
+// ../node_modules/ethers/lib.esm/utils/events.js
+var _listener;
 var EventPayload = class {
-  /**
-   *  The event filter.
-   */
-  filter;
-  /**
-   *  The **EventEmitterable**.
-   */
-  emitter;
-  #listener;
   /**
    *  Create a new **EventPayload** for %%emitter%% with
    *  the %%listener%% and for %%filter%%.
    */
   constructor(emitter, listener, filter) {
-    this.#listener = listener;
+    /**
+     *  The event filter.
+     */
+    __publicField(this, "filter");
+    /**
+     *  The **EventEmitterable**.
+     */
+    __publicField(this, "emitter");
+    __privateAdd(this, _listener);
+    __privateSet(this, _listener, listener);
     defineProperties(this, { emitter, filter });
   }
   /**
    *  Unregister the triggered listener for future events.
    */
   async removeListener() {
-    if (this.#listener == null) {
+    if (__privateGet(this, _listener) == null) {
       return;
     }
-    await this.emitter.off(this.filter, this.#listener);
+    await this.emitter.off(this.filter, __privateGet(this, _listener));
   }
 };
+_listener = new WeakMap();
 
-// node_modules/ethers/lib.esm/utils/utf8.js
+// ../node_modules/ethers/lib.esm/utils/utf8.js
 function errorFunc(reason, offset, bytes2, output2, badCodepoint) {
   assertArgument(false, `invalid codepoint at offset ${offset}; ${reason}`, "bytes", bytes2);
 }
@@ -917,10 +937,10 @@ function toUtf8CodePoints(str, form) {
   return getUtf8CodePoints(toUtf8Bytes(str, form));
 }
 
-// node_modules/ethers/lib.esm/utils/geturl-browser.js
+// ../node_modules/ethers/lib.esm/utils/geturl-browser.js
 function createGetUrl(options) {
-  async function getUrl2(req, _signal) {
-    assert(_signal == null || !_signal.cancelled, "request cancelled before sending", "CANCELLED");
+  async function getUrl2(req, _signal2) {
+    assert(_signal2 == null || !_signal2.cancelled, "request cancelled before sending", "CANCELLED");
     const protocol = req.url.split(":")[0].toLowerCase();
     assert(protocol === "http" || protocol === "https", `unsupported protocol ${protocol}`, "UNSUPPORTED_OPERATION", {
       info: { protocol },
@@ -935,8 +955,8 @@ function createGetUrl(options) {
       error = makeError("request timeout", "TIMEOUT");
       controller.abort();
     }, req.timeout);
-    if (_signal) {
-      _signal.addListener(() => {
+    if (_signal2) {
+      _signal2.addListener(() => {
         error = makeError("request cancelled", "CANCELLED");
         controller.abort();
       });
@@ -950,12 +970,12 @@ function createGetUrl(options) {
     let resp;
     try {
       resp = await fetch(req.url, init2);
-    } catch (_error) {
+    } catch (_error2) {
       clearTimeout(timer);
       if (error) {
         throw error;
       }
-      throw _error;
+      throw _error2;
     }
     clearTimeout(timer);
     const headers = {};
@@ -975,7 +995,7 @@ function createGetUrl(options) {
 }
 var defaultGetUrl = createGetUrl({});
 
-// node_modules/ethers/lib.esm/utils/fetch.js
+// ../node_modules/ethers/lib.esm/utils/fetch.js
 var MAX_ATTEMPTS = 12;
 var SLOT_INTERVAL = 250;
 var defaultGetUrlFunc = createGetUrl();
@@ -1014,38 +1034,41 @@ var Gateways = {
   "ipfs": getIpfsGatewayFunc("https://gateway.ipfs.io/ipfs/")
 };
 var fetchSignals = /* @__PURE__ */ new WeakMap();
+var _listeners, _cancelled;
 var FetchCancelSignal = class {
-  #listeners;
-  #cancelled;
   constructor(request) {
-    this.#listeners = [];
-    this.#cancelled = false;
+    __privateAdd(this, _listeners);
+    __privateAdd(this, _cancelled);
+    __privateSet(this, _listeners, []);
+    __privateSet(this, _cancelled, false);
     fetchSignals.set(request, () => {
-      if (this.#cancelled) {
+      if (__privateGet(this, _cancelled)) {
         return;
       }
-      this.#cancelled = true;
-      for (const listener of this.#listeners) {
+      __privateSet(this, _cancelled, true);
+      for (const listener of __privateGet(this, _listeners)) {
         setTimeout(() => {
           listener();
         }, 0);
       }
-      this.#listeners = [];
+      __privateSet(this, _listeners, []);
     });
   }
   addListener(listener) {
-    assert(!this.#cancelled, "singal already cancelled", "UNSUPPORTED_OPERATION", {
+    assert(!__privateGet(this, _cancelled), "singal already cancelled", "UNSUPPORTED_OPERATION", {
       operation: "fetchCancelSignal.addCancelListener"
     });
-    this.#listeners.push(listener);
+    __privateGet(this, _listeners).push(listener);
   }
   get cancelled() {
-    return this.#cancelled;
+    return __privateGet(this, _cancelled);
   }
   checkSignal() {
     assert(!this.cancelled, "cancelled", "CANCELLED", {});
   }
 };
+_listeners = new WeakMap();
+_cancelled = new WeakMap();
 function checkSignal(signal) {
   if (signal == null) {
     throw new Error("missing signal; should not happen");
@@ -1053,31 +1076,52 @@ function checkSignal(signal) {
   signal.checkSignal();
   return signal;
 }
-var FetchRequest = class _FetchRequest {
-  #allowInsecure;
-  #gzip;
-  #headers;
-  #method;
-  #timeout;
-  #url;
-  #body;
-  #bodyType;
-  #creds;
-  // Hooks
-  #preflight;
-  #process;
-  #retry;
-  #signal;
-  #throttle;
-  #getUrlFunc;
+var _allowInsecure, _gzip, _headers, _method, _timeout, _url, _body, _bodyType, _creds, _preflight, _process, _retry, _signal, _throttle, _getUrlFunc, _FetchRequest_instances, send_fn;
+var _FetchRequest = class _FetchRequest {
+  /**
+   *  Create a new FetchRequest instance with default values.
+   *
+   *  Once created, each property may be set before issuing a
+   *  ``.send()`` to make the request.
+   */
+  constructor(url) {
+    __privateAdd(this, _FetchRequest_instances);
+    __privateAdd(this, _allowInsecure);
+    __privateAdd(this, _gzip);
+    __privateAdd(this, _headers);
+    __privateAdd(this, _method);
+    __privateAdd(this, _timeout);
+    __privateAdd(this, _url);
+    __privateAdd(this, _body);
+    __privateAdd(this, _bodyType);
+    __privateAdd(this, _creds);
+    // Hooks
+    __privateAdd(this, _preflight);
+    __privateAdd(this, _process);
+    __privateAdd(this, _retry);
+    __privateAdd(this, _signal);
+    __privateAdd(this, _throttle);
+    __privateAdd(this, _getUrlFunc);
+    __privateSet(this, _url, String(url));
+    __privateSet(this, _allowInsecure, false);
+    __privateSet(this, _gzip, true);
+    __privateSet(this, _headers, {});
+    __privateSet(this, _method, "");
+    __privateSet(this, _timeout, 3e5);
+    __privateSet(this, _throttle, {
+      slotInterval: SLOT_INTERVAL,
+      maxAttempts: MAX_ATTEMPTS
+    });
+    __privateSet(this, _getUrlFunc, null);
+  }
   /**
    *  The fetch URL to request.
    */
   get url() {
-    return this.#url;
+    return __privateGet(this, _url);
   }
   set url(url) {
-    this.#url = String(url);
+    __privateSet(this, _url, String(url));
   }
   /**
    *  The fetch body, if any, to send as the request body. //(default: null)//
@@ -1099,24 +1143,24 @@ var FetchRequest = class _FetchRequest {
    *  set to ``application/json``.
    */
   get body() {
-    if (this.#body == null) {
+    if (__privateGet(this, _body) == null) {
       return null;
     }
-    return new Uint8Array(this.#body);
+    return new Uint8Array(__privateGet(this, _body));
   }
   set body(body) {
     if (body == null) {
-      this.#body = void 0;
-      this.#bodyType = void 0;
+      __privateSet(this, _body, void 0);
+      __privateSet(this, _bodyType, void 0);
     } else if (typeof body === "string") {
-      this.#body = toUtf8Bytes(body);
-      this.#bodyType = "text/plain";
+      __privateSet(this, _body, toUtf8Bytes(body));
+      __privateSet(this, _bodyType, "text/plain");
     } else if (body instanceof Uint8Array) {
-      this.#body = body;
-      this.#bodyType = "application/octet-stream";
+      __privateSet(this, _body, body);
+      __privateSet(this, _bodyType, "application/octet-stream");
     } else if (typeof body === "object") {
-      this.#body = toUtf8Bytes(JSON.stringify(body));
-      this.#bodyType = "application/json";
+      __privateSet(this, _body, toUtf8Bytes(JSON.stringify(body)));
+      __privateSet(this, _bodyType, "application/json");
     } else {
       throw new Error("invalid body");
     }
@@ -1125,7 +1169,7 @@ var FetchRequest = class _FetchRequest {
    *  Returns true if the request has a body.
    */
   hasBody() {
-    return this.#body != null;
+    return __privateGet(this, _body) != null;
   }
   /**
    *  The HTTP method to use when requesting the URI. If no method
@@ -1133,8 +1177,8 @@ var FetchRequest = class _FetchRequest {
    *  null and ``POST`` otherwise.
    */
   get method() {
-    if (this.#method) {
-      return this.#method;
+    if (__privateGet(this, _method)) {
+      return __privateGet(this, _method);
     }
     if (this.hasBody()) {
       return "POST";
@@ -1145,7 +1189,7 @@ var FetchRequest = class _FetchRequest {
     if (method == null) {
       method = "";
     }
-    this.#method = String(method).toUpperCase();
+    __privateSet(this, _method, String(method).toUpperCase());
   }
   /**
    *  The headers that will be used when requesting the URI. All
@@ -1157,16 +1201,16 @@ var FetchRequest = class _FetchRequest {
    *  To set a header entry, use the ``setHeader`` method.
    */
   get headers() {
-    const headers = Object.assign({}, this.#headers);
-    if (this.#creds) {
-      headers["authorization"] = `Basic ${encodeBase64(toUtf8Bytes(this.#creds))}`;
+    const headers = Object.assign({}, __privateGet(this, _headers));
+    if (__privateGet(this, _creds)) {
+      headers["authorization"] = `Basic ${encodeBase64(toUtf8Bytes(__privateGet(this, _creds)))}`;
     }
     ;
     if (this.allowGzip) {
       headers["accept-encoding"] = "gzip";
     }
-    if (headers["content-type"] == null && this.#bodyType) {
-      headers["content-type"] = this.#bodyType;
+    if (headers["content-type"] == null && __privateGet(this, _bodyType)) {
+      headers["content-type"] = __privateGet(this, _bodyType);
     }
     if (this.body) {
       headers["content-length"] = String(this.body.length);
@@ -1184,13 +1228,13 @@ var FetchRequest = class _FetchRequest {
    *  to a string.
    */
   setHeader(key, value) {
-    this.#headers[String(key).toLowerCase()] = String(value);
+    __privateGet(this, _headers)[String(key).toLowerCase()] = String(value);
   }
   /**
    *  Clear all headers, resetting all intrinsic headers.
    */
   clearHeaders() {
-    this.#headers = {};
+    __privateSet(this, _headers, {});
   }
   [Symbol.iterator]() {
     const headers = this.headers;
@@ -1215,45 +1259,45 @@ var FetchRequest = class _FetchRequest {
    *  To set the credentials, use the ``setCredentials`` method.
    */
   get credentials() {
-    return this.#creds || null;
+    return __privateGet(this, _creds) || null;
   }
   /**
    *  Sets an ``Authorization`` for %%username%% with %%password%%.
    */
   setCredentials(username, password) {
     assertArgument(!username.match(/:/), "invalid basic authentication username", "username", "[REDACTED]");
-    this.#creds = `${username}:${password}`;
+    __privateSet(this, _creds, `${username}:${password}`);
   }
   /**
    *  Enable and request gzip-encoded responses. The response will
    *  automatically be decompressed. //(default: true)//
    */
   get allowGzip() {
-    return this.#gzip;
+    return __privateGet(this, _gzip);
   }
   set allowGzip(value) {
-    this.#gzip = !!value;
+    __privateSet(this, _gzip, !!value);
   }
   /**
    *  Allow ``Authentication`` credentials to be sent over insecure
    *  channels. //(default: false)//
    */
   get allowInsecureAuthentication() {
-    return !!this.#allowInsecure;
+    return !!__privateGet(this, _allowInsecure);
   }
   set allowInsecureAuthentication(value) {
-    this.#allowInsecure = !!value;
+    __privateSet(this, _allowInsecure, !!value);
   }
   /**
    *  The timeout (in milliseconds) to wait for a complete response.
    *  //(default: 5 minutes)//
    */
   get timeout() {
-    return this.#timeout;
+    return __privateGet(this, _timeout);
   }
   set timeout(timeout) {
     assertArgument(timeout >= 0, "timeout must be non-zero", "timeout", timeout);
-    this.#timeout = timeout;
+    __privateSet(this, _timeout, timeout);
   }
   /**
    *  This function is called prior to each request, for example
@@ -1263,10 +1307,10 @@ var FetchRequest = class _FetchRequest {
    *  content before sending a request.
    */
   get preflightFunc() {
-    return this.#preflight || null;
+    return __privateGet(this, _preflight) || null;
   }
   set preflightFunc(preflight) {
-    this.#preflight = preflight;
+    __privateSet(this, _preflight, preflight);
   }
   /**
    *  This function is called after each response, offering an
@@ -1279,19 +1323,19 @@ var FetchRequest = class _FetchRequest {
    *  has not been reached), use [[response.throwThrottleError]].
    */
   get processFunc() {
-    return this.#process || null;
+    return __privateGet(this, _process) || null;
   }
   set processFunc(process) {
-    this.#process = process;
+    __privateSet(this, _process, process);
   }
   /**
    *  This function is called on each retry attempt.
    */
   get retryFunc() {
-    return this.#retry || null;
+    return __privateGet(this, _retry) || null;
   }
   set retryFunc(retry) {
-    this.#retry = retry;
+    __privateSet(this, _retry, retry);
   }
   /**
    *  This function is called to fetch content from HTTP and
@@ -1309,32 +1353,13 @@ var FetchRequest = class _FetchRequest {
    *  configurege a proxy or other agent.
    */
   get getUrlFunc() {
-    return this.#getUrlFunc || defaultGetUrlFunc;
+    return __privateGet(this, _getUrlFunc) || defaultGetUrlFunc;
   }
   set getUrlFunc(value) {
-    this.#getUrlFunc = value;
-  }
-  /**
-   *  Create a new FetchRequest instance with default values.
-   *
-   *  Once created, each property may be set before issuing a
-   *  ``.send()`` to make the request.
-   */
-  constructor(url) {
-    this.#url = String(url);
-    this.#allowInsecure = false;
-    this.#gzip = true;
-    this.#headers = {};
-    this.#method = "";
-    this.#timeout = 3e5;
-    this.#throttle = {
-      slotInterval: SLOT_INTERVAL,
-      maxAttempts: MAX_ATTEMPTS
-    };
-    this.#getUrlFunc = null;
+    __privateSet(this, _getUrlFunc, value);
   }
   toString() {
-    return `<FetchRequest method=${JSON.stringify(this.method)} url=${JSON.stringify(this.url)} headers=${JSON.stringify(this.headers)} body=${this.#body ? hexlify(this.#body) : "null"}>`;
+    return `<FetchRequest method=${JSON.stringify(this.method)} url=${JSON.stringify(this.url)} headers=${JSON.stringify(this.headers)} body=${__privateGet(this, _body) ? hexlify(__privateGet(this, _body)) : "null"}>`;
   }
   /**
    *  Update the throttle parameters used to determine maximum
@@ -1342,98 +1367,26 @@ var FetchRequest = class _FetchRequest {
    */
   setThrottleParams(params) {
     if (params.slotInterval != null) {
-      this.#throttle.slotInterval = params.slotInterval;
+      __privateGet(this, _throttle).slotInterval = params.slotInterval;
     }
     if (params.maxAttempts != null) {
-      this.#throttle.maxAttempts = params.maxAttempts;
+      __privateGet(this, _throttle).maxAttempts = params.maxAttempts;
     }
-  }
-  async #send(attempt, expires, delay, _request, _response) {
-    if (attempt >= this.#throttle.maxAttempts) {
-      return _response.makeServerError("exceeded maximum retry limit");
-    }
-    assert(getTime() <= expires, "timeout", "TIMEOUT", {
-      operation: "request.send",
-      reason: "timeout",
-      request: _request
-    });
-    if (delay > 0) {
-      await wait(delay);
-    }
-    let req = this.clone();
-    const scheme = (req.url.split(":")[0] || "").toLowerCase();
-    if (scheme in Gateways) {
-      const result = await Gateways[scheme](req.url, checkSignal(_request.#signal));
-      if (result instanceof FetchResponse) {
-        let response2 = result;
-        if (this.processFunc) {
-          checkSignal(_request.#signal);
-          try {
-            response2 = await this.processFunc(req, response2);
-          } catch (error) {
-            if (error.throttle == null || typeof error.stall !== "number") {
-              response2.makeServerError("error in post-processing function", error).assertOk();
-            }
-          }
-        }
-        return response2;
-      }
-      req = result;
-    }
-    if (this.preflightFunc) {
-      req = await this.preflightFunc(req);
-    }
-    const resp = await this.getUrlFunc(req, checkSignal(_request.#signal));
-    let response = new FetchResponse(resp.statusCode, resp.statusMessage, resp.headers, resp.body, _request);
-    if ([301, 302, 307, 308].indexOf(response.statusCode) >= 0) {
-      try {
-        const location = response.headers.location || "";
-        return req.redirect(location).#send(attempt + 1, expires, 0, _request, response);
-      } catch (error) {
-      }
-      return response;
-    } else if (response.statusCode === 429) {
-      if (this.retryFunc == null || await this.retryFunc(req, response, attempt)) {
-        const retryAfter = response.headers["retry-after"];
-        let delay2 = this.#throttle.slotInterval * Math.trunc(Math.random() * Math.pow(2, attempt));
-        if (typeof retryAfter === "string" && retryAfter.match(/^[1-9][0-9]*$/)) {
-          delay2 = parseInt(retryAfter);
-        }
-        return req.clone().#send(attempt + 1, expires, delay2, _request, response);
-      }
-    }
-    if (this.processFunc) {
-      checkSignal(_request.#signal);
-      try {
-        response = await this.processFunc(req, response);
-      } catch (error) {
-        if (error.throttle == null || typeof error.stall !== "number") {
-          response.makeServerError("error in post-processing function", error).assertOk();
-        }
-        let delay2 = this.#throttle.slotInterval * Math.trunc(Math.random() * Math.pow(2, attempt));
-        ;
-        if (error.stall >= 0) {
-          delay2 = error.stall;
-        }
-        return req.clone().#send(attempt + 1, expires, delay2, _request, response);
-      }
-    }
-    return response;
   }
   /**
    *  Resolves to the response by sending the request.
    */
   send() {
-    assert(this.#signal == null, "request already sent", "UNSUPPORTED_OPERATION", { operation: "fetchRequest.send" });
-    this.#signal = new FetchCancelSignal(this);
-    return this.#send(0, getTime() + this.timeout, 0, this, new FetchResponse(0, "", {}, null, this));
+    assert(__privateGet(this, _signal) == null, "request already sent", "UNSUPPORTED_OPERATION", { operation: "fetchRequest.send" });
+    __privateSet(this, _signal, new FetchCancelSignal(this));
+    return __privateMethod(this, _FetchRequest_instances, send_fn).call(this, 0, getTime() + this.timeout, 0, this, new FetchResponse(0, "", {}, null, this));
   }
   /**
    *  Cancels the inflight response, causing a ``CANCELLED``
    *  error to be rejected from the [[send]].
    */
   cancel() {
-    assert(this.#signal != null, "request has not been sent", "UNSUPPORTED_OPERATION", { operation: "fetchRequest.cancel" });
+    assert(__privateGet(this, _signal) != null, "request has not been sent", "UNSUPPORTED_OPERATION", { operation: "fetchRequest.cancel" });
     const signal = fetchSignals.get(this);
     if (!signal) {
       throw new Error("missing signal; should not happen");
@@ -1454,11 +1407,11 @@ var FetchRequest = class _FetchRequest {
     req.method = this.method;
     req.allowGzip = this.allowGzip;
     req.timeout = this.timeout;
-    req.#headers = Object.assign({}, this.#headers);
-    if (this.#body) {
-      req.#body = new Uint8Array(this.#body);
+    __privateSet(req, _headers, Object.assign({}, __privateGet(this, _headers)));
+    if (__privateGet(this, _body)) {
+      __privateSet(req, _body, new Uint8Array(__privateGet(this, _body)));
     }
-    req.#bodyType = this.#bodyType;
+    __privateSet(req, _bodyType, __privateGet(this, _bodyType));
     return req;
   }
   /**
@@ -1466,13 +1419,13 @@ var FetchRequest = class _FetchRequest {
    */
   clone() {
     const clone = new _FetchRequest(this.url);
-    clone.#method = this.#method;
-    if (this.#body) {
-      clone.#body = this.#body;
+    __privateSet(clone, _method, __privateGet(this, _method));
+    if (__privateGet(this, _body)) {
+      __privateSet(clone, _body, __privateGet(this, _body));
     }
-    clone.#bodyType = this.#bodyType;
-    clone.#headers = Object.assign({}, this.#headers);
-    clone.#creds = this.#creds;
+    __privateSet(clone, _bodyType, __privateGet(this, _bodyType));
+    __privateSet(clone, _headers, Object.assign({}, __privateGet(this, _headers)));
+    __privateSet(clone, _creds, __privateGet(this, _creds));
     if (this.allowGzip) {
       clone.allowGzip = true;
     }
@@ -1480,11 +1433,11 @@ var FetchRequest = class _FetchRequest {
     if (this.allowInsecureAuthentication) {
       clone.allowInsecureAuthentication = true;
     }
-    clone.#preflight = this.#preflight;
-    clone.#process = this.#process;
-    clone.#retry = this.#retry;
-    clone.#throttle = Object.assign({}, this.#throttle);
-    clone.#getUrlFunc = this.#getUrlFunc;
+    __privateSet(clone, _preflight, __privateGet(this, _preflight));
+    __privateSet(clone, _process, __privateGet(this, _process));
+    __privateSet(clone, _retry, __privateGet(this, _retry));
+    __privateSet(clone, _throttle, Object.assign({}, __privateGet(this, _throttle)));
+    __privateSet(clone, _getUrlFunc, __privateGet(this, _getUrlFunc));
     return clone;
   }
   /**
@@ -1569,39 +1522,141 @@ var FetchRequest = class _FetchRequest {
     return getIpfsGatewayFunc(baseUrl);
   }
 };
-var FetchResponse = class _FetchResponse {
-  #statusCode;
-  #statusMessage;
-  #headers;
-  #body;
-  #request;
-  #error;
+_allowInsecure = new WeakMap();
+_gzip = new WeakMap();
+_headers = new WeakMap();
+_method = new WeakMap();
+_timeout = new WeakMap();
+_url = new WeakMap();
+_body = new WeakMap();
+_bodyType = new WeakMap();
+_creds = new WeakMap();
+_preflight = new WeakMap();
+_process = new WeakMap();
+_retry = new WeakMap();
+_signal = new WeakMap();
+_throttle = new WeakMap();
+_getUrlFunc = new WeakMap();
+_FetchRequest_instances = new WeakSet();
+send_fn = async function(attempt, expires, delay, _request3, _response) {
+  var _a2, _b, _c;
+  if (attempt >= __privateGet(this, _throttle).maxAttempts) {
+    return _response.makeServerError("exceeded maximum retry limit");
+  }
+  assert(getTime() <= expires, "timeout", "TIMEOUT", {
+    operation: "request.send",
+    reason: "timeout",
+    request: _request3
+  });
+  if (delay > 0) {
+    await wait(delay);
+  }
+  let req = this.clone();
+  const scheme = (req.url.split(":")[0] || "").toLowerCase();
+  if (scheme in Gateways) {
+    const result = await Gateways[scheme](req.url, checkSignal(__privateGet(_request3, _signal)));
+    if (result instanceof FetchResponse) {
+      let response2 = result;
+      if (this.processFunc) {
+        checkSignal(__privateGet(_request3, _signal));
+        try {
+          response2 = await this.processFunc(req, response2);
+        } catch (error) {
+          if (error.throttle == null || typeof error.stall !== "number") {
+            response2.makeServerError("error in post-processing function", error).assertOk();
+          }
+        }
+      }
+      return response2;
+    }
+    req = result;
+  }
+  if (this.preflightFunc) {
+    req = await this.preflightFunc(req);
+  }
+  const resp = await this.getUrlFunc(req, checkSignal(__privateGet(_request3, _signal)));
+  let response = new FetchResponse(resp.statusCode, resp.statusMessage, resp.headers, resp.body, _request3);
+  if ([301, 302, 307, 308].indexOf(response.statusCode) >= 0) {
+    try {
+      const location = response.headers.location || "";
+      return __privateMethod(_a2 = req.redirect(location), _FetchRequest_instances, send_fn).call(_a2, attempt + 1, expires, 0, _request3, response);
+    } catch (error) {
+    }
+    return response;
+  } else if (response.statusCode === 429) {
+    if (this.retryFunc == null || await this.retryFunc(req, response, attempt)) {
+      const retryAfter = response.headers["retry-after"];
+      let delay2 = __privateGet(this, _throttle).slotInterval * Math.trunc(Math.random() * Math.pow(2, attempt));
+      if (typeof retryAfter === "string" && retryAfter.match(/^[1-9][0-9]*$/)) {
+        delay2 = parseInt(retryAfter);
+      }
+      return __privateMethod(_b = req.clone(), _FetchRequest_instances, send_fn).call(_b, attempt + 1, expires, delay2, _request3, response);
+    }
+  }
+  if (this.processFunc) {
+    checkSignal(__privateGet(_request3, _signal));
+    try {
+      response = await this.processFunc(req, response);
+    } catch (error) {
+      if (error.throttle == null || typeof error.stall !== "number") {
+        response.makeServerError("error in post-processing function", error).assertOk();
+      }
+      let delay2 = __privateGet(this, _throttle).slotInterval * Math.trunc(Math.random() * Math.pow(2, attempt));
+      ;
+      if (error.stall >= 0) {
+        delay2 = error.stall;
+      }
+      return __privateMethod(_c = req.clone(), _FetchRequest_instances, send_fn).call(_c, attempt + 1, expires, delay2, _request3, response);
+    }
+  }
+  return response;
+};
+var FetchRequest = _FetchRequest;
+var _statusCode, _statusMessage, _headers2, _body2, _request, _error;
+var _FetchResponse = class _FetchResponse {
+  constructor(statusCode, statusMessage, headers, body, request) {
+    __privateAdd(this, _statusCode);
+    __privateAdd(this, _statusMessage);
+    __privateAdd(this, _headers2);
+    __privateAdd(this, _body2);
+    __privateAdd(this, _request);
+    __privateAdd(this, _error);
+    __privateSet(this, _statusCode, statusCode);
+    __privateSet(this, _statusMessage, statusMessage);
+    __privateSet(this, _headers2, Object.keys(headers).reduce((accum, k) => {
+      accum[k.toLowerCase()] = String(headers[k]);
+      return accum;
+    }, {}));
+    __privateSet(this, _body2, body == null ? null : new Uint8Array(body));
+    __privateSet(this, _request, request || null);
+    __privateSet(this, _error, { message: "" });
+  }
   toString() {
-    return `<FetchResponse status=${this.statusCode} body=${this.#body ? hexlify(this.#body) : "null"}>`;
+    return `<FetchResponse status=${this.statusCode} body=${__privateGet(this, _body2) ? hexlify(__privateGet(this, _body2)) : "null"}>`;
   }
   /**
    *  The response status code.
    */
   get statusCode() {
-    return this.#statusCode;
+    return __privateGet(this, _statusCode);
   }
   /**
    *  The response status message.
    */
   get statusMessage() {
-    return this.#statusMessage;
+    return __privateGet(this, _statusMessage);
   }
   /**
    *  The response headers. All keys are lower-case.
    */
   get headers() {
-    return Object.assign({}, this.#headers);
+    return Object.assign({}, __privateGet(this, _headers2));
   }
   /**
    *  The response body, or ``null`` if there was no body.
    */
   get body() {
-    return this.#body == null ? null : new Uint8Array(this.#body);
+    return __privateGet(this, _body2) == null ? null : new Uint8Array(__privateGet(this, _body2));
   }
   /**
    *  The response body as a UTF-8 encoded string, or the empty
@@ -1611,7 +1666,7 @@ var FetchResponse = class _FetchResponse {
    */
   get bodyText() {
     try {
-      return this.#body == null ? "" : toUtf8String(this.#body);
+      return __privateGet(this, _body2) == null ? "" : toUtf8String(__privateGet(this, _body2));
     } catch (error) {
       assert(false, "response body is not valid UTF-8 data", "UNSUPPORTED_OPERATION", {
         operation: "bodyText",
@@ -1652,17 +1707,6 @@ var FetchResponse = class _FetchResponse {
       }
     };
   }
-  constructor(statusCode, statusMessage, headers, body, request) {
-    this.#statusCode = statusCode;
-    this.#statusMessage = statusMessage;
-    this.#headers = Object.keys(headers).reduce((accum, k) => {
-      accum[k.toLowerCase()] = String(headers[k]);
-      return accum;
-    }, {});
-    this.#body = body == null ? null : new Uint8Array(body);
-    this.#request = request || null;
-    this.#error = { message: "" };
-  }
   /**
    *  Return a Response with matching headers and body, but with
    *  an error status code (i.e. 599) and %%message%% with an
@@ -1676,8 +1720,8 @@ var FetchResponse = class _FetchResponse {
     } else {
       statusMessage = `CLIENT ESCALATED SERVER ERROR (${this.statusCode} ${this.statusMessage}; ${message})`;
     }
-    const response = new _FetchResponse(599, statusMessage, this.headers, this.body, this.#request || void 0);
-    response.#error = { message, error };
+    const response = new _FetchResponse(599, statusMessage, this.headers, this.body, __privateGet(this, _request) || void 0);
+    __privateSet(response, _error, { message, error });
     return response;
   }
   /**
@@ -1705,19 +1749,19 @@ var FetchResponse = class _FetchResponse {
    *  Returns true if the response has a body.
    */
   hasBody() {
-    return this.#body != null;
+    return __privateGet(this, _body2) != null;
   }
   /**
    *  The request made for this response.
    */
   get request() {
-    return this.#request;
+    return __privateGet(this, _request);
   }
   /**
    *  Returns true if this response was a success statusCode.
    */
   ok() {
-    return this.#error.message === "" && this.statusCode >= 200 && this.statusCode < 300;
+    return __privateGet(this, _error).message === "" && this.statusCode >= 200 && this.statusCode < 300;
   }
   /**
    *  Throws a ``SERVER_ERROR`` if this response is not ok.
@@ -1726,7 +1770,7 @@ var FetchResponse = class _FetchResponse {
     if (this.ok()) {
       return;
     }
-    let { message, error } = this.#error;
+    let { message, error } = __privateGet(this, _error);
     if (message === "") {
       message = `server response ${this.statusCode} ${this.statusMessage}`;
     }
@@ -1736,8 +1780,8 @@ var FetchResponse = class _FetchResponse {
     }
     let responseBody = null;
     try {
-      if (this.#body) {
-        responseBody = toUtf8String(this.#body);
+      if (__privateGet(this, _body2)) {
+        responseBody = toUtf8String(__privateGet(this, _body2));
       }
     } catch (e) {
     }
@@ -1753,6 +1797,13 @@ var FetchResponse = class _FetchResponse {
     });
   }
 };
+_statusCode = new WeakMap();
+_statusMessage = new WeakMap();
+_headers2 = new WeakMap();
+_body2 = new WeakMap();
+_request = new WeakMap();
+_error = new WeakMap();
+var FetchResponse = _FetchResponse;
 function getTime() {
   return (/* @__PURE__ */ new Date()).getTime();
 }
@@ -1765,7 +1816,7 @@ function wait(delay) {
   return new Promise((resolve) => setTimeout(resolve, delay));
 }
 
-// node_modules/ethers/lib.esm/utils/fixednumber.js
+// ../node_modules/ethers/lib.esm/utils/fixednumber.js
 var BN_N1 = BigInt(-1);
 var BN_03 = BigInt(0);
 var BN_12 = BigInt(1);
@@ -1866,22 +1917,8 @@ function toString(val, decimals) {
   }
   return negative + str;
 }
-var FixedNumber = class _FixedNumber {
-  /**
-   *  The specific fixed-point arithmetic field for this value.
-   */
-  format;
-  #format;
-  // The actual value (accounting for decimals)
-  #val;
-  // A base-10 value to multiple values by to maintain the magnitude
-  #tens;
-  /**
-   *  This is a property so console.log shows a human-meaningful value.
-   *
-   *  @private
-   */
-  _value;
+var _format, _val, _tens, _FixedNumber_instances, checkFormat_fn, checkValue_fn, add_fn, sub_fn, mul_fn, div_fn;
+var _FixedNumber = class _FixedNumber {
   // Use this when changing this file to get some typing info,
   // but then switch to any to mask the internal type
   //constructor(guard: any, value: bigint, format: _FixedFormat) {
@@ -1889,56 +1926,61 @@ var FixedNumber = class _FixedNumber {
    *  @private
    */
   constructor(guard, value, format) {
+    __privateAdd(this, _FixedNumber_instances);
+    /**
+     *  The specific fixed-point arithmetic field for this value.
+     */
+    __publicField(this, "format");
+    __privateAdd(this, _format);
+    // The actual value (accounting for decimals)
+    __privateAdd(this, _val);
+    // A base-10 value to multiple values by to maintain the magnitude
+    __privateAdd(this, _tens);
+    /**
+     *  This is a property so console.log shows a human-meaningful value.
+     *
+     *  @private
+     */
+    __publicField(this, "_value");
     assertPrivate(guard, _guard, "FixedNumber");
-    this.#val = value;
-    this.#format = format;
-    const _value = toString(value, format.decimals);
-    defineProperties(this, { format: format.name, _value });
-    this.#tens = getTens(format.decimals);
+    __privateSet(this, _val, value);
+    __privateSet(this, _format, format);
+    const _value2 = toString(value, format.decimals);
+    defineProperties(this, { format: format.name, _value: _value2 });
+    __privateSet(this, _tens, getTens(format.decimals));
   }
   /**
    *  If true, negative values are permitted, otherwise only
    *  positive values and zero are allowed.
    */
   get signed() {
-    return this.#format.signed;
+    return __privateGet(this, _format).signed;
   }
   /**
    *  The number of bits available to store the value.
    */
   get width() {
-    return this.#format.width;
+    return __privateGet(this, _format).width;
   }
   /**
    *  The number of decimal places in the fixed-point arithment field.
    */
   get decimals() {
-    return this.#format.decimals;
+    return __privateGet(this, _format).decimals;
   }
   /**
    *  The value as an integer, based on the smallest unit the
    *  [[decimals]] allow.
    */
   get value() {
-    return this.#val;
-  }
-  #checkFormat(other) {
-    assertArgument(this.format === other.format, "incompatible format; use fixedNumber.toFormat", "other", other);
-  }
-  #checkValue(val, safeOp) {
-    val = checkValue(val, this.#format, safeOp);
-    return new _FixedNumber(_guard, val, this.#format);
-  }
-  #add(o, safeOp) {
-    this.#checkFormat(o);
-    return this.#checkValue(this.#val + o.#val, safeOp);
+    return __privateGet(this, _val);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% added
    *  to %%other%%, ignoring overflow.
    */
   addUnsafe(other) {
-    return this.#add(other);
+    return __privateMethod(this, _FixedNumber_instances, add_fn).call(this, other);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% added
@@ -1946,18 +1988,14 @@ var FixedNumber = class _FixedNumber {
    *  occurs.
    */
   add(other) {
-    return this.#add(other, "add");
-  }
-  #sub(o, safeOp) {
-    this.#checkFormat(o);
-    return this.#checkValue(this.#val - o.#val, safeOp);
+    return __privateMethod(this, _FixedNumber_instances, add_fn).call(this, other, "add");
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%other%% subtracted
    *  from %%this%%, ignoring overflow.
    */
   subUnsafe(other) {
-    return this.#sub(other);
+    return __privateMethod(this, _FixedNumber_instances, sub_fn).call(this, other);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%other%% subtracted
@@ -1965,18 +2003,14 @@ var FixedNumber = class _FixedNumber {
    *  occurs.
    */
   sub(other) {
-    return this.#sub(other, "sub");
-  }
-  #mul(o, safeOp) {
-    this.#checkFormat(o);
-    return this.#checkValue(this.#val * o.#val / this.#tens, safeOp);
+    return __privateMethod(this, _FixedNumber_instances, sub_fn).call(this, other, "sub");
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% multiplied
    *  by %%other%%, ignoring overflow and underflow (precision loss).
    */
   mulUnsafe(other) {
-    return this.#mul(other);
+    return __privateMethod(this, _FixedNumber_instances, mul_fn).call(this, other);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% multiplied
@@ -1984,7 +2018,7 @@ var FixedNumber = class _FixedNumber {
    *  occurs.
    */
   mul(other) {
-    return this.#mul(other, "mul");
+    return __privateMethod(this, _FixedNumber_instances, mul_fn).call(this, other, "mul");
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% multiplied
@@ -1992,23 +2026,14 @@ var FixedNumber = class _FixedNumber {
    *  occurs or if underflow (precision loss) occurs.
    */
   mulSignal(other) {
-    this.#checkFormat(other);
-    const value = this.#val * other.#val;
-    assert(value % this.#tens === BN_03, "precision lost during signalling mul", "NUMERIC_FAULT", {
+    __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, other);
+    const value = __privateGet(this, _val) * __privateGet(other, _val);
+    assert(value % __privateGet(this, _tens) === BN_03, "precision lost during signalling mul", "NUMERIC_FAULT", {
       operation: "mulSignal",
       fault: "underflow",
       value: this
     });
-    return this.#checkValue(value / this.#tens, "mulSignal");
-  }
-  #div(o, safeOp) {
-    assert(o.#val !== BN_03, "division by zero", "NUMERIC_FAULT", {
-      operation: "div",
-      fault: "divide-by-zero",
-      value: this
-    });
-    this.#checkFormat(o);
-    return this.#checkValue(this.#val * this.#tens / o.#val, safeOp);
+    return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, value / __privateGet(this, _tens), "mulSignal");
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% divided
@@ -2016,7 +2041,7 @@ var FixedNumber = class _FixedNumber {
    *  [[NumericFaultError]] is thrown if overflow occurs.
    */
   divUnsafe(other) {
-    return this.#div(other);
+    return __privateMethod(this, _FixedNumber_instances, div_fn).call(this, other);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% divided
@@ -2024,7 +2049,7 @@ var FixedNumber = class _FixedNumber {
    *  [[NumericFaultError]] is thrown if overflow occurs.
    */
   div(other) {
-    return this.#div(other, "div");
+    return __privateMethod(this, _FixedNumber_instances, div_fn).call(this, other, "div");
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% divided
@@ -2032,19 +2057,19 @@ var FixedNumber = class _FixedNumber {
    *  (precision loss) occurs.
    */
   divSignal(other) {
-    assert(other.#val !== BN_03, "division by zero", "NUMERIC_FAULT", {
+    assert(__privateGet(other, _val) !== BN_03, "division by zero", "NUMERIC_FAULT", {
       operation: "div",
       fault: "divide-by-zero",
       value: this
     });
-    this.#checkFormat(other);
-    const value = this.#val * this.#tens;
-    assert(value % other.#val === BN_03, "precision lost during signalling div", "NUMERIC_FAULT", {
+    __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, other);
+    const value = __privateGet(this, _val) * __privateGet(this, _tens);
+    assert(value % __privateGet(other, _val) === BN_03, "precision lost during signalling div", "NUMERIC_FAULT", {
       operation: "divSignal",
       fault: "underflow",
       value: this
     });
-    return this.#checkValue(value / other.#val, "divSignal");
+    return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, value / __privateGet(other, _val), "divSignal");
   }
   /**
    *  Returns a comparison result between %%this%% and %%other%%.
@@ -2106,12 +2131,12 @@ var FixedNumber = class _FixedNumber {
    *  The decimal component of the result will always be ``0``.
    */
   floor() {
-    let val = this.#val;
-    if (this.#val < BN_03) {
-      val -= this.#tens - BN_12;
+    let val = __privateGet(this, _val);
+    if (__privateGet(this, _val) < BN_03) {
+      val -= __privateGet(this, _tens) - BN_12;
     }
-    val = this.#val / this.#tens * this.#tens;
-    return this.#checkValue(val, "floor");
+    val = __privateGet(this, _val) / __privateGet(this, _tens) * __privateGet(this, _tens);
+    return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, val, "floor");
   }
   /**
    *  Returns a new [[FixedNumber]] which is the smallest **integer**
@@ -2120,12 +2145,12 @@ var FixedNumber = class _FixedNumber {
    *  The decimal component of the result will always be ``0``.
    */
   ceiling() {
-    let val = this.#val;
-    if (this.#val > BN_03) {
-      val += this.#tens - BN_12;
+    let val = __privateGet(this, _val);
+    if (__privateGet(this, _val) > BN_03) {
+      val += __privateGet(this, _tens) - BN_12;
     }
-    val = this.#val / this.#tens * this.#tens;
-    return this.#checkValue(val, "ceiling");
+    val = __privateGet(this, _val) / __privateGet(this, _tens) * __privateGet(this, _tens);
+    return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, val, "ceiling");
   }
   /**
    *  Returns a new [[FixedNumber]] with the decimal component
@@ -2143,20 +2168,20 @@ var FixedNumber = class _FixedNumber {
     let value = this.value + bump;
     const tens = getTens(delta);
     value = value / tens * tens;
-    checkValue(value, this.#format, "round");
-    return new _FixedNumber(_guard, value, this.#format);
+    checkValue(value, __privateGet(this, _format), "round");
+    return new _FixedNumber(_guard, value, __privateGet(this, _format));
   }
   /**
    *  Returns true if %%this%% is equal to ``0``.
    */
   isZero() {
-    return this.#val === BN_03;
+    return __privateGet(this, _val) === BN_03;
   }
   /**
    *  Returns true if %%this%% is less than ``0``.
    */
   isNegative() {
-    return this.#val < BN_03;
+    return __privateGet(this, _val) < BN_03;
   }
   /**
    *  Returns the string representation of %%this%%.
@@ -2191,17 +2216,17 @@ var FixedNumber = class _FixedNumber {
    *  for %%decimals%%) cannot fit in %%format%%, either due to overflow
    *  or underflow (precision loss).
    */
-  static fromValue(_value, _decimals, _format) {
+  static fromValue(_value2, _decimals, _format2) {
     const decimals = _decimals == null ? 0 : getNumber(_decimals);
-    const format = getFormat(_format);
-    let value = getBigInt(_value, "value");
+    const format = getFormat(_format2);
+    let value = getBigInt(_value2, "value");
     const delta = decimals - format.decimals;
     if (delta > 0) {
       const tens = getTens(delta);
       assert(value % tens === BN_03, "value loses precision for format", "NUMERIC_FAULT", {
         operation: "fromValue",
         fault: "underflow",
-        value: _value
+        value: _value2
       });
       value /= tens;
     } else if (delta < 0) {
@@ -2216,10 +2241,10 @@ var FixedNumber = class _FixedNumber {
    *  This will throw a [[NumericFaultError]] if %%value%% cannot fit
    *  in %%format%%, either due to overflow or underflow (precision loss).
    */
-  static fromString(_value, _format) {
-    const match = _value.match(/^(-?)([0-9]*)\.?([0-9]*)$/);
-    assertArgument(match && match[2].length + match[3].length > 0, "invalid FixedNumber string value", "value", _value);
-    const format = getFormat(_format);
+  static fromString(_value2, _format2) {
+    const match = _value2.match(/^(-?)([0-9]*)\.?([0-9]*)$/);
+    assertArgument(match && match[2].length + match[3].length > 0, "invalid FixedNumber string value", "value", _value2);
+    const format = getFormat(_format2);
     let whole = match[2] || "0", decimal = match[3] || "";
     while (decimal.length < format.decimals) {
       decimal += Zeros;
@@ -2227,7 +2252,7 @@ var FixedNumber = class _FixedNumber {
     assert(decimal.substring(format.decimals).match(/^0*$/), "too many decimals for format", "NUMERIC_FAULT", {
       operation: "fromString",
       fault: "underflow",
-      value: _value
+      value: _value2
     });
     decimal = decimal.substring(0, format.decimals);
     const value = BigInt(match[1] + whole + decimal);
@@ -2241,9 +2266,9 @@ var FixedNumber = class _FixedNumber {
    *  This will throw a [[NumericFaultError]] if %%value%% cannot fit
    *  in %%format%% due to overflow.
    */
-  static fromBytes(_value, _format) {
-    let value = toBigInt(getBytes(_value, "value"));
-    const format = getFormat(_format);
+  static fromBytes(_value2, _format2) {
+    let value = toBigInt(getBytes(_value2, "value"));
+    const format = getFormat(_format2);
     if (format.signed) {
       value = fromTwos(value, format.width);
     }
@@ -2251,8 +2276,41 @@ var FixedNumber = class _FixedNumber {
     return new _FixedNumber(_guard, value, format);
   }
 };
+_format = new WeakMap();
+_val = new WeakMap();
+_tens = new WeakMap();
+_FixedNumber_instances = new WeakSet();
+checkFormat_fn = function(other) {
+  assertArgument(this.format === other.format, "incompatible format; use fixedNumber.toFormat", "other", other);
+};
+checkValue_fn = function(val, safeOp) {
+  val = checkValue(val, __privateGet(this, _format), safeOp);
+  return new _FixedNumber(_guard, val, __privateGet(this, _format));
+};
+add_fn = function(o, safeOp) {
+  __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, o);
+  return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, __privateGet(this, _val) + __privateGet(o, _val), safeOp);
+};
+sub_fn = function(o, safeOp) {
+  __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, o);
+  return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, __privateGet(this, _val) - __privateGet(o, _val), safeOp);
+};
+mul_fn = function(o, safeOp) {
+  __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, o);
+  return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, __privateGet(this, _val) * __privateGet(o, _val) / __privateGet(this, _tens), safeOp);
+};
+div_fn = function(o, safeOp) {
+  assert(__privateGet(o, _val) !== BN_03, "division by zero", "NUMERIC_FAULT", {
+    operation: "div",
+    fault: "divide-by-zero",
+    value: this
+  });
+  __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, o);
+  return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, __privateGet(this, _val) * __privateGet(this, _tens) / __privateGet(o, _val), safeOp);
+};
+var FixedNumber = _FixedNumber;
 
-// node_modules/ethers/lib.esm/utils/rlp-decode.js
+// ../node_modules/ethers/lib.esm/utils/rlp-decode.js
 function hexlifyByte(value) {
   let result = value.toString(16);
   while (result.length < 2) {
@@ -2319,14 +2377,14 @@ function _decode(data, offset) {
   }
   return { consumed: 1, result: hexlifyByte(data[offset]) };
 }
-function decodeRlp(_data) {
-  const data = getBytes(_data, "data");
+function decodeRlp(_data5) {
+  const data = getBytes(_data5, "data");
   const decoded = _decode(data, 0);
-  assertArgument(decoded.consumed === data.length, "unexpected junk after rlp payload", "data", _data);
+  assertArgument(decoded.consumed === data.length, "unexpected junk after rlp payload", "data", _data5);
   return decoded.result;
 }
 
-// node_modules/ethers/lib.esm/utils/rlp-encode.js
+// ../node_modules/ethers/lib.esm/utils/rlp-encode.js
 function arrayifyInteger(value) {
   const result = [];
   while (value) {
@@ -2370,7 +2428,7 @@ function encodeRlp(object2) {
   return result;
 }
 
-// node_modules/ethers/lib.esm/utils/units.js
+// ../node_modules/ethers/lib.esm/utils/units.js
 var names = [
   "wei",
   "kwei",
@@ -2410,7 +2468,7 @@ function parseEther(ether) {
   return parseUnits(ether, 18);
 }
 
-// node_modules/ethers/lib.esm/utils/uuid.js
+// ../node_modules/ethers/lib.esm/utils/uuid.js
 function uuidV4(randomBytes4) {
   const bytes2 = getBytes(randomBytes4, "randomBytes");
   bytes2[6] = bytes2[6] & 15 | 64;
@@ -2425,7 +2483,7 @@ function uuidV4(randomBytes4) {
   ].join("-");
 }
 
-// node_modules/ethers/lib.esm/abi/coders/abstract-coder.js
+// ../node_modules/ethers/lib.esm/abi/coders/abstract-coder.js
 var WordSize = 32;
 var Padding = new Uint8Array(WordSize);
 var passProperties = ["then"];
@@ -2462,11 +2520,8 @@ function toObject(names2, items, deep) {
     return accum;
   }, {});
 }
-var Result = class _Result extends Array {
-  // No longer used; but cannot be removed as it will remove the
-  // #private field from the .d.ts which may break backwards
-  // compatibility
-  #names;
+var _names;
+var _Result = class _Result extends Array {
   /**
    *  @private
    */
@@ -2481,6 +2536,10 @@ var Result = class _Result extends Array {
       wrap = false;
     }
     super(items.length);
+    // No longer used; but cannot be removed as it will remove the
+    // #private field from the .d.ts which may break backwards
+    // compatibility
+    __privateAdd(this, _names);
     items.forEach((item, index) => {
       this[index] = item;
     });
@@ -2497,9 +2556,9 @@ var Result = class _Result extends Array {
       }
       return null;
     })));
-    this.#names = [];
-    if (this.#names == null) {
-      void this.#names;
+    __privateSet(this, _names, []);
+    if (__privateGet(this, _names) == null) {
+      void __privateGet(this, _names);
     }
     if (!wrap) {
       return;
@@ -2599,11 +2658,11 @@ var Result = class _Result extends Array {
     if (end > this.length) {
       end = this.length;
     }
-    const _names = getNames(this);
+    const _names2 = getNames(this);
     const result = [], names2 = [];
     for (let i = start; i < end; i++) {
       result.push(this[i]);
-      names2.push(_names[i]);
+      names2.push(_names2[i]);
     }
     return new _Result(_guard2, result, names2);
   }
@@ -2611,7 +2670,7 @@ var Result = class _Result extends Array {
    *  @_ignore
    */
   filter(callback, thisArg) {
-    const _names = getNames(this);
+    const _names2 = getNames(this);
     const result = [], names2 = [];
     for (let i = 0; i < this.length; i++) {
       const item = this[i];
@@ -2620,7 +2679,7 @@ var Result = class _Result extends Array {
       }
       if (callback.call(thisArg, item, i, this)) {
         result.push(item);
-        names2.push(_names[i]);
+        names2.push(_names2[i]);
       }
     }
     return new _Result(_guard2, result, names2);
@@ -2666,6 +2725,8 @@ var Result = class _Result extends Array {
     return new _Result(_guard2, items, keys);
   }
 };
+_names = new WeakMap();
+var Result = _Result;
 function checkResultErrors(result) {
   const errors = [];
   const checkErrors = function(path, object2) {
@@ -2694,20 +2755,20 @@ function getValue(value) {
   return bytes2;
 }
 var Coder = class {
-  // The coder name:
-  //   - address, uint256, tuple, array, etc.
-  name;
-  // The fully expanded type, including composite types:
-  //   - address, uint256, tuple(address,bytes), uint256[3][4][],  etc.
-  type;
-  // The localName bound in the signature, in this example it is "baz":
-  //   - tuple(address foo, uint bar) baz
-  localName;
-  // Whether this type is dynamic:
-  //  - Dynamic: bytes, string, address[], tuple(boolean[]), etc.
-  //  - Not Dynamic: address, uint256, boolean[3], tuple(address, uint8)
-  dynamic;
   constructor(name, type, localName, dynamic) {
+    // The coder name:
+    //   - address, uint256, tuple, array, etc.
+    __publicField(this, "name");
+    // The fully expanded type, including composite types:
+    //   - address, uint256, tuple(address,bytes), uint256[3][4][],  etc.
+    __publicField(this, "type");
+    // The localName bound in the signature, in this example it is "baz":
+    //   - tuple(address foo, uint bar) baz
+    __publicField(this, "localName");
+    // Whether this type is dynamic:
+    //  - Dynamic: bytes, string, address[], tuple(boolean[]), etc.
+    //  - Not Dynamic: address, uint256, boolean[3], tuple(address, uint8)
+    __publicField(this, "dynamic");
     defineProperties(this, { name, type, localName, dynamic }, {
       name: "string",
       type: "string",
@@ -2719,27 +2780,24 @@ var Coder = class {
     assertArgument(false, message, this.localName, value);
   }
 };
+var _data, _dataLength, _Writer_instances, writeData_fn;
 var Writer = class {
-  // An array of WordSize lengthed objects to concatenation
-  #data;
-  #dataLength;
   constructor() {
-    this.#data = [];
-    this.#dataLength = 0;
+    __privateAdd(this, _Writer_instances);
+    // An array of WordSize lengthed objects to concatenation
+    __privateAdd(this, _data);
+    __privateAdd(this, _dataLength);
+    __privateSet(this, _data, []);
+    __privateSet(this, _dataLength, 0);
   }
   get data() {
-    return concat(this.#data);
+    return concat(__privateGet(this, _data));
   }
   get length() {
-    return this.#dataLength;
-  }
-  #writeData(data) {
-    this.#data.push(data);
-    this.#dataLength += data.length;
-    return data.length;
+    return __privateGet(this, _dataLength);
   }
   appendWriter(writer) {
-    return this.#writeData(getBytesCopy(writer.data));
+    return __privateMethod(this, _Writer_instances, writeData_fn).call(this, getBytesCopy(writer.data));
   }
   // Arrayish item; pad on the right to *nearest* WordSize
   writeBytes(value) {
@@ -2748,95 +2806,75 @@ var Writer = class {
     if (paddingOffset) {
       bytes2 = getBytesCopy(concat([bytes2, Padding.slice(paddingOffset)]));
     }
-    return this.#writeData(bytes2);
+    return __privateMethod(this, _Writer_instances, writeData_fn).call(this, bytes2);
   }
   // Numeric item; pad on the left *to* WordSize
   writeValue(value) {
-    return this.#writeData(getValue(value));
+    return __privateMethod(this, _Writer_instances, writeData_fn).call(this, getValue(value));
   }
   // Inserts a numeric place-holder, returning a callback that can
   // be used to asjust the value later
   writeUpdatableValue() {
-    const offset = this.#data.length;
-    this.#data.push(Padding);
-    this.#dataLength += WordSize;
+    const offset = __privateGet(this, _data).length;
+    __privateGet(this, _data).push(Padding);
+    __privateSet(this, _dataLength, __privateGet(this, _dataLength) + WordSize);
     return (value) => {
-      this.#data[offset] = getValue(value);
+      __privateGet(this, _data)[offset] = getValue(value);
     };
   }
 };
-var Reader = class _Reader {
-  // Allows incomplete unpadded data to be read; otherwise an error
-  // is raised if attempting to overrun the buffer. This is required
-  // to deal with an old Solidity bug, in which event data for
-  // external (not public thoguh) was tightly packed.
-  allowLoose;
-  #data;
-  #offset;
-  #bytesRead;
-  #parent;
-  #maxInflation;
+_data = new WeakMap();
+_dataLength = new WeakMap();
+_Writer_instances = new WeakSet();
+writeData_fn = function(data) {
+  __privateGet(this, _data).push(data);
+  __privateSet(this, _dataLength, __privateGet(this, _dataLength) + data.length);
+  return data.length;
+};
+var _data2, _offset, _bytesRead, _parent, _maxInflation, _Reader_instances, incrementBytesRead_fn, peekBytes_fn;
+var _Reader = class _Reader {
   constructor(data, allowLoose, maxInflation) {
+    __privateAdd(this, _Reader_instances);
+    // Allows incomplete unpadded data to be read; otherwise an error
+    // is raised if attempting to overrun the buffer. This is required
+    // to deal with an old Solidity bug, in which event data for
+    // external (not public thoguh) was tightly packed.
+    __publicField(this, "allowLoose");
+    __privateAdd(this, _data2);
+    __privateAdd(this, _offset);
+    __privateAdd(this, _bytesRead);
+    __privateAdd(this, _parent);
+    __privateAdd(this, _maxInflation);
     defineProperties(this, { allowLoose: !!allowLoose });
-    this.#data = getBytesCopy(data);
-    this.#bytesRead = 0;
-    this.#parent = null;
-    this.#maxInflation = maxInflation != null ? maxInflation : 1024;
-    this.#offset = 0;
+    __privateSet(this, _data2, getBytesCopy(data));
+    __privateSet(this, _bytesRead, 0);
+    __privateSet(this, _parent, null);
+    __privateSet(this, _maxInflation, maxInflation != null ? maxInflation : 1024);
+    __privateSet(this, _offset, 0);
   }
   get data() {
-    return hexlify(this.#data);
+    return hexlify(__privateGet(this, _data2));
   }
   get dataLength() {
-    return this.#data.length;
+    return __privateGet(this, _data2).length;
   }
   get consumed() {
-    return this.#offset;
+    return __privateGet(this, _offset);
   }
   get bytes() {
-    return new Uint8Array(this.#data);
-  }
-  #incrementBytesRead(count) {
-    if (this.#parent) {
-      return this.#parent.#incrementBytesRead(count);
-    }
-    this.#bytesRead += count;
-    assert(this.#maxInflation < 1 || this.#bytesRead <= this.#maxInflation * this.dataLength, `compressed ABI data exceeds inflation ratio of ${this.#maxInflation} ( see: https://github.com/ethers-io/ethers.js/issues/4537 )`, "BUFFER_OVERRUN", {
-      buffer: getBytesCopy(this.#data),
-      offset: this.#offset,
-      length: count,
-      info: {
-        bytesRead: this.#bytesRead,
-        dataLength: this.dataLength
-      }
-    });
-  }
-  #peekBytes(offset, length, loose) {
-    let alignedLength = Math.ceil(length / WordSize) * WordSize;
-    if (this.#offset + alignedLength > this.#data.length) {
-      if (this.allowLoose && loose && this.#offset + length <= this.#data.length) {
-        alignedLength = length;
-      } else {
-        assert(false, "data out-of-bounds", "BUFFER_OVERRUN", {
-          buffer: getBytesCopy(this.#data),
-          length: this.#data.length,
-          offset: this.#offset + alignedLength
-        });
-      }
-    }
-    return this.#data.slice(this.#offset, this.#offset + alignedLength);
+    return new Uint8Array(__privateGet(this, _data2));
   }
   // Create a sub-reader with the same underlying data, but offset
   subReader(offset) {
-    const reader = new _Reader(this.#data.slice(this.#offset + offset), this.allowLoose, this.#maxInflation);
-    reader.#parent = this;
+    const reader = new _Reader(__privateGet(this, _data2).slice(__privateGet(this, _offset) + offset), this.allowLoose, __privateGet(this, _maxInflation));
+    __privateSet(reader, _parent, this);
     return reader;
   }
   // Read bytes
   readBytes(length, loose) {
-    let bytes2 = this.#peekBytes(0, length, !!loose);
-    this.#incrementBytesRead(length);
-    this.#offset += bytes2.length;
+    let bytes2 = __privateMethod(this, _Reader_instances, peekBytes_fn).call(this, 0, length, !!loose);
+    __privateMethod(this, _Reader_instances, incrementBytesRead_fn).call(this, length);
+    __privateSet(this, _offset, __privateGet(this, _offset) + bytes2.length);
     return bytes2.slice(0, length);
   }
   // Read a numeric values
@@ -2847,8 +2885,46 @@ var Reader = class _Reader {
     return toNumber(this.readBytes(WordSize));
   }
 };
+_data2 = new WeakMap();
+_offset = new WeakMap();
+_bytesRead = new WeakMap();
+_parent = new WeakMap();
+_maxInflation = new WeakMap();
+_Reader_instances = new WeakSet();
+incrementBytesRead_fn = function(count) {
+  var _a2;
+  if (__privateGet(this, _parent)) {
+    return __privateMethod(_a2 = __privateGet(this, _parent), _Reader_instances, incrementBytesRead_fn).call(_a2, count);
+  }
+  __privateSet(this, _bytesRead, __privateGet(this, _bytesRead) + count);
+  assert(__privateGet(this, _maxInflation) < 1 || __privateGet(this, _bytesRead) <= __privateGet(this, _maxInflation) * this.dataLength, `compressed ABI data exceeds inflation ratio of ${__privateGet(this, _maxInflation)} ( see: https://github.com/ethers-io/ethers.js/issues/4537 )`, "BUFFER_OVERRUN", {
+    buffer: getBytesCopy(__privateGet(this, _data2)),
+    offset: __privateGet(this, _offset),
+    length: count,
+    info: {
+      bytesRead: __privateGet(this, _bytesRead),
+      dataLength: this.dataLength
+    }
+  });
+};
+peekBytes_fn = function(offset, length, loose) {
+  let alignedLength = Math.ceil(length / WordSize) * WordSize;
+  if (__privateGet(this, _offset) + alignedLength > __privateGet(this, _data2).length) {
+    if (this.allowLoose && loose && __privateGet(this, _offset) + length <= __privateGet(this, _data2).length) {
+      alignedLength = length;
+    } else {
+      assert(false, "data out-of-bounds", "BUFFER_OVERRUN", {
+        buffer: getBytesCopy(__privateGet(this, _data2)),
+        length: __privateGet(this, _data2).length,
+        offset: __privateGet(this, _offset) + alignedLength
+      });
+    }
+  }
+  return __privateGet(this, _data2).slice(__privateGet(this, _offset), __privateGet(this, _offset) + alignedLength);
+};
+var Reader = _Reader;
 
-// node_modules/@noble/hashes/esm/_assert.js
+// ../node_modules/@noble/hashes/esm/_assert.js
 function number(n2) {
   if (!Number.isSafeInteger(n2) || n2 < 0)
     throw new Error(`Wrong positive integer: ${n2}`);
@@ -2879,10 +2955,10 @@ function output(out, instance) {
   }
 }
 
-// node_modules/@noble/hashes/esm/crypto.js
+// ../node_modules/@noble/hashes/esm/crypto.js
 var crypto = typeof globalThis === "object" && "crypto" in globalThis ? globalThis.crypto : void 0;
 
-// node_modules/@noble/hashes/esm/utils.js
+// ../node_modules/@noble/hashes/esm/utils.js
 var u8a = (a) => a instanceof Uint8Array;
 var u32 = (arr) => new Uint32Array(arr.buffer, arr.byteOffset, Math.floor(arr.byteLength / 4));
 var createView = (arr) => new DataView(arr.buffer, arr.byteOffset, arr.byteLength);
@@ -2962,7 +3038,7 @@ function randomBytes(bytesLength = 32) {
   throw new Error("crypto.getRandomValues must be defined");
 }
 
-// node_modules/@noble/hashes/esm/hmac.js
+// ../node_modules/@noble/hashes/esm/hmac.js
 var HMAC = class extends Hash {
   constructor(hash2, _key) {
     super();
@@ -3027,7 +3103,7 @@ var HMAC = class extends Hash {
 var hmac = (hash2, key, message) => new HMAC(hash2, key).update(message).digest();
 hmac.create = (hash2, key) => new HMAC(hash2, key);
 
-// node_modules/@noble/hashes/esm/pbkdf2.js
+// ../node_modules/@noble/hashes/esm/pbkdf2.js
 function pbkdf2Init(hash2, _password, _salt, _opts) {
   hash(hash2);
   const opts = checkOpts({ dkLen: 32, asyncTick: 10 }, _opts);
@@ -3072,7 +3148,7 @@ function pbkdf2(hash2, password, salt, opts) {
   return pbkdf2Output(PRF, PRFSalt, DK, prfW, u);
 }
 
-// node_modules/@noble/hashes/esm/_sha2.js
+// ../node_modules/@noble/hashes/esm/_sha2.js
 function setBigUint64(view, byteOffset, value, isLE2) {
   if (typeof view.setBigUint64 === "function")
     return view.setBigUint64(byteOffset, value, isLE2);
@@ -3172,7 +3248,7 @@ var SHA2 = class extends Hash {
   }
 };
 
-// node_modules/@noble/hashes/esm/sha256.js
+// ../node_modules/@noble/hashes/esm/sha256.js
 var Chi = (a, b2, c) => a & b2 ^ ~a & c;
 var Maj = (a, b2, c) => a & b2 ^ a & c ^ b2 & c;
 var SHA256_K = /* @__PURE__ */ new Uint32Array([
@@ -3324,7 +3400,7 @@ var SHA256 = class extends SHA2 {
 };
 var sha256 = /* @__PURE__ */ wrapConstructor(() => new SHA256());
 
-// node_modules/@noble/hashes/esm/_u64.js
+// ../node_modules/@noble/hashes/esm/_u64.js
 var U32_MASK64 = /* @__PURE__ */ BigInt(2 ** 32 - 1);
 var _32n = /* @__PURE__ */ BigInt(32);
 function fromBig(n2, le = false) {
@@ -3390,7 +3466,7 @@ var u64 = {
 };
 var u64_default = u64;
 
-// node_modules/@noble/hashes/esm/sha512.js
+// ../node_modules/@noble/hashes/esm/sha512.js
 var [SHA512_Kh, SHA512_Kl] = /* @__PURE__ */ (() => u64_default.split([
   "0x428a2f98d728ae22",
   "0x7137449123ef65cd",
@@ -3589,7 +3665,7 @@ var SHA512 = class extends SHA2 {
 };
 var sha512 = /* @__PURE__ */ wrapConstructor(() => new SHA512());
 
-// node_modules/ethers/lib.esm/crypto/crypto-browser.js
+// ../node_modules/ethers/lib.esm/crypto/crypto-browser.js
 function getGlobal() {
   if (typeof self !== "undefined") {
     return self;
@@ -3633,15 +3709,15 @@ function randomBytes2(length) {
   return result;
 }
 
-// node_modules/ethers/lib.esm/crypto/hmac.js
+// ../node_modules/ethers/lib.esm/crypto/hmac.js
 var locked2 = false;
 var _computeHmac = function(algorithm, key, data) {
   return createHmac(algorithm, key).update(data).digest();
 };
 var __computeHmac = _computeHmac;
-function computeHmac(algorithm, _key, _data) {
+function computeHmac(algorithm, _key, _data5) {
   const key = getBytes(_key, "key");
-  const data = getBytes(_data, "data");
+  const data = getBytes(_data5, "data");
   return hexlify(__computeHmac(algorithm, key, data));
 }
 computeHmac._ = _computeHmac;
@@ -3656,7 +3732,7 @@ computeHmac.register = function(func) {
 };
 Object.freeze(computeHmac);
 
-// node_modules/@noble/hashes/esm/sha3.js
+// ../node_modules/@noble/hashes/esm/sha3.js
 var [SHA3_PI, SHA3_ROTL, _SHA3_IOTA] = [[], [], []];
 var _0n = /* @__PURE__ */ BigInt(0);
 var _1n = /* @__PURE__ */ BigInt(1);
@@ -3836,14 +3912,14 @@ var genShake = (suffix, blockLen, outputLen) => wrapXOFConstructorWithOpts((opts
 var shake128 = /* @__PURE__ */ genShake(31, 168, 128 / 8);
 var shake256 = /* @__PURE__ */ genShake(31, 136, 256 / 8);
 
-// node_modules/ethers/lib.esm/crypto/keccak.js
+// ../node_modules/ethers/lib.esm/crypto/keccak.js
 var locked3 = false;
 var _keccak256 = function(data) {
   return keccak_256(data);
 };
 var __keccak256 = _keccak256;
-function keccak256(_data) {
-  const data = getBytes(_data, "data");
+function keccak256(_data5) {
+  const data = getBytes(_data5, "data");
   return hexlify(__keccak256(data));
 }
 keccak256._ = _keccak256;
@@ -3858,7 +3934,7 @@ keccak256.register = function(func) {
 };
 Object.freeze(keccak256);
 
-// node_modules/@noble/hashes/esm/ripemd160.js
+// ../node_modules/@noble/hashes/esm/ripemd160.js
 var Rho = /* @__PURE__ */ new Uint8Array([7, 4, 13, 1, 10, 6, 15, 3, 12, 0, 9, 5, 2, 14, 11, 8]);
 var Id = /* @__PURE__ */ Uint8Array.from({ length: 16 }, (_, i) => i);
 var Pi = /* @__PURE__ */ Id.map((i) => (9 * i + 5) % 16);
@@ -3955,14 +4031,14 @@ var RIPEMD160 = class extends SHA2 {
 };
 var ripemd160 = /* @__PURE__ */ wrapConstructor(() => new RIPEMD160());
 
-// node_modules/ethers/lib.esm/crypto/ripemd160.js
+// ../node_modules/ethers/lib.esm/crypto/ripemd160.js
 var locked4 = false;
 var _ripemd160 = function(data) {
   return ripemd160(data);
 };
 var __ripemd160 = _ripemd160;
-function ripemd1602(_data) {
-  const data = getBytes(_data, "data");
+function ripemd1602(_data5) {
+  const data = getBytes(_data5, "data");
   return hexlify(__ripemd160(data));
 }
 ripemd1602._ = _ripemd160;
@@ -3977,7 +4053,7 @@ ripemd1602.register = function(func) {
 };
 Object.freeze(ripemd1602);
 
-// node_modules/ethers/lib.esm/crypto/pbkdf2.js
+// ../node_modules/ethers/lib.esm/crypto/pbkdf2.js
 var locked5 = false;
 var _pbkdf2 = function(password, salt, iterations, keylen, algo) {
   return pbkdf2Sync(password, salt, iterations, keylen, algo);
@@ -4000,7 +4076,7 @@ pbkdf22.register = function(func) {
 };
 Object.freeze(pbkdf22);
 
-// node_modules/ethers/lib.esm/crypto/random.js
+// ../node_modules/ethers/lib.esm/crypto/random.js
 var locked6 = false;
 var _randomBytes = function(length) {
   return new Uint8Array(randomBytes2(length));
@@ -4021,7 +4097,7 @@ randomBytes3.register = function(func) {
 };
 Object.freeze(randomBytes3);
 
-// node_modules/@noble/hashes/esm/scrypt.js
+// ../node_modules/@noble/hashes/esm/scrypt.js
 var rotl2 = (a, b2) => a << b2 | a >>> 32 - b2;
 function XorAndSalsa(prev, pi, input, ii, out, oi) {
   let y00 = prev[pi++] ^ input[ii++], y01 = prev[pi++] ^ input[ii++];
@@ -4197,7 +4273,7 @@ async function scryptAsync(password, salt, opts) {
   return scryptOutput(password, dkLen, B, V, tmp);
 }
 
-// node_modules/ethers/lib.esm/crypto/scrypt.js
+// ../node_modules/ethers/lib.esm/crypto/scrypt.js
 var lockedSync = false;
 var lockedAsync = false;
 var _scryptAsync = async function(passwd, salt, N3, r, p, dkLen, onProgress) {
@@ -4241,7 +4317,7 @@ scryptSync.register = function(func) {
 };
 Object.freeze(scryptSync);
 
-// node_modules/ethers/lib.esm/crypto/sha2.js
+// ../node_modules/ethers/lib.esm/crypto/sha2.js
 var _sha256 = function(data) {
   return createHash("sha256").update(data).digest();
 };
@@ -4252,8 +4328,8 @@ var __sha256 = _sha256;
 var __sha512 = _sha512;
 var locked256 = false;
 var locked512 = false;
-function sha2562(_data) {
-  const data = getBytes(_data, "data");
+function sha2562(_data5) {
+  const data = getBytes(_data5, "data");
   return hexlify(__sha256(data));
 }
 sha2562._ = _sha256;
@@ -4267,8 +4343,8 @@ sha2562.register = function(func) {
   __sha256 = func;
 };
 Object.freeze(sha2562);
-function sha5122(_data) {
-  const data = getBytes(_data, "data");
+function sha5122(_data5) {
+  const data = getBytes(_data5, "data");
   return hexlify(__sha512(data));
 }
 sha5122._ = _sha512;
@@ -4283,7 +4359,7 @@ sha5122.register = function(func) {
 };
 Object.freeze(sha2562);
 
-// node_modules/@noble/curves/esm/abstract/utils.js
+// ../node_modules/@noble/curves/esm/abstract/utils.js
 var utils_exports = {};
 __export(utils_exports, {
   bitGet: () => bitGet,
@@ -4498,7 +4574,7 @@ function validateObject(object2, validators, optValidators = {}) {
   return object2;
 }
 
-// node_modules/@noble/curves/esm/abstract/modular.js
+// ../node_modules/@noble/curves/esm/abstract/modular.js
 var _0n3 = BigInt(0);
 var _1n3 = BigInt(1);
 var _2n3 = BigInt(2);
@@ -4764,7 +4840,7 @@ function mapHashToField(key, fieldOrder, isLE2 = false) {
   return isLE2 ? numberToBytesLE(reduced, fieldLen) : numberToBytesBE(reduced, fieldLen);
 }
 
-// node_modules/@noble/curves/esm/abstract/curve.js
+// ../node_modules/@noble/curves/esm/abstract/curve.js
 var _0n4 = BigInt(0);
 var _1n4 = BigInt(1);
 function wNAF(c, bits) {
@@ -4882,7 +4958,7 @@ function validateBasic(curve) {
   });
 }
 
-// node_modules/@noble/curves/esm/abstract/weierstrass.js
+// ../node_modules/@noble/curves/esm/abstract/weierstrass.js
 function validatePointOpts(curve) {
   const opts = validateBasic(curve);
   validateObject(opts, {
@@ -5624,20 +5700,20 @@ function weierstrass(curveDef) {
     if ("strict" in opts)
       throw new Error("options.strict was renamed to lowS");
     const { lowS, prehash } = opts;
-    let _sig = void 0;
+    let _sig2 = void 0;
     let P;
     try {
       if (typeof sg === "string" || sg instanceof Uint8Array) {
         try {
-          _sig = Signature2.fromDER(sg);
+          _sig2 = Signature2.fromDER(sg);
         } catch (derError) {
           if (!(derError instanceof DER.Err))
             throw derError;
-          _sig = Signature2.fromCompact(sg);
+          _sig2 = Signature2.fromCompact(sg);
         }
       } else if (typeof sg === "object" && typeof sg.r === "bigint" && typeof sg.s === "bigint") {
         const { r: r2, s: s2 } = sg;
-        _sig = new Signature2(r2, s2);
+        _sig2 = new Signature2(r2, s2);
       } else {
         throw new Error("PARSE");
       }
@@ -5647,11 +5723,11 @@ function weierstrass(curveDef) {
         throw new Error(`signature must be Signature instance, Uint8Array or hex string`);
       return false;
     }
-    if (lowS && _sig.hasHighS())
+    if (lowS && _sig2.hasHighS())
       return false;
     if (prehash)
       msgHash = CURVE.hash(msgHash);
-    const { r, s } = _sig;
+    const { r, s } = _sig2;
     const h = bits2int_modN(msgHash);
     const is = invN(s);
     const u1 = modN(h * is);
@@ -5674,7 +5750,7 @@ function weierstrass(curveDef) {
   };
 }
 
-// node_modules/@noble/curves/esm/_shortw_utils.js
+// ../node_modules/@noble/curves/esm/_shortw_utils.js
 function getHash(hash2) {
   return {
     hash: hash2,
@@ -5687,7 +5763,7 @@ function createCurve(curveDef, defHash) {
   return Object.freeze({ ...create(defHash), create });
 }
 
-// node_modules/@noble/curves/esm/secp256k1.js
+// ../node_modules/@noble/curves/esm/secp256k1.js
 var secp256k1P = BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f");
 var secp256k1N = BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141");
 var _1n6 = BigInt(1);
@@ -5761,24 +5837,24 @@ var secp256k1 = createCurve({
 var _0n6 = BigInt(0);
 var Point = secp256k1.ProjectivePoint;
 
-// node_modules/ethers/lib.esm/constants/addresses.js
+// ../node_modules/ethers/lib.esm/constants/addresses.js
 var ZeroAddress = "0x0000000000000000000000000000000000000000";
 
-// node_modules/ethers/lib.esm/constants/hashes.js
+// ../node_modules/ethers/lib.esm/constants/hashes.js
 var ZeroHash = "0x0000000000000000000000000000000000000000000000000000000000000000";
 
-// node_modules/ethers/lib.esm/constants/numbers.js
+// ../node_modules/ethers/lib.esm/constants/numbers.js
 var N = BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141");
 var WeiPerEther = BigInt("1000000000000000000");
 var MaxUint256 = BigInt("0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
 var MinInt256 = BigInt("0x8000000000000000000000000000000000000000000000000000000000000000") * BigInt(-1);
 var MaxInt256 = BigInt("0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
 
-// node_modules/ethers/lib.esm/constants/strings.js
+// ../node_modules/ethers/lib.esm/constants/strings.js
 var EtherSymbol = "\u039E";
 var MessagePrefix = "Ethereum Signed Message:\n";
 
-// node_modules/ethers/lib.esm/crypto/signature.js
+// ../node_modules/ethers/lib.esm/crypto/signature.js
 var BN_04 = BigInt(0);
 var BN_13 = BigInt(1);
 var BN_2 = BigInt(2);
@@ -5792,11 +5868,22 @@ var _guard3 = {};
 function toUint256(value) {
   return zeroPadValue(toBeArray(value), 32);
 }
-var Signature = class _Signature {
-  #r;
-  #s;
-  #v;
-  #networkV;
+var _r, _s, _v, _networkV;
+var _Signature = class _Signature {
+  /**
+   *  @private
+   */
+  constructor(guard, r, s, v) {
+    __privateAdd(this, _r);
+    __privateAdd(this, _s);
+    __privateAdd(this, _v);
+    __privateAdd(this, _networkV);
+    assertPrivate(guard, _guard3, "Signature");
+    __privateSet(this, _r, r);
+    __privateSet(this, _s, s);
+    __privateSet(this, _v, v);
+    __privateSet(this, _networkV, null);
+  }
   /**
    *  The ``r`` value for a signature.
    *
@@ -5804,22 +5891,22 @@ var Signature = class _Signature {
    *  challenge point, from which the ``y`` can be computed.
    */
   get r() {
-    return this.#r;
+    return __privateGet(this, _r);
   }
   set r(value) {
     assertArgument(dataLength(value) === 32, "invalid r", "value", value);
-    this.#r = hexlify(value);
+    __privateSet(this, _r, hexlify(value));
   }
   /**
    *  The ``s`` value for a signature.
    */
   get s() {
-    assertArgument(parseInt(this.#s.substring(0, 3)) < 8, "non-canonical s; use ._s", "s", this.#s);
-    return this.#s;
+    assertArgument(parseInt(__privateGet(this, _s).substring(0, 3)) < 8, "non-canonical s; use ._s", "s", __privateGet(this, _s));
+    return __privateGet(this, _s);
   }
-  set s(_value) {
-    assertArgument(dataLength(_value) === 32, "invalid s", "value", _value);
-    this.#s = hexlify(_value);
+  set s(_value2) {
+    assertArgument(dataLength(_value2) === 32, "invalid s", "value", _value2);
+    __privateSet(this, _s, hexlify(_value2));
   }
   /**
    *  Return the s value, unchecked for EIP-2 compliance.
@@ -5830,13 +5917,13 @@ var Signature = class _Signature {
    *  signatures.
    */
   get _s() {
-    return this.#s;
+    return __privateGet(this, _s);
   }
   /**
    *  Returns true if the Signature is valid for [[link-eip-2]] signatures.
    */
   isValid() {
-    const s = BigInt(this.#s);
+    const s = BigInt(__privateGet(this, _s));
     return s <= BN_N_2;
   }
   /**
@@ -5850,19 +5937,19 @@ var Signature = class _Signature {
    *  purposes.
    */
   get v() {
-    return this.#v;
+    return __privateGet(this, _v);
   }
   set v(value) {
     const v = getNumber(value, "value");
     assertArgument(v === 27 || v === 28, "invalid v", "v", value);
-    this.#v = v;
+    __privateSet(this, _v, v);
   }
   /**
    *  The EIP-155 ``v`` for legacy transactions. For non-legacy
    *  transactions, this value is ``null``.
    */
   get networkV() {
-    return this.#networkV;
+    return __privateGet(this, _networkV);
   }
   /**
    *  The chain ID for EIP-155 legacy transactions. For non-legacy
@@ -5907,16 +5994,6 @@ var Signature = class _Signature {
     return concat([this.r, this.s, this.yParity ? "0x1c" : "0x1b"]);
   }
   /**
-   *  @private
-   */
-  constructor(guard, r, s, v) {
-    assertPrivate(guard, _guard3, "Signature");
-    this.#r = r;
-    this.#s = s;
-    this.#v = v;
-    this.#networkV = null;
-  }
-  /**
    *  Returns the canonical signature.
    *
    *  This is only necessary when dealing with legacy transaction which
@@ -5931,7 +6008,7 @@ var Signature = class _Signature {
     const v = 55 - this.v;
     const result = new _Signature(_guard3, this.r, toUint256(s), v);
     if (this.networkV) {
-      result.#networkV = this.networkV;
+      __privateSet(result, _networkV, this.networkV);
     }
     return result;
   }
@@ -5941,7 +6018,7 @@ var Signature = class _Signature {
   clone() {
     const clone = new _Signature(_guard3, this.r, this._s, this.v);
     if (this.networkV) {
-      clone.#networkV = this.networkV;
+      __privateSet(clone, _networkV, this.networkV);
     }
     return clone;
   }
@@ -6070,9 +6147,9 @@ var Signature = class _Signature {
     if (sig instanceof _Signature) {
       return sig.clone();
     }
-    const _r = sig.r;
-    assertError(_r != null, "missing r");
-    const r = toUint256(_r);
+    const _r2 = sig.r;
+    assertError(_r2 != null, "missing r");
+    const r = toUint256(_r2);
     const s = (function(s2, yParityAndS) {
       if (s2 != null) {
         return toUint256(s2);
@@ -6085,9 +6162,9 @@ var Signature = class _Signature {
       }
       assertError(false, "missing s");
     })(sig.s, sig.yParityAndS);
-    const { networkV, v } = (function(_v, yParityAndS, yParity) {
-      if (_v != null) {
-        const v2 = getBigInt(_v);
+    const { networkV, v } = (function(_v2, yParityAndS, yParity) {
+      if (_v2 != null) {
+        const v2 = getBigInt(_v2);
         return {
           networkV: v2 >= BN_35 ? v2 : void 0,
           v: _Signature.getNormalizedV(v2)
@@ -6110,29 +6187,35 @@ var Signature = class _Signature {
     })(sig.v, sig.yParityAndS, sig.yParity);
     const result = new _Signature(_guard3, r, s, v);
     if (networkV) {
-      result.#networkV = networkV;
+      __privateSet(result, _networkV, networkV);
     }
     assertError(sig.yParity == null || getNumber(sig.yParity, "sig.yParity") === result.yParity, "yParity mismatch");
     assertError(sig.yParityAndS == null || sig.yParityAndS === result.yParityAndS, "yParityAndS mismatch");
     return result;
   }
 };
+_r = new WeakMap();
+_s = new WeakMap();
+_v = new WeakMap();
+_networkV = new WeakMap();
+var Signature = _Signature;
 
-// node_modules/ethers/lib.esm/crypto/signing-key.js
-var SigningKey = class _SigningKey {
-  #privateKey;
+// ../node_modules/ethers/lib.esm/crypto/signing-key.js
+var _privateKey;
+var _SigningKey = class _SigningKey {
   /**
    *  Creates a new **SigningKey** for %%privateKey%%.
    */
   constructor(privateKey) {
+    __privateAdd(this, _privateKey);
     assertArgument(dataLength(privateKey) === 32, "invalid private key", "privateKey", "[REDACTED]");
-    this.#privateKey = hexlify(privateKey);
+    __privateSet(this, _privateKey, hexlify(privateKey));
   }
   /**
    *  The private key.
    */
   get privateKey() {
-    return this.#privateKey;
+    return __privateGet(this, _privateKey);
   }
   /**
    *  The uncompressed public key.
@@ -6141,7 +6224,7 @@ var SigningKey = class _SigningKey {
    * characters long (the ``0x`` prefix and 130 hexadecimal nibbles).
    */
   get publicKey() {
-    return _SigningKey.computePublicKey(this.#privateKey);
+    return _SigningKey.computePublicKey(__privateGet(this, _privateKey));
   }
   /**
    *  The compressed public key.
@@ -6151,14 +6234,14 @@ var SigningKey = class _SigningKey {
    *  nibbles)
    */
   get compressedPublicKey() {
-    return _SigningKey.computePublicKey(this.#privateKey, true);
+    return _SigningKey.computePublicKey(__privateGet(this, _privateKey), true);
   }
   /**
    *  Return the signature of the signed %%digest%%.
    */
   sign(digest) {
     assertArgument(dataLength(digest) === 32, "invalid digest length", "digest", digest);
-    const sig = secp256k1.sign(getBytesCopy(digest), getBytesCopy(this.#privateKey), {
+    const sig = secp256k1.sign(getBytesCopy(digest), getBytesCopy(__privateGet(this, _privateKey)), {
       lowS: true
     });
     return Signature.from({
@@ -6191,7 +6274,7 @@ var SigningKey = class _SigningKey {
    */
   computeSharedSecret(other) {
     const pubKey = _SigningKey.computePublicKey(other);
-    return hexlify(secp256k1.getSharedSecret(getBytesCopy(this.#privateKey), getBytes(pubKey), false));
+    return hexlify(secp256k1.getSharedSecret(getBytesCopy(__privateGet(this, _privateKey)), getBytes(pubKey), false));
   }
   /**
    *  Compute the public key for %%key%%, optionally %%compressed%%.
@@ -6276,8 +6359,10 @@ var SigningKey = class _SigningKey {
     return "0x" + pub0.add(pub1).toHex(!!compressed);
   }
 };
+_privateKey = new WeakMap();
+var SigningKey = _SigningKey;
 
-// node_modules/ethers/lib.esm/crypto/index.js
+// ../node_modules/ethers/lib.esm/crypto/index.js
 function lock() {
   computeHmac.lock();
   keccak256.lock();
@@ -6291,7 +6376,7 @@ function lock() {
   randomBytes3.lock();
 }
 
-// node_modules/ethers/lib.esm/address/address.js
+// ../node_modules/ethers/lib.esm/address/address.js
 var BN_05 = BigInt(0);
 var BN_36 = BigInt(36);
 function getChecksumAddress(address) {
@@ -6381,7 +6466,7 @@ function getIcapAddress(address) {
   return "XE" + ibanChecksum("XE00" + base36) + base36;
 }
 
-// node_modules/ethers/lib.esm/address/contract-address.js
+// ../node_modules/ethers/lib.esm/address/contract-address.js
 function getCreateAddress(tx) {
   const from = getAddress(tx.from);
   const nonce = getBigInt(tx.nonce, "tx.nonce");
@@ -6404,7 +6489,7 @@ function getCreate2Address(_from, _salt, _initCodeHash) {
   return getAddress(dataSlice(keccak256(concat(["0xff", from, salt, initCodeHash])), 12));
 }
 
-// node_modules/ethers/lib.esm/address/checks.js
+// ../node_modules/ethers/lib.esm/address/checks.js
 function isAddressable(value) {
   return value && typeof value.getAddress === "function";
 }
@@ -6439,7 +6524,7 @@ function resolveAddress(target, resolver) {
   assertArgument(false, "unsupported addressable value", "target", target);
 }
 
-// node_modules/ethers/lib.esm/abi/typed.js
+// ../node_modules/ethers/lib.esm/abi/typed.js
 var _gaurd = {};
 function n(value, width) {
   let signed2 = false;
@@ -6453,30 +6538,31 @@ function b(value, size) {
   return new Typed(_gaurd, `bytes${size ? size : ""}`, value, { size });
 }
 var _typedSymbol = /* @__PURE__ */ Symbol.for("_ethers_typed");
-var Typed = class _Typed {
-  /**
-   *  The type, as a Solidity-compatible type.
-   */
-  type;
-  /**
-   *  The actual value.
-   */
-  value;
-  #options;
-  /**
-   *  @_ignore:
-   */
-  _typedSymbol;
+var _options;
+var _Typed = class _Typed {
   /**
    *  @_ignore:
    */
   constructor(gaurd, type, value, options) {
+    /**
+     *  The type, as a Solidity-compatible type.
+     */
+    __publicField(this, "type");
+    /**
+     *  The actual value.
+     */
+    __publicField(this, "value");
+    __privateAdd(this, _options);
+    /**
+     *  @_ignore:
+     */
+    __publicField(this, "_typedSymbol");
     if (options == null) {
       options = null;
     }
     assertPrivate(_gaurd, gaurd, "Typed");
     defineProperties(this, { _typedSymbol, type, value });
-    this.#options = options;
+    __privateSet(this, _options, options);
     this.format();
   }
   /**
@@ -6535,7 +6621,7 @@ var Typed = class _Typed {
     if (this.type !== "tuple") {
       throw TypeError("not a tuple");
     }
-    return this.#options;
+    return __privateGet(this, _options);
   }
   // Returns the length of this type as an array
   // - `null` indicates the length is unforced, it could be dynamic
@@ -6550,10 +6636,10 @@ var Typed = class _Typed {
     if (this.type !== "array") {
       throw TypeError("not an array");
     }
-    if (this.#options === true) {
+    if (__privateGet(this, _options) === true) {
       return -1;
     }
-    if (this.#options === false) {
+    if (__privateGet(this, _options) === false) {
       return this.value.length;
     }
     return null;
@@ -7219,8 +7305,10 @@ var Typed = class _Typed {
     return value;
   }
 };
+_options = new WeakMap();
+var Typed = _Typed;
 
-// node_modules/ethers/lib.esm/abi/coders/address.js
+// ../node_modules/ethers/lib.esm/abi/coders/address.js
 var AddressCoder = class extends Coder {
   constructor(localName) {
     super("address", "address", localName, false);
@@ -7228,12 +7316,12 @@ var AddressCoder = class extends Coder {
   defaultValue() {
     return "0x0000000000000000000000000000000000000000";
   }
-  encode(writer, _value) {
-    let value = Typed.dereference(_value, "string");
+  encode(writer, _value2) {
+    let value = Typed.dereference(_value2, "string");
     try {
       value = getAddress(value);
     } catch (error) {
-      return this._throwError(error.message, _value);
+      return this._throwError(error.message, _value2);
     }
     return writer.writeValue(value);
   }
@@ -7242,11 +7330,11 @@ var AddressCoder = class extends Coder {
   }
 };
 
-// node_modules/ethers/lib.esm/abi/coders/anonymous.js
+// ../node_modules/ethers/lib.esm/abi/coders/anonymous.js
 var AnonymousCoder = class extends Coder {
-  coder;
   constructor(coder) {
     super(coder.name, coder.type, "_", coder.dynamic);
+    __publicField(this, "coder");
     this.coder = coder;
   }
   defaultValue() {
@@ -7260,7 +7348,7 @@ var AnonymousCoder = class extends Coder {
   }
 };
 
-// node_modules/ethers/lib.esm/abi/coders/array.js
+// ../node_modules/ethers/lib.esm/abi/coders/array.js
 function pack(writer, coders, values) {
   let arrayValues = [];
   if (Array.isArray(values)) {
@@ -7343,12 +7431,12 @@ function unpack(reader, coders) {
   return Result.fromItems(values, keys);
 }
 var ArrayCoder = class extends Coder {
-  coder;
-  length;
   constructor(coder, length, localName) {
     const type = coder.type + "[" + (length >= 0 ? length : "") + "]";
     const dynamic = length === -1 || coder.dynamic;
     super("array", type, localName, dynamic);
+    __publicField(this, "coder");
+    __publicField(this, "length");
     defineProperties(this, { coder, length });
   }
   defaultValue() {
@@ -7359,8 +7447,8 @@ var ArrayCoder = class extends Coder {
     }
     return result;
   }
-  encode(writer, _value) {
-    const value = Typed.dereference(_value, "array");
+  encode(writer, _value2) {
+    const value = Typed.dereference(_value2, "array");
     if (!Array.isArray(value)) {
       this._throwError("expected array value", value);
     }
@@ -7390,7 +7478,7 @@ var ArrayCoder = class extends Coder {
   }
 };
 
-// node_modules/ethers/lib.esm/abi/coders/boolean.js
+// ../node_modules/ethers/lib.esm/abi/coders/boolean.js
 var BooleanCoder = class extends Coder {
   constructor(localName) {
     super("bool", "bool", localName, false);
@@ -7398,8 +7486,8 @@ var BooleanCoder = class extends Coder {
   defaultValue() {
     return false;
   }
-  encode(writer, _value) {
-    const value = Typed.dereference(_value, "bool");
+  encode(writer, _value2) {
+    const value = Typed.dereference(_value2, "bool");
     return writer.writeValue(value ? 1 : 0);
   }
   decode(reader) {
@@ -7407,7 +7495,7 @@ var BooleanCoder = class extends Coder {
   }
 };
 
-// node_modules/ethers/lib.esm/abi/coders/bytes.js
+// ../node_modules/ethers/lib.esm/abi/coders/bytes.js
 var DynamicBytesCoder = class extends Coder {
   constructor(type, localName) {
     super(type, type, localName, true);
@@ -7434,21 +7522,21 @@ var BytesCoder = class extends DynamicBytesCoder {
   }
 };
 
-// node_modules/ethers/lib.esm/abi/coders/fixed-bytes.js
+// ../node_modules/ethers/lib.esm/abi/coders/fixed-bytes.js
 var FixedBytesCoder = class extends Coder {
-  size;
   constructor(size, localName) {
     let name = "bytes" + String(size);
     super(name, name, localName, false);
+    __publicField(this, "size");
     defineProperties(this, { size }, { size: "number" });
   }
   defaultValue() {
     return "0x0000000000000000000000000000000000000000000000000000000000000000".substring(0, 2 + this.size * 2);
   }
-  encode(writer, _value) {
-    let data = getBytesCopy(Typed.dereference(_value, this.type));
+  encode(writer, _value2) {
+    let data = getBytesCopy(Typed.dereference(_value2, this.type));
     if (data.length !== this.size) {
-      this._throwError("incorrect data length", _value);
+      this._throwError("incorrect data length", _value2);
     }
     return writer.writeBytes(data);
   }
@@ -7457,7 +7545,7 @@ var FixedBytesCoder = class extends Coder {
   }
 };
 
-// node_modules/ethers/lib.esm/abi/coders/null.js
+// ../node_modules/ethers/lib.esm/abi/coders/null.js
 var Empty = new Uint8Array([]);
 var NullCoder = class extends Coder {
   constructor(localName) {
@@ -7478,32 +7566,32 @@ var NullCoder = class extends Coder {
   }
 };
 
-// node_modules/ethers/lib.esm/abi/coders/number.js
+// ../node_modules/ethers/lib.esm/abi/coders/number.js
 var BN_06 = BigInt(0);
 var BN_14 = BigInt(1);
 var BN_MAX_UINT256 = BigInt("0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
 var NumberCoder = class extends Coder {
-  size;
-  signed;
   constructor(size, signed2, localName) {
     const name = (signed2 ? "int" : "uint") + size * 8;
     super(name, name, localName, false);
+    __publicField(this, "size");
+    __publicField(this, "signed");
     defineProperties(this, { size, signed: signed2 }, { size: "number", signed: "boolean" });
   }
   defaultValue() {
     return 0;
   }
-  encode(writer, _value) {
-    let value = getBigInt(Typed.dereference(_value, this.type));
+  encode(writer, _value2) {
+    let value = getBigInt(Typed.dereference(_value2, this.type));
     let maxUintValue = mask(BN_MAX_UINT256, WordSize * 8);
     if (this.signed) {
       let bounds = mask(maxUintValue, this.size * 8 - 1);
       if (value > bounds || value < -(bounds + BN_14)) {
-        this._throwError("value out-of-bounds", _value);
+        this._throwError("value out-of-bounds", _value2);
       }
       value = toTwos(value, 8 * WordSize);
     } else if (value < BN_06 || value > mask(maxUintValue, this.size * 8)) {
-      this._throwError("value out-of-bounds", _value);
+      this._throwError("value out-of-bounds", _value2);
     }
     return writer.writeValue(value);
   }
@@ -7516,7 +7604,7 @@ var NumberCoder = class extends Coder {
   }
 };
 
-// node_modules/ethers/lib.esm/abi/coders/string.js
+// ../node_modules/ethers/lib.esm/abi/coders/string.js
 var StringCoder = class extends DynamicBytesCoder {
   constructor(localName) {
     super("string", localName);
@@ -7524,17 +7612,16 @@ var StringCoder = class extends DynamicBytesCoder {
   defaultValue() {
     return "";
   }
-  encode(writer, _value) {
-    return super.encode(writer, toUtf8Bytes(Typed.dereference(_value, "string")));
+  encode(writer, _value2) {
+    return super.encode(writer, toUtf8Bytes(Typed.dereference(_value2, "string")));
   }
   decode(reader) {
     return toUtf8String(super.decode(reader));
   }
 };
 
-// node_modules/ethers/lib.esm/abi/coders/tuple.js
+// ../node_modules/ethers/lib.esm/abi/coders/tuple.js
 var TupleCoder = class extends Coder {
-  coders;
   constructor(coders, localName) {
     let dynamic = false;
     const types = [];
@@ -7546,6 +7633,7 @@ var TupleCoder = class extends Coder {
     });
     const type = "tuple(" + types.join(",") + ")";
     super("tuple", type, localName, dynamic);
+    __publicField(this, "coders");
     defineProperties(this, { coders: Object.freeze(coders.slice()) });
   }
   defaultValue() {
@@ -7578,8 +7666,8 @@ var TupleCoder = class extends Coder {
     });
     return Object.freeze(values);
   }
-  encode(writer, _value) {
-    const value = Typed.dereference(_value, "tuple");
+  encode(writer, _value2) {
+    const value = Typed.dereference(_value2, "tuple");
     return pack(writer, this.coders, value);
   }
   decode(reader) {
@@ -7587,7 +7675,7 @@ var TupleCoder = class extends Coder {
   }
 };
 
-// node_modules/ethers/lib.esm/transaction/accesslist.js
+// ../node_modules/ethers/lib.esm/transaction/accesslist.js
 function accessSetify(addr, storageKeys) {
   return {
     address: getAddress(addr),
@@ -7620,7 +7708,7 @@ function accessListify(value) {
   return result;
 }
 
-// node_modules/ethers/lib.esm/transaction/authorization.js
+// ../node_modules/ethers/lib.esm/transaction/authorization.js
 function authorizationify(auth) {
   return {
     address: getAddress(auth.address),
@@ -7630,7 +7718,7 @@ function authorizationify(auth) {
   };
 }
 
-// node_modules/ethers/lib.esm/transaction/address.js
+// ../node_modules/ethers/lib.esm/transaction/address.js
 function computeAddress(key) {
   let pubkey;
   if (typeof key === "string") {
@@ -7644,7 +7732,7 @@ function recoverAddress(digest, signature) {
   return computeAddress(SigningKey.recoverPublicKey(digest, signature));
 }
 
-// node_modules/ethers/lib.esm/transaction/transaction.js
+// ../node_modules/ethers/lib.esm/transaction/transaction.js
 var BN_07 = BigInt(0);
 var BN_22 = BigInt(2);
 var BN_272 = BigInt(27);
@@ -7736,22 +7824,22 @@ function handleAuthorizationList(value, param) {
     assertArgument(false, error.message, param, value);
   }
 }
-function handleNumber(_value, param) {
-  if (_value === "0x") {
+function handleNumber(_value2, param) {
+  if (_value2 === "0x") {
     return 0;
   }
-  return getNumber(_value, param);
+  return getNumber(_value2, param);
 }
-function handleUint(_value, param) {
-  if (_value === "0x") {
+function handleUint(_value2, param) {
+  if (_value2 === "0x") {
     return BN_07;
   }
-  const value = getBigInt(_value, param);
+  const value = getBigInt(_value2, param);
   assertArgument(value <= BN_MAX_UINT, "value exceeds uint size", param, value);
   return value;
 }
-function formatNumber(_value, name) {
-  const value = getBigInt(_value, "value");
+function formatNumber(_value2, name) {
+  const value = getBigInt(_value2, "value");
   const result = toBeArray(value);
   assertArgument(result.length <= 32, `value too large`, `tx.${name}`, value);
   return result;
@@ -8119,25 +8207,50 @@ function _serializeEip7702(tx, sig) {
   }
   return concat(["0x04", encodeRlp(fields)]);
 }
-var Transaction = class _Transaction {
-  #type;
-  #to;
-  #data;
-  #nonce;
-  #gasLimit;
-  #gasPrice;
-  #maxPriorityFeePerGas;
-  #maxFeePerGas;
-  #value;
-  #chainId;
-  #sig;
-  #accessList;
-  #maxFeePerBlobGas;
-  #blobVersionedHashes;
-  #kzg;
-  #blobs;
-  #auths;
-  #blobWrapperVersion;
+var _type, _to, _data3, _nonce, _gasLimit, _gasPrice, _maxPriorityFeePerGas, _maxFeePerGas, _value, _chainId, _sig, _accessList, _maxFeePerBlobGas, _blobVersionedHashes, _kzg, _blobs, _auths, _blobWrapperVersion, _Transaction_instances, getSerialized_fn;
+var _Transaction = class _Transaction {
+  /**
+   *  Creates a new Transaction with default values.
+   */
+  constructor() {
+    __privateAdd(this, _Transaction_instances);
+    __privateAdd(this, _type);
+    __privateAdd(this, _to);
+    __privateAdd(this, _data3);
+    __privateAdd(this, _nonce);
+    __privateAdd(this, _gasLimit);
+    __privateAdd(this, _gasPrice);
+    __privateAdd(this, _maxPriorityFeePerGas);
+    __privateAdd(this, _maxFeePerGas);
+    __privateAdd(this, _value);
+    __privateAdd(this, _chainId);
+    __privateAdd(this, _sig);
+    __privateAdd(this, _accessList);
+    __privateAdd(this, _maxFeePerBlobGas);
+    __privateAdd(this, _blobVersionedHashes);
+    __privateAdd(this, _kzg);
+    __privateAdd(this, _blobs);
+    __privateAdd(this, _auths);
+    __privateAdd(this, _blobWrapperVersion);
+    __privateSet(this, _type, null);
+    __privateSet(this, _to, null);
+    __privateSet(this, _nonce, 0);
+    __privateSet(this, _gasLimit, BN_07);
+    __privateSet(this, _gasPrice, null);
+    __privateSet(this, _maxPriorityFeePerGas, null);
+    __privateSet(this, _maxFeePerGas, null);
+    __privateSet(this, _data3, "0x");
+    __privateSet(this, _value, BN_07);
+    __privateSet(this, _chainId, BN_07);
+    __privateSet(this, _sig, null);
+    __privateSet(this, _accessList, null);
+    __privateSet(this, _maxFeePerBlobGas, null);
+    __privateSet(this, _blobVersionedHashes, null);
+    __privateSet(this, _kzg, null);
+    __privateSet(this, _blobs, null);
+    __privateSet(this, _auths, null);
+    __privateSet(this, _blobWrapperVersion, null);
+  }
   /**
    *  The transaction type.
    *
@@ -8145,36 +8258,36 @@ var Transaction = class _Transaction {
    *  explicit properties.
    */
   get type() {
-    return this.#type;
+    return __privateGet(this, _type);
   }
   set type(value) {
     switch (value) {
       case null:
-        this.#type = null;
+        __privateSet(this, _type, null);
         break;
       case 0:
       case "legacy":
-        this.#type = 0;
+        __privateSet(this, _type, 0);
         break;
       case 1:
       case "berlin":
       case "eip-2930":
-        this.#type = 1;
+        __privateSet(this, _type, 1);
         break;
       case 2:
       case "london":
       case "eip-1559":
-        this.#type = 2;
+        __privateSet(this, _type, 2);
         break;
       case 3:
       case "cancun":
       case "eip-4844":
-        this.#type = 3;
+        __privateSet(this, _type, 3);
         break;
       case 4:
       case "pectra":
       case "eip-7702":
-        this.#type = 4;
+        __privateSet(this, _type, 4);
         break;
       default:
         assertArgument(false, "unsupported transaction type", "type", value);
@@ -8203,32 +8316,32 @@ var Transaction = class _Transaction {
    *  transaction is an ``init`` transaction.
    */
   get to() {
-    const value = this.#to;
+    const value = __privateGet(this, _to);
     if (value == null && this.type === 3) {
       return ZeroAddress;
     }
     return value;
   }
   set to(value) {
-    this.#to = value == null ? null : getAddress(value);
+    __privateSet(this, _to, value == null ? null : getAddress(value));
   }
   /**
    *  The transaction nonce.
    */
   get nonce() {
-    return this.#nonce;
+    return __privateGet(this, _nonce);
   }
   set nonce(value) {
-    this.#nonce = getNumber(value, "value");
+    __privateSet(this, _nonce, getNumber(value, "value"));
   }
   /**
    *  The gas limit.
    */
   get gasLimit() {
-    return this.#gasLimit;
+    return __privateGet(this, _gasLimit);
   }
   set gasLimit(value) {
-    this.#gasLimit = getBigInt(value);
+    __privateSet(this, _gasLimit, getBigInt(value));
   }
   /**
    *  The gas price.
@@ -8237,21 +8350,21 @@ var Transaction = class _Transaction {
    *  EIP-1559 networks, this should be ``null``.
    */
   get gasPrice() {
-    const value = this.#gasPrice;
+    const value = __privateGet(this, _gasPrice);
     if (value == null && (this.type === 0 || this.type === 1)) {
       return BN_07;
     }
     return value;
   }
   set gasPrice(value) {
-    this.#gasPrice = value == null ? null : getBigInt(value, "gasPrice");
+    __privateSet(this, _gasPrice, value == null ? null : getBigInt(value, "gasPrice"));
   }
   /**
    *  The maximum priority fee per unit of gas to pay. On legacy
    *  networks this should be ``null``.
    */
   get maxPriorityFeePerGas() {
-    const value = this.#maxPriorityFeePerGas;
+    const value = __privateGet(this, _maxPriorityFeePerGas);
     if (value == null) {
       if (this.type === 2 || this.type === 3) {
         return BN_07;
@@ -8261,14 +8374,14 @@ var Transaction = class _Transaction {
     return value;
   }
   set maxPriorityFeePerGas(value) {
-    this.#maxPriorityFeePerGas = value == null ? null : getBigInt(value, "maxPriorityFeePerGas");
+    __privateSet(this, _maxPriorityFeePerGas, value == null ? null : getBigInt(value, "maxPriorityFeePerGas"));
   }
   /**
    *  The maximum total fee per unit of gas to pay. On legacy
    *  networks this should be ``null``.
    */
   get maxFeePerGas() {
-    const value = this.#maxFeePerGas;
+    const value = __privateGet(this, _maxFeePerGas);
     if (value == null) {
       if (this.type === 2 || this.type === 3) {
         return BN_07;
@@ -8278,44 +8391,44 @@ var Transaction = class _Transaction {
     return value;
   }
   set maxFeePerGas(value) {
-    this.#maxFeePerGas = value == null ? null : getBigInt(value, "maxFeePerGas");
+    __privateSet(this, _maxFeePerGas, value == null ? null : getBigInt(value, "maxFeePerGas"));
   }
   /**
    *  The transaction data. For ``init`` transactions this is the
    *  deployment code.
    */
   get data() {
-    return this.#data;
+    return __privateGet(this, _data3);
   }
   set data(value) {
-    this.#data = hexlify(value);
+    __privateSet(this, _data3, hexlify(value));
   }
   /**
    *  The amount of ether (in wei) to send in this transactions.
    */
   get value() {
-    return this.#value;
+    return __privateGet(this, _value);
   }
   set value(value) {
-    this.#value = getBigInt(value, "value");
+    __privateSet(this, _value, getBigInt(value, "value"));
   }
   /**
    *  The chain ID this transaction is valid on.
    */
   get chainId() {
-    return this.#chainId;
+    return __privateGet(this, _chainId);
   }
   set chainId(value) {
-    this.#chainId = getBigInt(value);
+    __privateSet(this, _chainId, getBigInt(value));
   }
   /**
    *  If signed, the signature for this transaction.
    */
   get signature() {
-    return this.#sig || null;
+    return __privateGet(this, _sig) || null;
   }
   set signature(value) {
-    this.#sig = value == null ? null : Signature.from(value);
+    __privateSet(this, _sig, value == null ? null : Signature.from(value));
   }
   isValid() {
     const sig = this.signature;
@@ -8339,7 +8452,7 @@ var Transaction = class _Transaction {
    *  bytecode and state variable access within contract execution.
    */
   get accessList() {
-    const value = this.#accessList || null;
+    const value = __privateGet(this, _accessList) || null;
     if (value == null) {
       if (this.type === 1 || this.type === 2 || this.type === 3) {
         return [];
@@ -8349,10 +8462,10 @@ var Transaction = class _Transaction {
     return value;
   }
   set accessList(value) {
-    this.#accessList = value == null ? null : accessListify(value);
+    __privateSet(this, _accessList, value == null ? null : accessListify(value));
   }
   get authorizationList() {
-    const value = this.#auths || null;
+    const value = __privateGet(this, _auths) || null;
     if (value == null) {
       if (this.type === 4) {
         return [];
@@ -8361,26 +8474,26 @@ var Transaction = class _Transaction {
     return value;
   }
   set authorizationList(auths) {
-    this.#auths = auths == null ? null : auths.map((a) => authorizationify(a));
+    __privateSet(this, _auths, auths == null ? null : auths.map((a) => authorizationify(a)));
   }
   /**
    *  The max fee per blob gas for Cancun transactions.
    */
   get maxFeePerBlobGas() {
-    const value = this.#maxFeePerBlobGas;
+    const value = __privateGet(this, _maxFeePerBlobGas);
     if (value == null && this.type === 3) {
       return BN_07;
     }
     return value;
   }
   set maxFeePerBlobGas(value) {
-    this.#maxFeePerBlobGas = value == null ? null : getBigInt(value, "maxFeePerBlobGas");
+    __privateSet(this, _maxFeePerBlobGas, value == null ? null : getBigInt(value, "maxFeePerBlobGas"));
   }
   /**
    *  The BLOb versioned hashes for Cancun transactions.
    */
   get blobVersionedHashes() {
-    let value = this.#blobVersionedHashes;
+    let value = __privateGet(this, _blobVersionedHashes);
     if (value == null && this.type === 3) {
       return [];
     }
@@ -8394,7 +8507,7 @@ var Transaction = class _Transaction {
         assertArgument(isHexString(value[i], 32), "invalid blobVersionedHash", `value[${i}]`, value[i]);
       }
     }
-    this.#blobVersionedHashes = value;
+    __privateSet(this, _blobVersionedHashes, value);
   }
   /**
    *  The BLObs for the Transaction, if any.
@@ -8425,22 +8538,22 @@ var Transaction = class _Transaction {
    *  present.
    */
   get blobs() {
-    if (this.#blobs == null) {
+    if (__privateGet(this, _blobs) == null) {
       return null;
     }
-    return this.#blobs.map((b2) => Object.assign({}, b2));
+    return __privateGet(this, _blobs).map((b2) => Object.assign({}, b2));
   }
-  set blobs(_blobs) {
-    if (_blobs == null) {
-      this.#blobs = null;
+  set blobs(_blobs2) {
+    if (_blobs2 == null) {
+      __privateSet(this, _blobs, null);
       return;
     }
     const blobs = [];
     const versionedHashes = [];
-    for (let i = 0; i < _blobs.length; i++) {
-      const blob = _blobs[i];
+    for (let i = 0; i < _blobs2.length; i++) {
+      const blob = _blobs2[i];
       if (isBytesLike(blob)) {
-        assert(this.#kzg, "adding a raw blob requires a KZG library", "UNSUPPORTED_OPERATION", {
+        assert(__privateGet(this, _kzg), "adding a raw blob requires a KZG library", "UNSUPPORTED_OPERATION", {
           operation: "set blobs()"
         });
         let data = getBytes(blob);
@@ -8450,8 +8563,8 @@ var Transaction = class _Transaction {
           padded.set(data);
           data = padded;
         }
-        const commit = this.#kzg.blobToKzgCommitment(data);
-        const proof = hexlify(this.#kzg.computeBlobKzgProof(data, commit));
+        const commit = __privateGet(this, _kzg).blobToKzgCommitment(data);
+        const proof = hexlify(__privateGet(this, _kzg).computeBlobKzgProof(data, commit));
         blobs.push({
           data: hexlify(data),
           commitment: hexlify(commit),
@@ -8466,47 +8579,24 @@ var Transaction = class _Transaction {
         versionedHashes.push(getVersionedHash(1, commitment));
       }
     }
-    this.#blobs = blobs;
-    this.#blobVersionedHashes = versionedHashes;
+    __privateSet(this, _blobs, blobs);
+    __privateSet(this, _blobVersionedHashes, versionedHashes);
   }
   get kzg() {
-    return this.#kzg;
+    return __privateGet(this, _kzg);
   }
   set kzg(kzg) {
     if (kzg == null) {
-      this.#kzg = null;
+      __privateSet(this, _kzg, null);
     } else {
-      this.#kzg = getKzgLibrary(kzg);
+      __privateSet(this, _kzg, getKzgLibrary(kzg));
     }
   }
   get blobWrapperVersion() {
-    return this.#blobWrapperVersion;
+    return __privateGet(this, _blobWrapperVersion);
   }
   set blobWrapperVersion(value) {
-    this.#blobWrapperVersion = value;
-  }
-  /**
-   *  Creates a new Transaction with default values.
-   */
-  constructor() {
-    this.#type = null;
-    this.#to = null;
-    this.#nonce = 0;
-    this.#gasLimit = BN_07;
-    this.#gasPrice = null;
-    this.#maxPriorityFeePerGas = null;
-    this.#maxFeePerGas = null;
-    this.#data = "0x";
-    this.#value = BN_07;
-    this.#chainId = BN_07;
-    this.#sig = null;
-    this.#accessList = null;
-    this.#maxFeePerBlobGas = null;
-    this.#blobVersionedHashes = null;
-    this.#kzg = null;
-    this.#blobs = null;
-    this.#auths = null;
-    this.#blobWrapperVersion = null;
+    __privateSet(this, _blobWrapperVersion, value);
   }
   /**
    *  The transaction hash, if signed. Otherwise, ``null``.
@@ -8515,7 +8605,7 @@ var Transaction = class _Transaction {
     if (this.signature == null) {
       return null;
     }
-    return keccak256(this.#getSerialized(true, false));
+    return keccak256(__privateMethod(this, _Transaction_instances, getSerialized_fn).call(this, true, false));
   }
   /**
    *  The pre-image hash of this transaction.
@@ -8553,23 +8643,6 @@ var Transaction = class _Transaction {
   isSigned() {
     return this.signature != null;
   }
-  #getSerialized(signed2, sidecar) {
-    assert(!signed2 || this.signature != null, "cannot serialize unsigned transaction; maybe you meant .unsignedSerialized", "UNSUPPORTED_OPERATION", { operation: ".serialized" });
-    const sig = signed2 ? this.signature : null;
-    switch (this.inferType()) {
-      case 0:
-        return _serializeLegacy(this, sig);
-      case 1:
-        return _serializeEip2930(this, sig);
-      case 2:
-        return _serializeEip1559(this, sig);
-      case 3:
-        return _serializeEip4844(this, sig, sidecar ? this.blobs : null);
-      case 4:
-        return _serializeEip7702(this, sig);
-    }
-    assert(false, "unsupported transaction type", "UNSUPPORTED_OPERATION", { operation: ".serialized" });
-  }
   /**
    *  The serialized transaction.
    *
@@ -8577,7 +8650,7 @@ var Transaction = class _Transaction {
    *  use [[unsignedSerialized]].
    */
   get serialized() {
-    return this.#getSerialized(true, true);
+    return __privateMethod(this, _Transaction_instances, getSerialized_fn).call(this, true, true);
   }
   /**
    *  The transaction pre-image.
@@ -8586,7 +8659,7 @@ var Transaction = class _Transaction {
    *  authorize this transaction.
    */
   get unsignedSerialized() {
-    return this.#getSerialized(false, false);
+    return __privateMethod(this, _Transaction_instances, getSerialized_fn).call(this, false, false);
   }
   /**
    *  Return the most "likely" type; currently the highest
@@ -8607,7 +8680,7 @@ var Transaction = class _Transaction {
     const hasGasPrice = this.gasPrice != null;
     const hasFee = this.maxFeePerGas != null || this.maxPriorityFeePerGas != null;
     const hasAccessList = this.accessList != null;
-    const hasBlob = this.#maxFeePerBlobGas != null || this.#blobVersionedHashes;
+    const hasBlob = __privateGet(this, _maxFeePerBlobGas) != null || __privateGet(this, _blobVersionedHashes);
     if (this.maxFeePerGas != null && this.maxPriorityFeePerGas != null) {
       assert(this.maxFeePerGas >= this.maxPriorityFeePerGas, "priorityFee cannot be more than maxFee", "BAD_DATA", { value: this });
     }
@@ -8852,8 +8925,45 @@ var Transaction = class _Transaction {
     return result;
   }
 };
+_type = new WeakMap();
+_to = new WeakMap();
+_data3 = new WeakMap();
+_nonce = new WeakMap();
+_gasLimit = new WeakMap();
+_gasPrice = new WeakMap();
+_maxPriorityFeePerGas = new WeakMap();
+_maxFeePerGas = new WeakMap();
+_value = new WeakMap();
+_chainId = new WeakMap();
+_sig = new WeakMap();
+_accessList = new WeakMap();
+_maxFeePerBlobGas = new WeakMap();
+_blobVersionedHashes = new WeakMap();
+_kzg = new WeakMap();
+_blobs = new WeakMap();
+_auths = new WeakMap();
+_blobWrapperVersion = new WeakMap();
+_Transaction_instances = new WeakSet();
+getSerialized_fn = function(signed2, sidecar) {
+  assert(!signed2 || this.signature != null, "cannot serialize unsigned transaction; maybe you meant .unsignedSerialized", "UNSUPPORTED_OPERATION", { operation: ".serialized" });
+  const sig = signed2 ? this.signature : null;
+  switch (this.inferType()) {
+    case 0:
+      return _serializeLegacy(this, sig);
+    case 1:
+      return _serializeEip2930(this, sig);
+    case 2:
+      return _serializeEip1559(this, sig);
+    case 3:
+      return _serializeEip4844(this, sig, sidecar ? this.blobs : null);
+    case 4:
+      return _serializeEip7702(this, sig);
+  }
+  assert(false, "unsupported transaction type", "UNSUPPORTED_OPERATION", { operation: ".serialized" });
+};
+var Transaction = _Transaction;
 
-// node_modules/ethers/lib.esm/hash/authorization.js
+// ../node_modules/ethers/lib.esm/hash/authorization.js
 function hashAuthorization(auth) {
   assertArgument(typeof auth.address === "string", "invalid address for hashAuthorization", "auth.address", auth);
   return keccak256(concat([
@@ -8869,12 +8979,12 @@ function verifyAuthorization(auth, sig) {
   return recoverAddress(hashAuthorization(auth), sig);
 }
 
-// node_modules/ethers/lib.esm/hash/id.js
+// ../node_modules/ethers/lib.esm/hash/id.js
 function id(value) {
   return keccak256(toUtf8Bytes(value));
 }
 
-// node_modules/@adraffy/ens-normalize/dist/index.mjs
+// ../node_modules/@adraffy/ens-normalize/dist/index.mjs
 var COMPRESSED$1 = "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";
 var FENCED = /* @__PURE__ */ new Map([[8217, "apostrophe"], [8260, "fraction slash"], [12539, "middle dot"]]);
 var NSM_MAX = 4;
@@ -9659,7 +9769,7 @@ function consume_emoji_reversed(cps, eaten) {
   return emoji;
 }
 
-// node_modules/ethers/lib.esm/hash/namehash.js
+// ../node_modules/ethers/lib.esm/hash/namehash.js
 var Zeros2 = new Uint8Array(32);
 Zeros2.fill(0);
 function checkComponent(comp) {
@@ -9723,7 +9833,7 @@ function dnsEncode(name, _maxLength) {
   }))) + "00";
 }
 
-// node_modules/ethers/lib.esm/hash/message.js
+// ../node_modules/ethers/lib.esm/hash/message.js
 function hashMessage(message) {
   if (typeof message === "string") {
     message = toUtf8Bytes(message);
@@ -9739,7 +9849,7 @@ function verifyMessage(message, sig) {
   return recoverAddress(digest, sig);
 }
 
-// node_modules/ethers/lib.esm/hash/solidity.js
+// ../node_modules/ethers/lib.esm/hash/solidity.js
 var regexBytes = new RegExp("^bytes([0-9]+)$");
 var regexNumber = new RegExp("^(u?int)([0-9]*)$");
 var regexArray = new RegExp("^(.*)\\[([0-9]*)\\]$");
@@ -9812,7 +9922,7 @@ function solidityPackedSha256(types, values) {
   return sha2562(solidityPacked(types, values));
 }
 
-// node_modules/ethers/lib.esm/hash/typed-data.js
+// ../node_modules/ethers/lib.esm/hash/typed-data.js
 var padding = new Uint8Array(32);
 padding.fill(0);
 var BN__1 = BigInt(-1);
@@ -9852,9 +9962,9 @@ function checkString(key) {
 var domainChecks = {
   name: checkString("name"),
   version: checkString("version"),
-  chainId: function(_value) {
-    const value = getBigInt(_value, "domain.chainId");
-    assertArgument(value >= 0, "invalid chain ID", "domain.chainId", _value);
+  chainId: function(_value2) {
+    const value = getBigInt(_value2, "domain.chainId");
+    assertArgument(value >= 0, "invalid chain ID", "domain.chainId", _value2);
     if (Number.isSafeInteger(value)) {
       return Number(value);
     }
@@ -9882,8 +9992,8 @@ function getBaseEncoder(type) {
       assertArgument(width % 8 === 0 && width !== 0 && width <= 256 && match[2] === String(width), "invalid numeric width", "type", type);
       const boundsUpper = mask(BN_MAX_UINT2562, signed2 ? width - 1 : width);
       const boundsLower = signed2 ? (boundsUpper + BN_15) * BN__1 : BN_08;
-      return function(_value) {
-        const value = getBigInt(_value, "value");
+      return function(_value2) {
+        const value = getBigInt(_value2, "value");
         assertArgument(value >= boundsLower && value <= boundsUpper, `value out-of-bounds for ${type}`, "value", value);
         return toBeHex(signed2 ? toTwos(value, 256) : value, 32);
       };
@@ -9939,25 +10049,8 @@ function splitArray(type) {
   }
   return { base: type };
 }
-var TypedDataEncoder = class _TypedDataEncoder {
-  /**
-   *  The primary type for the structured [[types]].
-   *
-   *  This is derived automatically from the [[types]], since no
-   *  recursion is possible, once the DAG for the types is consturcted
-   *  internally, the primary type must be the only remaining type with
-   *  no parent nodes.
-   */
-  primaryType;
-  #types;
-  /**
-   *  The types.
-   */
-  get types() {
-    return JSON.parse(this.#types);
-  }
-  #fullTypes;
-  #encoderCache;
+var _types, _fullTypes, _encoderCache, _TypedDataEncoder_instances, getEncoder_fn;
+var _TypedDataEncoder = class _TypedDataEncoder {
   /**
    *  Create a new **TypedDataEncoder** for %%types%%.
    *
@@ -9965,20 +10058,33 @@ var TypedDataEncoder = class _TypedDataEncoder {
    *  do not violate the [[link-eip-712]] structural constraints as
    *  well as computes the [[primaryType]].
    */
-  constructor(_types) {
-    this.#fullTypes = /* @__PURE__ */ new Map();
-    this.#encoderCache = /* @__PURE__ */ new Map();
+  constructor(_types2) {
+    __privateAdd(this, _TypedDataEncoder_instances);
+    /**
+     *  The primary type for the structured [[types]].
+     *
+     *  This is derived automatically from the [[types]], since no
+     *  recursion is possible, once the DAG for the types is consturcted
+     *  internally, the primary type must be the only remaining type with
+     *  no parent nodes.
+     */
+    __publicField(this, "primaryType");
+    __privateAdd(this, _types);
+    __privateAdd(this, _fullTypes);
+    __privateAdd(this, _encoderCache);
+    __privateSet(this, _fullTypes, /* @__PURE__ */ new Map());
+    __privateSet(this, _encoderCache, /* @__PURE__ */ new Map());
     const links = /* @__PURE__ */ new Map();
     const parents = /* @__PURE__ */ new Map();
     const subtypes = /* @__PURE__ */ new Map();
     const types = {};
-    Object.keys(_types).forEach((type) => {
-      types[type] = _types[type].map(({ name, type: type2 }) => {
+    Object.keys(_types2).forEach((type) => {
+      types[type] = _types2[type].map(({ name, type: type2 }) => {
         let { base, index } = splitArray(type2);
-        if (base === "int" && !_types["int"]) {
+        if (base === "int" && !_types2["int"]) {
           base = "int256";
         }
-        if (base === "uint" && !_types["uint"]) {
+        if (base === "uint" && !_types2["uint"]) {
           base = "uint256";
         }
         return { name, type: base + (index || "") };
@@ -9987,29 +10093,29 @@ var TypedDataEncoder = class _TypedDataEncoder {
       parents.set(type, []);
       subtypes.set(type, /* @__PURE__ */ new Set());
     });
-    this.#types = JSON.stringify(types);
+    __privateSet(this, _types, JSON.stringify(types));
     for (const name in types) {
       const uniqueNames = /* @__PURE__ */ new Set();
       for (const field of types[name]) {
-        assertArgument(!uniqueNames.has(field.name), `duplicate variable name ${JSON.stringify(field.name)} in ${JSON.stringify(name)}`, "types", _types);
+        assertArgument(!uniqueNames.has(field.name), `duplicate variable name ${JSON.stringify(field.name)} in ${JSON.stringify(name)}`, "types", _types2);
         uniqueNames.add(field.name);
         const baseType = splitArray(field.type).base;
-        assertArgument(baseType !== name, `circular type reference to ${JSON.stringify(baseType)}`, "types", _types);
+        assertArgument(baseType !== name, `circular type reference to ${JSON.stringify(baseType)}`, "types", _types2);
         const encoder = getBaseEncoder(baseType);
         if (encoder) {
           continue;
         }
-        assertArgument(parents.has(baseType), `unknown type ${JSON.stringify(baseType)}`, "types", _types);
+        assertArgument(parents.has(baseType), `unknown type ${JSON.stringify(baseType)}`, "types", _types2);
         parents.get(baseType).push(name);
         links.get(name).add(baseType);
       }
     }
     const primaryTypes = Array.from(parents.keys()).filter((n2) => parents.get(n2).length === 0);
-    assertArgument(primaryTypes.length !== 0, "missing primary type", "types", _types);
-    assertArgument(primaryTypes.length === 1, `ambiguous primary types or unused types: ${primaryTypes.map((t) => JSON.stringify(t)).join(", ")}`, "types", _types);
+    assertArgument(primaryTypes.length !== 0, "missing primary type", "types", _types2);
+    assertArgument(primaryTypes.length === 1, `ambiguous primary types or unused types: ${primaryTypes.map((t) => JSON.stringify(t)).join(", ")}`, "types", _types2);
     defineProperties(this, { primaryType: primaryTypes[0] });
     function checkCircular(type, found) {
-      assertArgument(!found.has(type), `circular type reference to ${JSON.stringify(type)}`, "types", _types);
+      assertArgument(!found.has(type), `circular type reference to ${JSON.stringify(type)}`, "types", _types2);
       found.add(type);
       for (const child of links.get(type)) {
         if (!parents.has(child)) {
@@ -10026,62 +10132,31 @@ var TypedDataEncoder = class _TypedDataEncoder {
     for (const [name, set] of subtypes) {
       const st = Array.from(set);
       st.sort();
-      this.#fullTypes.set(name, encodeType(name, types[name]) + st.map((t) => encodeType(t, types[t])).join(""));
+      __privateGet(this, _fullTypes).set(name, encodeType(name, types[name]) + st.map((t) => encodeType(t, types[t])).join(""));
     }
+  }
+  /**
+   *  The types.
+   */
+  get types() {
+    return JSON.parse(__privateGet(this, _types));
   }
   /**
    *  Returnthe encoder for the specific %%type%%.
    */
   getEncoder(type) {
-    let encoder = this.#encoderCache.get(type);
+    let encoder = __privateGet(this, _encoderCache).get(type);
     if (!encoder) {
-      encoder = this.#getEncoder(type);
-      this.#encoderCache.set(type, encoder);
+      encoder = __privateMethod(this, _TypedDataEncoder_instances, getEncoder_fn).call(this, type);
+      __privateGet(this, _encoderCache).set(type, encoder);
     }
     return encoder;
-  }
-  #getEncoder(type) {
-    {
-      const encoder = getBaseEncoder(type);
-      if (encoder) {
-        return encoder;
-      }
-    }
-    const array = splitArray(type).array;
-    if (array) {
-      const subtype = array.prefix;
-      const subEncoder = this.getEncoder(subtype);
-      return (value) => {
-        assertArgument(array.count === -1 || array.count === value.length, `array length mismatch; expected length ${array.count}`, "value", value);
-        let result = value.map(subEncoder);
-        if (this.#fullTypes.has(subtype)) {
-          result = result.map(keccak256);
-        }
-        return keccak256(concat(result));
-      };
-    }
-    const fields = this.types[type];
-    if (fields) {
-      const encodedType = id(this.#fullTypes.get(type));
-      return (value) => {
-        const values = fields.map(({ name, type: type2 }) => {
-          const result = this.getEncoder(type2)(value[name]);
-          if (this.#fullTypes.has(type2)) {
-            return keccak256(result);
-          }
-          return result;
-        });
-        values.unshift(encodedType);
-        return concat(values);
-      };
-    }
-    assertArgument(false, `unknown type: ${type}`, "type", type);
   }
   /**
    *  Return the full type for %%name%%.
    */
   encodeType(name) {
-    const result = this.#fullTypes.get(name);
+    const result = __privateGet(this, _fullTypes).get(name);
     assertArgument(result, `unknown type: ${JSON.stringify(name)}`, "name", name);
     return result;
   }
@@ -10279,11 +10354,53 @@ var TypedDataEncoder = class _TypedDataEncoder {
     };
   }
 };
+_types = new WeakMap();
+_fullTypes = new WeakMap();
+_encoderCache = new WeakMap();
+_TypedDataEncoder_instances = new WeakSet();
+getEncoder_fn = function(type) {
+  {
+    const encoder = getBaseEncoder(type);
+    if (encoder) {
+      return encoder;
+    }
+  }
+  const array = splitArray(type).array;
+  if (array) {
+    const subtype = array.prefix;
+    const subEncoder = this.getEncoder(subtype);
+    return (value) => {
+      assertArgument(array.count === -1 || array.count === value.length, `array length mismatch; expected length ${array.count}`, "value", value);
+      let result = value.map(subEncoder);
+      if (__privateGet(this, _fullTypes).has(subtype)) {
+        result = result.map(keccak256);
+      }
+      return keccak256(concat(result));
+    };
+  }
+  const fields = this.types[type];
+  if (fields) {
+    const encodedType = id(__privateGet(this, _fullTypes).get(type));
+    return (value) => {
+      const values = fields.map(({ name, type: type2 }) => {
+        const result = this.getEncoder(type2)(value[name]);
+        if (__privateGet(this, _fullTypes).has(type2)) {
+          return keccak256(result);
+        }
+        return result;
+      });
+      values.unshift(encodedType);
+      return concat(values);
+    };
+  }
+  assertArgument(false, `unknown type: ${type}`, "type", type);
+};
+var TypedDataEncoder = _TypedDataEncoder;
 function verifyTypedData(domain, types, value, signature) {
   return recoverAddress(TypedDataEncoder.hash(domain, types, value), signature);
 }
 
-// node_modules/ethers/lib.esm/abi/fragments.js
+// ../node_modules/ethers/lib.esm/abi/fragments.js
 function setify(items) {
   const result = /* @__PURE__ */ new Set();
   items.forEach((k) => result.add(k));
@@ -10313,33 +10430,26 @@ var regexNumberPrefix = new RegExp("^([0-9]+)");
 var regexIdPrefix = new RegExp("^([a-zA-Z$_][a-zA-Z0-9$_]*)");
 var regexId = new RegExp("^([a-zA-Z$_][a-zA-Z0-9$_]*)$");
 var regexType = new RegExp("^(address|bool|bytes([0-9]*)|string|u?int([0-9]*))$");
-var TokenString = class _TokenString {
-  #offset;
-  #tokens;
+var _offset2, _tokens, _TokenString_instances, subTokenString_fn;
+var _TokenString = class _TokenString {
+  constructor(tokens) {
+    __privateAdd(this, _TokenString_instances);
+    __privateAdd(this, _offset2);
+    __privateAdd(this, _tokens);
+    __privateSet(this, _offset2, 0);
+    __privateSet(this, _tokens, tokens.slice());
+  }
   get offset() {
-    return this.#offset;
+    return __privateGet(this, _offset2);
   }
   get length() {
-    return this.#tokens.length - this.#offset;
-  }
-  constructor(tokens) {
-    this.#offset = 0;
-    this.#tokens = tokens.slice();
+    return __privateGet(this, _tokens).length - __privateGet(this, _offset2);
   }
   clone() {
-    return new _TokenString(this.#tokens);
+    return new _TokenString(__privateGet(this, _tokens));
   }
   reset() {
-    this.#offset = 0;
-  }
-  #subTokenString(from = 0, to = 0) {
-    return new _TokenString(this.#tokens.slice(from, to).map((t) => {
-      return Object.freeze(Object.assign({}, t, {
-        match: t.match - from,
-        linkBack: t.linkBack - from,
-        linkNext: t.linkNext - from
-      }));
-    }));
+    __privateSet(this, _offset2, 0);
   }
   // Pops and returns the value of the next token, if it is a keyword in allowed; throws if out of tokens
   popKeyword(allowed) {
@@ -10363,8 +10473,8 @@ var TokenString = class _TokenString {
     if (top.type !== "OPEN_PAREN") {
       throw new Error("bad start");
     }
-    const result = this.#subTokenString(this.#offset + 1, top.match + 1);
-    this.#offset = top.match + 1;
+    const result = __privateMethod(this, _TokenString_instances, subTokenString_fn).call(this, __privateGet(this, _offset2) + 1, top.match + 1);
+    __privateSet(this, _offset2, top.match + 1);
     return result;
   }
   // Pops and returns the items within "(" ITEM1 "," ITEM2 "," ... ")"
@@ -10374,20 +10484,20 @@ var TokenString = class _TokenString {
       throw new Error("bad start");
     }
     const result = [];
-    while (this.#offset < top.match - 1) {
+    while (__privateGet(this, _offset2) < top.match - 1) {
       const link = this.peek().linkNext;
-      result.push(this.#subTokenString(this.#offset + 1, link));
-      this.#offset = link;
+      result.push(__privateMethod(this, _TokenString_instances, subTokenString_fn).call(this, __privateGet(this, _offset2) + 1, link));
+      __privateSet(this, _offset2, link);
     }
-    this.#offset = top.match + 1;
+    __privateSet(this, _offset2, top.match + 1);
     return result;
   }
   // Returns the top Token, throwing if out of tokens
   peek() {
-    if (this.#offset >= this.#tokens.length) {
+    if (__privateGet(this, _offset2) >= __privateGet(this, _tokens).length) {
       throw new Error("out-of-bounds");
     }
-    return this.#tokens[this.#offset];
+    return __privateGet(this, _tokens)[__privateGet(this, _offset2)];
   }
   // Returns the next value, if it is a keyword in `allowed`
   peekKeyword(allowed) {
@@ -10405,18 +10515,31 @@ var TokenString = class _TokenString {
   // Returns the next token; throws if out of tokens
   pop() {
     const result = this.peek();
-    this.#offset++;
+    __privateWrapper(this, _offset2)._++;
     return result;
   }
   toString() {
     const tokens = [];
-    for (let i = this.#offset; i < this.#tokens.length; i++) {
-      const token = this.#tokens[i];
+    for (let i = __privateGet(this, _offset2); i < __privateGet(this, _tokens).length; i++) {
+      const token = __privateGet(this, _tokens)[i];
       tokens.push(`${token.type}:${token.text}`);
     }
     return `<TokenString ${tokens.join(" ")}>`;
   }
 };
+_offset2 = new WeakMap();
+_tokens = new WeakMap();
+_TokenString_instances = new WeakSet();
+subTokenString_fn = function(from = 0, to = 0) {
+  return new _TokenString(__privateGet(this, _tokens).slice(from, to).map((t) => {
+    return Object.freeze(Object.assign({}, t, {
+      match: t.match - from,
+      linkBack: t.linkBack - from,
+      linkNext: t.linkNext - from
+    }));
+  }));
+};
+var TokenString = _TokenString;
 function lex(text) {
   const tokens = [];
   const throwError2 = (message) => {
@@ -10600,48 +10723,50 @@ var ConstructorFragmentInternal = "_ConstructorInternal";
 var FallbackFragmentInternal = "_FallbackInternal";
 var FunctionFragmentInternal = "_FunctionInternal";
 var StructFragmentInternal = "_StructInternal";
-var ParamType = class _ParamType {
-  /**
-   *  The local name of the parameter (or ``""`` if unbound)
-   */
-  name;
-  /**
-   *  The fully qualified type (e.g. ``"address"``, ``"tuple(address)"``,
-   *  ``"uint256[3][]"``)
-   */
-  type;
-  /**
-   *  The base type (e.g. ``"address"``, ``"tuple"``, ``"array"``)
-   */
-  baseType;
-  /**
-   *  True if the parameters is indexed.
-   *
-   *  For non-indexable types this is ``null``.
-   */
-  indexed;
-  /**
-   *  The components for the tuple.
-   *
-   *  For non-tuple types this is ``null``.
-   */
-  components;
-  /**
-   *  The array length, or ``-1`` for dynamic-lengthed arrays.
-   *
-   *  For non-array types this is ``null``.
-   */
-  arrayLength;
-  /**
-   *  The type of each child in the array.
-   *
-   *  For non-array types this is ``null``.
-   */
-  arrayChildren;
+var _ParamType_instances, walkAsync_fn;
+var _ParamType = class _ParamType {
   /**
    *  @private
    */
   constructor(guard, name, type, baseType, indexed, components, arrayLength, arrayChildren) {
+    __privateAdd(this, _ParamType_instances);
+    /**
+     *  The local name of the parameter (or ``""`` if unbound)
+     */
+    __publicField(this, "name");
+    /**
+     *  The fully qualified type (e.g. ``"address"``, ``"tuple(address)"``,
+     *  ``"uint256[3][]"``)
+     */
+    __publicField(this, "type");
+    /**
+     *  The base type (e.g. ``"address"``, ``"tuple"``, ``"array"``)
+     */
+    __publicField(this, "baseType");
+    /**
+     *  True if the parameters is indexed.
+     *
+     *  For non-indexable types this is ``null``.
+     */
+    __publicField(this, "indexed");
+    /**
+     *  The components for the tuple.
+     *
+     *  For non-tuple types this is ``null``.
+     */
+    __publicField(this, "components");
+    /**
+     *  The array length, or ``-1`` for dynamic-lengthed arrays.
+     *
+     *  For non-array types this is ``null``.
+     */
+    __publicField(this, "arrayLength");
+    /**
+     *  The type of each child in the array.
+     *
+     *  For non-array types this is ``null``.
+     */
+    __publicField(this, "arrayChildren");
     assertPrivate(guard, _guard4, "ParamType");
     Object.defineProperty(this, internal, { value: ParamTypeInternal });
     if (components) {
@@ -10781,63 +10906,6 @@ var ParamType = class _ParamType {
     }
     return process(this.type, value);
   }
-  #walkAsync(promises, value, process, setValue) {
-    if (this.isArray()) {
-      if (!Array.isArray(value)) {
-        throw new Error("invalid array value");
-      }
-      if (this.arrayLength !== -1 && value.length !== this.arrayLength) {
-        throw new Error("array is wrong length");
-      }
-      const childType = this.arrayChildren;
-      const result2 = value.slice();
-      result2.forEach((value2, index) => {
-        childType.#walkAsync(promises, value2, process, (value3) => {
-          result2[index] = value3;
-        });
-      });
-      setValue(result2);
-      return;
-    }
-    if (this.isTuple()) {
-      const components = this.components;
-      let result2;
-      if (Array.isArray(value)) {
-        result2 = value.slice();
-      } else {
-        if (value == null || typeof value !== "object") {
-          throw new Error("invalid tuple value");
-        }
-        result2 = components.map((param) => {
-          if (!param.name) {
-            throw new Error("cannot use object value with unnamed components");
-          }
-          if (!(param.name in value)) {
-            throw new Error(`missing value for component ${param.name}`);
-          }
-          return value[param.name];
-        });
-      }
-      if (result2.length !== this.components.length) {
-        throw new Error("array is wrong length");
-      }
-      result2.forEach((value2, index) => {
-        components[index].#walkAsync(promises, value2, process, (value3) => {
-          result2[index] = value3;
-        });
-      });
-      setValue(result2);
-      return;
-    }
-    const result = process(this.type, value);
-    if (result.then) {
-      promises.push((async function() {
-        setValue(await result);
-      })());
-    } else {
-      setValue(result);
-    }
-  }
   /**
    *  Walks the **ParamType** with %%value%%, asynchronously calling
    *  %%process%% on each type, destructing the %%value%% recursively.
@@ -10848,7 +10916,7 @@ var ParamType = class _ParamType {
   async walkAsync(value, process) {
     const promises = [];
     const result = [value];
-    this.#walkAsync(promises, value, process, (value2) => {
+    __privateMethod(this, _ParamType_instances, walkAsync_fn).call(this, promises, value, process, (value2) => {
       result[0] = value2;
     });
     if (promises.length) {
@@ -10945,19 +11013,80 @@ var ParamType = class _ParamType {
     return value && value[internal] === ParamTypeInternal;
   }
 };
+_ParamType_instances = new WeakSet();
+walkAsync_fn = function(promises, value, process, setValue) {
+  if (this.isArray()) {
+    if (!Array.isArray(value)) {
+      throw new Error("invalid array value");
+    }
+    if (this.arrayLength !== -1 && value.length !== this.arrayLength) {
+      throw new Error("array is wrong length");
+    }
+    const childType = this.arrayChildren;
+    const result2 = value.slice();
+    result2.forEach((value2, index) => {
+      var _a2;
+      __privateMethod(_a2 = childType, _ParamType_instances, walkAsync_fn).call(_a2, promises, value2, process, (value3) => {
+        result2[index] = value3;
+      });
+    });
+    setValue(result2);
+    return;
+  }
+  if (this.isTuple()) {
+    const components = this.components;
+    let result2;
+    if (Array.isArray(value)) {
+      result2 = value.slice();
+    } else {
+      if (value == null || typeof value !== "object") {
+        throw new Error("invalid tuple value");
+      }
+      result2 = components.map((param) => {
+        if (!param.name) {
+          throw new Error("cannot use object value with unnamed components");
+        }
+        if (!(param.name in value)) {
+          throw new Error(`missing value for component ${param.name}`);
+        }
+        return value[param.name];
+      });
+    }
+    if (result2.length !== this.components.length) {
+      throw new Error("array is wrong length");
+    }
+    result2.forEach((value2, index) => {
+      var _a2;
+      __privateMethod(_a2 = components[index], _ParamType_instances, walkAsync_fn).call(_a2, promises, value2, process, (value3) => {
+        result2[index] = value3;
+      });
+    });
+    setValue(result2);
+    return;
+  }
+  const result = process(this.type, value);
+  if (result.then) {
+    promises.push((async function() {
+      setValue(await result);
+    })());
+  } else {
+    setValue(result);
+  }
+};
+var ParamType = _ParamType;
 var Fragment = class _Fragment {
-  /**
-   *  The type of the fragment.
-   */
-  type;
-  /**
-   *  The inputs for the fragment.
-   */
-  inputs;
   /**
    *  @private
    */
   constructor(guard, type, inputs) {
+    /**
+     *  The type of the fragment.
+     */
+    __publicField(this, "type");
+    /**
+     *  The inputs for the fragment.
+     */
+    __publicField(this, "inputs");
     assertPrivate(guard, _guard4, "Fragment");
     inputs = Object.freeze(inputs.slice());
     defineProperties(this, { type, inputs });
@@ -11046,14 +11175,14 @@ var Fragment = class _Fragment {
 };
 var NamedFragment = class extends Fragment {
   /**
-   *  The name of the fragment.
-   */
-  name;
-  /**
    *  @private
    */
   constructor(guard, type, name, inputs) {
     super(guard, type, inputs);
+    /**
+     *  The name of the fragment.
+     */
+    __publicField(this, "name");
     assertArgument(typeof name === "string" && name.match(regexId), "invalid identifier", "name", name);
     inputs = Object.freeze(inputs.slice());
     defineProperties(this, { name });
@@ -11124,14 +11253,14 @@ var ErrorFragment = class _ErrorFragment extends NamedFragment {
 };
 var EventFragment = class _EventFragment extends NamedFragment {
   /**
-   *  Whether this event is anonymous.
-   */
-  anonymous;
-  /**
    *  @private
    */
   constructor(guard, name, inputs, anonymous) {
     super(guard, "event", name, inputs);
+    /**
+     *  Whether this event is anonymous.
+     */
+    __publicField(this, "anonymous");
     Object.defineProperty(this, internal, { value: EventFragmentInternal });
     defineProperties(this, { anonymous });
   }
@@ -11206,18 +11335,18 @@ var EventFragment = class _EventFragment extends NamedFragment {
 };
 var ConstructorFragment = class _ConstructorFragment extends Fragment {
   /**
-   *  Whether the constructor can receive an endowment.
-   */
-  payable;
-  /**
-   *  The recommended gas limit for deployment or ``null``.
-   */
-  gas;
-  /**
    *  @private
    */
   constructor(guard, type, inputs, payable, gas) {
     super(guard, type, inputs);
+    /**
+     *  Whether the constructor can receive an endowment.
+     */
+    __publicField(this, "payable");
+    /**
+     *  The recommended gas limit for deployment or ``null``.
+     */
+    __publicField(this, "gas");
     Object.defineProperty(this, internal, { value: ConstructorFragmentInternal });
     defineProperties(this, { payable, gas });
   }
@@ -11276,12 +11405,12 @@ var ConstructorFragment = class _ConstructorFragment extends Fragment {
   }
 };
 var FallbackFragment = class _FallbackFragment extends Fragment {
-  /**
-   *  If the function can be sent value during invocation.
-   */
-  payable;
   constructor(guard, inputs, payable) {
     super(guard, "fallback", inputs);
+    /**
+     *  If the function can be sent value during invocation.
+     */
+    __publicField(this, "payable");
     Object.defineProperty(this, internal, { value: FallbackFragmentInternal });
     defineProperties(this, { payable });
   }
@@ -11356,31 +11485,31 @@ var FallbackFragment = class _FallbackFragment extends Fragment {
 };
 var FunctionFragment = class _FunctionFragment extends NamedFragment {
   /**
-   *  If the function is constant (e.g. ``pure`` or ``view`` functions).
-   */
-  constant;
-  /**
-   *  The returned types for the result of calling this function.
-   */
-  outputs;
-  /**
-   *  The state mutability (e.g. ``payable``, ``nonpayable``, ``view``
-   *  or ``pure``)
-   */
-  stateMutability;
-  /**
-   *  If the function can be sent value during invocation.
-   */
-  payable;
-  /**
-   *  The recommended gas limit to send when calling this function.
-   */
-  gas;
-  /**
    *  @private
    */
   constructor(guard, name, stateMutability, inputs, outputs, gas) {
     super(guard, "function", name, inputs);
+    /**
+     *  If the function is constant (e.g. ``pure`` or ``view`` functions).
+     */
+    __publicField(this, "constant");
+    /**
+     *  The returned types for the result of calling this function.
+     */
+    __publicField(this, "outputs");
+    /**
+     *  The state mutability (e.g. ``payable``, ``nonpayable``, ``view``
+     *  or ``pure``)
+     */
+    __publicField(this, "stateMutability");
+    /**
+     *  If the function can be sent value during invocation.
+     */
+    __publicField(this, "payable");
+    /**
+     *  The recommended gas limit to send when calling this function.
+     */
+    __publicField(this, "gas");
     Object.defineProperty(this, internal, { value: FunctionFragmentInternal });
     outputs = Object.freeze(outputs.slice());
     const constant = stateMutability === "view" || stateMutability === "pure";
@@ -11531,7 +11660,7 @@ var StructFragment = class _StructFragment extends NamedFragment {
   }
 };
 
-// node_modules/ethers/lib.esm/abi/abi-coder.js
+// ../node_modules/ethers/lib.esm/abi/abi-coder.js
 var PanicReasons = /* @__PURE__ */ new Map();
 PanicReasons.set(0, "GENERIC_PANIC");
 PanicReasons.set(1, "ASSERT_FALSE");
@@ -11606,39 +11735,10 @@ function getBuiltinCallException(action, tx, data, abiCoder) {
     revert
   });
 }
-var AbiCoder = class _AbiCoder {
-  #getCoder(param) {
-    if (param.isArray()) {
-      return new ArrayCoder(this.#getCoder(param.arrayChildren), param.arrayLength, param.name);
-    }
-    if (param.isTuple()) {
-      return new TupleCoder(param.components.map((c) => this.#getCoder(c)), param.name);
-    }
-    switch (param.baseType) {
-      case "address":
-        return new AddressCoder(param.name);
-      case "bool":
-        return new BooleanCoder(param.name);
-      case "string":
-        return new StringCoder(param.name);
-      case "bytes":
-        return new BytesCoder(param.name);
-      case "":
-        return new NullCoder(param.name);
-    }
-    let match = param.type.match(paramTypeNumber);
-    if (match) {
-      let size = parseInt(match[2] || "256");
-      assertArgument(size !== 0 && size <= 256 && size % 8 === 0, "invalid " + match[1] + " bit length", "param", param);
-      return new NumberCoder(size / 8, match[1] === "int", param.name);
-    }
-    match = param.type.match(paramTypeBytes);
-    if (match) {
-      let size = parseInt(match[1]);
-      assertArgument(size !== 0 && size <= 32, "invalid bytes length", "param", param);
-      return new FixedBytesCoder(size, param.name);
-    }
-    assertArgument(false, "invalid type", "type", param.type);
+var _AbiCoder_instances, getCoder_fn;
+var _AbiCoder = class _AbiCoder {
+  constructor() {
+    __privateAdd(this, _AbiCoder_instances);
   }
   /**
    *  Get the default values for the given %%types%%.
@@ -11647,7 +11747,7 @@ var AbiCoder = class _AbiCoder {
    *  is by default ``false``.
    */
   getDefaultValue(types) {
-    const coders = types.map((type) => this.#getCoder(ParamType.from(type)));
+    const coders = types.map((type) => __privateMethod(this, _AbiCoder_instances, getCoder_fn).call(this, ParamType.from(type)));
     const coder = new TupleCoder(coders, "_");
     return coder.defaultValue();
   }
@@ -11658,7 +11758,7 @@ var AbiCoder = class _AbiCoder {
    */
   encode(types, values) {
     assertArgumentCount(values.length, types.length, "types/values length mismatch");
-    const coders = types.map((type) => this.#getCoder(ParamType.from(type)));
+    const coders = types.map((type) => __privateMethod(this, _AbiCoder_instances, getCoder_fn).call(this, ParamType.from(type)));
     const coder = new TupleCoder(coders, "_");
     const writer = new Writer();
     coder.encode(writer, values);
@@ -11672,7 +11772,7 @@ var AbiCoder = class _AbiCoder {
    *  padded event data emitted from ``external`` functions.
    */
   decode(types, data, loose) {
-    const coders = types.map((type) => this.#getCoder(ParamType.from(type)));
+    const coders = types.map((type) => __privateMethod(this, _AbiCoder_instances, getCoder_fn).call(this, ParamType.from(type)));
     const coder = new TupleCoder(coders, "_");
     return coder.decode(new Reader(data, loose, defaultMaxInflation));
   }
@@ -11700,8 +11800,43 @@ var AbiCoder = class _AbiCoder {
     return getBuiltinCallException(action, tx, data, _AbiCoder.defaultAbiCoder());
   }
 };
+_AbiCoder_instances = new WeakSet();
+getCoder_fn = function(param) {
+  if (param.isArray()) {
+    return new ArrayCoder(__privateMethod(this, _AbiCoder_instances, getCoder_fn).call(this, param.arrayChildren), param.arrayLength, param.name);
+  }
+  if (param.isTuple()) {
+    return new TupleCoder(param.components.map((c) => __privateMethod(this, _AbiCoder_instances, getCoder_fn).call(this, c)), param.name);
+  }
+  switch (param.baseType) {
+    case "address":
+      return new AddressCoder(param.name);
+    case "bool":
+      return new BooleanCoder(param.name);
+    case "string":
+      return new StringCoder(param.name);
+    case "bytes":
+      return new BytesCoder(param.name);
+    case "":
+      return new NullCoder(param.name);
+  }
+  let match = param.type.match(paramTypeNumber);
+  if (match) {
+    let size = parseInt(match[2] || "256");
+    assertArgument(size !== 0 && size <= 256 && size % 8 === 0, "invalid " + match[1] + " bit length", "param", param);
+    return new NumberCoder(size / 8, match[1] === "int", param.name);
+  }
+  match = param.type.match(paramTypeBytes);
+  if (match) {
+    let size = parseInt(match[1]);
+    assertArgument(size !== 0 && size <= 32, "invalid bytes length", "param", param);
+    return new FixedBytesCoder(size, param.name);
+  }
+  assertArgument(false, "invalid type", "type", param.type);
+};
+var AbiCoder = _AbiCoder;
 
-// node_modules/ethers/lib.esm/abi/bytes32.js
+// ../node_modules/ethers/lib.esm/abi/bytes32.js
 function encodeBytes32String(text) {
   const bytes2 = toUtf8Bytes(text);
   if (bytes2.length > 31) {
@@ -11724,32 +11859,32 @@ function decodeBytes32String(_bytes) {
   return toUtf8String(data.slice(0, length));
 }
 
-// node_modules/ethers/lib.esm/abi/interface.js
+// ../node_modules/ethers/lib.esm/abi/interface.js
 var LogDescription = class {
-  /**
-   *  The matching fragment for the ``topic0``.
-   */
-  fragment;
-  /**
-   *  The name of the Event.
-   */
-  name;
-  /**
-   *  The full Event signature.
-   */
-  signature;
-  /**
-   *  The topic hash for the Event.
-   */
-  topic;
-  /**
-   *  The arguments passed into the Event with ``emit``.
-   */
-  args;
   /**
    *  @_ignore:
    */
   constructor(fragment, topic, args) {
+    /**
+     *  The matching fragment for the ``topic0``.
+     */
+    __publicField(this, "fragment");
+    /**
+     *  The name of the Event.
+     */
+    __publicField(this, "name");
+    /**
+     *  The full Event signature.
+     */
+    __publicField(this, "signature");
+    /**
+     *  The topic hash for the Event.
+     */
+    __publicField(this, "topic");
+    /**
+     *  The arguments passed into the Event with ``emit``.
+     */
+    __publicField(this, "args");
     const name = fragment.name, signature = fragment.format();
     defineProperties(this, {
       fragment,
@@ -11762,33 +11897,33 @@ var LogDescription = class {
 };
 var TransactionDescription = class {
   /**
-   *  The matching fragment from the transaction ``data``.
-   */
-  fragment;
-  /**
-   *  The name of the Function from the transaction ``data``.
-   */
-  name;
-  /**
-   *  The arguments passed to the Function from the transaction ``data``.
-   */
-  args;
-  /**
-   *  The full Function signature from the transaction ``data``.
-   */
-  signature;
-  /**
-   *  The selector for the Function from the transaction ``data``.
-   */
-  selector;
-  /**
-   *  The ``value`` (in wei) from the transaction.
-   */
-  value;
-  /**
    *  @_ignore:
    */
   constructor(fragment, selector, args, value) {
+    /**
+     *  The matching fragment from the transaction ``data``.
+     */
+    __publicField(this, "fragment");
+    /**
+     *  The name of the Function from the transaction ``data``.
+     */
+    __publicField(this, "name");
+    /**
+     *  The arguments passed to the Function from the transaction ``data``.
+     */
+    __publicField(this, "args");
+    /**
+     *  The full Function signature from the transaction ``data``.
+     */
+    __publicField(this, "signature");
+    /**
+     *  The selector for the Function from the transaction ``data``.
+     */
+    __publicField(this, "selector");
+    /**
+     *  The ``value`` (in wei) from the transaction.
+     */
+    __publicField(this, "value");
     const name = fragment.name, signature = fragment.format();
     defineProperties(this, {
       fragment,
@@ -11802,29 +11937,29 @@ var TransactionDescription = class {
 };
 var ErrorDescription = class {
   /**
-   *  The matching fragment.
-   */
-  fragment;
-  /**
-   *  The name of the Error.
-   */
-  name;
-  /**
-   *  The arguments passed to the Error with ``revert``.
-   */
-  args;
-  /**
-   *  The full Error signature.
-   */
-  signature;
-  /**
-   *  The selector for the Error.
-   */
-  selector;
-  /**
    *  @_ignore:
    */
   constructor(fragment, selector, args) {
+    /**
+     *  The matching fragment.
+     */
+    __publicField(this, "fragment");
+    /**
+     *  The name of the Error.
+     */
+    __publicField(this, "name");
+    /**
+     *  The arguments passed to the Error with ``revert``.
+     */
+    __publicField(this, "args");
+    /**
+     *  The full Error signature.
+     */
+    __publicField(this, "signature");
+    /**
+     *  The selector for the Error.
+     */
+    __publicField(this, "selector");
     const name = fragment.name, signature = fragment.format();
     defineProperties(this, {
       fragment,
@@ -11837,13 +11972,19 @@ var ErrorDescription = class {
 };
 var Indexed = class {
   /**
-   *  The ``keccak256`` of the value logged.
-   */
-  hash;
-  /**
    *  @_ignore:
    */
-  _isIndexed;
+  constructor(hash2) {
+    /**
+     *  The ``keccak256`` of the value logged.
+     */
+    __publicField(this, "hash");
+    /**
+     *  @_ignore:
+     */
+    __publicField(this, "_isIndexed");
+    defineProperties(this, { hash: hash2, _isIndexed: true });
+  }
   /**
    *  Returns ``true`` if %%value%% is an **Indexed**.
    *
@@ -11851,12 +11992,6 @@ var Indexed = class {
    */
   static isIndexed(value) {
     return !!(value && value._isIndexed);
-  }
-  /**
-   *  @_ignore:
-   */
-  constructor(hash2) {
-    defineProperties(this, { hash: hash2, _isIndexed: true });
   }
 };
 var PanicReasons2 = {
@@ -11893,41 +12028,43 @@ var BuiltinErrors = {
     }
   }
 };
-var Interface = class _Interface {
-  /**
-   *  All the Contract ABI members (i.e. methods, events, errors, etc).
-   */
-  fragments;
-  /**
-   *  The Contract constructor.
-   */
-  deploy;
-  /**
-   *  The Fallback method, if any.
-   */
-  fallback;
-  /**
-   *  If receiving ether is supported.
-   */
-  receive;
-  #errors;
-  #events;
-  #functions;
-  //    #structs: Map<string, StructFragment>;
-  #abiCoder;
+var _errors, _events, _functions, _abiCoder, _Interface_instances, getFunction_fn, getEvent_fn;
+var _Interface = class _Interface {
   /**
    *  Create a new Interface for the %%fragments%%.
    */
   constructor(fragments) {
+    __privateAdd(this, _Interface_instances);
+    /**
+     *  All the Contract ABI members (i.e. methods, events, errors, etc).
+     */
+    __publicField(this, "fragments");
+    /**
+     *  The Contract constructor.
+     */
+    __publicField(this, "deploy");
+    /**
+     *  The Fallback method, if any.
+     */
+    __publicField(this, "fallback");
+    /**
+     *  If receiving ether is supported.
+     */
+    __publicField(this, "receive");
+    __privateAdd(this, _errors);
+    __privateAdd(this, _events);
+    __privateAdd(this, _functions);
+    //    #structs: Map<string, StructFragment>;
+    __privateAdd(this, _abiCoder);
     let abi = [];
     if (typeof fragments === "string") {
       abi = JSON.parse(fragments);
     } else {
       abi = fragments;
     }
-    this.#functions = /* @__PURE__ */ new Map();
-    this.#errors = /* @__PURE__ */ new Map();
-    this.#events = /* @__PURE__ */ new Map();
+    __privateSet(this, _functions, /* @__PURE__ */ new Map());
+    __privateSet(this, _errors, /* @__PURE__ */ new Map());
+    __privateSet(this, _events, /* @__PURE__ */ new Map());
     const frags = [];
     for (const a of abi) {
       try {
@@ -11941,7 +12078,7 @@ var Interface = class _Interface {
     });
     let fallback = null;
     let receive = false;
-    this.#abiCoder = this.getAbiCoder();
+    __privateSet(this, _abiCoder, this.getAbiCoder());
     this.fragments.forEach((fragment, index) => {
       let bucket;
       switch (fragment.type) {
@@ -11962,13 +12099,13 @@ var Interface = class _Interface {
           }
           return;
         case "function":
-          bucket = this.#functions;
+          bucket = __privateGet(this, _functions);
           break;
         case "event":
-          bucket = this.#events;
+          bucket = __privateGet(this, _events);
           break;
         case "error":
-          bucket = this.#errors;
+          bucket = __privateGet(this, _errors);
           break;
         default:
           return;
@@ -12011,88 +12148,12 @@ var Interface = class _Interface {
   getAbiCoder() {
     return AbiCoder.defaultAbiCoder();
   }
-  // Find a function definition by any means necessary (unless it is ambiguous)
-  #getFunction(key, values, forceUnique) {
-    if (isHexString(key)) {
-      const selector = key.toLowerCase();
-      for (const fragment of this.#functions.values()) {
-        if (selector === fragment.selector) {
-          return fragment;
-        }
-      }
-      return null;
-    }
-    if (key.indexOf("(") === -1) {
-      const matching = [];
-      for (const [name, fragment] of this.#functions) {
-        if (name.split(
-          "("
-          /* fix:) */
-        )[0] === key) {
-          matching.push(fragment);
-        }
-      }
-      if (values) {
-        const lastValue = values.length > 0 ? values[values.length - 1] : null;
-        let valueLength = values.length;
-        let allowOptions = true;
-        if (Typed.isTyped(lastValue) && lastValue.type === "overrides") {
-          allowOptions = false;
-          valueLength--;
-        }
-        for (let i = matching.length - 1; i >= 0; i--) {
-          const inputs = matching[i].inputs.length;
-          if (inputs !== valueLength && (!allowOptions || inputs !== valueLength - 1)) {
-            matching.splice(i, 1);
-          }
-        }
-        for (let i = matching.length - 1; i >= 0; i--) {
-          const inputs = matching[i].inputs;
-          for (let j = 0; j < values.length; j++) {
-            if (!Typed.isTyped(values[j])) {
-              continue;
-            }
-            if (j >= inputs.length) {
-              if (values[j].type === "overrides") {
-                continue;
-              }
-              matching.splice(i, 1);
-              break;
-            }
-            if (values[j].type !== inputs[j].baseType) {
-              matching.splice(i, 1);
-              break;
-            }
-          }
-        }
-      }
-      if (matching.length === 1 && values && values.length !== matching[0].inputs.length) {
-        const lastArg = values[values.length - 1];
-        if (lastArg == null || Array.isArray(lastArg) || typeof lastArg !== "object") {
-          matching.splice(0, 1);
-        }
-      }
-      if (matching.length === 0) {
-        return null;
-      }
-      if (matching.length > 1 && forceUnique) {
-        const matchStr = matching.map((m) => JSON.stringify(m.format())).join(", ");
-        assertArgument(false, `ambiguous function description (i.e. matches ${matchStr})`, "key", key);
-      }
-      return matching[0];
-    }
-    const result = this.#functions.get(FunctionFragment.from(key).format());
-    if (result) {
-      return result;
-    }
-    return null;
-  }
   /**
    *  Get the function name for %%key%%, which may be a function selector,
    *  function name or function signature that belongs to the ABI.
    */
   getFunctionName(key) {
-    const fragment = this.#getFunction(key, null, false);
+    const fragment = __privateMethod(this, _Interface_instances, getFunction_fn).call(this, key, null, false);
     assertArgument(fragment, "no matching function", "key", key);
     return fragment.name;
   }
@@ -12104,7 +12165,7 @@ var Interface = class _Interface {
    *  accessing the [[FunctionFragment]] may require refinement.
    */
   hasFunction(key) {
-    return !!this.#getFunction(key, null, false);
+    return !!__privateMethod(this, _Interface_instances, getFunction_fn).call(this, key, null, false);
   }
   /**
    *  Get the [[FunctionFragment]] for %%key%%, which may be a function
@@ -12117,80 +12178,25 @@ var Interface = class _Interface {
    *  the ABI, this will throw.
    */
   getFunction(key, values) {
-    return this.#getFunction(key, values || null, true);
+    return __privateMethod(this, _Interface_instances, getFunction_fn).call(this, key, values || null, true);
   }
   /**
    *  Iterate over all functions, calling %%callback%%, sorted by their name.
    */
   forEachFunction(callback) {
-    const names2 = Array.from(this.#functions.keys());
+    const names2 = Array.from(__privateGet(this, _functions).keys());
     names2.sort((a, b2) => a.localeCompare(b2));
     for (let i = 0; i < names2.length; i++) {
       const name = names2[i];
-      callback(this.#functions.get(name), i);
+      callback(__privateGet(this, _functions).get(name), i);
     }
-  }
-  // Find an event definition by any means necessary (unless it is ambiguous)
-  #getEvent(key, values, forceUnique) {
-    if (isHexString(key)) {
-      const eventTopic = key.toLowerCase();
-      for (const fragment of this.#events.values()) {
-        if (eventTopic === fragment.topicHash) {
-          return fragment;
-        }
-      }
-      return null;
-    }
-    if (key.indexOf("(") === -1) {
-      const matching = [];
-      for (const [name, fragment] of this.#events) {
-        if (name.split(
-          "("
-          /* fix:) */
-        )[0] === key) {
-          matching.push(fragment);
-        }
-      }
-      if (values) {
-        for (let i = matching.length - 1; i >= 0; i--) {
-          if (matching[i].inputs.length < values.length) {
-            matching.splice(i, 1);
-          }
-        }
-        for (let i = matching.length - 1; i >= 0; i--) {
-          const inputs = matching[i].inputs;
-          for (let j = 0; j < values.length; j++) {
-            if (!Typed.isTyped(values[j])) {
-              continue;
-            }
-            if (values[j].type !== inputs[j].baseType) {
-              matching.splice(i, 1);
-              break;
-            }
-          }
-        }
-      }
-      if (matching.length === 0) {
-        return null;
-      }
-      if (matching.length > 1 && forceUnique) {
-        const matchStr = matching.map((m) => JSON.stringify(m.format())).join(", ");
-        assertArgument(false, `ambiguous event description (i.e. matches ${matchStr})`, "key", key);
-      }
-      return matching[0];
-    }
-    const result = this.#events.get(EventFragment.from(key).format());
-    if (result) {
-      return result;
-    }
-    return null;
   }
   /**
    *  Get the event name for %%key%%, which may be a topic hash,
    *  event name or event signature that belongs to the ABI.
    */
   getEventName(key) {
-    const fragment = this.#getEvent(key, null, false);
+    const fragment = __privateMethod(this, _Interface_instances, getEvent_fn).call(this, key, null, false);
     assertArgument(fragment, "no matching event", "key", key);
     return fragment.name;
   }
@@ -12202,7 +12208,7 @@ var Interface = class _Interface {
    *  accessing the [[EventFragment]] may require refinement.
    */
   hasEvent(key) {
-    return !!this.#getEvent(key, null, false);
+    return !!__privateMethod(this, _Interface_instances, getEvent_fn).call(this, key, null, false);
   }
   /**
    *  Get the [[EventFragment]] for %%key%%, which may be a topic hash,
@@ -12215,17 +12221,17 @@ var Interface = class _Interface {
    *  the ABI, this will throw.
    */
   getEvent(key, values) {
-    return this.#getEvent(key, values || null, true);
+    return __privateMethod(this, _Interface_instances, getEvent_fn).call(this, key, values || null, true);
   }
   /**
    *  Iterate over all events, calling %%callback%%, sorted by their name.
    */
   forEachEvent(callback) {
-    const names2 = Array.from(this.#events.keys());
+    const names2 = Array.from(__privateGet(this, _events).keys());
     names2.sort((a, b2) => a.localeCompare(b2));
     for (let i = 0; i < names2.length; i++) {
       const name = names2[i];
-      callback(this.#events.get(name), i);
+      callback(__privateGet(this, _events).get(name), i);
     }
   }
   /**
@@ -12244,7 +12250,7 @@ var Interface = class _Interface {
       if (BuiltinErrors[selector]) {
         return ErrorFragment.from(BuiltinErrors[selector].signature);
       }
-      for (const fragment of this.#errors.values()) {
+      for (const fragment of __privateGet(this, _errors).values()) {
         if (selector === fragment.selector) {
           return fragment;
         }
@@ -12253,7 +12259,7 @@ var Interface = class _Interface {
     }
     if (key.indexOf("(") === -1) {
       const matching = [];
-      for (const [name, fragment] of this.#errors) {
+      for (const [name, fragment] of __privateGet(this, _errors)) {
         if (name.split(
           "("
           /* fix:) */
@@ -12282,7 +12288,7 @@ var Interface = class _Interface {
     if (key === "Panic(uint256)") {
       return ErrorFragment.from("error Panic(uint256)");
     }
-    const result = this.#errors.get(key);
+    const result = __privateGet(this, _errors).get(key);
     if (result) {
       return result;
     }
@@ -12292,11 +12298,11 @@ var Interface = class _Interface {
    *  Iterate over all errors, calling %%callback%%, sorted by their name.
    */
   forEachError(callback) {
-    const names2 = Array.from(this.#errors.keys());
+    const names2 = Array.from(__privateGet(this, _errors).keys());
     names2.sort((a, b2) => a.localeCompare(b2));
     for (let i = 0; i < names2.length; i++) {
       const name = names2[i];
-      callback(this.#errors.get(name), i);
+      callback(__privateGet(this, _errors).get(name), i);
     }
   }
   // Get the 4-byte selector used by Solidity to identify a function
@@ -12328,10 +12334,10 @@ var Interface = class _Interface {
   }
   */
   _decodeParams(params, data) {
-    return this.#abiCoder.decode(params, data);
+    return __privateGet(this, _abiCoder).decode(params, data);
   }
   _encodeParams(params, values) {
-    return this.#abiCoder.encode(params, values);
+    return __privateGet(this, _abiCoder).encode(params, values);
   }
   /**
    *  Encodes a ``tx.data`` object for deploying the Contract with
@@ -12429,7 +12435,7 @@ var Interface = class _Interface {
     const bytes2 = getBytesCopy(data);
     if (bytes2.length % 32 === 0) {
       try {
-        return this.#abiCoder.decode(fragment.outputs, bytes2);
+        return __privateGet(this, _abiCoder).decode(fragment.outputs, bytes2);
       } catch (error) {
         message = "could not decode result data";
       }
@@ -12439,8 +12445,8 @@ var Interface = class _Interface {
       info: { method: fragment.name, signature: fragment.format() }
     });
   }
-  makeError(_data, tx) {
-    const data = getBytes(_data, "data");
+  makeError(_data5, tx) {
+    const data = getBytes(_data5, "data");
     const error = AbiCoder.getBuiltinCallException("call", tx, data);
     const customPrefix = "execution reverted (unknown custom error)";
     if (error.message.startsWith(customPrefix)) {
@@ -12448,7 +12454,7 @@ var Interface = class _Interface {
       const ef = this.getError(selector);
       if (ef) {
         try {
-          const args = this.#abiCoder.decode(ef.inputs, data.slice(4));
+          const args = __privateGet(this, _abiCoder).decode(ef.inputs, data.slice(4));
           error.revert = {
             name: ef.name,
             signature: ef.format(),
@@ -12485,7 +12491,7 @@ var Interface = class _Interface {
       assertArgument(f2, "unknown function", "fragment", fragment);
       fragment = f2;
     }
-    return hexlify(this.#abiCoder.encode(fragment.outputs, values || []));
+    return hexlify(__privateGet(this, _abiCoder).encode(fragment.outputs, values || []));
   }
   /*
       spelunk(inputs: Array<ParamType>, values: ReadonlyArray<any>, processfunc: (type: string, value: any) => Promise<any>): Promise<Array<any>> {
@@ -12542,7 +12548,7 @@ var Interface = class _Interface {
       } else if (param.type.match(/^bytes/)) {
         value = zeroPadBytes(value, 32);
       } else if (param.type === "address") {
-        this.#abiCoder.encode(["address"], [value]);
+        __privateGet(this, _abiCoder).encode(["address"], [value]);
       }
       return zeroPadValue(hexlify(value), 32);
     };
@@ -12590,7 +12596,7 @@ var Interface = class _Interface {
         } else if (param.baseType === "tuple" || param.baseType === "array") {
           throw new Error("not implemented");
         } else {
-          topics.push(this.#abiCoder.encode([param.type], [value]));
+          topics.push(__privateGet(this, _abiCoder).encode([param.type], [value]));
         }
       } else {
         dataTypes.push(param);
@@ -12598,7 +12604,7 @@ var Interface = class _Interface {
       }
     });
     return {
-      data: this.#abiCoder.encode(dataTypes, dataValues),
+      data: __privateGet(this, _abiCoder).encode(dataTypes, dataValues),
       topics
     };
   }
@@ -12631,8 +12637,8 @@ var Interface = class _Interface {
         dynamic.push(false);
       }
     });
-    const resultIndexed = topics != null ? this.#abiCoder.decode(indexed, concat(topics)) : null;
-    const resultNonIndexed = this.#abiCoder.decode(nonIndexed, data, true);
+    const resultIndexed = topics != null ? __privateGet(this, _abiCoder).decode(indexed, concat(topics)) : null;
+    const resultNonIndexed = __privateGet(this, _abiCoder).decode(nonIndexed, data, true);
     const values = [];
     const keys = [];
     let nonIndexedIndex = 0, indexedIndex = 0;
@@ -12675,7 +12681,7 @@ var Interface = class _Interface {
     if (!fragment) {
       return null;
     }
-    const args = this.#abiCoder.decode(fragment.inputs, data.slice(4));
+    const args = __privateGet(this, _abiCoder).decode(fragment.inputs, data.slice(4));
     return new TransactionDescription(fragment, fragment.selector, args, value);
   }
   parseCallResult(data) {
@@ -12706,7 +12712,7 @@ var Interface = class _Interface {
     if (!fragment) {
       return null;
     }
-    const args = this.#abiCoder.decode(fragment.inputs, dataSlice(hexData, 4));
+    const args = __privateGet(this, _abiCoder).decode(fragment.inputs, dataSlice(hexData, 4));
     return new ErrorDescription(fragment, fragment.selector, args);
   }
   /**
@@ -12731,8 +12737,145 @@ var Interface = class _Interface {
     return new _Interface(value);
   }
 };
+_errors = new WeakMap();
+_events = new WeakMap();
+_functions = new WeakMap();
+_abiCoder = new WeakMap();
+_Interface_instances = new WeakSet();
+// Find a function definition by any means necessary (unless it is ambiguous)
+getFunction_fn = function(key, values, forceUnique) {
+  if (isHexString(key)) {
+    const selector = key.toLowerCase();
+    for (const fragment of __privateGet(this, _functions).values()) {
+      if (selector === fragment.selector) {
+        return fragment;
+      }
+    }
+    return null;
+  }
+  if (key.indexOf("(") === -1) {
+    const matching = [];
+    for (const [name, fragment] of __privateGet(this, _functions)) {
+      if (name.split(
+        "("
+        /* fix:) */
+      )[0] === key) {
+        matching.push(fragment);
+      }
+    }
+    if (values) {
+      const lastValue = values.length > 0 ? values[values.length - 1] : null;
+      let valueLength = values.length;
+      let allowOptions = true;
+      if (Typed.isTyped(lastValue) && lastValue.type === "overrides") {
+        allowOptions = false;
+        valueLength--;
+      }
+      for (let i = matching.length - 1; i >= 0; i--) {
+        const inputs = matching[i].inputs.length;
+        if (inputs !== valueLength && (!allowOptions || inputs !== valueLength - 1)) {
+          matching.splice(i, 1);
+        }
+      }
+      for (let i = matching.length - 1; i >= 0; i--) {
+        const inputs = matching[i].inputs;
+        for (let j = 0; j < values.length; j++) {
+          if (!Typed.isTyped(values[j])) {
+            continue;
+          }
+          if (j >= inputs.length) {
+            if (values[j].type === "overrides") {
+              continue;
+            }
+            matching.splice(i, 1);
+            break;
+          }
+          if (values[j].type !== inputs[j].baseType) {
+            matching.splice(i, 1);
+            break;
+          }
+        }
+      }
+    }
+    if (matching.length === 1 && values && values.length !== matching[0].inputs.length) {
+      const lastArg = values[values.length - 1];
+      if (lastArg == null || Array.isArray(lastArg) || typeof lastArg !== "object") {
+        matching.splice(0, 1);
+      }
+    }
+    if (matching.length === 0) {
+      return null;
+    }
+    if (matching.length > 1 && forceUnique) {
+      const matchStr = matching.map((m) => JSON.stringify(m.format())).join(", ");
+      assertArgument(false, `ambiguous function description (i.e. matches ${matchStr})`, "key", key);
+    }
+    return matching[0];
+  }
+  const result = __privateGet(this, _functions).get(FunctionFragment.from(key).format());
+  if (result) {
+    return result;
+  }
+  return null;
+};
+// Find an event definition by any means necessary (unless it is ambiguous)
+getEvent_fn = function(key, values, forceUnique) {
+  if (isHexString(key)) {
+    const eventTopic = key.toLowerCase();
+    for (const fragment of __privateGet(this, _events).values()) {
+      if (eventTopic === fragment.topicHash) {
+        return fragment;
+      }
+    }
+    return null;
+  }
+  if (key.indexOf("(") === -1) {
+    const matching = [];
+    for (const [name, fragment] of __privateGet(this, _events)) {
+      if (name.split(
+        "("
+        /* fix:) */
+      )[0] === key) {
+        matching.push(fragment);
+      }
+    }
+    if (values) {
+      for (let i = matching.length - 1; i >= 0; i--) {
+        if (matching[i].inputs.length < values.length) {
+          matching.splice(i, 1);
+        }
+      }
+      for (let i = matching.length - 1; i >= 0; i--) {
+        const inputs = matching[i].inputs;
+        for (let j = 0; j < values.length; j++) {
+          if (!Typed.isTyped(values[j])) {
+            continue;
+          }
+          if (values[j].type !== inputs[j].baseType) {
+            matching.splice(i, 1);
+            break;
+          }
+        }
+      }
+    }
+    if (matching.length === 0) {
+      return null;
+    }
+    if (matching.length > 1 && forceUnique) {
+      const matchStr = matching.map((m) => JSON.stringify(m.format())).join(", ");
+      assertArgument(false, `ambiguous event description (i.e. matches ${matchStr})`, "key", key);
+    }
+    return matching[0];
+  }
+  const result = __privateGet(this, _events).get(EventFragment.from(key).format());
+  if (result) {
+    return result;
+  }
+  return null;
+};
+var Interface = _Interface;
 
-// node_modules/ethers/lib.esm/providers/provider.js
+// ../node_modules/ethers/lib.esm/providers/provider.js
 var BN_09 = BigInt(0);
 function getValue2(value) {
   if (value == null) {
@@ -12748,37 +12891,37 @@ function toJson(value) {
 }
 var FeeData = class {
   /**
-   *  The gas price for legacy networks.
-   */
-  gasPrice;
-  /**
-   *  The maximum fee to pay per gas.
-   *
-   *  The base fee per gas is defined by the network and based on
-   *  congestion, increasing the cost during times of heavy load
-   *  and lowering when less busy.
-   *
-   *  The actual fee per gas will be the base fee for the block
-   *  and the priority fee, up to the max fee per gas.
-   *
-   *  This will be ``null`` on legacy networks (i.e. [pre-EIP-1559](link-eip-1559))
-   */
-  maxFeePerGas;
-  /**
-   *  The additional amout to pay per gas to encourage a validator
-   *  to include the transaction.
-   *
-   *  The purpose of this is to compensate the validator for the
-   *  adjusted risk for including a given transaction.
-   *
-   *  This will be ``null`` on legacy networks (i.e. [pre-EIP-1559](link-eip-1559))
-   */
-  maxPriorityFeePerGas;
-  /**
    *  Creates a new FeeData for %%gasPrice%%, %%maxFeePerGas%% and
    *  %%maxPriorityFeePerGas%%.
    */
   constructor(gasPrice, maxFeePerGas, maxPriorityFeePerGas) {
+    /**
+     *  The gas price for legacy networks.
+     */
+    __publicField(this, "gasPrice");
+    /**
+     *  The maximum fee to pay per gas.
+     *
+     *  The base fee per gas is defined by the network and based on
+     *  congestion, increasing the cost during times of heavy load
+     *  and lowering when less busy.
+     *
+     *  The actual fee per gas will be the base fee for the block
+     *  and the priority fee, up to the max fee per gas.
+     *
+     *  This will be ``null`` on legacy networks (i.e. [pre-EIP-1559](link-eip-1559))
+     */
+    __publicField(this, "maxFeePerGas");
+    /**
+     *  The additional amout to pay per gas to encourage a validator
+     *  to include the transaction.
+     *
+     *  The purpose of this is to compensate the validator for the
+     *  adjusted risk for including a given transaction.
+     *
+     *  This will be ``null`` on legacy networks (i.e. [pre-EIP-1559](link-eip-1559))
+     */
+    __publicField(this, "maxPriorityFeePerGas");
     defineProperties(this, {
       gasPrice: getValue2(gasPrice),
       maxFeePerGas: getValue2(maxFeePerGas),
@@ -12857,109 +13000,8 @@ function copyRequest(req) {
   }
   return result;
 }
+var _transactions;
 var Block = class {
-  /**
-   *  The provider connected to the block used to fetch additional details
-   *  if necessary.
-   */
-  provider;
-  /**
-   *  The block number, sometimes called the block height. This is a
-   *  sequential number that is one higher than the parent block.
-   */
-  number;
-  /**
-   *  The block hash.
-   *
-   *  This hash includes all properties, so can be safely used to identify
-   *  an exact set of block properties.
-   */
-  hash;
-  /**
-   *  The timestamp for this block, which is the number of seconds since
-   *  epoch that this block was included.
-   */
-  timestamp;
-  /**
-   *  The block hash of the parent block.
-   */
-  parentHash;
-  /**
-   *  The hash tree root of the parent beacon block for the given
-   *  execution block. See [[link-eip-4788]].
-   */
-  parentBeaconBlockRoot;
-  /**
-   *  The nonce.
-   *
-   *  On legacy networks, this is the random number inserted which
-   *  permitted the difficulty target to be reached.
-   */
-  nonce;
-  /**
-   *  The difficulty target.
-   *
-   *  On legacy networks, this is the proof-of-work target required
-   *  for a block to meet the protocol rules to be included.
-   *
-   *  On modern networks, this is a random number arrived at using
-   *  randao.  @TODO: Find links?
-   */
-  difficulty;
-  /**
-   *  The total gas limit for this block.
-   */
-  gasLimit;
-  /**
-   *  The total gas used in this block.
-   */
-  gasUsed;
-  /**
-   *  The root hash for the global state after applying changes
-   *  in this block.
-   */
-  stateRoot;
-  /**
-   *  The hash of the transaction receipts trie.
-   */
-  receiptsRoot;
-  /**
-   *  The hash of the transactions.
-   */
-  transactionsRoot;
-  /**
-   *  The total amount of blob gas consumed by the transactions
-   *  within the block. See [[link-eip-4844]].
-   */
-  blobGasUsed;
-  /**
-   *  The running total of blob gas consumed in excess of the
-   *  target, prior to the block. See [[link-eip-4844]].
-   */
-  excessBlobGas;
-  /**
-   *  The miner coinbase address, wihch receives any subsidies for
-   *  including this block.
-   */
-  miner;
-  /**
-   *  The latest RANDAO mix of the post beacon state of
-   *  the previous block.
-   */
-  prevRandao;
-  /**
-   *  Any extra data the validator wished to include.
-   */
-  extraData;
-  /**
-   *  The base fee per gas that all transactions in this block were
-   *  charged.
-   *
-   *  This adjusts after each block, depending on how congested the network
-   *  is.
-   */
-  baseFeePerGas;
-  #transactions;
   /**
    *  Create a new **Block** object.
    *
@@ -12967,12 +13009,114 @@ var Block = class {
    *  low-level library.
    */
   constructor(block, provider) {
-    this.#transactions = block.transactions.map((tx) => {
+    /**
+     *  The provider connected to the block used to fetch additional details
+     *  if necessary.
+     */
+    __publicField(this, "provider");
+    /**
+     *  The block number, sometimes called the block height. This is a
+     *  sequential number that is one higher than the parent block.
+     */
+    __publicField(this, "number");
+    /**
+     *  The block hash.
+     *
+     *  This hash includes all properties, so can be safely used to identify
+     *  an exact set of block properties.
+     */
+    __publicField(this, "hash");
+    /**
+     *  The timestamp for this block, which is the number of seconds since
+     *  epoch that this block was included.
+     */
+    __publicField(this, "timestamp");
+    /**
+     *  The block hash of the parent block.
+     */
+    __publicField(this, "parentHash");
+    /**
+     *  The hash tree root of the parent beacon block for the given
+     *  execution block. See [[link-eip-4788]].
+     */
+    __publicField(this, "parentBeaconBlockRoot");
+    /**
+     *  The nonce.
+     *
+     *  On legacy networks, this is the random number inserted which
+     *  permitted the difficulty target to be reached.
+     */
+    __publicField(this, "nonce");
+    /**
+     *  The difficulty target.
+     *
+     *  On legacy networks, this is the proof-of-work target required
+     *  for a block to meet the protocol rules to be included.
+     *
+     *  On modern networks, this is a random number arrived at using
+     *  randao.  @TODO: Find links?
+     */
+    __publicField(this, "difficulty");
+    /**
+     *  The total gas limit for this block.
+     */
+    __publicField(this, "gasLimit");
+    /**
+     *  The total gas used in this block.
+     */
+    __publicField(this, "gasUsed");
+    /**
+     *  The root hash for the global state after applying changes
+     *  in this block.
+     */
+    __publicField(this, "stateRoot");
+    /**
+     *  The hash of the transaction receipts trie.
+     */
+    __publicField(this, "receiptsRoot");
+    /**
+     *  The hash of the transactions.
+     */
+    __publicField(this, "transactionsRoot");
+    /**
+     *  The total amount of blob gas consumed by the transactions
+     *  within the block. See [[link-eip-4844]].
+     */
+    __publicField(this, "blobGasUsed");
+    /**
+     *  The running total of blob gas consumed in excess of the
+     *  target, prior to the block. See [[link-eip-4844]].
+     */
+    __publicField(this, "excessBlobGas");
+    /**
+     *  The miner coinbase address, wihch receives any subsidies for
+     *  including this block.
+     */
+    __publicField(this, "miner");
+    /**
+     *  The latest RANDAO mix of the post beacon state of
+     *  the previous block.
+     */
+    __publicField(this, "prevRandao");
+    /**
+     *  Any extra data the validator wished to include.
+     */
+    __publicField(this, "extraData");
+    /**
+     *  The base fee per gas that all transactions in this block were
+     *  charged.
+     *
+     *  This adjusts after each block, depending on how congested the network
+     *  is.
+     */
+    __publicField(this, "baseFeePerGas");
+    __privateAdd(this, _transactions);
+    __privateSet(this, _transactions, block.transactions.map((tx) => {
       if (typeof tx !== "string") {
         return new TransactionResponse(tx, provider);
       }
       return tx;
-    });
+    }));
     defineProperties(this, {
       provider,
       hash: getValue2(block.hash),
@@ -13000,7 +13144,7 @@ var Block = class {
    *  they were executed within the block.
    */
   get transactions() {
-    return this.#transactions.map((tx) => {
+    return __privateGet(this, _transactions).map((tx) => {
       if (typeof tx === "string") {
         return tx;
       }
@@ -13016,7 +13160,7 @@ var Block = class {
    *  into [[Provider-getBlock]].
    */
   get prefetchedTransactions() {
-    const txs = this.#transactions.slice();
+    const txs = __privateGet(this, _transactions).slice();
     if (txs.length === 0) {
       return [];
     }
@@ -13072,7 +13216,7 @@ var Block = class {
    *  The number of transactions in this block.
    */
   get length() {
-    return this.#transactions.length;
+    return __privateGet(this, _transactions).length;
   }
   /**
    *  The [[link-js-date]] this block was included at.
@@ -13089,10 +13233,10 @@ var Block = class {
   async getTransaction(indexOrHash) {
     let tx = void 0;
     if (typeof indexOrHash === "number") {
-      tx = this.#transactions[indexOrHash];
+      tx = __privateGet(this, _transactions)[indexOrHash];
     } else {
       const hash2 = indexOrHash.toLowerCase();
-      for (const v of this.#transactions) {
+      for (const v of __privateGet(this, _transactions)) {
         if (typeof v === "string") {
           if (v !== hash2) {
             continue;
@@ -13159,65 +13303,66 @@ var Block = class {
     return createOrphanedBlockFilter(this);
   }
 };
+_transactions = new WeakMap();
 var Log = class {
-  /**
-   *  The provider connected to the log used to fetch additional details
-   *  if necessary.
-   */
-  provider;
-  /**
-   *  The transaction hash of the transaction this log occurred in. Use the
-   *  [[Log-getTransaction]] to get the [[TransactionResponse]].
-   */
-  transactionHash;
-  /**
-   *  The block hash of the block this log occurred in. Use the
-   *  [[Log-getBlock]] to get the [[Block]].
-   */
-  blockHash;
-  /**
-   *  The block number of the block this log occurred in. It is preferred
-   *  to use the [[Block-hash]] when fetching the related [[Block]],
-   *  since in the case of an orphaned block, the block at that height may
-   *  have changed.
-   */
-  blockNumber;
-  /**
-   *  If the **Log** represents a block that was removed due to an orphaned
-   *  block, this will be true.
-   *
-   *  This can only happen within an orphan event listener.
-   */
-  removed;
-  /**
-   *  The address of the contract that emitted this log.
-   */
-  address;
-  /**
-   *  The data included in this log when it was emitted.
-   */
-  data;
-  /**
-   *  The indexed topics included in this log when it was emitted.
-   *
-   *  All topics are included in the bloom filters, so they can be
-   *  efficiently filtered using the [[Provider-getLogs]] method.
-   */
-  topics;
-  /**
-   *  The index within the block this log occurred at. This is generally
-   *  not useful to developers, but can be used with the various roots
-   *  to proof inclusion within a block.
-   */
-  index;
-  /**
-   *  The index within the transaction of this log.
-   */
-  transactionIndex;
   /**
    *  @_ignore:
    */
   constructor(log, provider) {
+    /**
+     *  The provider connected to the log used to fetch additional details
+     *  if necessary.
+     */
+    __publicField(this, "provider");
+    /**
+     *  The transaction hash of the transaction this log occurred in. Use the
+     *  [[Log-getTransaction]] to get the [[TransactionResponse]].
+     */
+    __publicField(this, "transactionHash");
+    /**
+     *  The block hash of the block this log occurred in. Use the
+     *  [[Log-getBlock]] to get the [[Block]].
+     */
+    __publicField(this, "blockHash");
+    /**
+     *  The block number of the block this log occurred in. It is preferred
+     *  to use the [[Block-hash]] when fetching the related [[Block]],
+     *  since in the case of an orphaned block, the block at that height may
+     *  have changed.
+     */
+    __publicField(this, "blockNumber");
+    /**
+     *  If the **Log** represents a block that was removed due to an orphaned
+     *  block, this will be true.
+     *
+     *  This can only happen within an orphan event listener.
+     */
+    __publicField(this, "removed");
+    /**
+     *  The address of the contract that emitted this log.
+     */
+    __publicField(this, "address");
+    /**
+     *  The data included in this log when it was emitted.
+     */
+    __publicField(this, "data");
+    /**
+     *  The indexed topics included in this log when it was emitted.
+     *
+     *  All topics are included in the bloom filters, so they can be
+     *  efficiently filtered using the [[Provider-getLogs]] method.
+     */
+    __publicField(this, "topics");
+    /**
+     *  The index within the block this log occurred at. This is generally
+     *  not useful to developers, but can be used with the various roots
+     *  to proof inclusion within a block.
+     */
+    __publicField(this, "index");
+    /**
+     *  The index within the transaction of this log.
+     */
+    __publicField(this, "transactionIndex");
     this.provider = provider;
     const topics = Object.freeze(log.topics.slice());
     defineProperties(this, {
@@ -13282,110 +13427,111 @@ var Log = class {
     return createRemovedLogFilter(this);
   }
 };
+var _logs;
 var TransactionReceipt = class {
-  /**
-   *  The provider connected to the log used to fetch additional details
-   *  if necessary.
-   */
-  provider;
-  /**
-   *  The address the transaction was sent to.
-   */
-  to;
-  /**
-   *  The sender of the transaction.
-   */
-  from;
-  /**
-   *  The address of the contract if the transaction was directly
-   *  responsible for deploying one.
-   *
-   *  This is non-null **only** if the ``to`` is empty and the ``data``
-   *  was successfully executed as initcode.
-   */
-  contractAddress;
-  /**
-   *  The transaction hash.
-   */
-  hash;
-  /**
-   *  The index of this transaction within the block transactions.
-   */
-  index;
-  /**
-   *  The block hash of the [[Block]] this transaction was included in.
-   */
-  blockHash;
-  /**
-   *  The block number of the [[Block]] this transaction was included in.
-   */
-  blockNumber;
-  /**
-   *  The bloom filter bytes that represent all logs that occurred within
-   *  this transaction. This is generally not useful for most developers,
-   *  but can be used to validate the included logs.
-   */
-  logsBloom;
-  /**
-   *  The actual amount of gas used by this transaction.
-   *
-   *  When creating a transaction, the amount of gas that will be used can
-   *  only be approximated, but the sender must pay the gas fee for the
-   *  entire gas limit. After the transaction, the difference is refunded.
-   */
-  gasUsed;
-  /**
-   *  The gas used for BLObs. See [[link-eip-4844]].
-   */
-  blobGasUsed;
-  /**
-   *  The amount of gas used by all transactions within the block for this
-   *  and all transactions with a lower ``index``.
-   *
-   *  This is generally not useful for developers but can be used to
-   *  validate certain aspects of execution.
-   */
-  cumulativeGasUsed;
-  /**
-   *  The actual gas price used during execution.
-   *
-   *  Due to the complexity of [[link-eip-1559]] this value can only
-   *  be caluclated after the transaction has been mined, snce the base
-   *  fee is protocol-enforced.
-   */
-  gasPrice;
-  /**
-   *  The price paid per BLOB in gas. See [[link-eip-4844]].
-   */
-  blobGasPrice;
-  /**
-   *  The [[link-eip-2718]] transaction type.
-   */
-  type;
-  //readonly byzantium!: boolean;
-  /**
-   *  The status of this transaction, indicating success (i.e. ``1``) or
-   *  a revert (i.e. ``0``).
-   *
-   *  This is available in post-byzantium blocks, but some backends may
-   *  backfill this value.
-   */
-  status;
-  /**
-   *  The root hash of this transaction.
-   *
-   *  This is no present and was only included in pre-byzantium blocks, but
-   *  could be used to validate certain parts of the receipt.
-   */
-  root;
-  #logs;
   /**
    *  @_ignore:
    */
   constructor(tx, provider) {
-    this.#logs = Object.freeze(tx.logs.map((log) => {
+    /**
+     *  The provider connected to the log used to fetch additional details
+     *  if necessary.
+     */
+    __publicField(this, "provider");
+    /**
+     *  The address the transaction was sent to.
+     */
+    __publicField(this, "to");
+    /**
+     *  The sender of the transaction.
+     */
+    __publicField(this, "from");
+    /**
+     *  The address of the contract if the transaction was directly
+     *  responsible for deploying one.
+     *
+     *  This is non-null **only** if the ``to`` is empty and the ``data``
+     *  was successfully executed as initcode.
+     */
+    __publicField(this, "contractAddress");
+    /**
+     *  The transaction hash.
+     */
+    __publicField(this, "hash");
+    /**
+     *  The index of this transaction within the block transactions.
+     */
+    __publicField(this, "index");
+    /**
+     *  The block hash of the [[Block]] this transaction was included in.
+     */
+    __publicField(this, "blockHash");
+    /**
+     *  The block number of the [[Block]] this transaction was included in.
+     */
+    __publicField(this, "blockNumber");
+    /**
+     *  The bloom filter bytes that represent all logs that occurred within
+     *  this transaction. This is generally not useful for most developers,
+     *  but can be used to validate the included logs.
+     */
+    __publicField(this, "logsBloom");
+    /**
+     *  The actual amount of gas used by this transaction.
+     *
+     *  When creating a transaction, the amount of gas that will be used can
+     *  only be approximated, but the sender must pay the gas fee for the
+     *  entire gas limit. After the transaction, the difference is refunded.
+     */
+    __publicField(this, "gasUsed");
+    /**
+     *  The gas used for BLObs. See [[link-eip-4844]].
+     */
+    __publicField(this, "blobGasUsed");
+    /**
+     *  The amount of gas used by all transactions within the block for this
+     *  and all transactions with a lower ``index``.
+     *
+     *  This is generally not useful for developers but can be used to
+     *  validate certain aspects of execution.
+     */
+    __publicField(this, "cumulativeGasUsed");
+    /**
+     *  The actual gas price used during execution.
+     *
+     *  Due to the complexity of [[link-eip-1559]] this value can only
+     *  be caluclated after the transaction has been mined, snce the base
+     *  fee is protocol-enforced.
+     */
+    __publicField(this, "gasPrice");
+    /**
+     *  The price paid per BLOB in gas. See [[link-eip-4844]].
+     */
+    __publicField(this, "blobGasPrice");
+    /**
+     *  The [[link-eip-2718]] transaction type.
+     */
+    __publicField(this, "type");
+    //readonly byzantium!: boolean;
+    /**
+     *  The status of this transaction, indicating success (i.e. ``1``) or
+     *  a revert (i.e. ``0``).
+     *
+     *  This is available in post-byzantium blocks, but some backends may
+     *  backfill this value.
+     */
+    __publicField(this, "status");
+    /**
+     *  The root hash of this transaction.
+     *
+     *  This is no present and was only included in pre-byzantium blocks, but
+     *  could be used to validate certain parts of the receipt.
+     */
+    __publicField(this, "root");
+    __privateAdd(this, _logs);
+    __privateSet(this, _logs, Object.freeze(tx.logs.map((log) => {
       return new Log(log, provider);
-    }));
+    })));
     let gasPrice = BN_09;
     if (tx.effectiveGasPrice != null) {
       gasPrice = tx.effectiveGasPrice;
@@ -13417,7 +13563,7 @@ var TransactionReceipt = class {
    *  The logs for this transaction.
    */
   get logs() {
-    return this.#logs;
+    return __privateGet(this, _logs);
   }
   /**
    *  Returns a JSON-compatible representation.
@@ -13530,130 +13676,132 @@ var TransactionReceipt = class {
     return createReorderedTransactionFilter(this, other);
   }
 };
-var TransactionResponse = class _TransactionResponse {
-  /**
-   *  The provider this is connected to, which will influence how its
-   *  methods will resolve its async inspection methods.
-   */
-  provider;
-  /**
-   *  The block number of the block that this transaction was included in.
-   *
-   *  This is ``null`` for pending transactions.
-   */
-  blockNumber;
-  /**
-   *  The blockHash of the block that this transaction was included in.
-   *
-   *  This is ``null`` for pending transactions.
-   */
-  blockHash;
-  /**
-   *  The index within the block that this transaction resides at.
-   */
-  index;
-  /**
-   *  The transaction hash.
-   */
-  hash;
-  /**
-   *  The [[link-eip-2718]] transaction envelope type. This is
-   *  ``0`` for legacy transactions types.
-   */
-  type;
-  /**
-   *  The receiver of this transaction.
-   *
-   *  If ``null``, then the transaction is an initcode transaction.
-   *  This means the result of executing the [[data]] will be deployed
-   *  as a new contract on chain (assuming it does not revert) and the
-   *  address may be computed using [[getCreateAddress]].
-   */
-  to;
-  /**
-   *  The sender of this transaction. It is implicitly computed
-   *  from the transaction pre-image hash (as the digest) and the
-   *  [[signature]] using ecrecover.
-   */
-  from;
-  /**
-   *  The nonce, which is used to prevent replay attacks and offer
-   *  a method to ensure transactions from a given sender are explicitly
-   *  ordered.
-   *
-   *  When sending a transaction, this must be equal to the number of
-   *  transactions ever sent by [[from]].
-   */
-  nonce;
-  /**
-   *  The maximum units of gas this transaction can consume. If execution
-   *  exceeds this, the entries transaction is reverted and the sender
-   *  is charged for the full amount, despite not state changes being made.
-   */
-  gasLimit;
-  /**
-   *  The gas price can have various values, depending on the network.
-   *
-   *  In modern networks, for transactions that are included this is
-   *  the //effective gas price// (the fee per gas that was actually
-   *  charged), while for transactions that have not been included yet
-   *  is the [[maxFeePerGas]].
-   *
-   *  For legacy transactions, or transactions on legacy networks, this
-   *  is the fee that will be charged per unit of gas the transaction
-   *  consumes.
-   */
-  gasPrice;
-  /**
-   *  The maximum priority fee (per unit of gas) to allow a
-   *  validator to charge the sender. This is inclusive of the
-   *  [[maxFeeFeePerGas]].
-   */
-  maxPriorityFeePerGas;
-  /**
-   *  The maximum fee (per unit of gas) to allow this transaction
-   *  to charge the sender.
-   */
-  maxFeePerGas;
-  /**
-   *  The [[link-eip-4844]] max fee per BLOb gas.
-   */
-  maxFeePerBlobGas;
-  /**
-   *  The data.
-   */
-  data;
-  /**
-   *  The value, in wei. Use [[formatEther]] to format this value
-   *  as ether.
-   */
-  value;
-  /**
-   *  The chain ID.
-   */
-  chainId;
-  /**
-   *  The signature.
-   */
-  signature;
-  /**
-   *  The [[link-eip-2930]] access list for transaction types that
-   *  support it, otherwise ``null``.
-   */
-  accessList;
-  /**
-   *  The [[link-eip-4844]] BLOb versioned hashes.
-   */
-  blobVersionedHashes;
-  /**
-   *  The [[link-eip-7702]] authorizations (if any).
-   */
-  authorizationList;
-  #startBlock;
+_logs = new WeakMap();
+var _startBlock;
+var _TransactionResponse = class _TransactionResponse {
   /**
    *  @_ignore:
    */
   constructor(tx, provider) {
+    /**
+     *  The provider this is connected to, which will influence how its
+     *  methods will resolve its async inspection methods.
+     */
+    __publicField(this, "provider");
+    /**
+     *  The block number of the block that this transaction was included in.
+     *
+     *  This is ``null`` for pending transactions.
+     */
+    __publicField(this, "blockNumber");
+    /**
+     *  The blockHash of the block that this transaction was included in.
+     *
+     *  This is ``null`` for pending transactions.
+     */
+    __publicField(this, "blockHash");
+    /**
+     *  The index within the block that this transaction resides at.
+     */
+    __publicField(this, "index");
+    /**
+     *  The transaction hash.
+     */
+    __publicField(this, "hash");
+    /**
+     *  The [[link-eip-2718]] transaction envelope type. This is
+     *  ``0`` for legacy transactions types.
+     */
+    __publicField(this, "type");
+    /**
+     *  The receiver of this transaction.
+     *
+     *  If ``null``, then the transaction is an initcode transaction.
+     *  This means the result of executing the [[data]] will be deployed
+     *  as a new contract on chain (assuming it does not revert) and the
+     *  address may be computed using [[getCreateAddress]].
+     */
+    __publicField(this, "to");
+    /**
+     *  The sender of this transaction. It is implicitly computed
+     *  from the transaction pre-image hash (as the digest) and the
+     *  [[signature]] using ecrecover.
+     */
+    __publicField(this, "from");
+    /**
+     *  The nonce, which is used to prevent replay attacks and offer
+     *  a method to ensure transactions from a given sender are explicitly
+     *  ordered.
+     *
+     *  When sending a transaction, this must be equal to the number of
+     *  transactions ever sent by [[from]].
+     */
+    __publicField(this, "nonce");
+    /**
+     *  The maximum units of gas this transaction can consume. If execution
+     *  exceeds this, the entries transaction is reverted and the sender
+     *  is charged for the full amount, despite not state changes being made.
+     */
+    __publicField(this, "gasLimit");
+    /**
+     *  The gas price can have various values, depending on the network.
+     *
+     *  In modern networks, for transactions that are included this is
+     *  the //effective gas price// (the fee per gas that was actually
+     *  charged), while for transactions that have not been included yet
+     *  is the [[maxFeePerGas]].
+     *
+     *  For legacy transactions, or transactions on legacy networks, this
+     *  is the fee that will be charged per unit of gas the transaction
+     *  consumes.
+     */
+    __publicField(this, "gasPrice");
+    /**
+     *  The maximum priority fee (per unit of gas) to allow a
+     *  validator to charge the sender. This is inclusive of the
+     *  [[maxFeeFeePerGas]].
+     */
+    __publicField(this, "maxPriorityFeePerGas");
+    /**
+     *  The maximum fee (per unit of gas) to allow this transaction
+     *  to charge the sender.
+     */
+    __publicField(this, "maxFeePerGas");
+    /**
+     *  The [[link-eip-4844]] max fee per BLOb gas.
+     */
+    __publicField(this, "maxFeePerBlobGas");
+    /**
+     *  The data.
+     */
+    __publicField(this, "data");
+    /**
+     *  The value, in wei. Use [[formatEther]] to format this value
+     *  as ether.
+     */
+    __publicField(this, "value");
+    /**
+     *  The chain ID.
+     */
+    __publicField(this, "chainId");
+    /**
+     *  The signature.
+     */
+    __publicField(this, "signature");
+    /**
+     *  The [[link-eip-2930]] access list for transaction types that
+     *  support it, otherwise ``null``.
+     */
+    __publicField(this, "accessList");
+    /**
+     *  The [[link-eip-4844]] BLOb versioned hashes.
+     */
+    __publicField(this, "blobVersionedHashes");
+    /**
+     *  The [[link-eip-7702]] authorizations (if any).
+     */
+    __publicField(this, "authorizationList");
+    __privateAdd(this, _startBlock);
     this.provider = provider;
     this.blockNumber = tx.blockNumber != null ? tx.blockNumber : null;
     this.blockHash = tx.blockHash != null ? tx.blockHash : null;
@@ -13675,7 +13823,7 @@ var TransactionResponse = class _TransactionResponse {
     this.accessList = tx.accessList != null ? tx.accessList : null;
     this.blobVersionedHashes = tx.blobVersionedHashes != null ? tx.blobVersionedHashes : null;
     this.authorizationList = tx.authorizationList != null ? tx.authorizationList : null;
-    this.#startBlock = -1;
+    __privateSet(this, _startBlock, -1);
   }
   /**
    *  Returns a JSON-compatible representation of this transaction.
@@ -13761,10 +13909,10 @@ var TransactionResponse = class _TransactionResponse {
    *  and the transaction has not been mined, otherwise this will
    *  wait until enough confirmations have completed.
    */
-  async wait(_confirms, _timeout) {
+  async wait(_confirms, _timeout2) {
     const confirms = _confirms == null ? 1 : _confirms;
-    const timeout = _timeout == null ? 0 : _timeout;
-    let startBlock = this.#startBlock;
+    const timeout = _timeout2 == null ? 0 : _timeout2;
+    let startBlock = __privateGet(this, _startBlock);
     let nextScan = -1;
     let stopScanning = startBlock === -1 ? true : false;
     const checkReplacement = async () => {
@@ -13788,8 +13936,8 @@ var TransactionResponse = class _TransactionResponse {
       }
       if (nextScan === -1) {
         nextScan = startBlock - 3;
-        if (nextScan < this.#startBlock) {
-          nextScan = this.#startBlock;
+        if (nextScan < __privateGet(this, _startBlock)) {
+          nextScan = __privateGet(this, _startBlock);
         }
       }
       while (nextScan <= blockNumber) {
@@ -14004,10 +14152,12 @@ var TransactionResponse = class _TransactionResponse {
   replaceableTransaction(startBlock) {
     assertArgument(Number.isInteger(startBlock) && startBlock >= 0, "invalid startBlock", "startBlock", startBlock);
     const tx = new _TransactionResponse(this, this.provider);
-    tx.#startBlock = startBlock;
+    __privateSet(tx, _startBlock, startBlock);
     return tx;
   }
 };
+_startBlock = new WeakMap();
+var TransactionResponse = _TransactionResponse;
 function createOrphanedBlockFilter(block) {
   return { orphan: "drop-block", hash: block.hash, number: block.number };
 }
@@ -14029,25 +14179,25 @@ function createRemovedLogFilter(log) {
   } };
 }
 
-// node_modules/ethers/lib.esm/contract/wrappers.js
+// ../node_modules/ethers/lib.esm/contract/wrappers.js
 var EventLog = class extends Log {
-  /**
-   *  The Contract Interface.
-   */
-  interface;
-  /**
-   *  The matching event.
-   */
-  fragment;
-  /**
-   *  The parsed arguments passed to the event by ``emit``.
-   */
-  args;
   /**
    * @_ignore:
    */
   constructor(log, iface, fragment) {
     super(log, log.provider);
+    /**
+     *  The Contract Interface.
+     */
+    __publicField(this, "interface");
+    /**
+     *  The matching event.
+     */
+    __publicField(this, "fragment");
+    /**
+     *  The parsed arguments passed to the event by ``emit``.
+     */
+    __publicField(this, "args");
     const args = iface.decodeEventLog(fragment, log.data, log.topics);
     defineProperties(this, { args, fragment, interface: iface });
   }
@@ -14066,25 +14216,26 @@ var EventLog = class extends Log {
 };
 var UndecodedEventLog = class extends Log {
   /**
-   *  The error encounted when trying to decode the log.
-   */
-  error;
-  /**
    * @_ignore:
    */
   constructor(log, error) {
     super(log, log.provider);
+    /**
+     *  The error encounted when trying to decode the log.
+     */
+    __publicField(this, "error");
     defineProperties(this, { error });
   }
 };
+var _iface;
 var ContractTransactionReceipt = class extends TransactionReceipt {
-  #iface;
   /**
    *  @_ignore:
    */
   constructor(iface, provider, tx) {
     super(tx, provider);
-    this.#iface = iface;
+    __privateAdd(this, _iface);
+    __privateSet(this, _iface, iface);
   }
   /**
    *  The parsed logs for any [[Log]] which has a matching event in the
@@ -14092,10 +14243,10 @@ var ContractTransactionReceipt = class extends TransactionReceipt {
    */
   get logs() {
     return super.logs.map((log) => {
-      const fragment = log.topics.length ? this.#iface.getEvent(log.topics[0]) : null;
+      const fragment = log.topics.length ? __privateGet(this, _iface).getEvent(log.topics[0]) : null;
       if (fragment) {
         try {
-          return new EventLog(log, this.#iface, fragment);
+          return new EventLog(log, __privateGet(this, _iface), fragment);
         } catch (error) {
           return new UndecodedEventLog(log, error);
         }
@@ -14104,14 +14255,16 @@ var ContractTransactionReceipt = class extends TransactionReceipt {
     });
   }
 };
+_iface = new WeakMap();
+var _iface2;
 var ContractTransactionResponse = class extends TransactionResponse {
-  #iface;
   /**
    *  @_ignore:
    */
   constructor(iface, provider, tx) {
     super(tx, provider);
-    this.#iface = iface;
+    __privateAdd(this, _iface2);
+    __privateSet(this, _iface2, iface);
   }
   /**
    *  Resolves once this transaction has been mined and has
@@ -14127,19 +14280,20 @@ var ContractTransactionResponse = class extends TransactionResponse {
     if (receipt == null) {
       return null;
     }
-    return new ContractTransactionReceipt(this.#iface, this.provider, receipt);
+    return new ContractTransactionReceipt(__privateGet(this, _iface2), this.provider, receipt);
   }
 };
+_iface2 = new WeakMap();
 var ContractUnknownEventPayload = class extends EventPayload {
-  /**
-   *  The log with no matching events.
-   */
-  log;
   /**
    *  @_event:
    */
   constructor(contract, listener, filter, log) {
     super(contract, listener, filter);
+    /**
+     *  The log with no matching events.
+     */
+    __publicField(this, "log");
     defineProperties(this, { log });
   }
   /**
@@ -14184,7 +14338,7 @@ var ContractEventPayload = class extends ContractUnknownEventPayload {
   }
 };
 
-// node_modules/ethers/lib.esm/contract/contract.js
+// ../node_modules/ethers/lib.esm/contract/contract.js
 var BN_010 = BigInt(0);
 function canCall(value) {
   return value && typeof value.call === "function";
@@ -14209,17 +14363,18 @@ function getResolver(value) {
   }
   return void 0;
 }
+var _filter;
 var PreparedTopicFilter = class {
-  #filter;
-  fragment;
   constructor(contract, fragment, args) {
+    __privateAdd(this, _filter);
+    __publicField(this, "fragment");
     defineProperties(this, { fragment });
     if (fragment.inputs.length < args.length) {
       throw new Error("too many arguments");
     }
     const runner = getRunner(contract.runner, "resolveName");
     const resolver = canResolve(runner) ? runner : null;
-    this.#filter = (async function() {
+    __privateSet(this, _filter, (async function() {
       const resolvedArgs = await Promise.all(fragment.inputs.map((param, index) => {
         const arg = args[index];
         if (arg == null) {
@@ -14236,12 +14391,13 @@ var PreparedTopicFilter = class {
         });
       }));
       return contract.interface.encodeFilterTopics(fragment, resolvedArgs);
-    })();
+    })());
   }
   getTopicFilter() {
-    return this.#filter;
+    return __privateGet(this, _filter);
   }
 };
+_filter = new WeakMap();
 function getRunner(value, feature) {
   if (value == null) {
     return null;
@@ -14630,45 +14786,47 @@ async function emit(contract, event, args, payloadFunc) {
   return await resultPromise;
 }
 var passProperties2 = ["then"];
-var BaseContract = class _BaseContract {
-  /**
-   *  The target to connect to.
-   *
-   *  This can be an address, ENS name or any [[Addressable]], such as
-   *  another contract. To get the resolved address, use the ``getAddress``
-   *  method.
-   */
-  target;
-  /**
-   *  The contract Interface.
-   */
-  interface;
-  /**
-   *  The connected runner. This is generally a [[Provider]] or a
-   *  [[Signer]], which dictates what operations are supported.
-   *
-   *  For example, a **Contract** connected to a [[Provider]] may
-   *  only execute read-only operations.
-   */
-  runner;
-  /**
-   *  All the Events available on this contract.
-   */
-  filters;
-  /**
-   *  @_ignore:
-   */
-  [internal2];
-  /**
-   *  The fallback or receive function if any.
-   */
-  fallback;
+var _a;
+_a = internal2;
+var _BaseContract = class _BaseContract {
   /**
    *  Creates a new contract connected to %%target%% with the %%abi%% and
    *  optionally connected to a %%runner%% to perform operations on behalf
    *  of.
    */
   constructor(target, abi, runner, _deployTx) {
+    /**
+     *  The target to connect to.
+     *
+     *  This can be an address, ENS name or any [[Addressable]], such as
+     *  another contract. To get the resolved address, use the ``getAddress``
+     *  method.
+     */
+    __publicField(this, "target");
+    /**
+     *  The contract Interface.
+     */
+    __publicField(this, "interface");
+    /**
+     *  The connected runner. This is generally a [[Provider]] or a
+     *  [[Signer]], which dictates what operations are supported.
+     *
+     *  For example, a **Contract** connected to a [[Provider]] may
+     *  only execute read-only operations.
+     */
+    __publicField(this, "runner");
+    /**
+     *  All the Events available on this contract.
+     */
+    __publicField(this, "filters");
+    /**
+     *  @_ignore:
+     */
+    __publicField(this, _a);
+    /**
+     *  The fallback or receive function if any.
+     */
+    __publicField(this, "fallback");
     assertArgument(typeof target === "string" || isAddressable(target), "invalid value for Contract target", "target", target);
     if (runner == null) {
       runner = null;
@@ -15055,26 +15213,15 @@ var BaseContract = class _BaseContract {
     return contract;
   }
 };
+var BaseContract = _BaseContract;
 function _ContractBase() {
   return BaseContract;
 }
 var Contract = class extends _ContractBase() {
 };
 
-// node_modules/ethers/lib.esm/contract/factory.js
+// ../node_modules/ethers/lib.esm/contract/factory.js
 var ContractFactory = class _ContractFactory {
-  /**
-   *  The Contract Interface.
-   */
-  interface;
-  /**
-   *  The Contract deployment bytecode. Often called the initcode.
-   */
-  bytecode;
-  /**
-   *  The ContractRunner to deploy the Contract as.
-   */
-  runner;
   /**
    *  Create a new **ContractFactory** with %%abi%% and %%bytecode%%,
    *  optionally connected to %%runner%%.
@@ -15083,6 +15230,18 @@ var ContractFactory = class _ContractFactory {
    *  standard Solidity JSON output.
    */
   constructor(abi, bytecode, runner) {
+    /**
+     *  The Contract Interface.
+     */
+    __publicField(this, "interface");
+    /**
+     *  The Contract deployment bytecode. Often called the initcode.
+     */
+    __publicField(this, "bytecode");
+    /**
+     *  The ContractRunner to deploy the Contract as.
+     */
+    __publicField(this, "runner");
     const iface = Interface.from(abi);
     if (bytecode instanceof Uint8Array) {
       bytecode = hexlify(getBytes(bytecode));
@@ -15164,7 +15323,7 @@ var ContractFactory = class _ContractFactory {
   }
 };
 
-// node_modules/ethers/lib.esm/providers/ens-resolver.js
+// ../node_modules/ethers/lib.esm/providers/ens-resolver.js
 var BN_60 = BigInt(60);
 function getIpfsLink(link) {
   if (link.match(/^ipfs:\/\/ipfs\//i)) {
@@ -15178,13 +15337,13 @@ function getIpfsLink(link) {
 }
 var MulticoinProviderPlugin = class {
   /**
-   *  The name.
-   */
-  name;
-  /**
    *  Creates a new **MulticoinProviderPluing** for %%name%%.
    */
   constructor(name) {
+    /**
+     *  The name.
+     */
+    __publicField(this, "name");
     defineProperties(this, { name });
   }
   connect(provider) {
@@ -15219,26 +15378,28 @@ var matchers = [
 function isEvmCoinType(coinType) {
   return coinType === BN_60 || coinType >= 2147483648 && coinType <= 4294967295;
 }
-var EnsResolver = class _EnsResolver {
-  /**
-   *  The connected provider.
-   */
-  provider;
-  /**
-   *  The address of the resolver.
-   */
-  address;
-  /**
-   *  The name this resolver was resolved against.
-   */
-  name;
-  // For EIP-2544 names, the ancestor that provided the resolver
-  #supports2544;
-  #resolver;
+var _supports2544, _resolver, _EnsResolver_instances, fetch_fn, _EnsResolver_static, getResolver_fn;
+var _EnsResolver = class _EnsResolver {
   constructor(provider, address, name, supportsWildcard) {
+    __privateAdd(this, _EnsResolver_instances);
+    /**
+     *  The connected provider.
+     */
+    __publicField(this, "provider");
+    /**
+     *  The address of the resolver.
+     */
+    __publicField(this, "address");
+    /**
+     *  The name this resolver was resolved against.
+     */
+    __publicField(this, "name");
+    // For EIP-2544 names, the ancestor that provided the resolver
+    __privateAdd(this, _supports2544);
+    __privateAdd(this, _resolver);
     defineProperties(this, { provider, address, name });
-    this.#supports2544 = supportsWildcard != null ? Promise.resolve(supportsWildcard) : null;
-    this.#resolver = new Contract(address, [
+    __privateSet(this, _supports2544, supportsWildcard != null ? Promise.resolve(supportsWildcard) : null);
+    __privateSet(this, _resolver, new Contract(address, [
       "function supportsInterface(bytes4) view returns (bool)",
       "function resolve(bytes, bytes) view returns (bytes)",
       "function addr(bytes32) view returns (address)",
@@ -15246,56 +15407,26 @@ var EnsResolver = class _EnsResolver {
       "function text(bytes32, string) view returns (string)",
       "function contenthash(bytes32) view returns (bytes)",
       "function name(bytes32) view returns (string)"
-    ], provider);
+    ], provider));
   }
   /**
    *  Resolves to true if the resolver supports wildcard resolution.
    */
   async supportsWildcard() {
-    if (this.#supports2544 == null) {
-      this.#supports2544 = (async () => {
+    if (__privateGet(this, _supports2544) == null) {
+      __privateSet(this, _supports2544, (async () => {
         try {
-          return await this.#resolver.supportsInterface("0x9061b923");
+          return await __privateGet(this, _resolver).supportsInterface("0x9061b923");
         } catch (error) {
           if (isError(error, "CALL_EXCEPTION")) {
             return false;
           }
-          this.#supports2544 = null;
+          __privateSet(this, _supports2544, null);
           throw error;
         }
-      })();
+      })());
     }
-    return await this.#supports2544;
-  }
-  async #fetch(funcName, params) {
-    params = (params || []).slice();
-    const iface = this.#resolver.interface;
-    params.unshift(namehash(this.name));
-    let fragment = null;
-    if (await this.supportsWildcard()) {
-      fragment = iface.getFunction(funcName);
-      assert(fragment, "missing fragment", "UNKNOWN_ERROR", {
-        info: { funcName }
-      });
-      params = [
-        dnsEncode(this.name, 255),
-        iface.encodeFunctionData(fragment, params)
-      ];
-      funcName = "resolve(bytes,bytes)";
-    }
-    params.push({ enableCcipRead: true });
-    try {
-      const result = await this.#resolver[funcName](...params);
-      if (fragment) {
-        return iface.decodeFunctionResult(fragment, result)[0];
-      }
-      return result;
-    } catch (error) {
-      if (!isError(error, "CALL_EXCEPTION")) {
-        throw error;
-      }
-    }
-    return null;
+    return await __privateGet(this, _supports2544);
   }
   /**
    *  Resolves to the address for %%coinType%% or null if the
@@ -15305,7 +15436,7 @@ var EnsResolver = class _EnsResolver {
     const coinType = _coinType == null ? BN_60 : getBigInt(_coinType);
     if (coinType === BN_60) {
       try {
-        const result = await this.#fetch("addr(bytes32)");
+        const result = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "addr(bytes32)");
         if (result == null || result === ZeroAddress) {
           return null;
         }
@@ -15318,7 +15449,7 @@ var EnsResolver = class _EnsResolver {
       }
     }
     if (isEvmCoinType(coinType)) {
-      const data2 = await this.#fetch("addr(bytes32,uint)", [coinType]);
+      const data2 = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "addr(bytes32,uint)", [coinType]);
       if (isHexString(data2, 20)) {
         return getAddress(data2);
       }
@@ -15326,7 +15457,7 @@ var EnsResolver = class _EnsResolver {
     }
     if (coinType >= 0 && coinType < 2147483648) {
       let ethCoinType = coinType + BigInt(2147483648);
-      const data2 = await this.#fetch("addr(bytes32,uint)", [ethCoinType]);
+      const data2 = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "addr(bytes32,uint)", [ethCoinType]);
       if (isHexString(data2, 20)) {
         return getAddress(data2);
       }
@@ -15344,7 +15475,7 @@ var EnsResolver = class _EnsResolver {
     if (coinPlugin == null) {
       return null;
     }
-    const data = await this.#fetch("addr(bytes32,uint)", [coinType]);
+    const data = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "addr(bytes32,uint)", [coinType]);
     if (data == null || data === "0x") {
       return null;
     }
@@ -15364,7 +15495,7 @@ var EnsResolver = class _EnsResolver {
    *  if unconfigured.
    */
   async getText(key) {
-    const data = await this.#fetch("text(bytes32,string)", [key]);
+    const data = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "text(bytes32,string)", [key]);
     if (data == null || data === "0x") {
       return null;
     }
@@ -15374,7 +15505,7 @@ var EnsResolver = class _EnsResolver {
    *  Rsolves to the content-hash or ``null`` if unconfigured.
    */
   async getContentHash() {
-    const data = await this.#fetch("contenthash(bytes32)");
+    const data = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "contenthash(bytes32)");
     if (data == null || data === "0x") {
       return null;
     }
@@ -15396,7 +15527,7 @@ var EnsResolver = class _EnsResolver {
     });
   }
   async getName() {
-    return await this.#fetch("name(bytes32)");
+    return await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "name(bytes32)");
   }
   /**
    *  Resolves to the avatar url or ``null`` if the avatar is either
@@ -15559,24 +15690,6 @@ var EnsResolver = class _EnsResolver {
     }
     return null;
   }
-  static async #getResolver(provider, name) {
-    const ensAddr = await _EnsResolver.getEnsAddress(provider);
-    try {
-      const contract = new Contract(ensAddr, [
-        "function resolver(bytes32) view returns (address)"
-      ], provider);
-      const addr = await contract.resolver(namehash(name), {
-        enableCcipRead: true
-      });
-      if (addr === ZeroAddress) {
-        return null;
-      }
-      return addr;
-    } catch (error) {
-      throw error;
-    }
-    return null;
-  }
   static async lookupAddress(provider, address, _coinType) {
     const coinType = _coinType == null ? BN_60 : getBigInt(_coinType);
     if (isEvmCoinType(coinType)) {
@@ -15632,6 +15745,7 @@ var EnsResolver = class _EnsResolver {
    *  ``null`` if unconfigured.
    */
   static async fromName(provider, name) {
+    var _a2;
     const universal = await createUniversal(provider);
     if (universal) {
       let dnsName;
@@ -15651,7 +15765,7 @@ var EnsResolver = class _EnsResolver {
       if (name !== "eth" && currentName === "eth") {
         return null;
       }
-      const addr = await _EnsResolver.#getResolver(provider, currentName);
+      const addr = await __privateMethod(_a2 = _EnsResolver, _EnsResolver_static, getResolver_fn).call(_a2, provider, currentName);
       if (addr != null) {
         const resolver = new _EnsResolver(provider, addr, name);
         if (currentName !== name && !await resolver.supportsWildcard()) {
@@ -15663,6 +15777,60 @@ var EnsResolver = class _EnsResolver {
     }
   }
 };
+_supports2544 = new WeakMap();
+_resolver = new WeakMap();
+_EnsResolver_instances = new WeakSet();
+fetch_fn = async function(funcName, params) {
+  params = (params || []).slice();
+  const iface = __privateGet(this, _resolver).interface;
+  params.unshift(namehash(this.name));
+  let fragment = null;
+  if (await this.supportsWildcard()) {
+    fragment = iface.getFunction(funcName);
+    assert(fragment, "missing fragment", "UNKNOWN_ERROR", {
+      info: { funcName }
+    });
+    params = [
+      dnsEncode(this.name, 255),
+      iface.encodeFunctionData(fragment, params)
+    ];
+    funcName = "resolve(bytes,bytes)";
+  }
+  params.push({ enableCcipRead: true });
+  try {
+    const result = await __privateGet(this, _resolver)[funcName](...params);
+    if (fragment) {
+      return iface.decodeFunctionResult(fragment, result)[0];
+    }
+    return result;
+  } catch (error) {
+    if (!isError(error, "CALL_EXCEPTION")) {
+      throw error;
+    }
+  }
+  return null;
+};
+_EnsResolver_static = new WeakSet();
+getResolver_fn = async function(provider, name) {
+  const ensAddr = await _EnsResolver.getEnsAddress(provider);
+  try {
+    const contract = new Contract(ensAddr, [
+      "function resolver(bytes32) view returns (address)"
+    ], provider);
+    const addr = await contract.resolver(namehash(name), {
+      enableCcipRead: true
+    });
+    if (addr === ZeroAddress) {
+      return null;
+    }
+    return addr;
+  } catch (error) {
+    throw error;
+  }
+  return null;
+};
+__privateAdd(_EnsResolver, _EnsResolver_static);
+var EnsResolver = _EnsResolver;
 async function createUniversal(provider) {
   const address = await EnsResolver.getUniversalResolverAddress(provider);
   if (!address) {
@@ -15680,7 +15848,7 @@ async function createUniversal(provider) {
   ], provider);
 }
 
-// node_modules/ethers/lib.esm/providers/format.js
+// ../node_modules/ethers/lib.esm/providers/format.js
 var BN_011 = BigInt(0);
 function allowNull(format, nullValue) {
   return (function(value) {
@@ -15917,21 +16085,21 @@ function formatTransactionResponse(value) {
   return result;
 }
 
-// node_modules/ethers/lib.esm/providers/plugins-network.js
+// ../node_modules/ethers/lib.esm/providers/plugins-network.js
 var EnsAddress = "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e";
 var inspect3 = /* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom");
 var NetworkPlugin = class _NetworkPlugin {
   /**
-   *  The name of the plugin.
-   *
-   *  It is recommended to use reverse-domain-notation, which permits
-   *  unique names with a known authority as well as hierarchal entries.
-   */
-  name;
-  /**
    *  Creates a new **NetworkPlugin**.
    */
   constructor(name) {
+    /**
+     *  The name of the plugin.
+     *
+     *  It is recommended to use reverse-domain-notation, which permits
+     *  unique names with a known authority as well as hierarchal entries.
+     */
+    __publicField(this, "name");
     defineProperties(this, { name });
   }
   [inspect3]() {
@@ -15949,37 +16117,6 @@ var NetworkPlugin = class _NetworkPlugin {
 };
 var GasCostPlugin = class _GasCostPlugin extends NetworkPlugin {
   /**
-   *  The block number to treat these values as valid from.
-   *
-   *  This allows a hardfork to have updated values included as well as
-   *  mulutiple hardforks to be supported.
-   */
-  effectiveBlock;
-  /**
-   *  The transactions base fee.
-   */
-  txBase;
-  /**
-   *  The fee for creating a new account.
-   */
-  txCreate;
-  /**
-   *  The fee per zero-byte in the data.
-   */
-  txDataZero;
-  /**
-   *  The fee per non-zero-byte in the data.
-   */
-  txDataNonzero;
-  /**
-   *  The fee per storage key in the [[link-eip-2930]] access list.
-   */
-  txAccessListStorageKey;
-  /**
-   *  The fee per address in the [[link-eip-2930]] access list.
-   */
-  txAccessListAddress;
-  /**
    *  Creates a new GasCostPlugin from %%effectiveBlock%% until the
    *  latest block or another GasCostPlugin supercedes that block number,
    *  with the associated %%costs%%.
@@ -15989,6 +16126,37 @@ var GasCostPlugin = class _GasCostPlugin extends NetworkPlugin {
       effectiveBlock = 0;
     }
     super(`org.ethers.network.plugins.GasCost#${effectiveBlock || 0}`);
+    /**
+     *  The block number to treat these values as valid from.
+     *
+     *  This allows a hardfork to have updated values included as well as
+     *  mulutiple hardforks to be supported.
+     */
+    __publicField(this, "effectiveBlock");
+    /**
+     *  The transactions base fee.
+     */
+    __publicField(this, "txBase");
+    /**
+     *  The fee for creating a new account.
+     */
+    __publicField(this, "txCreate");
+    /**
+     *  The fee per zero-byte in the data.
+     */
+    __publicField(this, "txDataZero");
+    /**
+     *  The fee per non-zero-byte in the data.
+     */
+    __publicField(this, "txDataNonzero");
+    /**
+     *  The fee per storage key in the [[link-eip-2930]] access list.
+     */
+    __publicField(this, "txAccessListStorageKey");
+    /**
+     *  The fee per address in the [[link-eip-2930]] access list.
+     */
+    __publicField(this, "txAccessListAddress");
     const props = { effectiveBlock };
     function set(name, nullish) {
       let value = (costs || {})[name];
@@ -16015,24 +16183,24 @@ var GasCostPlugin = class _GasCostPlugin extends NetworkPlugin {
 };
 var EnsPlugin = class _EnsPlugin extends NetworkPlugin {
   /**
-   *  The ENS Registrty Contract address.
-   */
-  address;
-  /**
-   *  The chain ID that the ENS contract lives on.
-   */
-  targetNetwork;
-  /**
-   *  The Universal Resolver Contract Address.
-   */
-  universalResolver;
-  /**
    *  Creates a new **EnsPlugin** connected to %%address%% on the
    *  %%targetNetwork%%. The default ENS address and mainnet is used
    *  if unspecified.
    */
   constructor(address, targetNetwork, universalResolver) {
     super("org.ethers.plugins.network.Ens");
+    /**
+     *  The ENS Registrty Contract address.
+     */
+    __publicField(this, "address");
+    /**
+     *  The chain ID that the ENS contract lives on.
+     */
+    __publicField(this, "targetNetwork");
+    /**
+     *  The Universal Resolver Contract Address.
+     */
+    __publicField(this, "universalResolver");
     defineProperties(this, {
       address: address || EnsAddress,
       targetNetwork: targetNetwork == null ? 1 : targetNetwork,
@@ -16046,54 +16214,58 @@ var EnsPlugin = class _EnsPlugin extends NetworkPlugin {
     return new _EnsPlugin(this.address, this.targetNetwork, this.universalResolver);
   }
 };
-var FeeDataNetworkPlugin = class _FeeDataNetworkPlugin extends NetworkPlugin {
-  #feeDataFunc;
-  /**
-   *  The fee data function provided to the constructor.
-   */
-  get feeDataFunc() {
-    return this.#feeDataFunc;
-  }
+var _feeDataFunc;
+var _FeeDataNetworkPlugin = class _FeeDataNetworkPlugin extends NetworkPlugin {
   /**
    *  Creates a new **FeeDataNetworkPlugin**.
    */
   constructor(feeDataFunc) {
     super("org.ethers.plugins.network.FeeData");
-    this.#feeDataFunc = feeDataFunc;
+    __privateAdd(this, _feeDataFunc);
+    __privateSet(this, _feeDataFunc, feeDataFunc);
+  }
+  /**
+   *  The fee data function provided to the constructor.
+   */
+  get feeDataFunc() {
+    return __privateGet(this, _feeDataFunc);
   }
   /**
    *  Resolves to the fee data.
    */
   async getFeeData(provider) {
-    return await this.#feeDataFunc(provider);
+    return await __privateGet(this, _feeDataFunc).call(this, provider);
   }
   clone() {
-    return new _FeeDataNetworkPlugin(this.#feeDataFunc);
+    return new _FeeDataNetworkPlugin(__privateGet(this, _feeDataFunc));
   }
 };
+_feeDataFunc = new WeakMap();
+var FeeDataNetworkPlugin = _FeeDataNetworkPlugin;
+var _url2, _processFunc;
 var FetchUrlFeeDataNetworkPlugin = class extends NetworkPlugin {
-  #url;
-  #processFunc;
-  /**
-   *  The URL to initialize the FetchRequest with in %%processFunc%%.
-   */
-  get url() {
-    return this.#url;
-  }
-  /**
-   *  The callback to use when computing the FeeData.
-   */
-  get processFunc() {
-    return this.#processFunc;
-  }
   /**
    *  Creates a new **FetchUrlFeeDataNetworkPlugin** which will
    *  be used when computing the fee data for the network.
    */
   constructor(url, processFunc) {
     super("org.ethers.plugins.network.FetchUrlFeeDataPlugin");
-    this.#url = url;
-    this.#processFunc = processFunc;
+    __privateAdd(this, _url2);
+    __privateAdd(this, _processFunc);
+    __privateSet(this, _url2, url);
+    __privateSet(this, _processFunc, processFunc);
+  }
+  /**
+   *  The URL to initialize the FetchRequest with in %%processFunc%%.
+   */
+  get url() {
+    return __privateGet(this, _url2);
+  }
+  /**
+   *  The callback to use when computing the FeeData.
+   */
+  get processFunc() {
+    return __privateGet(this, _processFunc);
   }
   toString() {
     return `${this.name} { url: ${this.url} }`;
@@ -16103,28 +16275,31 @@ var FetchUrlFeeDataNetworkPlugin = class extends NetworkPlugin {
     return this;
   }
 };
+_url2 = new WeakMap();
+_processFunc = new WeakMap();
 
-// node_modules/ethers/lib.esm/providers/network.js
+// ../node_modules/ethers/lib.esm/providers/network.js
 var inspect4 = /* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom");
 var Networks = /* @__PURE__ */ new Map();
-var Network = class _Network {
-  #name;
-  #chainId;
-  #plugins;
+var _name, _chainId2, _plugins;
+var _Network = class _Network {
   /**
    *  Creates a new **Network** for %%name%% and %%chainId%%.
    */
   constructor(name, chainId) {
-    this.#name = name;
-    this.#chainId = getBigInt(chainId);
-    this.#plugins = /* @__PURE__ */ new Map();
+    __privateAdd(this, _name);
+    __privateAdd(this, _chainId2);
+    __privateAdd(this, _plugins);
+    __privateSet(this, _name, name);
+    __privateSet(this, _chainId2, getBigInt(chainId));
+    __privateSet(this, _plugins, /* @__PURE__ */ new Map());
   }
   [inspect4]() {
     return this.toString();
   }
   toString() {
     const plugins = [];
-    for (const plugin of this.#plugins.values()) {
+    for (const plugin of __privateGet(this, _plugins).values()) {
       plugins.push(plugin.toString());
     }
     return `Network { name: ${this.name}, chainId: ${this.chainId}, plugins: [ ${plugins.join(", ")} ] }`;
@@ -16142,19 +16317,19 @@ var Network = class _Network {
    *  names.
    */
   get name() {
-    return this.#name;
+    return __privateGet(this, _name);
   }
   set name(value) {
-    this.#name = value;
+    __privateSet(this, _name, value);
   }
   /**
    *  The network chain ID.
    */
   get chainId() {
-    return this.#chainId;
+    return __privateGet(this, _chainId2);
   }
   set chainId(value) {
-    this.#chainId = getBigInt(value, "chainId");
+    __privateSet(this, _chainId2, getBigInt(value, "chainId"));
   }
   /**
    *  Returns true if %%other%% matches this network. Any chain ID
@@ -16200,17 +16375,17 @@ var Network = class _Network {
    *  Returns the list of plugins currently attached to this Network.
    */
   get plugins() {
-    return Array.from(this.#plugins.values());
+    return Array.from(__privateGet(this, _plugins).values());
   }
   /**
    *  Attach a new %%plugin%% to this Network. The network name
    *  must be unique, excluding any fragment.
    */
   attachPlugin(plugin) {
-    if (this.#plugins.get(plugin.name)) {
+    if (__privateGet(this, _plugins).get(plugin.name)) {
       throw new Error(`cannot replace existing plugin: ${plugin.name} `);
     }
-    this.#plugins.set(plugin.name, plugin.clone());
+    __privateGet(this, _plugins).set(plugin.name, plugin.clone());
     return this;
   }
   /**
@@ -16219,7 +16394,7 @@ var Network = class _Network {
    *  a fragment.
    */
   getPlugin(name) {
-    return this.#plugins.get(name) || null;
+    return __privateGet(this, _plugins).get(name) || null;
   }
   /**
    *  Gets a list of all plugins that match %%name%%, with otr without
@@ -16318,17 +16493,21 @@ var Network = class _Network {
     Networks.set(nameOrChainId, networkFunc);
   }
 };
-function parseUnits2(_value, decimals) {
-  const value = String(_value);
+_name = new WeakMap();
+_chainId2 = new WeakMap();
+_plugins = new WeakMap();
+var Network = _Network;
+function parseUnits2(_value2, decimals) {
+  const value = String(_value2);
   if (!value.match(/^[0-9.]+$/)) {
-    throw new Error(`invalid gwei value: ${_value}`);
+    throw new Error(`invalid gwei value: ${_value2}`);
   }
   const comps = value.split(".");
   if (comps.length === 1) {
     comps.push("");
   }
   if (comps.length !== 2) {
-    throw new Error(`invalid gwei value: ${_value}`);
+    throw new Error(`invalid gwei value: ${_value2}`);
   }
   while (comps[1].length < decimals) {
     comps[1] += "0";
@@ -16444,95 +16623,103 @@ function injectCommonNetworks() {
   registerEth("xdai", 100, { ensNetwork: 1 });
 }
 
-// node_modules/ethers/lib.esm/providers/subscriber-polling.js
+// ../node_modules/ethers/lib.esm/providers/subscriber-polling.js
 function copy(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
+var _provider, _poller, _interval, _blockNumber, _PollingBlockSubscriber_instances, poll_fn;
 var PollingBlockSubscriber = class {
-  #provider;
-  #poller;
-  #interval;
-  // The most recent block we have scanned for events. The value -2
-  // indicates we still need to fetch an initial block number
-  #blockNumber;
   /**
    *  Create a new **PollingBlockSubscriber** attached to %%provider%%.
    */
   constructor(provider) {
-    this.#provider = provider;
-    this.#poller = null;
-    this.#interval = 4e3;
-    this.#blockNumber = -2;
+    __privateAdd(this, _PollingBlockSubscriber_instances);
+    __privateAdd(this, _provider);
+    __privateAdd(this, _poller);
+    __privateAdd(this, _interval);
+    // The most recent block we have scanned for events. The value -2
+    // indicates we still need to fetch an initial block number
+    __privateAdd(this, _blockNumber);
+    __privateSet(this, _provider, provider);
+    __privateSet(this, _poller, null);
+    __privateSet(this, _interval, 4e3);
+    __privateSet(this, _blockNumber, -2);
   }
   /**
    *  The polling interval.
    */
   get pollingInterval() {
-    return this.#interval;
+    return __privateGet(this, _interval);
   }
   set pollingInterval(value) {
-    this.#interval = value;
-  }
-  async #poll() {
-    try {
-      const blockNumber = await this.#provider.getBlockNumber();
-      if (this.#blockNumber === -2) {
-        this.#blockNumber = blockNumber;
-        return;
-      }
-      if (blockNumber !== this.#blockNumber) {
-        for (let b2 = this.#blockNumber + 1; b2 <= blockNumber; b2++) {
-          if (this.#poller == null) {
-            return;
-          }
-          await this.#provider.emit("block", b2);
-        }
-        this.#blockNumber = blockNumber;
-      }
-    } catch (error) {
-    }
-    if (this.#poller == null) {
-      return;
-    }
-    this.#poller = this.#provider._setTimeout(this.#poll.bind(this), this.#interval);
+    __privateSet(this, _interval, value);
   }
   start() {
-    if (this.#poller) {
+    if (__privateGet(this, _poller)) {
       return;
     }
-    this.#poller = this.#provider._setTimeout(this.#poll.bind(this), this.#interval);
-    this.#poll();
+    __privateSet(this, _poller, __privateGet(this, _provider)._setTimeout(__privateMethod(this, _PollingBlockSubscriber_instances, poll_fn).bind(this), __privateGet(this, _interval)));
+    __privateMethod(this, _PollingBlockSubscriber_instances, poll_fn).call(this);
   }
   stop() {
-    if (!this.#poller) {
+    if (!__privateGet(this, _poller)) {
       return;
     }
-    this.#provider._clearTimeout(this.#poller);
-    this.#poller = null;
+    __privateGet(this, _provider)._clearTimeout(__privateGet(this, _poller));
+    __privateSet(this, _poller, null);
   }
   pause(dropWhilePaused) {
     this.stop();
     if (dropWhilePaused) {
-      this.#blockNumber = -2;
+      __privateSet(this, _blockNumber, -2);
     }
   }
   resume() {
     this.start();
   }
 };
+_provider = new WeakMap();
+_poller = new WeakMap();
+_interval = new WeakMap();
+_blockNumber = new WeakMap();
+_PollingBlockSubscriber_instances = new WeakSet();
+poll_fn = async function() {
+  try {
+    const blockNumber = await __privateGet(this, _provider).getBlockNumber();
+    if (__privateGet(this, _blockNumber) === -2) {
+      __privateSet(this, _blockNumber, blockNumber);
+      return;
+    }
+    if (blockNumber !== __privateGet(this, _blockNumber)) {
+      for (let b2 = __privateGet(this, _blockNumber) + 1; b2 <= blockNumber; b2++) {
+        if (__privateGet(this, _poller) == null) {
+          return;
+        }
+        await __privateGet(this, _provider).emit("block", b2);
+      }
+      __privateSet(this, _blockNumber, blockNumber);
+    }
+  } catch (error) {
+  }
+  if (__privateGet(this, _poller) == null) {
+    return;
+  }
+  __privateSet(this, _poller, __privateGet(this, _provider)._setTimeout(__privateMethod(this, _PollingBlockSubscriber_instances, poll_fn).bind(this), __privateGet(this, _interval)));
+};
+var _provider2, _poll, _running;
 var OnBlockSubscriber = class {
-  #provider;
-  #poll;
-  #running;
   /**
    *  Create a new **OnBlockSubscriber** attached to %%provider%%.
    */
   constructor(provider) {
-    this.#provider = provider;
-    this.#running = false;
-    this.#poll = (blockNumber) => {
-      this._poll(blockNumber, this.#provider);
-    };
+    __privateAdd(this, _provider2);
+    __privateAdd(this, _poll);
+    __privateAdd(this, _running);
+    __privateSet(this, _provider2, provider);
+    __privateSet(this, _running, false);
+    __privateSet(this, _poll, (blockNumber) => {
+      this._poll(blockNumber, __privateGet(this, _provider2));
+    });
   }
   /**
    *  Called on every new block.
@@ -16541,19 +16728,19 @@ var OnBlockSubscriber = class {
     throw new Error("sub-classes must override this");
   }
   start() {
-    if (this.#running) {
+    if (__privateGet(this, _running)) {
       return;
     }
-    this.#running = true;
-    this.#poll(-2);
-    this.#provider.on("block", this.#poll);
+    __privateSet(this, _running, true);
+    __privateGet(this, _poll).call(this, -2);
+    __privateGet(this, _provider2).on("block", __privateGet(this, _poll));
   }
   stop() {
-    if (!this.#running) {
+    if (!__privateGet(this, _running)) {
       return;
     }
-    this.#running = false;
-    this.#provider.off("block", this.#poll);
+    __privateSet(this, _running, false);
+    __privateGet(this, _provider2).off("block", __privateGet(this, _poll));
   }
   pause(dropWhilePaused) {
     this.stop();
@@ -16562,130 +16749,148 @@ var OnBlockSubscriber = class {
     this.start();
   }
 };
+_provider2 = new WeakMap();
+_poll = new WeakMap();
+_running = new WeakMap();
+var _tag, _lastBlock;
 var PollingBlockTagSubscriber = class extends OnBlockSubscriber {
-  #tag;
-  #lastBlock;
   constructor(provider, tag) {
     super(provider);
-    this.#tag = tag;
-    this.#lastBlock = -2;
+    __privateAdd(this, _tag);
+    __privateAdd(this, _lastBlock);
+    __privateSet(this, _tag, tag);
+    __privateSet(this, _lastBlock, -2);
   }
   pause(dropWhilePaused) {
     if (dropWhilePaused) {
-      this.#lastBlock = -2;
+      __privateSet(this, _lastBlock, -2);
     }
     super.pause(dropWhilePaused);
   }
   async _poll(blockNumber, provider) {
-    const block = await provider.getBlock(this.#tag);
+    const block = await provider.getBlock(__privateGet(this, _tag));
     if (block == null) {
       return;
     }
-    if (this.#lastBlock === -2) {
-      this.#lastBlock = block.number;
-    } else if (block.number > this.#lastBlock) {
-      provider.emit(this.#tag, block.number);
-      this.#lastBlock = block.number;
+    if (__privateGet(this, _lastBlock) === -2) {
+      __privateSet(this, _lastBlock, block.number);
+    } else if (block.number > __privateGet(this, _lastBlock)) {
+      provider.emit(__privateGet(this, _tag), block.number);
+      __privateSet(this, _lastBlock, block.number);
     }
   }
 };
+_tag = new WeakMap();
+_lastBlock = new WeakMap();
+var _filter2;
 var PollingOrphanSubscriber = class extends OnBlockSubscriber {
-  #filter;
   constructor(provider, filter) {
     super(provider);
-    this.#filter = copy(filter);
+    __privateAdd(this, _filter2);
+    __privateSet(this, _filter2, copy(filter));
   }
   async _poll(blockNumber, provider) {
     throw new Error("@TODO");
-    console.log(this.#filter);
+    console.log(__privateGet(this, _filter2));
   }
 };
+_filter2 = new WeakMap();
+var _hash;
 var PollingTransactionSubscriber = class extends OnBlockSubscriber {
-  #hash;
   /**
    *  Create a new **PollingTransactionSubscriber** attached to
    *  %%provider%%, listening for %%hash%%.
    */
   constructor(provider, hash2) {
     super(provider);
-    this.#hash = hash2;
+    __privateAdd(this, _hash);
+    __privateSet(this, _hash, hash2);
   }
   async _poll(blockNumber, provider) {
-    const tx = await provider.getTransactionReceipt(this.#hash);
+    const tx = await provider.getTransactionReceipt(__privateGet(this, _hash));
     if (tx) {
-      provider.emit(this.#hash, tx);
+      provider.emit(__privateGet(this, _hash), tx);
     }
   }
 };
+_hash = new WeakMap();
+var _provider3, _filter3, _poller2, _running2, _blockNumber2, _PollingEventSubscriber_instances, poll_fn2;
 var PollingEventSubscriber = class {
-  #provider;
-  #filter;
-  #poller;
-  #running;
-  // The most recent block we have scanned for events. The value -2
-  // indicates we still need to fetch an initial block number
-  #blockNumber;
   /**
    *  Create a new **PollingTransactionSubscriber** attached to
    *  %%provider%%, listening for %%filter%%.
    */
   constructor(provider, filter) {
-    this.#provider = provider;
-    this.#filter = copy(filter);
-    this.#poller = this.#poll.bind(this);
-    this.#running = false;
-    this.#blockNumber = -2;
-  }
-  async #poll(blockNumber) {
-    if (this.#blockNumber === -2) {
-      return;
-    }
-    const filter = copy(this.#filter);
-    filter.fromBlock = this.#blockNumber + 1;
-    filter.toBlock = blockNumber;
-    const logs = await this.#provider.getLogs(filter);
-    if (logs.length === 0) {
-      if (this.#blockNumber < blockNumber - 60) {
-        this.#blockNumber = blockNumber - 60;
-      }
-      return;
-    }
-    for (const log of logs) {
-      this.#provider.emit(this.#filter, log);
-      this.#blockNumber = log.blockNumber;
-    }
+    __privateAdd(this, _PollingEventSubscriber_instances);
+    __privateAdd(this, _provider3);
+    __privateAdd(this, _filter3);
+    __privateAdd(this, _poller2);
+    __privateAdd(this, _running2);
+    // The most recent block we have scanned for events. The value -2
+    // indicates we still need to fetch an initial block number
+    __privateAdd(this, _blockNumber2);
+    __privateSet(this, _provider3, provider);
+    __privateSet(this, _filter3, copy(filter));
+    __privateSet(this, _poller2, __privateMethod(this, _PollingEventSubscriber_instances, poll_fn2).bind(this));
+    __privateSet(this, _running2, false);
+    __privateSet(this, _blockNumber2, -2);
   }
   start() {
-    if (this.#running) {
+    if (__privateGet(this, _running2)) {
       return;
     }
-    this.#running = true;
-    if (this.#blockNumber === -2) {
-      this.#provider.getBlockNumber().then((blockNumber) => {
-        this.#blockNumber = blockNumber;
+    __privateSet(this, _running2, true);
+    if (__privateGet(this, _blockNumber2) === -2) {
+      __privateGet(this, _provider3).getBlockNumber().then((blockNumber) => {
+        __privateSet(this, _blockNumber2, blockNumber);
       });
     }
-    this.#provider.on("block", this.#poller);
+    __privateGet(this, _provider3).on("block", __privateGet(this, _poller2));
   }
   stop() {
-    if (!this.#running) {
+    if (!__privateGet(this, _running2)) {
       return;
     }
-    this.#running = false;
-    this.#provider.off("block", this.#poller);
+    __privateSet(this, _running2, false);
+    __privateGet(this, _provider3).off("block", __privateGet(this, _poller2));
   }
   pause(dropWhilePaused) {
     this.stop();
     if (dropWhilePaused) {
-      this.#blockNumber = -2;
+      __privateSet(this, _blockNumber2, -2);
     }
   }
   resume() {
     this.start();
   }
 };
+_provider3 = new WeakMap();
+_filter3 = new WeakMap();
+_poller2 = new WeakMap();
+_running2 = new WeakMap();
+_blockNumber2 = new WeakMap();
+_PollingEventSubscriber_instances = new WeakSet();
+poll_fn2 = async function(blockNumber) {
+  if (__privateGet(this, _blockNumber2) === -2) {
+    return;
+  }
+  const filter = copy(__privateGet(this, _filter3));
+  filter.fromBlock = __privateGet(this, _blockNumber2) + 1;
+  filter.toBlock = blockNumber;
+  const logs = await __privateGet(this, _provider3).getLogs(filter);
+  if (logs.length === 0) {
+    if (__privateGet(this, _blockNumber2) < blockNumber - 60) {
+      __privateSet(this, _blockNumber2, blockNumber - 60);
+    }
+    return;
+  }
+  for (const log of logs) {
+    __privateGet(this, _provider3).emit(__privateGet(this, _filter3), log);
+    __privateSet(this, _blockNumber2, log.blockNumber);
+  }
+};
 
-// node_modules/ethers/lib.esm/providers/abstract-provider.js
+// ../node_modules/ethers/lib.esm/providers/abstract-provider.js
 var BN_23 = BigInt(2);
 var MAX_CCIP_REDIRECTS = 10;
 function stall(duration) {
@@ -16720,13 +16925,13 @@ function getTag(prefix, value) {
 }
 var UnmanagedSubscriber = class {
   /**
-   *  The name fof the event.
-   */
-  name;
-  /**
    *  Create a new UnmanagedSubscriber with %%name%%.
    */
   constructor(name) {
+    /**
+     *  The name fof the event.
+     */
+    __publicField(this, "name");
     defineProperties(this, { name });
   }
   start() {
@@ -16746,15 +16951,15 @@ function concisify(items) {
   items.sort();
   return items;
 }
-async function getSubscription(_event, provider) {
-  if (_event == null) {
+async function getSubscription(_event2, provider) {
+  if (_event2 == null) {
     throw new Error("invalid event");
   }
-  if (Array.isArray(_event)) {
-    _event = { topics: _event };
+  if (Array.isArray(_event2)) {
+    _event2 = { topics: _event2 };
   }
-  if (typeof _event === "string") {
-    switch (_event) {
+  if (typeof _event2 === "string") {
+    switch (_event2) {
       case "block":
       case "debug":
       case "error":
@@ -16762,20 +16967,20 @@ async function getSubscription(_event, provider) {
       case "network":
       case "pending":
       case "safe": {
-        return { type: _event, tag: _event };
+        return { type: _event2, tag: _event2 };
       }
     }
   }
-  if (isHexString(_event, 32)) {
-    const hash2 = _event.toLowerCase();
+  if (isHexString(_event2, 32)) {
+    const hash2 = _event2.toLowerCase();
     return { type: "transaction", tag: getTag("tx", { hash: hash2 }), hash: hash2 };
   }
-  if (_event.orphan) {
-    const event = _event;
+  if (_event2.orphan) {
+    const event = _event2;
     return { type: "orphan", tag: getTag("orphan", event), filter: copy2(event) };
   }
-  if (_event.address || _event.topics) {
-    const event = _event;
+  if (_event2.address || _event2.topics) {
+    const event = _event2;
     const filter = {
       topics: (event.topics || []).map((t) => {
         if (t == null) {
@@ -16811,7 +17016,7 @@ async function getSubscription(_event, provider) {
     }
     return { filter, tag: getTag("event", filter), type: "event" };
   }
-  assertArgument(false, "unknown ProviderEvent", "event", _event);
+  assertArgument(false, "unknown ProviderEvent", "event", _event2);
 }
 function getTime2() {
   return (/* @__PURE__ */ new Date()).getTime();
@@ -16820,61 +17025,63 @@ var defaultOptions = {
   cacheTimeout: 250,
   pollingInterval: 4e3
 };
+var _subs, _plugins2, _pausedState, _destroyed, _networkPromise, _anyNetwork, _performCache, _lastBlockNumber, _nextTimer, _timers, _disableCcipRead, _requestRate, _requestTimes, _options2, _AbstractProvider_instances, getDelay_fn, perform_fn, call_fn, checkNetwork_fn, getAccountValue_fn, getBlock_fn, hasSub_fn, getSub_fn;
 var AbstractProvider = class {
-  #subs;
-  #plugins;
-  // null=unpaused, true=paused+dropWhilePaused, false=paused
-  #pausedState;
-  #destroyed;
-  #networkPromise;
-  #anyNetwork;
-  #performCache;
-  // The most recent block number if running an event or -1 if no "block" event
-  #lastBlockNumber;
-  #nextTimer;
-  #timers;
-  #disableCcipRead;
-  #requestRate;
-  #requestTimes;
-  #options;
   /**
    *  Create a new **AbstractProvider** connected to %%network%%, or
    *  use the various network detection capabilities to discover the
    *  [[Network]] if necessary.
    */
-  constructor(_network, options) {
-    this.#options = Object.assign({}, defaultOptions, options || {});
-    if (_network === "any") {
-      this.#anyNetwork = true;
-      this.#networkPromise = null;
-    } else if (_network) {
-      const network = Network.from(_network);
-      this.#anyNetwork = false;
-      this.#networkPromise = Promise.resolve(network);
+  constructor(_network3, options) {
+    __privateAdd(this, _AbstractProvider_instances);
+    __privateAdd(this, _subs);
+    __privateAdd(this, _plugins2);
+    // null=unpaused, true=paused+dropWhilePaused, false=paused
+    __privateAdd(this, _pausedState);
+    __privateAdd(this, _destroyed);
+    __privateAdd(this, _networkPromise);
+    __privateAdd(this, _anyNetwork);
+    __privateAdd(this, _performCache);
+    // The most recent block number if running an event or -1 if no "block" event
+    __privateAdd(this, _lastBlockNumber);
+    __privateAdd(this, _nextTimer);
+    __privateAdd(this, _timers);
+    __privateAdd(this, _disableCcipRead);
+    __privateAdd(this, _requestRate);
+    __privateAdd(this, _requestTimes);
+    __privateAdd(this, _options2);
+    __privateSet(this, _options2, Object.assign({}, defaultOptions, options || {}));
+    if (_network3 === "any") {
+      __privateSet(this, _anyNetwork, true);
+      __privateSet(this, _networkPromise, null);
+    } else if (_network3) {
+      const network = Network.from(_network3);
+      __privateSet(this, _anyNetwork, false);
+      __privateSet(this, _networkPromise, Promise.resolve(network));
       setTimeout(() => {
         this.emit("network", network, null);
       }, 0);
     } else {
-      this.#anyNetwork = false;
-      this.#networkPromise = null;
+      __privateSet(this, _anyNetwork, false);
+      __privateSet(this, _networkPromise, null);
     }
-    this.#lastBlockNumber = -1;
-    this.#performCache = /* @__PURE__ */ new Map();
-    this.#subs = /* @__PURE__ */ new Map();
-    this.#plugins = /* @__PURE__ */ new Map();
-    this.#pausedState = null;
-    this.#destroyed = false;
-    this.#nextTimer = 1;
-    this.#timers = /* @__PURE__ */ new Map();
-    this.#disableCcipRead = false;
-    this.#requestRate = 0;
-    this.#requestTimes = [];
+    __privateSet(this, _lastBlockNumber, -1);
+    __privateSet(this, _performCache, /* @__PURE__ */ new Map());
+    __privateSet(this, _subs, /* @__PURE__ */ new Map());
+    __privateSet(this, _plugins2, /* @__PURE__ */ new Map());
+    __privateSet(this, _pausedState, null);
+    __privateSet(this, _destroyed, false);
+    __privateSet(this, _nextTimer, 1);
+    __privateSet(this, _timers, /* @__PURE__ */ new Map());
+    __privateSet(this, _disableCcipRead, false);
+    __privateSet(this, _requestRate, 0);
+    __privateSet(this, _requestTimes, []);
   }
   /**
    *  Limit the number of requests per second. (default: no limit)
    */
   get _requestRate() {
-    const value = this.#requestRate;
+    const value = __privateGet(this, _requestRate);
     if (value == 0) {
       return null;
     }
@@ -16884,10 +17091,10 @@ var AbstractProvider = class {
     if (value == null || value < 0) {
       value = 0;
     }
-    this.#requestRate = getNumber(value);
+    __privateSet(this, _requestRate, getNumber(value));
   }
   get pollingInterval() {
-    return this.#options.pollingInterval;
+    return __privateGet(this, _options2).pollingInterval;
   }
   /**
    *  Returns ``this``, to allow an **AbstractProvider** to implement
@@ -16900,77 +17107,33 @@ var AbstractProvider = class {
    *  Returns all the registered plug-ins.
    */
   get plugins() {
-    return Array.from(this.#plugins.values());
+    return Array.from(__privateGet(this, _plugins2).values());
   }
   /**
    *  Attach a new plug-in.
    */
   attachPlugin(plugin) {
-    if (this.#plugins.get(plugin.name)) {
+    if (__privateGet(this, _plugins2).get(plugin.name)) {
       throw new Error(`cannot replace existing plugin: ${plugin.name} `);
     }
-    this.#plugins.set(plugin.name, plugin.connect(this));
+    __privateGet(this, _plugins2).set(plugin.name, plugin.connect(this));
     return this;
   }
   /**
    *  Get a plugin by name.
    */
   getPlugin(name) {
-    return this.#plugins.get(name) || null;
+    return __privateGet(this, _plugins2).get(name) || null;
   }
   /**
    *  Prevent any CCIP-read operation, regardless of whether requested
    *  in a [[call]] using ``enableCcipRead``.
    */
   get disableCcipRead() {
-    return this.#disableCcipRead;
+    return __privateGet(this, _disableCcipRead);
   }
   set disableCcipRead(value) {
-    this.#disableCcipRead = !!value;
-  }
-  #getDelay() {
-    let requestRate = this.#requestRate;
-    if (requestRate === 0) {
-      return 0;
-    }
-    const requests = this.#requestTimes;
-    const now = getTime2();
-    requests.push(now);
-    const scanTime = now - 1e3;
-    while (requests.length && requests[0] < scanTime) {
-      requests.shift();
-    }
-    if (requests.length < requestRate) {
-      return 0;
-    }
-    return requests[0] + 1e3 - now;
-  }
-  // Shares multiple identical requests made during the same 250ms
-  async #perform(req) {
-    const timeout = this.#options.cacheTimeout;
-    if (timeout < 0) {
-      const delay = this.#getDelay();
-      if (delay) {
-        await stall(delay);
-      }
-      return await this._perform(req);
-    }
-    const tag = getTag(req.method, req);
-    let perform = this.#performCache.get(tag);
-    if (!perform) {
-      const delay = this.#getDelay();
-      if (delay) {
-        await stall(delay);
-      }
-      perform = this._perform(req);
-      this.#performCache.set(tag, perform);
-      setTimeout(() => {
-        if (this.#performCache.get(tag) === perform) {
-          this.#performCache.delete(tag);
-        }
-      }, timeout);
-    }
-    return await perform;
+    __privateSet(this, _disableCcipRead, !!value);
   }
   /**
    *  Resolves to the data for executing the CCIP-read operations.
@@ -17077,9 +17240,9 @@ var AbstractProvider = class {
   }
   // State
   async getBlockNumber() {
-    const blockNumber = getNumber(await this.#perform({ method: "getBlockNumber" }), "%response");
-    if (this.#lastBlockNumber >= 0) {
-      this.#lastBlockNumber = blockNumber;
+    const blockNumber = getNumber(await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getBlockNumber" }), "%response");
+    if (__privateGet(this, _lastBlockNumber) >= 0) {
+      __privateSet(this, _lastBlockNumber, blockNumber);
     }
     return blockNumber;
   }
@@ -17121,8 +17284,8 @@ var AbstractProvider = class {
       if (blockTag >= 0) {
         return toQuantity(blockTag);
       }
-      if (this.#lastBlockNumber >= 0) {
-        return toQuantity(this.#lastBlockNumber + blockTag);
+      if (__privateGet(this, _lastBlockNumber) >= 0) {
+        return toQuantity(__privateGet(this, _lastBlockNumber) + blockTag);
       }
       return this.getBlockNumber().then((b2) => toQuantity(b2 + blockTag));
     }
@@ -17209,8 +17372,8 @@ var AbstractProvider = class {
    *  any ENS names or [[Addressable]] and returning if already a valid
    *  transaction.
    */
-  _getTransactionRequest(_request) {
-    const request = copyRequest(_request);
+  _getTransactionRequest(_request3) {
+    const request = copyRequest(_request3);
     const promises = [];
     ["to", "from"].forEach((key) => {
       if (request[key] == null) {
@@ -17244,33 +17407,33 @@ var AbstractProvider = class {
     return request;
   }
   async getNetwork() {
-    if (this.#networkPromise == null) {
+    if (__privateGet(this, _networkPromise) == null) {
       const detectNetwork = (async () => {
         try {
           const network = await this._detectNetwork();
           this.emit("network", network, null);
           return network;
         } catch (error) {
-          if (this.#networkPromise === detectNetwork) {
-            this.#networkPromise = null;
+          if (__privateGet(this, _networkPromise) === detectNetwork) {
+            __privateSet(this, _networkPromise, null);
           }
           throw error;
         }
       })();
-      this.#networkPromise = detectNetwork;
+      __privateSet(this, _networkPromise, detectNetwork);
       return (await detectNetwork).clone();
     }
-    const networkPromise = this.#networkPromise;
+    const networkPromise = __privateGet(this, _networkPromise);
     const [expected, actual] = await Promise.all([
       networkPromise,
       this._detectNetwork()
       // The actual connected network
     ]);
     if (expected.chainId !== actual.chainId) {
-      if (this.#anyNetwork) {
+      if (__privateGet(this, _anyNetwork)) {
         this.emit("network", actual, expected);
-        if (this.#networkPromise === networkPromise) {
-          this.#networkPromise = Promise.resolve(actual);
+        if (__privateGet(this, _networkPromise) === networkPromise) {
+          __privateSet(this, _networkPromise, Promise.resolve(actual));
         }
       } else {
         assert(false, `network changed: ${expected.chainId} => ${actual.chainId} `, "NETWORK_ERROR", {
@@ -17284,10 +17447,10 @@ var AbstractProvider = class {
     const network = await this.getNetwork();
     const getFeeDataFunc = async () => {
       const { _block, gasPrice, priorityFee } = await resolveProperties({
-        _block: this.#getBlock("latest", false),
+        _block: __privateMethod(this, _AbstractProvider_instances, getBlock_fn).call(this, "latest", false),
         gasPrice: (async () => {
           try {
-            const value = await this.#perform({ method: "getGasPrice" });
+            const value = await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getGasPrice" });
             return getBigInt(value, "%response");
           } catch (error) {
           }
@@ -17295,7 +17458,7 @@ var AbstractProvider = class {
         })(),
         priorityFee: (async () => {
           try {
-            const value = await this.#perform({ method: "getPriorityFee" });
+            const value = await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getPriorityFee" });
             return getBigInt(value, "%response");
           } catch (error) {
           }
@@ -17324,107 +17487,30 @@ var AbstractProvider = class {
     if (isPromise(tx)) {
       tx = await tx;
     }
-    return getBigInt(await this.#perform({
+    return getBigInt(await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, {
       method: "estimateGas",
       transaction: tx
     }), "%response");
-  }
-  async #call(tx, blockTag, attempt) {
-    assert(attempt < MAX_CCIP_REDIRECTS, "CCIP read exceeded maximum redirections", "OFFCHAIN_FAULT", {
-      reason: "TOO_MANY_REDIRECTS",
-      transaction: Object.assign({}, tx, { blockTag, enableCcipRead: true })
-    });
-    const transaction = copyRequest(tx);
-    try {
-      const delay = this.#getDelay();
-      if (delay) {
-        await stall(delay);
-      }
-      return hexlify(await this._perform({ method: "call", transaction, blockTag }));
-    } catch (error) {
-      if (!this.disableCcipRead && isCallException(error) && error.data && attempt >= 0 && blockTag === "latest" && transaction.to != null && dataSlice(error.data, 0, 4) === "0x556f1830") {
-        const data = error.data;
-        const txSender = await resolveAddress(transaction.to, this);
-        let ccipArgs;
-        try {
-          ccipArgs = parseOffchainLookup(dataSlice(error.data, 4));
-        } catch (error2) {
-          assert(false, error2.message, "OFFCHAIN_FAULT", {
-            reason: "BAD_DATA",
-            transaction,
-            info: { data }
-          });
-        }
-        assert(ccipArgs.sender.toLowerCase() === txSender.toLowerCase(), "CCIP Read sender mismatch", "CALL_EXCEPTION", {
-          action: "call",
-          data,
-          reason: "OffchainLookup",
-          transaction,
-          invocation: null,
-          revert: {
-            signature: "OffchainLookup(address,string[],bytes,bytes4,bytes)",
-            name: "OffchainLookup",
-            args: ccipArgs.errorArgs
-          }
-        });
-        const ccipResult = await this.ccipReadFetch(transaction, ccipArgs.calldata, ccipArgs.urls);
-        assert(ccipResult != null, "CCIP Read failed to fetch data", "OFFCHAIN_FAULT", {
-          reason: "FETCH_FAILED",
-          transaction,
-          info: { data: error.data, errorArgs: ccipArgs.errorArgs }
-        });
-        const tx2 = {
-          to: txSender,
-          data: concat([ccipArgs.selector, encodeBytes([ccipResult, ccipArgs.extraData])])
-        };
-        this.emit("debug", { action: "sendCcipReadCall", transaction: tx2 });
-        try {
-          const result = await this.#call(tx2, blockTag, attempt + 1);
-          this.emit("debug", { action: "receiveCcipReadCallResult", transaction: Object.assign({}, tx2), result });
-          return result;
-        } catch (error2) {
-          this.emit("debug", { action: "receiveCcipReadCallError", transaction: Object.assign({}, tx2), error: error2 });
-          throw error2;
-        }
-      }
-      throw error;
-    }
-  }
-  async #checkNetwork(promise) {
-    const { value } = await resolveProperties({
-      network: this.getNetwork(),
-      value: promise
-    });
-    return value;
   }
   async call(_tx) {
     const { tx, blockTag } = await resolveProperties({
       tx: this._getTransactionRequest(_tx),
       blockTag: this._getBlockTag(_tx.blockTag)
     });
-    return await this.#checkNetwork(this.#call(tx, blockTag, _tx.enableCcipRead ? 0 : -1));
-  }
-  // Account
-  async #getAccountValue(request, _address, _blockTag) {
-    let address = this._getAddress(_address);
-    let blockTag = this._getBlockTag(_blockTag);
-    if (typeof address !== "string" || typeof blockTag !== "string") {
-      [address, blockTag] = await Promise.all([address, blockTag]);
-    }
-    return await this.#checkNetwork(this.#perform(Object.assign(request, { address, blockTag })));
+    return await __privateMethod(this, _AbstractProvider_instances, checkNetwork_fn).call(this, __privateMethod(this, _AbstractProvider_instances, call_fn).call(this, tx, blockTag, _tx.enableCcipRead ? 0 : -1));
   }
   async getBalance(address, blockTag) {
-    return getBigInt(await this.#getAccountValue({ method: "getBalance" }, address, blockTag), "%response");
+    return getBigInt(await __privateMethod(this, _AbstractProvider_instances, getAccountValue_fn).call(this, { method: "getBalance" }, address, blockTag), "%response");
   }
   async getTransactionCount(address, blockTag) {
-    return getNumber(await this.#getAccountValue({ method: "getTransactionCount" }, address, blockTag), "%response");
+    return getNumber(await __privateMethod(this, _AbstractProvider_instances, getAccountValue_fn).call(this, { method: "getTransactionCount" }, address, blockTag), "%response");
   }
   async getCode(address, blockTag) {
-    return hexlify(await this.#getAccountValue({ method: "getCode" }, address, blockTag));
+    return hexlify(await __privateMethod(this, _AbstractProvider_instances, getAccountValue_fn).call(this, { method: "getCode" }, address, blockTag));
   }
   async getStorage(address, _position, blockTag) {
     const position = getBigInt(_position, "position");
-    return hexlify(await this.#getAccountValue({ method: "getStorage", position }, address, blockTag));
+    return hexlify(await __privateMethod(this, _AbstractProvider_instances, getAccountValue_fn).call(this, { method: "getStorage", position }, address, blockTag));
   }
   // Write
   async broadcastTransaction(signedTx) {
@@ -17442,29 +17528,11 @@ var AbstractProvider = class {
     }
     return this._wrapTransactionResponse(tx, network).replaceableTransaction(blockNumber);
   }
-  async #getBlock(block, includeTransactions) {
-    if (isHexString(block, 32)) {
-      return await this.#perform({
-        method: "getBlock",
-        blockHash: block,
-        includeTransactions
-      });
-    }
-    let blockTag = this._getBlockTag(block);
-    if (typeof blockTag !== "string") {
-      blockTag = await blockTag;
-    }
-    return await this.#perform({
-      method: "getBlock",
-      blockTag,
-      includeTransactions
-    });
-  }
   // Queries
   async getBlock(block, prefetchTxs) {
     const { network, params } = await resolveProperties({
       network: this.getNetwork(),
-      params: this.#getBlock(block, !!prefetchTxs)
+      params: __privateMethod(this, _AbstractProvider_instances, getBlock_fn).call(this, block, !!prefetchTxs)
     });
     if (params == null) {
       return null;
@@ -17474,7 +17542,7 @@ var AbstractProvider = class {
   async getTransaction(hash2) {
     const { network, params } = await resolveProperties({
       network: this.getNetwork(),
-      params: this.#perform({ method: "getTransaction", hash: hash2 })
+      params: __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getTransaction", hash: hash2 })
     });
     if (params == null) {
       return null;
@@ -17484,13 +17552,13 @@ var AbstractProvider = class {
   async getTransactionReceipt(hash2) {
     const { network, params } = await resolveProperties({
       network: this.getNetwork(),
-      params: this.#perform({ method: "getTransactionReceipt", hash: hash2 })
+      params: __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getTransactionReceipt", hash: hash2 })
     });
     if (params == null) {
       return null;
     }
     if (params.gasPrice == null && params.effectiveGasPrice == null) {
-      const tx = await this.#perform({ method: "getTransaction", hash: hash2 });
+      const tx = await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getTransaction", hash: hash2 });
       if (tx == null) {
         throw new Error("report this; could not find tx or effectiveGasPrice");
       }
@@ -17501,7 +17569,7 @@ var AbstractProvider = class {
   async getTransactionResult(hash2) {
     const { result } = await resolveProperties({
       network: this.getNetwork(),
-      result: this.#perform({ method: "getTransactionResult", hash: hash2 })
+      result: __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getTransactionResult", hash: hash2 })
     });
     if (result == null) {
       return null;
@@ -17509,14 +17577,14 @@ var AbstractProvider = class {
     return hexlify(result);
   }
   // Bloom-filter Queries
-  async getLogs(_filter) {
-    let filter = this._getFilter(_filter);
+  async getLogs(_filter5) {
+    let filter = this._getFilter(_filter5);
     if (isPromise(filter)) {
       filter = await filter;
     }
     const { network, params } = await resolveProperties({
       network: this.getNetwork(),
-      params: this.#perform({ method: "getLogs", filter })
+      params: __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getLogs", filter })
     });
     return params.map((p) => this._wrapLog(p, network));
   }
@@ -17593,14 +17661,14 @@ var AbstractProvider = class {
    *  Clear a timer created using the [[_setTimeout]] method.
    */
   _clearTimeout(timerId) {
-    const timer = this.#timers.get(timerId);
+    const timer = __privateGet(this, _timers).get(timerId);
     if (!timer) {
       return;
     }
     if (timer.timer) {
       clearTimeout(timer.timer);
     }
-    this.#timers.delete(timerId);
+    __privateGet(this, _timers).delete(timerId);
   }
   /**
    *  Create a timer that will execute %%func%% after at least %%timeout%%
@@ -17614,16 +17682,16 @@ var AbstractProvider = class {
     if (timeout == null) {
       timeout = 0;
     }
-    const timerId = this.#nextTimer++;
+    const timerId = __privateWrapper(this, _nextTimer)._++;
     const func = () => {
-      this.#timers.delete(timerId);
+      __privateGet(this, _timers).delete(timerId);
       _func();
     };
     if (this.paused) {
-      this.#timers.set(timerId, { timer: null, func, time: timeout });
+      __privateGet(this, _timers).set(timerId, { timer: null, func, time: timeout });
     } else {
       const timer = setTimeout(func, timeout);
-      this.#timers.set(timerId, { timer, func, time: getTime2() });
+      __privateGet(this, _timers).set(timerId, { timer, func, time: getTime2() });
     }
     return timerId;
   }
@@ -17631,7 +17699,7 @@ var AbstractProvider = class {
    *  Perform %%func%% on each subscriber.
    */
   _forEachSubscriber(func) {
-    for (const sub of this.#subs.values()) {
+    for (const sub of __privateGet(this, _subs).values()) {
       func(sub.subscriber);
     }
   }
@@ -17672,7 +17740,7 @@ var AbstractProvider = class {
    *  to swap in a [[PollingEventSubscriber]].
    */
   _recoverSubscriber(oldSub, newSub) {
-    for (const sub of this.#subs.values()) {
+    for (const sub of __privateGet(this, _subs).values()) {
       if (sub.subscriber === oldSub) {
         if (sub.started) {
           sub.subscriber.stop();
@@ -17681,59 +17749,39 @@ var AbstractProvider = class {
         if (sub.started) {
           newSub.start();
         }
-        if (this.#pausedState != null) {
-          newSub.pause(this.#pausedState);
+        if (__privateGet(this, _pausedState) != null) {
+          newSub.pause(__privateGet(this, _pausedState));
         }
         break;
       }
     }
   }
-  async #hasSub(event, emitArgs) {
-    let sub = await getSubscription(event, this);
-    if (sub.type === "event" && emitArgs && emitArgs.length > 0 && emitArgs[0].removed === true) {
-      sub = await getSubscription({ orphan: "drop-log", log: emitArgs[0] }, this);
-    }
-    return this.#subs.get(sub.tag) || null;
-  }
-  async #getSub(event) {
-    const subscription = await getSubscription(event, this);
-    const tag = subscription.tag;
-    let sub = this.#subs.get(tag);
-    if (!sub) {
-      const subscriber = this._getSubscriber(subscription);
-      const addressableMap = /* @__PURE__ */ new WeakMap();
-      const nameMap = /* @__PURE__ */ new Map();
-      sub = { subscriber, tag, addressableMap, nameMap, started: false, listeners: [] };
-      this.#subs.set(tag, sub);
-    }
-    return sub;
-  }
   async on(event, listener) {
-    const sub = await this.#getSub(event);
+    const sub = await __privateMethod(this, _AbstractProvider_instances, getSub_fn).call(this, event);
     sub.listeners.push({ listener, once: false });
     if (!sub.started) {
       sub.subscriber.start();
       sub.started = true;
-      if (this.#pausedState != null) {
-        sub.subscriber.pause(this.#pausedState);
+      if (__privateGet(this, _pausedState) != null) {
+        sub.subscriber.pause(__privateGet(this, _pausedState));
       }
     }
     return this;
   }
   async once(event, listener) {
-    const sub = await this.#getSub(event);
+    const sub = await __privateMethod(this, _AbstractProvider_instances, getSub_fn).call(this, event);
     sub.listeners.push({ listener, once: true });
     if (!sub.started) {
       sub.subscriber.start();
       sub.started = true;
-      if (this.#pausedState != null) {
-        sub.subscriber.pause(this.#pausedState);
+      if (__privateGet(this, _pausedState) != null) {
+        sub.subscriber.pause(__privateGet(this, _pausedState));
       }
     }
     return this;
   }
   async emit(event, ...args) {
-    const sub = await this.#hasSub(event, args);
+    const sub = await __privateMethod(this, _AbstractProvider_instances, hasSub_fn).call(this, event, args);
     if (!sub || sub.listeners.length === 0) {
       return false;
     }
@@ -17751,40 +17799,40 @@ var AbstractProvider = class {
       if (sub.started) {
         sub.subscriber.stop();
       }
-      this.#subs.delete(sub.tag);
+      __privateGet(this, _subs).delete(sub.tag);
     }
     return count > 0;
   }
   async listenerCount(event) {
     if (event) {
-      const sub = await this.#hasSub(event);
+      const sub = await __privateMethod(this, _AbstractProvider_instances, hasSub_fn).call(this, event);
       if (!sub) {
         return 0;
       }
       return sub.listeners.length;
     }
     let total = 0;
-    for (const { listeners } of this.#subs.values()) {
+    for (const { listeners } of __privateGet(this, _subs).values()) {
       total += listeners.length;
     }
     return total;
   }
   async listeners(event) {
     if (event) {
-      const sub = await this.#hasSub(event);
+      const sub = await __privateMethod(this, _AbstractProvider_instances, hasSub_fn).call(this, event);
       if (!sub) {
         return [];
       }
       return sub.listeners.map(({ listener }) => listener);
     }
     let result = [];
-    for (const { listeners } of this.#subs.values()) {
+    for (const { listeners } of __privateGet(this, _subs).values()) {
       result = result.concat(listeners.map(({ listener }) => listener));
     }
     return result;
   }
   async off(event, listener) {
-    const sub = await this.#hasSub(event);
+    const sub = await __privateMethod(this, _AbstractProvider_instances, hasSub_fn).call(this, event);
     if (!sub) {
       return this;
     }
@@ -17798,23 +17846,23 @@ var AbstractProvider = class {
       if (sub.started) {
         sub.subscriber.stop();
       }
-      this.#subs.delete(sub.tag);
+      __privateGet(this, _subs).delete(sub.tag);
     }
     return this;
   }
   async removeAllListeners(event) {
     if (event) {
-      const { tag, started, subscriber } = await this.#getSub(event);
+      const { tag, started, subscriber } = await __privateMethod(this, _AbstractProvider_instances, getSub_fn).call(this, event);
       if (started) {
         subscriber.stop();
       }
-      this.#subs.delete(tag);
+      __privateGet(this, _subs).delete(tag);
     } else {
-      for (const [tag, { started, subscriber }] of this.#subs) {
+      for (const [tag, { started, subscriber }] of __privateGet(this, _subs)) {
         if (started) {
           subscriber.stop();
         }
-        this.#subs.delete(tag);
+        __privateGet(this, _subs).delete(tag);
       }
     }
     return this;
@@ -17835,7 +17883,7 @@ var AbstractProvider = class {
    *  the provider.
    */
   get destroyed() {
-    return this.#destroyed;
+    return __privateGet(this, _destroyed);
   }
   /**
    *  Sub-classes may use this to shutdown any sockets or release their
@@ -17845,10 +17893,10 @@ var AbstractProvider = class {
    */
   destroy() {
     this.removeAllListeners();
-    for (const timerId of this.#timers.keys()) {
+    for (const timerId of __privateGet(this, _timers).keys()) {
       this._clearTimeout(timerId);
     }
-    this.#destroyed = true;
+    __privateSet(this, _destroyed, true);
   }
   /**
    *  Whether the provider is currently paused.
@@ -17862,7 +17910,7 @@ var AbstractProvider = class {
    *  provider is unpaused.
    */
   get paused() {
-    return this.#pausedState != null;
+    return __privateGet(this, _pausedState) != null;
   }
   set paused(pause) {
     if (!!pause === this.paused) {
@@ -17880,9 +17928,9 @@ var AbstractProvider = class {
    *  the provider is unpaused.
    */
   pause(dropWhilePaused) {
-    this.#lastBlockNumber = -1;
-    if (this.#pausedState != null) {
-      if (this.#pausedState == !!dropWhilePaused) {
+    __privateSet(this, _lastBlockNumber, -1);
+    if (__privateGet(this, _pausedState) != null) {
+      if (__privateGet(this, _pausedState) == !!dropWhilePaused) {
         return;
       }
       assert(false, "cannot change pause type; resume first", "UNSUPPORTED_OPERATION", {
@@ -17890,8 +17938,8 @@ var AbstractProvider = class {
       });
     }
     this._forEachSubscriber((s) => s.pause(dropWhilePaused));
-    this.#pausedState = !!dropWhilePaused;
-    for (const timer of this.#timers.values()) {
+    __privateSet(this, _pausedState, !!dropWhilePaused);
+    for (const timer of __privateGet(this, _timers).values()) {
       if (timer.timer) {
         clearTimeout(timer.timer);
       }
@@ -17902,12 +17950,12 @@ var AbstractProvider = class {
    *  Resume the provider.
    */
   resume() {
-    if (this.#pausedState == null) {
+    if (__privateGet(this, _pausedState) == null) {
       return;
     }
     this._forEachSubscriber((s) => s.resume());
-    this.#pausedState = null;
-    for (const timer of this.#timers.values()) {
+    __privateSet(this, _pausedState, null);
+    for (const timer of __privateGet(this, _timers).values()) {
       let timeout = timer.time;
       if (timeout < 0) {
         timeout = 0;
@@ -17916,6 +17964,178 @@ var AbstractProvider = class {
       setTimeout(timer.func, timeout);
     }
   }
+};
+_subs = new WeakMap();
+_plugins2 = new WeakMap();
+_pausedState = new WeakMap();
+_destroyed = new WeakMap();
+_networkPromise = new WeakMap();
+_anyNetwork = new WeakMap();
+_performCache = new WeakMap();
+_lastBlockNumber = new WeakMap();
+_nextTimer = new WeakMap();
+_timers = new WeakMap();
+_disableCcipRead = new WeakMap();
+_requestRate = new WeakMap();
+_requestTimes = new WeakMap();
+_options2 = new WeakMap();
+_AbstractProvider_instances = new WeakSet();
+getDelay_fn = function() {
+  let requestRate = __privateGet(this, _requestRate);
+  if (requestRate === 0) {
+    return 0;
+  }
+  const requests = __privateGet(this, _requestTimes);
+  const now = getTime2();
+  requests.push(now);
+  const scanTime = now - 1e3;
+  while (requests.length && requests[0] < scanTime) {
+    requests.shift();
+  }
+  if (requests.length < requestRate) {
+    return 0;
+  }
+  return requests[0] + 1e3 - now;
+};
+perform_fn = async function(req) {
+  const timeout = __privateGet(this, _options2).cacheTimeout;
+  if (timeout < 0) {
+    const delay = __privateMethod(this, _AbstractProvider_instances, getDelay_fn).call(this);
+    if (delay) {
+      await stall(delay);
+    }
+    return await this._perform(req);
+  }
+  const tag = getTag(req.method, req);
+  let perform = __privateGet(this, _performCache).get(tag);
+  if (!perform) {
+    const delay = __privateMethod(this, _AbstractProvider_instances, getDelay_fn).call(this);
+    if (delay) {
+      await stall(delay);
+    }
+    perform = this._perform(req);
+    __privateGet(this, _performCache).set(tag, perform);
+    setTimeout(() => {
+      if (__privateGet(this, _performCache).get(tag) === perform) {
+        __privateGet(this, _performCache).delete(tag);
+      }
+    }, timeout);
+  }
+  return await perform;
+};
+call_fn = async function(tx, blockTag, attempt) {
+  assert(attempt < MAX_CCIP_REDIRECTS, "CCIP read exceeded maximum redirections", "OFFCHAIN_FAULT", {
+    reason: "TOO_MANY_REDIRECTS",
+    transaction: Object.assign({}, tx, { blockTag, enableCcipRead: true })
+  });
+  const transaction = copyRequest(tx);
+  try {
+    const delay = __privateMethod(this, _AbstractProvider_instances, getDelay_fn).call(this);
+    if (delay) {
+      await stall(delay);
+    }
+    return hexlify(await this._perform({ method: "call", transaction, blockTag }));
+  } catch (error) {
+    if (!this.disableCcipRead && isCallException(error) && error.data && attempt >= 0 && blockTag === "latest" && transaction.to != null && dataSlice(error.data, 0, 4) === "0x556f1830") {
+      const data = error.data;
+      const txSender = await resolveAddress(transaction.to, this);
+      let ccipArgs;
+      try {
+        ccipArgs = parseOffchainLookup(dataSlice(error.data, 4));
+      } catch (error2) {
+        assert(false, error2.message, "OFFCHAIN_FAULT", {
+          reason: "BAD_DATA",
+          transaction,
+          info: { data }
+        });
+      }
+      assert(ccipArgs.sender.toLowerCase() === txSender.toLowerCase(), "CCIP Read sender mismatch", "CALL_EXCEPTION", {
+        action: "call",
+        data,
+        reason: "OffchainLookup",
+        transaction,
+        invocation: null,
+        revert: {
+          signature: "OffchainLookup(address,string[],bytes,bytes4,bytes)",
+          name: "OffchainLookup",
+          args: ccipArgs.errorArgs
+        }
+      });
+      const ccipResult = await this.ccipReadFetch(transaction, ccipArgs.calldata, ccipArgs.urls);
+      assert(ccipResult != null, "CCIP Read failed to fetch data", "OFFCHAIN_FAULT", {
+        reason: "FETCH_FAILED",
+        transaction,
+        info: { data: error.data, errorArgs: ccipArgs.errorArgs }
+      });
+      const tx2 = {
+        to: txSender,
+        data: concat([ccipArgs.selector, encodeBytes([ccipResult, ccipArgs.extraData])])
+      };
+      this.emit("debug", { action: "sendCcipReadCall", transaction: tx2 });
+      try {
+        const result = await __privateMethod(this, _AbstractProvider_instances, call_fn).call(this, tx2, blockTag, attempt + 1);
+        this.emit("debug", { action: "receiveCcipReadCallResult", transaction: Object.assign({}, tx2), result });
+        return result;
+      } catch (error2) {
+        this.emit("debug", { action: "receiveCcipReadCallError", transaction: Object.assign({}, tx2), error: error2 });
+        throw error2;
+      }
+    }
+    throw error;
+  }
+};
+checkNetwork_fn = async function(promise) {
+  const { value } = await resolveProperties({
+    network: this.getNetwork(),
+    value: promise
+  });
+  return value;
+};
+getAccountValue_fn = async function(request, _address, _blockTag) {
+  let address = this._getAddress(_address);
+  let blockTag = this._getBlockTag(_blockTag);
+  if (typeof address !== "string" || typeof blockTag !== "string") {
+    [address, blockTag] = await Promise.all([address, blockTag]);
+  }
+  return await __privateMethod(this, _AbstractProvider_instances, checkNetwork_fn).call(this, __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, Object.assign(request, { address, blockTag })));
+};
+getBlock_fn = async function(block, includeTransactions) {
+  if (isHexString(block, 32)) {
+    return await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, {
+      method: "getBlock",
+      blockHash: block,
+      includeTransactions
+    });
+  }
+  let blockTag = this._getBlockTag(block);
+  if (typeof blockTag !== "string") {
+    blockTag = await blockTag;
+  }
+  return await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, {
+    method: "getBlock",
+    blockTag,
+    includeTransactions
+  });
+};
+hasSub_fn = async function(event, emitArgs) {
+  let sub = await getSubscription(event, this);
+  if (sub.type === "event" && emitArgs && emitArgs.length > 0 && emitArgs[0].removed === true) {
+    sub = await getSubscription({ orphan: "drop-log", log: emitArgs[0] }, this);
+  }
+  return __privateGet(this, _subs).get(sub.tag) || null;
+};
+getSub_fn = async function(event) {
+  const subscription = await getSubscription(event, this);
+  const tag = subscription.tag;
+  let sub = __privateGet(this, _subs).get(tag);
+  if (!sub) {
+    const subscriber = this._getSubscriber(subscription);
+    const addressableMap = /* @__PURE__ */ new WeakMap();
+    const nameMap = /* @__PURE__ */ new Map();
+    sub = { subscriber, tag, addressableMap, nameMap, started: false, listeners: [] };
+    __privateGet(this, _subs).set(tag, sub);
+  }
+  return sub;
 };
 function _parseString(result, start) {
   try {
@@ -18039,7 +18259,7 @@ function parseOffchainLookup(data) {
   return result;
 }
 
-// node_modules/ethers/lib.esm/providers/abstract-signer.js
+// ../node_modules/ethers/lib.esm/providers/abstract-signer.js
 function checkProvider(signer, operation) {
   if (signer.provider) {
     return signer.provider;
@@ -18067,13 +18287,13 @@ async function populate(signer, tx) {
 }
 var AbstractSigner = class {
   /**
-   *  The provider this signer is connected to.
-   */
-  provider;
-  /**
    *  Creates a new Signer connected to %%provider%%.
    */
   constructor(provider) {
+    /**
+     *  The provider this signer is connected to.
+     */
+    __publicField(this, "provider");
     defineProperties(this, { provider: provider || null });
   }
   async getNonce(blockTag) {
@@ -18193,17 +18413,19 @@ var AbstractSigner = class {
     assert(false, "authorization not implemented for this signer", "UNSUPPORTED_OPERATION", { operation: "authorize" });
   }
 };
-var VoidSigner = class _VoidSigner extends AbstractSigner {
-  /**
-   *  The signer address.
-   */
-  address;
+var _VoidSigner_instances, throwUnsupported_fn;
+var _VoidSigner = class _VoidSigner extends AbstractSigner {
   /**
    *  Creates a new **VoidSigner** with %%address%% attached to
    *  %%provider%%.
    */
   constructor(address, provider) {
     super(provider);
+    __privateAdd(this, _VoidSigner_instances);
+    /**
+     *  The signer address.
+     */
+    __publicField(this, "address");
     defineProperties(this, { address });
   }
   async getAddress() {
@@ -18212,21 +18434,23 @@ var VoidSigner = class _VoidSigner extends AbstractSigner {
   connect(provider) {
     return new _VoidSigner(this.address, provider);
   }
-  #throwUnsupported(suffix, operation) {
-    assert(false, `VoidSigner cannot sign ${suffix}`, "UNSUPPORTED_OPERATION", { operation });
-  }
   async signTransaction(tx) {
-    this.#throwUnsupported("transactions", "signTransaction");
+    __privateMethod(this, _VoidSigner_instances, throwUnsupported_fn).call(this, "transactions", "signTransaction");
   }
   async signMessage(message) {
-    this.#throwUnsupported("messages", "signMessage");
+    __privateMethod(this, _VoidSigner_instances, throwUnsupported_fn).call(this, "messages", "signMessage");
   }
   async signTypedData(domain, types, value) {
-    this.#throwUnsupported("typed-data", "signTypedData");
+    __privateMethod(this, _VoidSigner_instances, throwUnsupported_fn).call(this, "typed-data", "signTypedData");
   }
 };
+_VoidSigner_instances = new WeakSet();
+throwUnsupported_fn = function(suffix, operation) {
+  assert(false, `VoidSigner cannot sign ${suffix}`, "UNSUPPORTED_OPERATION", { operation });
+};
+var VoidSigner = _VoidSigner;
 
-// node_modules/ethers/lib.esm/providers/community.js
+// ../node_modules/ethers/lib.esm/providers/community.js
 var shown = /* @__PURE__ */ new Set();
 function showThrottleMessage(service) {
   if (shown.has(service)) {
@@ -18247,29 +18471,31 @@ function showThrottleMessage(service) {
   console.log("==========================");
 }
 
-// node_modules/ethers/lib.esm/providers/subscriber-filterid.js
+// ../node_modules/ethers/lib.esm/providers/subscriber-filterid.js
 function copy3(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
+var _provider4, _filterIdPromise, _poller3, _running3, _network, _hault, _FilterIdSubscriber_instances, poll_fn3, teardown_fn;
 var FilterIdSubscriber = class {
-  #provider;
-  #filterIdPromise;
-  #poller;
-  #running;
-  #network;
-  #hault;
   /**
    *  Creates a new **FilterIdSubscriber** which will used [[_subscribe]]
    *  and [[_emitResults]] to setup the subscription and provide the event
    *  to the %%provider%%.
    */
   constructor(provider) {
-    this.#provider = provider;
-    this.#filterIdPromise = null;
-    this.#poller = this.#poll.bind(this);
-    this.#running = false;
-    this.#network = null;
-    this.#hault = false;
+    __privateAdd(this, _FilterIdSubscriber_instances);
+    __privateAdd(this, _provider4);
+    __privateAdd(this, _filterIdPromise);
+    __privateAdd(this, _poller3);
+    __privateAdd(this, _running3);
+    __privateAdd(this, _network);
+    __privateAdd(this, _hault);
+    __privateSet(this, _provider4, provider);
+    __privateSet(this, _filterIdPromise, null);
+    __privateSet(this, _poller3, __privateMethod(this, _FilterIdSubscriber_instances, poll_fn3).bind(this));
+    __privateSet(this, _running3, false);
+    __privateSet(this, _network, null);
+    __privateSet(this, _hault, false);
   }
   /**
    *  Sub-classes **must** override this to begin the subscription.
@@ -18289,102 +18515,111 @@ var FilterIdSubscriber = class {
   _recover(provider) {
     throw new Error("subclasses must override this");
   }
-  async #poll(blockNumber) {
-    try {
-      if (this.#filterIdPromise == null) {
-        this.#filterIdPromise = this._subscribe(this.#provider);
-      }
-      let filterId = null;
-      try {
-        filterId = await this.#filterIdPromise;
-      } catch (error) {
-        if (!isError(error, "UNSUPPORTED_OPERATION") || error.operation !== "eth_newFilter") {
-          throw error;
-        }
-      }
-      if (filterId == null) {
-        this.#filterIdPromise = null;
-        this.#provider._recoverSubscriber(this, this._recover(this.#provider));
-        return;
-      }
-      const network = await this.#provider.getNetwork();
-      if (!this.#network) {
-        this.#network = network;
-      }
-      if (this.#network.chainId !== network.chainId) {
-        throw new Error("chaid changed");
-      }
-      if (this.#hault) {
-        return;
-      }
-      const result = await this.#provider.send("eth_getFilterChanges", [filterId]);
-      await this._emitResults(this.#provider, result);
-    } catch (error) {
-      console.log("@TODO", error);
-    }
-    this.#provider.once("block", this.#poller);
-  }
-  #teardown() {
-    const filterIdPromise = this.#filterIdPromise;
-    if (filterIdPromise) {
-      this.#filterIdPromise = null;
-      filterIdPromise.then((filterId) => {
-        if (this.#provider.destroyed) {
-          return;
-        }
-        this.#provider.send("eth_uninstallFilter", [filterId]);
-      });
-    }
-  }
   start() {
-    if (this.#running) {
+    if (__privateGet(this, _running3)) {
       return;
     }
-    this.#running = true;
-    this.#poll(-2);
+    __privateSet(this, _running3, true);
+    __privateMethod(this, _FilterIdSubscriber_instances, poll_fn3).call(this, -2);
   }
   stop() {
-    if (!this.#running) {
+    if (!__privateGet(this, _running3)) {
       return;
     }
-    this.#running = false;
-    this.#hault = true;
-    this.#teardown();
-    this.#provider.off("block", this.#poller);
+    __privateSet(this, _running3, false);
+    __privateSet(this, _hault, true);
+    __privateMethod(this, _FilterIdSubscriber_instances, teardown_fn).call(this);
+    __privateGet(this, _provider4).off("block", __privateGet(this, _poller3));
   }
   pause(dropWhilePaused) {
     if (dropWhilePaused) {
-      this.#teardown();
+      __privateMethod(this, _FilterIdSubscriber_instances, teardown_fn).call(this);
     }
-    this.#provider.off("block", this.#poller);
+    __privateGet(this, _provider4).off("block", __privateGet(this, _poller3));
   }
   resume() {
     this.start();
   }
 };
+_provider4 = new WeakMap();
+_filterIdPromise = new WeakMap();
+_poller3 = new WeakMap();
+_running3 = new WeakMap();
+_network = new WeakMap();
+_hault = new WeakMap();
+_FilterIdSubscriber_instances = new WeakSet();
+poll_fn3 = async function(blockNumber) {
+  try {
+    if (__privateGet(this, _filterIdPromise) == null) {
+      __privateSet(this, _filterIdPromise, this._subscribe(__privateGet(this, _provider4)));
+    }
+    let filterId = null;
+    try {
+      filterId = await __privateGet(this, _filterIdPromise);
+    } catch (error) {
+      if (!isError(error, "UNSUPPORTED_OPERATION") || error.operation !== "eth_newFilter") {
+        throw error;
+      }
+    }
+    if (filterId == null) {
+      __privateSet(this, _filterIdPromise, null);
+      __privateGet(this, _provider4)._recoverSubscriber(this, this._recover(__privateGet(this, _provider4)));
+      return;
+    }
+    const network = await __privateGet(this, _provider4).getNetwork();
+    if (!__privateGet(this, _network)) {
+      __privateSet(this, _network, network);
+    }
+    if (__privateGet(this, _network).chainId !== network.chainId) {
+      throw new Error("chaid changed");
+    }
+    if (__privateGet(this, _hault)) {
+      return;
+    }
+    const result = await __privateGet(this, _provider4).send("eth_getFilterChanges", [filterId]);
+    await this._emitResults(__privateGet(this, _provider4), result);
+  } catch (error) {
+    console.log("@TODO", error);
+  }
+  __privateGet(this, _provider4).once("block", __privateGet(this, _poller3));
+};
+teardown_fn = function() {
+  const filterIdPromise = __privateGet(this, _filterIdPromise);
+  if (filterIdPromise) {
+    __privateSet(this, _filterIdPromise, null);
+    filterIdPromise.then((filterId) => {
+      if (__privateGet(this, _provider4).destroyed) {
+        return;
+      }
+      __privateGet(this, _provider4).send("eth_uninstallFilter", [filterId]);
+    });
+  }
+};
+var _event;
 var FilterIdEventSubscriber = class extends FilterIdSubscriber {
-  #event;
   /**
    *  Creates a new **FilterIdEventSubscriber** attached to %%provider%%
    *  listening for %%filter%%.
    */
   constructor(provider, filter) {
     super(provider);
-    this.#event = copy3(filter);
+    __privateAdd(this, _event);
+    __privateSet(this, _event, copy3(filter));
   }
   _recover(provider) {
-    return new PollingEventSubscriber(provider, this.#event);
+    return new PollingEventSubscriber(provider, __privateGet(this, _event));
   }
   async _subscribe(provider) {
-    const filterId = await provider.send("eth_newFilter", [this.#event]);
+    const filterId = await provider.send("eth_newFilter", [__privateGet(this, _event)]);
     return filterId;
   }
   async _emitResults(provider, results) {
     for (const result of results) {
-      provider.emit(this.#event, provider._wrapLog(result, provider._network));
+      provider.emit(__privateGet(this, _event), provider._wrapLog(result, provider._network));
     }
   }
 };
+_event = new WeakMap();
 var FilterIdPendingSubscriber = class extends FilterIdSubscriber {
   async _subscribe(provider) {
     return await provider.send("eth_newPendingTransactionFilter", []);
@@ -18396,7 +18631,7 @@ var FilterIdPendingSubscriber = class extends FilterIdSubscriber {
   }
 };
 
-// node_modules/ethers/lib.esm/providers/provider-jsonrpc.js
+// ../node_modules/ethers/lib.esm/providers/provider-jsonrpc.js
 var Primitive = "bigint,boolean,function,number,string,symbol".split(/,/g);
 function deepCopy(value) {
   if (value == null || Primitive.indexOf(typeof value) >= 0) {
@@ -18440,9 +18675,9 @@ var defaultOptions2 = {
   pollingInterval: 4e3
 };
 var JsonRpcSigner = class extends AbstractSigner {
-  address;
   constructor(provider, address) {
     super(provider);
+    __publicField(this, "address");
     address = getAddress(address);
     defineProperties(this, { address });
   }
@@ -18479,9 +18714,9 @@ var JsonRpcSigner = class extends AbstractSigner {
       })());
     }
     if (tx.to != null) {
-      const _to = tx.to;
+      const _to2 = tx.to;
       promises.push((async () => {
-        tx.to = await resolveAddress(_to, this.provider);
+        tx.to = await resolveAddress(_to2, this.provider);
       })());
     }
     if (promises.length) {
@@ -18551,8 +18786,8 @@ var JsonRpcSigner = class extends AbstractSigner {
       this.address.toLowerCase()
     ]);
   }
-  async signTypedData(domain, types, _value) {
-    const value = deepCopy(_value);
+  async signTypedData(domain, types, _value2) {
+    const value = deepCopy(_value2);
     const populated = await TypedDataEncoder.resolveNames(domain, types, value, async (value2) => {
       const address = await resolveAddress(value2);
       assertArgument(address != null, "TypedData does not support null address", "value", value2);
@@ -18579,99 +18814,42 @@ var JsonRpcSigner = class extends AbstractSigner {
     ]);
   }
 };
+var _options3, _nextId, _payloads, _drainTimer, _notReady, _network2, _pendingDetectNetwork, _JsonRpcApiProvider_instances, scheduleDrain_fn;
 var JsonRpcApiProvider = class extends AbstractProvider {
-  #options;
-  // The next ID to use for the JSON-RPC ID field
-  #nextId;
-  // Payloads are queued and triggered in batches using the drainTimer
-  #payloads;
-  #drainTimer;
-  #notReady;
-  #network;
-  #pendingDetectNetwork;
-  #scheduleDrain() {
-    if (this.#drainTimer) {
-      return;
-    }
-    const stallTime = this._getOption("batchMaxCount") === 1 ? 0 : this._getOption("batchStallTime");
-    this.#drainTimer = setTimeout(() => {
-      this.#drainTimer = null;
-      const payloads = this.#payloads;
-      this.#payloads = [];
-      while (payloads.length) {
-        const batch = [payloads.shift()];
-        while (payloads.length) {
-          if (batch.length === this.#options.batchMaxCount) {
-            break;
-          }
-          batch.push(payloads.shift());
-          const bytes2 = JSON.stringify(batch.map((p) => p.payload));
-          if (bytes2.length > this.#options.batchMaxSize) {
-            payloads.unshift(batch.pop());
-            break;
-          }
-        }
-        (async () => {
-          const payload = batch.length === 1 ? batch[0].payload : batch.map((p) => p.payload);
-          this.emit("debug", { action: "sendRpcPayload", payload });
-          try {
-            const result = await this._send(payload);
-            this.emit("debug", { action: "receiveRpcResult", result });
-            for (const { resolve, reject, payload: payload2 } of batch) {
-              if (this.destroyed) {
-                reject(makeError("provider destroyed; cancelled request", "UNSUPPORTED_OPERATION", { operation: payload2.method }));
-                continue;
-              }
-              const resp = result.filter((r) => r.id === payload2.id)[0];
-              if (resp == null) {
-                const error = makeError("missing response for request", "BAD_DATA", {
-                  value: result,
-                  info: { payload: payload2 }
-                });
-                this.emit("error", error);
-                reject(error);
-                continue;
-              }
-              if ("error" in resp) {
-                reject(this.getRpcError(payload2, resp));
-                continue;
-              }
-              resolve(resp.result);
-            }
-          } catch (error) {
-            this.emit("debug", { action: "receiveRpcError", error });
-            for (const { reject } of batch) {
-              reject(error);
-            }
-          }
-        })();
-      }
-    }, stallTime);
-  }
   constructor(network, options) {
     super(network, options);
-    this.#nextId = 1;
-    this.#options = Object.assign({}, defaultOptions2, options || {});
-    this.#payloads = [];
-    this.#drainTimer = null;
-    this.#network = null;
-    this.#pendingDetectNetwork = null;
+    __privateAdd(this, _JsonRpcApiProvider_instances);
+    __privateAdd(this, _options3);
+    // The next ID to use for the JSON-RPC ID field
+    __privateAdd(this, _nextId);
+    // Payloads are queued and triggered in batches using the drainTimer
+    __privateAdd(this, _payloads);
+    __privateAdd(this, _drainTimer);
+    __privateAdd(this, _notReady);
+    __privateAdd(this, _network2);
+    __privateAdd(this, _pendingDetectNetwork);
+    __privateSet(this, _nextId, 1);
+    __privateSet(this, _options3, Object.assign({}, defaultOptions2, options || {}));
+    __privateSet(this, _payloads, []);
+    __privateSet(this, _drainTimer, null);
+    __privateSet(this, _network2, null);
+    __privateSet(this, _pendingDetectNetwork, null);
     {
       let resolve = null;
       const promise = new Promise((_resolve) => {
         resolve = _resolve;
       });
-      this.#notReady = { promise, resolve };
+      __privateSet(this, _notReady, { promise, resolve });
     }
     const staticNetwork = this._getOption("staticNetwork");
     if (typeof staticNetwork === "boolean") {
       assertArgument(!staticNetwork || network !== "any", "staticNetwork cannot be used on special network 'any'", "options", options);
       if (staticNetwork && network != null) {
-        this.#network = Network.from(network);
+        __privateSet(this, _network2, Network.from(network));
       }
     } else if (staticNetwork) {
       assertArgument(network == null || staticNetwork.matches(network), "staticNetwork MUST match network object", "options", options);
-      this.#network = staticNetwork;
+      __privateSet(this, _network2, staticNetwork);
     }
   }
   /**
@@ -18680,15 +18858,15 @@ var JsonRpcApiProvider = class extends AbstractProvider {
    *  Sub-classes can use this to inquire about configuration options.
    */
   _getOption(key) {
-    return this.#options[key];
+    return __privateGet(this, _options3)[key];
   }
   /**
    *  Gets the [[Network]] this provider has committed to. On each call, the network
    *  is detected, and if it has changed, the call will reject.
    */
   get _network() {
-    assert(this.#network, "network is not available yet", "NETWORK_ERROR");
-    return this.#network;
+    assert(__privateGet(this, _network2), "network is not available yet", "NETWORK_ERROR");
+    return __privateGet(this, _network2);
   }
   /**
    *  Resolves to the non-normalized value by performing %%req%%.
@@ -18727,32 +18905,32 @@ var JsonRpcApiProvider = class extends AbstractProvider {
     const network = this._getOption("staticNetwork");
     if (network) {
       if (network === true) {
-        if (this.#network) {
-          return this.#network;
+        if (__privateGet(this, _network2)) {
+          return __privateGet(this, _network2);
         }
       } else {
         return network;
       }
     }
-    if (this.#pendingDetectNetwork) {
-      return await this.#pendingDetectNetwork;
+    if (__privateGet(this, _pendingDetectNetwork)) {
+      return await __privateGet(this, _pendingDetectNetwork);
     }
     if (this.ready) {
-      this.#pendingDetectNetwork = (async () => {
+      __privateSet(this, _pendingDetectNetwork, (async () => {
         try {
           const result = Network.from(getBigInt(await this.send("eth_chainId", [])));
-          this.#pendingDetectNetwork = null;
+          __privateSet(this, _pendingDetectNetwork, null);
           return result;
         } catch (error) {
-          this.#pendingDetectNetwork = null;
+          __privateSet(this, _pendingDetectNetwork, null);
           throw error;
         }
-      })();
-      return await this.#pendingDetectNetwork;
+      })());
+      return await __privateGet(this, _pendingDetectNetwork);
     }
-    this.#pendingDetectNetwork = (async () => {
+    __privateSet(this, _pendingDetectNetwork, (async () => {
       const payload = {
-        id: this.#nextId++,
+        id: __privateWrapper(this, _nextId)._++,
         method: "eth_chainId",
         params: [],
         jsonrpc: "2.0"
@@ -18761,9 +18939,9 @@ var JsonRpcApiProvider = class extends AbstractProvider {
       let result;
       try {
         result = (await this._send(payload))[0];
-        this.#pendingDetectNetwork = null;
+        __privateSet(this, _pendingDetectNetwork, null);
       } catch (error) {
-        this.#pendingDetectNetwork = null;
+        __privateSet(this, _pendingDetectNetwork, null);
         this.emit("debug", { action: "receiveRpcError", error });
         throw error;
       }
@@ -18772,8 +18950,8 @@ var JsonRpcApiProvider = class extends AbstractProvider {
         return Network.from(getBigInt(result.result));
       }
       throw this.getRpcError(payload, result);
-    })();
-    return await this.#pendingDetectNetwork;
+    })());
+    return await __privateGet(this, _pendingDetectNetwork);
   }
   /**
    *  Sub-classes **MUST** call this. Until [[_start]] has been called, no calls
@@ -18783,15 +18961,15 @@ var JsonRpcApiProvider = class extends AbstractProvider {
    *  Calling it multiple times is safe and has no effect.
    */
   _start() {
-    if (this.#notReady == null || this.#notReady.resolve == null) {
+    if (__privateGet(this, _notReady) == null || __privateGet(this, _notReady).resolve == null) {
       return;
     }
-    this.#notReady.resolve();
-    this.#notReady = null;
+    __privateGet(this, _notReady).resolve();
+    __privateSet(this, _notReady, null);
     (async () => {
-      while (this.#network == null && !this.destroyed) {
+      while (__privateGet(this, _network2) == null && !this.destroyed) {
         try {
-          this.#network = await this._detectNetwork();
+          __privateSet(this, _network2, await this._detectNetwork());
         } catch (error) {
           if (this.destroyed) {
             break;
@@ -18801,7 +18979,7 @@ var JsonRpcApiProvider = class extends AbstractProvider {
           await stall2(1e3);
         }
       }
-      this.#scheduleDrain();
+      __privateMethod(this, _JsonRpcApiProvider_instances, scheduleDrain_fn).call(this);
     })();
   }
   /**
@@ -18810,10 +18988,10 @@ var JsonRpcApiProvider = class extends AbstractProvider {
    *  established.
    */
   async _waitUntilReady() {
-    if (this.#notReady == null) {
+    if (__privateGet(this, _notReady) == null) {
       return;
     }
-    return await this.#notReady.promise;
+    return await __privateGet(this, _notReady).promise;
   }
   /**
    *  Return a Subscriber that will manage the %%sub%%.
@@ -18840,7 +19018,7 @@ var JsonRpcApiProvider = class extends AbstractProvider {
    *  Returns true only if the [[_start]] has been called.
    */
   get ready() {
-    return this.#notReady == null;
+    return __privateGet(this, _notReady) == null;
   }
   /**
    *  Returns %%tx%% as a normalized JSON-RPC transaction request,
@@ -18872,8 +19050,8 @@ var JsonRpcApiProvider = class extends AbstractProvider {
       result["blobVersionedHashes"] = tx.blobVersionedHashes.map((h) => h.toLowerCase());
     }
     if (tx.authorizationList) {
-      result["authorizationList"] = tx.authorizationList.map((_a) => {
-        const a = authorizationify(_a);
+      result["authorizationList"] = tx.authorizationList.map((_a2) => {
+        const a = authorizationify(_a2);
         return {
           address: a.address,
           nonce: toQuantity(a.nonce),
@@ -18981,9 +19159,9 @@ var JsonRpcApiProvider = class extends AbstractProvider {
    *  that different nodes return, coercing them into a machine-readable
    *  standardized error.
    */
-  getRpcError(payload, _error) {
+  getRpcError(payload, _error2) {
     const { method } = payload;
-    const { error } = _error;
+    const { error } = _error2;
     if (method === "eth_estimateGas" && error.message) {
       const msg = error.message;
       if (!msg.match(/revert/i) && msg.match(/insufficient funds/i)) {
@@ -19073,15 +19251,15 @@ var JsonRpcApiProvider = class extends AbstractProvider {
     if (this.destroyed) {
       return Promise.reject(makeError("provider destroyed; cancelled request", "UNSUPPORTED_OPERATION", { operation: method }));
     }
-    const id2 = this.#nextId++;
+    const id2 = __privateWrapper(this, _nextId)._++;
     const promise = new Promise((resolve, reject) => {
-      this.#payloads.push({
+      __privateGet(this, _payloads).push({
         resolve,
         reject,
         payload: { method, params, id: id2, jsonrpc: "2.0" }
       });
     });
-    this.#scheduleDrain();
+    __privateMethod(this, _JsonRpcApiProvider_instances, scheduleDrain_fn).call(this);
     return promise;
   }
   /**
@@ -19125,31 +19303,99 @@ var JsonRpcApiProvider = class extends AbstractProvider {
     return accounts.map((a) => new JsonRpcSigner(this, a));
   }
   destroy() {
-    if (this.#drainTimer) {
-      clearTimeout(this.#drainTimer);
-      this.#drainTimer = null;
+    if (__privateGet(this, _drainTimer)) {
+      clearTimeout(__privateGet(this, _drainTimer));
+      __privateSet(this, _drainTimer, null);
     }
-    for (const { payload, reject } of this.#payloads) {
+    for (const { payload, reject } of __privateGet(this, _payloads)) {
       reject(makeError("provider destroyed; cancelled request", "UNSUPPORTED_OPERATION", { operation: payload.method }));
     }
-    this.#payloads = [];
+    __privateSet(this, _payloads, []);
     super.destroy();
   }
 };
+_options3 = new WeakMap();
+_nextId = new WeakMap();
+_payloads = new WeakMap();
+_drainTimer = new WeakMap();
+_notReady = new WeakMap();
+_network2 = new WeakMap();
+_pendingDetectNetwork = new WeakMap();
+_JsonRpcApiProvider_instances = new WeakSet();
+scheduleDrain_fn = function() {
+  if (__privateGet(this, _drainTimer)) {
+    return;
+  }
+  const stallTime = this._getOption("batchMaxCount") === 1 ? 0 : this._getOption("batchStallTime");
+  __privateSet(this, _drainTimer, setTimeout(() => {
+    __privateSet(this, _drainTimer, null);
+    const payloads = __privateGet(this, _payloads);
+    __privateSet(this, _payloads, []);
+    while (payloads.length) {
+      const batch = [payloads.shift()];
+      while (payloads.length) {
+        if (batch.length === __privateGet(this, _options3).batchMaxCount) {
+          break;
+        }
+        batch.push(payloads.shift());
+        const bytes2 = JSON.stringify(batch.map((p) => p.payload));
+        if (bytes2.length > __privateGet(this, _options3).batchMaxSize) {
+          payloads.unshift(batch.pop());
+          break;
+        }
+      }
+      (async () => {
+        const payload = batch.length === 1 ? batch[0].payload : batch.map((p) => p.payload);
+        this.emit("debug", { action: "sendRpcPayload", payload });
+        try {
+          const result = await this._send(payload);
+          this.emit("debug", { action: "receiveRpcResult", result });
+          for (const { resolve, reject, payload: payload2 } of batch) {
+            if (this.destroyed) {
+              reject(makeError("provider destroyed; cancelled request", "UNSUPPORTED_OPERATION", { operation: payload2.method }));
+              continue;
+            }
+            const resp = result.filter((r) => r.id === payload2.id)[0];
+            if (resp == null) {
+              const error = makeError("missing response for request", "BAD_DATA", {
+                value: result,
+                info: { payload: payload2 }
+              });
+              this.emit("error", error);
+              reject(error);
+              continue;
+            }
+            if ("error" in resp) {
+              reject(this.getRpcError(payload2, resp));
+              continue;
+            }
+            resolve(resp.result);
+          }
+        } catch (error) {
+          this.emit("debug", { action: "receiveRpcError", error });
+          for (const { reject } of batch) {
+            reject(error);
+          }
+        }
+      })();
+    }
+  }, stallTime));
+};
+var _pollingInterval;
 var JsonRpcApiPollingProvider = class extends JsonRpcApiProvider {
-  #pollingInterval;
   constructor(network, options) {
     super(network, options);
+    __privateAdd(this, _pollingInterval);
     let pollingInterval = this._getOption("pollingInterval");
     if (pollingInterval == null) {
       pollingInterval = defaultOptions2.pollingInterval;
     }
-    this.#pollingInterval = pollingInterval;
+    __privateSet(this, _pollingInterval, pollingInterval);
   }
   _getSubscriber(sub) {
     const subscriber = super._getSubscriber(sub);
     if (isPollable(subscriber)) {
-      subscriber.pollingInterval = this.#pollingInterval;
+      subscriber.pollingInterval = __privateGet(this, _pollingInterval);
     }
     return subscriber;
   }
@@ -19157,35 +19403,37 @@ var JsonRpcApiPollingProvider = class extends JsonRpcApiProvider {
    *  The polling interval (default: 4000 ms)
    */
   get pollingInterval() {
-    return this.#pollingInterval;
+    return __privateGet(this, _pollingInterval);
   }
   set pollingInterval(value) {
     if (!Number.isInteger(value) || value < 0) {
       throw new Error("invalid interval");
     }
-    this.#pollingInterval = value;
+    __privateSet(this, _pollingInterval, value);
     this._forEachSubscriber((sub) => {
       if (isPollable(sub)) {
-        sub.pollingInterval = this.#pollingInterval;
+        sub.pollingInterval = __privateGet(this, _pollingInterval);
       }
     });
   }
 };
+_pollingInterval = new WeakMap();
+var _connect;
 var JsonRpcProvider = class extends JsonRpcApiPollingProvider {
-  #connect;
   constructor(url, network, options) {
     if (url == null) {
       url = "http://localhost:8545";
     }
     super(network, options);
+    __privateAdd(this, _connect);
     if (typeof url === "string") {
-      this.#connect = new FetchRequest(url);
+      __privateSet(this, _connect, new FetchRequest(url));
     } else {
-      this.#connect = url.clone();
+      __privateSet(this, _connect, url.clone());
     }
   }
   _getConnection() {
-    return this.#connect.clone();
+    return __privateGet(this, _connect).clone();
   }
   async send(method, params) {
     await this._start();
@@ -19204,6 +19452,7 @@ var JsonRpcProvider = class extends JsonRpcApiPollingProvider {
     return resp;
   }
 };
+_connect = new WeakMap();
 function spelunkData(value) {
   if (value == null) {
     return null;
@@ -19253,7 +19502,7 @@ function spelunkMessage(value) {
   return result;
 }
 
-// node_modules/ethers/lib.esm/providers/provider-ankr.js
+// ../node_modules/ethers/lib.esm/providers/provider-ankr.js
 var defaultApiKey = "9f7d929b018cdffb338517efa06f58359e86ff1ffd350bc889738523659e7972";
 function getHost(name) {
   switch (name) {
@@ -19294,26 +19543,26 @@ function getHost(name) {
 }
 var AnkrProvider = class _AnkrProvider extends JsonRpcProvider {
   /**
-   *  The API key for the Ankr connection.
-   */
-  apiKey;
-  /**
    *  Create a new **AnkrProvider**.
    *
    *  By default connecting to ``mainnet`` with a highly throttled
    *  API key.
    */
-  constructor(_network, apiKey) {
-    if (_network == null) {
-      _network = "mainnet";
+  constructor(_network3, apiKey) {
+    if (_network3 == null) {
+      _network3 = "mainnet";
     }
-    const network = Network.from(_network);
+    const network = Network.from(_network3);
     if (apiKey == null) {
       apiKey = defaultApiKey;
     }
     const options = { polling: true, staticNetwork: network };
     const request = _AnkrProvider.getRequest(network, apiKey);
     super(request, network, options);
+    /**
+     *  The API key for the Ankr connection.
+     */
+    __publicField(this, "apiKey");
     defineProperties(this, { apiKey });
   }
   _getProvider(chainId) {
@@ -19354,7 +19603,7 @@ var AnkrProvider = class _AnkrProvider extends JsonRpcProvider {
   }
 };
 
-// node_modules/ethers/lib.esm/providers/provider-alchemy.js
+// ../node_modules/ethers/lib.esm/providers/provider-alchemy.js
 var defaultApiKey2 = "_gg7wSSi0KMBsdKnGVfHDueq6xMB9EkC";
 function getHost2(name) {
   switch (name) {
@@ -19396,17 +19645,17 @@ function getHost2(name) {
   assertArgument(false, "unsupported network", "network", name);
 }
 var AlchemyProvider = class _AlchemyProvider extends JsonRpcProvider {
-  apiKey;
-  constructor(_network, apiKey) {
-    if (_network == null) {
-      _network = "mainnet";
+  constructor(_network3, apiKey) {
+    if (_network3 == null) {
+      _network3 = "mainnet";
     }
-    const network = Network.from(_network);
+    const network = Network.from(_network3);
     if (apiKey == null) {
       apiKey = defaultApiKey2;
     }
     const request = _AlchemyProvider.getRequest(network, apiKey);
     super(request, network, { staticNetwork: network });
+    __publicField(this, "apiKey");
     defineProperties(this, { apiKey });
   }
   _getProvider(chainId) {
@@ -19467,7 +19716,7 @@ var AlchemyProvider = class _AlchemyProvider extends JsonRpcProvider {
   }
 };
 
-// node_modules/ethers/lib.esm/providers/provider-chainstack.js
+// ../node_modules/ethers/lib.esm/providers/provider-chainstack.js
 function getApiKey(name) {
   switch (name) {
     case "mainnet":
@@ -19496,22 +19745,22 @@ function getHost3(name) {
 }
 var ChainstackProvider = class _ChainstackProvider extends JsonRpcProvider {
   /**
-   *  The API key for the Chainstack connection.
-   */
-  apiKey;
-  /**
    *  Creates a new **ChainstackProvider**.
    */
-  constructor(_network, apiKey) {
-    if (_network == null) {
-      _network = "mainnet";
+  constructor(_network3, apiKey) {
+    if (_network3 == null) {
+      _network3 = "mainnet";
     }
-    const network = Network.from(_network);
+    const network = Network.from(_network3);
     if (apiKey == null) {
       apiKey = getApiKey(network.name);
     }
     const request = _ChainstackProvider.getRequest(network, apiKey);
     super(request, network, { staticNetwork: network });
+    /**
+     *  The API key for the Chainstack connection.
+     */
+    __publicField(this, "apiKey");
     defineProperties(this, { apiKey });
   }
   _getProvider(chainId) {
@@ -19544,19 +19793,19 @@ var ChainstackProvider = class _ChainstackProvider extends JsonRpcProvider {
   }
 };
 
-// node_modules/ethers/lib.esm/providers/provider-cloudflare.js
+// ../node_modules/ethers/lib.esm/providers/provider-cloudflare.js
 var CloudflareProvider = class extends JsonRpcProvider {
-  constructor(_network) {
-    if (_network == null) {
-      _network = "mainnet";
+  constructor(_network3) {
+    if (_network3 == null) {
+      _network3 = "mainnet";
     }
-    const network = Network.from(_network);
-    assertArgument(network.name === "mainnet", "unsupported network", "network", _network);
+    const network = Network.from(_network3);
+    assertArgument(network.name === "mainnet", "unsupported network", "network", _network3);
     super("https://cloudflare-eth.com/", network, { staticNetwork: network });
   }
 };
 
-// node_modules/ethers/lib.esm/providers/provider-etherscan.js
+// ../node_modules/ethers/lib.esm/providers/provider-etherscan.js
 var Supported = "1 11155111 17000 560048 2741 11124 33111 33139 42170 42161 421614 43114 43113 8453 84532 80069 80094 199 1029 81457 168587773 56 97 42220 11142220 252 2523 100 999 737373 747474 59144 59141 5000 5003 43521 143 10143 1287 1284 1285 10 11155420 204 5611 80002 137 534352 534351 1329 1328 146 14601 988 2201 1923 1924 167013 167000 130 1301 480 4801 51 50 324 300".split(/ /g);
 var THROTTLE = 2e3;
 function isPromise2(value) {
@@ -19565,15 +19814,15 @@ function isPromise2(value) {
 var EtherscanPluginId = "org.ethers.plugins.provider.Etherscan";
 var EtherscanPlugin = class _EtherscanPlugin extends NetworkPlugin {
   /**
-   *  The Etherscan API base URL.
-   */
-  baseUrl;
-  /**
    *  Creates a new **EtherscanProvider** which will use
    *  %%baseUrl%%.
    */
   constructor(baseUrl) {
     super(EtherscanPluginId);
+    /**
+     *  The Etherscan API base URL.
+     */
+    __publicField(this, "baseUrl");
     defineProperties(this, { baseUrl });
   }
   clone() {
@@ -19582,25 +19831,26 @@ var EtherscanPlugin = class _EtherscanPlugin extends NetworkPlugin {
 };
 var skipKeys = ["enableCcipRead"];
 var nextId = 1;
+var _plugin;
 var EtherscanProvider = class extends AbstractProvider {
-  /**
-   *  The connected network.
-   */
-  network;
-  /**
-   *  The API key or null if using the community provided bandwidth.
-   */
-  apiKey;
-  #plugin;
   /**
    *  Creates a new **EtherscanBaseProvider**.
    */
-  constructor(_network, _apiKey) {
+  constructor(_network3, _apiKey) {
     const apiKey = _apiKey != null ? _apiKey : null;
     super();
-    const network = Network.from(_network);
+    /**
+     *  The connected network.
+     */
+    __publicField(this, "network");
+    /**
+     *  The API key or null if using the community provided bandwidth.
+     */
+    __publicField(this, "apiKey");
+    __privateAdd(this, _plugin);
+    const network = Network.from(_network3);
     assertArgument(Supported.indexOf(`${network.chainId}`) >= 0, "unsupported network", "network", network);
-    this.#plugin = network.getPlugin(EtherscanPluginId);
+    __privateSet(this, _plugin, network.getPlugin(EtherscanPluginId));
     defineProperties(this, { apiKey, network });
   }
   /**
@@ -19616,8 +19866,8 @@ var EtherscanProvider = class extends AbstractProvider {
    *  is left intact but will be removed in the future as it is unused.
    */
   getBaseUrl() {
-    if (this.#plugin) {
-      return this.#plugin.baseUrl;
+    if (__privateGet(this, _plugin)) {
+      return __privateGet(this, _plugin).baseUrl;
     }
     switch (this.network.name) {
       case "mainnet":
@@ -20078,8 +20328,9 @@ var EtherscanProvider = class extends AbstractProvider {
     return this.apiKey == null;
   }
 };
+_plugin = new WeakMap();
 
-// node_modules/ethers/lib.esm/providers/ws-browser.js
+// ../node_modules/ethers/lib.esm/providers/ws-browser.js
 function getGlobal2() {
   if (typeof self !== "undefined") {
     return self;
@@ -20094,76 +20345,77 @@ function getGlobal2() {
 }
 var _WebSocket = getGlobal2().WebSocket;
 
-// node_modules/ethers/lib.esm/providers/provider-socket.js
+// ../node_modules/ethers/lib.esm/providers/provider-socket.js
+var _provider5, _filter4, _filterId, _paused, _emitPromise;
 var SocketSubscriber = class {
-  #provider;
-  #filter;
-  /**
-   *  The filter.
-   */
-  get filter() {
-    return JSON.parse(this.#filter);
-  }
-  #filterId;
-  #paused;
-  #emitPromise;
   /**
    *  Creates a new **SocketSubscriber** attached to %%provider%% listening
    *  to %%filter%%.
    */
   constructor(provider, filter) {
-    this.#provider = provider;
-    this.#filter = JSON.stringify(filter);
-    this.#filterId = null;
-    this.#paused = null;
-    this.#emitPromise = null;
+    __privateAdd(this, _provider5);
+    __privateAdd(this, _filter4);
+    __privateAdd(this, _filterId);
+    __privateAdd(this, _paused);
+    __privateAdd(this, _emitPromise);
+    __privateSet(this, _provider5, provider);
+    __privateSet(this, _filter4, JSON.stringify(filter));
+    __privateSet(this, _filterId, null);
+    __privateSet(this, _paused, null);
+    __privateSet(this, _emitPromise, null);
+  }
+  /**
+   *  The filter.
+   */
+  get filter() {
+    return JSON.parse(__privateGet(this, _filter4));
   }
   start() {
-    this.#filterId = this.#provider.send("eth_subscribe", this.filter).then((filterId) => {
+    __privateSet(this, _filterId, __privateGet(this, _provider5).send("eth_subscribe", this.filter).then((filterId) => {
       ;
-      this.#provider._register(filterId, this);
+      __privateGet(this, _provider5)._register(filterId, this);
       return filterId;
-    });
+    }));
   }
   stop() {
-    this.#filterId.then((filterId) => {
-      if (this.#provider.destroyed) {
+    __privateGet(this, _filterId).then((filterId) => {
+      if (__privateGet(this, _provider5).destroyed) {
         return;
       }
-      this.#provider.send("eth_unsubscribe", [filterId]);
+      __privateGet(this, _provider5).send("eth_unsubscribe", [filterId]);
     });
-    this.#filterId = null;
+    __privateSet(this, _filterId, null);
   }
   // @TODO: pause should trap the current blockNumber, unsub, and on resume use getLogs
   //        and resume
   pause(dropWhilePaused) {
     assert(dropWhilePaused, "preserve logs while paused not supported by SocketSubscriber yet", "UNSUPPORTED_OPERATION", { operation: "pause(false)" });
-    this.#paused = !!dropWhilePaused;
+    __privateSet(this, _paused, !!dropWhilePaused);
   }
   resume() {
-    this.#paused = null;
+    __privateSet(this, _paused, null);
   }
   /**
    *  @_ignore:
    */
   _handleMessage(message) {
-    if (this.#filterId == null) {
+    if (__privateGet(this, _filterId) == null) {
       return;
     }
-    if (this.#paused === null) {
-      let emitPromise = this.#emitPromise;
+    if (__privateGet(this, _paused) === null) {
+      let emitPromise = __privateGet(this, _emitPromise);
       if (emitPromise == null) {
-        emitPromise = this._emit(this.#provider, message);
+        emitPromise = this._emit(__privateGet(this, _provider5), message);
       } else {
         emitPromise = emitPromise.then(async () => {
-          await this._emit(this.#provider, message);
+          await this._emit(__privateGet(this, _provider5), message);
         });
       }
-      this.#emitPromise = emitPromise.then(() => {
-        if (this.#emitPromise === emitPromise) {
-          this.#emitPromise = null;
+      __privateSet(this, _emitPromise, emitPromise.then(() => {
+        if (__privateGet(this, _emitPromise) === emitPromise) {
+          __privateSet(this, _emitPromise, null);
         }
-      });
+      }));
     }
   }
   /**
@@ -20174,6 +20426,11 @@ var SocketSubscriber = class {
     throw new Error("sub-classes must implemente this; _emit");
   }
 };
+_provider5 = new WeakMap();
+_filter4 = new WeakMap();
+_filterId = new WeakMap();
+_paused = new WeakMap();
+_emitPromise = new WeakMap();
 var SocketBlockSubscriber = class extends SocketSubscriber {
   /**
    *  @_ignore:
@@ -20196,48 +20453,51 @@ var SocketPendingSubscriber = class extends SocketSubscriber {
     provider.emit("pending", message);
   }
 };
+var _logFilter;
 var SocketEventSubscriber = class extends SocketSubscriber {
-  #logFilter;
-  /**
-   *  The filter.
-   */
-  get logFilter() {
-    return JSON.parse(this.#logFilter);
-  }
   /**
    *  @_ignore:
    */
   constructor(provider, filter) {
     super(provider, ["logs", filter]);
-    this.#logFilter = JSON.stringify(filter);
+    __privateAdd(this, _logFilter);
+    __privateSet(this, _logFilter, JSON.stringify(filter));
+  }
+  /**
+   *  The filter.
+   */
+  get logFilter() {
+    return JSON.parse(__privateGet(this, _logFilter));
   }
   async _emit(provider, message) {
     provider.emit(this.logFilter, provider._wrapLog(message, provider._network));
   }
 };
+_logFilter = new WeakMap();
+var _callbacks, _subs2, _pending;
 var SocketProvider = class extends JsonRpcApiProvider {
-  #callbacks;
-  // Maps each filterId to its subscriber
-  #subs;
-  // If any events come in before a subscriber has finished
-  // registering, queue them
-  #pending;
   /**
    *  Creates a new **SocketProvider** connected to %%network%%.
    *
    *  If unspecified, the network will be discovered.
    */
-  constructor(network, _options) {
-    const options = Object.assign({}, _options != null ? _options : {});
-    assertArgument(options.batchMaxCount == null || options.batchMaxCount === 1, "sockets-based providers do not support batches", "options.batchMaxCount", _options);
+  constructor(network, _options4) {
+    const options = Object.assign({}, _options4 != null ? _options4 : {});
+    assertArgument(options.batchMaxCount == null || options.batchMaxCount === 1, "sockets-based providers do not support batches", "options.batchMaxCount", _options4);
     options.batchMaxCount = 1;
     if (options.staticNetwork == null) {
       options.staticNetwork = true;
     }
     super(network, options);
-    this.#callbacks = /* @__PURE__ */ new Map();
-    this.#subs = /* @__PURE__ */ new Map();
-    this.#pending = /* @__PURE__ */ new Map();
+    __privateAdd(this, _callbacks);
+    // Maps each filterId to its subscriber
+    __privateAdd(this, _subs2);
+    // If any events come in before a subscriber has finished
+    // registering, queue them
+    __privateAdd(this, _pending);
+    __privateSet(this, _callbacks, /* @__PURE__ */ new Map());
+    __privateSet(this, _subs2, /* @__PURE__ */ new Map());
+    __privateSet(this, _pending, /* @__PURE__ */ new Map());
   }
   // This value is only valid after _start has been called
   /*
@@ -20270,19 +20530,19 @@ var SocketProvider = class extends JsonRpcApiProvider {
    *  and generally is unecessary unless extending capabilities.
    */
   _register(filterId, subscriber) {
-    this.#subs.set(filterId, subscriber);
-    const pending = this.#pending.get(filterId);
+    __privateGet(this, _subs2).set(filterId, subscriber);
+    const pending = __privateGet(this, _pending).get(filterId);
     if (pending) {
       for (const message of pending) {
         subscriber._handleMessage(message);
       }
-      this.#pending.delete(filterId);
+      __privateGet(this, _pending).delete(filterId);
     }
   }
   async _send(payload) {
     assertArgument(!Array.isArray(payload), "WebSocket does not support batch send", "payload", payload);
     const promise = new Promise((resolve, reject) => {
-      this.#callbacks.set(payload.id, { payload, resolve, reject });
+      __privateGet(this, _callbacks).set(payload.id, { payload, resolve, reject });
     });
     await this._waitUntilReady();
     await this._write(JSON.stringify(payload));
@@ -20309,7 +20569,7 @@ var SocketProvider = class extends JsonRpcApiProvider {
   async _processMessage(message) {
     const result = JSON.parse(message);
     if (result && typeof result === "object" && "id" in result) {
-      const callback = this.#callbacks.get(result.id);
+      const callback = __privateGet(this, _callbacks).get(result.id);
       if (callback == null) {
         this.emit("error", makeError("received result for unknown id", "UNKNOWN_ERROR", {
           reasonCode: "UNKNOWN_ID",
@@ -20317,18 +20577,18 @@ var SocketProvider = class extends JsonRpcApiProvider {
         }));
         return;
       }
-      this.#callbacks.delete(result.id);
+      __privateGet(this, _callbacks).delete(result.id);
       callback.resolve(result);
     } else if (result && result.method === "eth_subscription") {
       const filterId = result.params.subscription;
-      const subscriber = this.#subs.get(filterId);
+      const subscriber = __privateGet(this, _subs2).get(filterId);
       if (subscriber) {
         subscriber._handleMessage(result.params.result);
       } else {
-        let pending = this.#pending.get(filterId);
+        let pending = __privateGet(this, _pending).get(filterId);
         if (pending == null) {
           pending = [];
-          this.#pending.set(filterId, pending);
+          __privateGet(this, _pending).set(filterId, pending);
         }
         pending.push(result.params.result);
       }
@@ -20348,30 +20608,28 @@ var SocketProvider = class extends JsonRpcApiProvider {
     throw new Error("sub-classes must override this");
   }
 };
+_callbacks = new WeakMap();
+_subs2 = new WeakMap();
+_pending = new WeakMap();
 
-// node_modules/ethers/lib.esm/providers/provider-websocket.js
+// ../node_modules/ethers/lib.esm/providers/provider-websocket.js
+var _connect2, _websocket;
 var WebSocketProvider = class extends SocketProvider {
-  #connect;
-  #websocket;
-  get websocket() {
-    if (this.#websocket == null) {
-      throw new Error("websocket closed");
-    }
-    return this.#websocket;
-  }
   constructor(url, network, options) {
     super(network, options);
+    __privateAdd(this, _connect2);
+    __privateAdd(this, _websocket);
     if (typeof url === "string") {
-      this.#connect = () => {
+      __privateSet(this, _connect2, () => {
         return new _WebSocket(url);
-      };
-      this.#websocket = this.#connect();
+      });
+      __privateSet(this, _websocket, __privateGet(this, _connect2).call(this));
     } else if (typeof url === "function") {
-      this.#connect = url;
-      this.#websocket = url();
+      __privateSet(this, _connect2, url);
+      __privateSet(this, _websocket, url());
     } else {
-      this.#connect = null;
-      this.#websocket = url;
+      __privateSet(this, _connect2, null);
+      __privateSet(this, _websocket, url);
     }
     this.websocket.onopen = async () => {
       try {
@@ -20385,19 +20643,27 @@ var WebSocketProvider = class extends SocketProvider {
       this._processMessage(message.data);
     };
   }
+  get websocket() {
+    if (__privateGet(this, _websocket) == null) {
+      throw new Error("websocket closed");
+    }
+    return __privateGet(this, _websocket);
+  }
   async _write(message) {
     this.websocket.send(message);
   }
   async destroy() {
-    if (this.#websocket != null) {
-      this.#websocket.close();
-      this.#websocket = null;
+    if (__privateGet(this, _websocket) != null) {
+      __privateGet(this, _websocket).close();
+      __privateSet(this, _websocket, null);
     }
     super.destroy();
   }
 };
+_connect2 = new WeakMap();
+_websocket = new WeakMap();
 
-// node_modules/ethers/lib.esm/providers/provider-infura.js
+// ../node_modules/ethers/lib.esm/providers/provider-infura.js
 var defaultProjectId = "84842078b09946638c03157f83405213";
 function getHost4(name) {
   switch (name) {
@@ -20448,17 +20714,6 @@ function getHost4(name) {
 }
 var InfuraWebSocketProvider = class extends WebSocketProvider {
   /**
-   *  The Project ID for the INFURA connection.
-   */
-  projectId;
-  /**
-   *  The Project Secret.
-   *
-   *  If null, no authenticated requests are made. This should not
-   *  be used outside of private contexts.
-   */
-  projectSecret;
-  /**
    *  Creates a new **InfuraWebSocketProvider**.
    */
   constructor(network, projectId) {
@@ -20467,6 +20722,17 @@ var InfuraWebSocketProvider = class extends WebSocketProvider {
     assert(!req.credentials, "INFURA WebSocket project secrets unsupported", "UNSUPPORTED_OPERATION", { operation: "InfuraProvider.getWebSocketProvider()" });
     const url = req.url.replace(/^http/i, "ws").replace("/v3/", "/ws/v3/");
     super(url, provider._network);
+    /**
+     *  The Project ID for the INFURA connection.
+     */
+    __publicField(this, "projectId");
+    /**
+     *  The Project Secret.
+     *
+     *  If null, no authenticated requests are made. This should not
+     *  be used outside of private contexts.
+     */
+    __publicField(this, "projectSecret");
     defineProperties(this, {
       projectId: provider.projectId,
       projectSecret: provider.projectSecret
@@ -20478,24 +20744,13 @@ var InfuraWebSocketProvider = class extends WebSocketProvider {
 };
 var InfuraProvider = class _InfuraProvider extends JsonRpcProvider {
   /**
-   *  The Project ID for the INFURA connection.
-   */
-  projectId;
-  /**
-   *  The Project Secret.
-   *
-   *  If null, no authenticated requests are made. This should not
-   *  be used outside of private contexts.
-   */
-  projectSecret;
-  /**
    *  Creates a new **InfuraProvider**.
    */
-  constructor(_network, projectId, projectSecret) {
-    if (_network == null) {
-      _network = "mainnet";
+  constructor(_network3, projectId, projectSecret) {
+    if (_network3 == null) {
+      _network3 = "mainnet";
     }
-    const network = Network.from(_network);
+    const network = Network.from(_network3);
     if (projectId == null) {
       projectId = defaultProjectId;
     }
@@ -20504,6 +20759,17 @@ var InfuraProvider = class _InfuraProvider extends JsonRpcProvider {
     }
     const request = _InfuraProvider.getRequest(network, projectId, projectSecret);
     super(request, network, { staticNetwork: network });
+    /**
+     *  The Project ID for the INFURA connection.
+     */
+    __publicField(this, "projectId");
+    /**
+     *  The Project Secret.
+     *
+     *  If null, no authenticated requests are made. This should not
+     *  be used outside of private contexts.
+     */
+    __publicField(this, "projectSecret");
     defineProperties(this, { projectId, projectSecret });
   }
   _getProvider(chainId) {
@@ -20548,7 +20814,7 @@ var InfuraProvider = class _InfuraProvider extends JsonRpcProvider {
   }
 };
 
-// node_modules/ethers/lib.esm/providers/provider-quicknode.js
+// ../node_modules/ethers/lib.esm/providers/provider-quicknode.js
 var defaultToken = "919b412a057b5e9c9b6dce193c5a60242d6efadb";
 function getHost5(name) {
   switch (name) {
@@ -20593,22 +20859,22 @@ function getHost5(name) {
 }
 var QuickNodeProvider = class _QuickNodeProvider extends JsonRpcProvider {
   /**
-   *  The API token.
-   */
-  token;
-  /**
    *  Creates a new **QuickNodeProvider**.
    */
-  constructor(_network, token) {
-    if (_network == null) {
-      _network = "mainnet";
+  constructor(_network3, token) {
+    if (_network3 == null) {
+      _network3 = "mainnet";
     }
-    const network = Network.from(_network);
+    const network = Network.from(_network3);
     if (token == null) {
       token = defaultToken;
     }
     const request = _QuickNodeProvider.getRequest(network, token);
     super(request, network, { staticNetwork: network });
+    /**
+     *  The API token.
+     */
+    __publicField(this, "token");
     defineProperties(this, { token });
   }
   _getProvider(chainId) {
@@ -20641,7 +20907,7 @@ var QuickNodeProvider = class _QuickNodeProvider extends JsonRpcProvider {
   }
 };
 
-// node_modules/ethers/lib.esm/providers/provider-fallback.js
+// ../node_modules/ethers/lib.esm/providers/provider-fallback.js
 var BN_16 = BigInt("1");
 var BN_24 = BigInt("2");
 function shuffle(array) {
@@ -20841,23 +21107,8 @@ function getFuzzyMode(quorum, results) {
   }
   return bestResult;
 }
+var _configs, _height, _initialSyncPromise, _FallbackProvider_instances, getNextConfig_fn, addRunner_fn, initialSync_fn, checkQuorum_fn, waitForQuorum_fn;
 var FallbackProvider = class extends AbstractProvider {
-  /**
-   *  The number of backends that must agree on a value before it is
-   *  accpeted.
-   */
-  quorum;
-  /**
-   *  @_ignore:
-   */
-  eventQuorum;
-  /**
-   *  @_ignore:
-   */
-  eventWorkers;
-  #configs;
-  #height;
-  #initialSyncPromise;
   /**
    *  Creates a new **FallbackProvider** with %%providers%% connected to
    *  %%network%%.
@@ -20867,29 +21118,46 @@ var FallbackProvider = class extends AbstractProvider {
    */
   constructor(providers, network, options) {
     super(network, options);
-    this.#configs = providers.map((p) => {
+    __privateAdd(this, _FallbackProvider_instances);
+    /**
+     *  The number of backends that must agree on a value before it is
+     *  accpeted.
+     */
+    __publicField(this, "quorum");
+    /**
+     *  @_ignore:
+     */
+    __publicField(this, "eventQuorum");
+    /**
+     *  @_ignore:
+     */
+    __publicField(this, "eventWorkers");
+    __privateAdd(this, _configs);
+    __privateAdd(this, _height);
+    __privateAdd(this, _initialSyncPromise);
+    __privateSet(this, _configs, providers.map((p) => {
       if (p instanceof AbstractProvider) {
         return Object.assign({ provider: p }, defaultConfig, defaultState);
       } else {
         return Object.assign({}, defaultConfig, p, defaultState);
       }
-    });
-    this.#height = -2;
-    this.#initialSyncPromise = null;
+    }));
+    __privateSet(this, _height, -2);
+    __privateSet(this, _initialSyncPromise, null);
     if (options && options.quorum != null) {
       this.quorum = options.quorum;
     } else {
-      this.quorum = Math.ceil(this.#configs.reduce((accum, config) => {
+      this.quorum = Math.ceil(__privateGet(this, _configs).reduce((accum, config) => {
         accum += config.weight;
         return accum;
       }, 0) / 2);
     }
     this.eventQuorum = 1;
     this.eventWorkers = 1;
-    assertArgument(this.quorum <= this.#configs.reduce((a, c) => a + c.weight, 0), "quorum exceed provider weight", "quorum", this.quorum);
+    assertArgument(this.quorum <= __privateGet(this, _configs).reduce((a, c) => a + c.weight, 0), "quorum exceed provider weight", "quorum", this.quorum);
   }
   get providerConfigs() {
-    return this.#configs.map((c) => {
+    return __privateGet(this, _configs).map((c) => {
       const result = Object.assign({}, c);
       for (const key in result) {
         if (key[0] === "_") {
@@ -20947,188 +21215,10 @@ var FallbackProvider = class extends AbstractProvider {
         return await provider.getTransactionResult(req.hash);
     }
   }
-  // Grab the next (random) config that is not already part of
-  // the running set
-  #getNextConfig(running) {
-    const configs = Array.from(running).map((r) => r.config);
-    const allConfigs = this.#configs.slice();
-    shuffle(allConfigs);
-    allConfigs.sort((a, b2) => a.priority - b2.priority);
-    for (const config of allConfigs) {
-      if (config._lastFatalError) {
-        continue;
-      }
-      if (configs.indexOf(config) === -1) {
-        return config;
-      }
-    }
-    return null;
-  }
-  // Adds a new runner (if available) to running.
-  #addRunner(running, req) {
-    const config = this.#getNextConfig(running);
-    if (config == null) {
-      return null;
-    }
-    const runner = {
-      config,
-      result: null,
-      didBump: false,
-      perform: null,
-      staller: null
-    };
-    const now = getTime3();
-    runner.perform = (async () => {
-      try {
-        config.requests++;
-        const result = await this._translatePerform(config.provider, req);
-        runner.result = { result };
-      } catch (error) {
-        config.errorResponses++;
-        runner.result = { error };
-      }
-      const dt = getTime3() - now;
-      config._totalTime += dt;
-      config.rollingDuration = 0.95 * config.rollingDuration + 0.05 * dt;
-      runner.perform = null;
-    })();
-    runner.staller = (async () => {
-      await stall3(config.stallTimeout);
-      runner.staller = null;
-    })();
-    running.add(runner);
-    return runner;
-  }
-  // Initializes the blockNumber and network for each runner and
-  // blocks until initialized
-  async #initialSync() {
-    let initialSync = this.#initialSyncPromise;
-    if (!initialSync) {
-      const promises = [];
-      this.#configs.forEach((config) => {
-        promises.push((async () => {
-          await waitForSync(config, 0);
-          if (!config._lastFatalError) {
-            config._network = await config.provider.getNetwork();
-          }
-        })());
-      });
-      this.#initialSyncPromise = initialSync = (async () => {
-        await Promise.all(promises);
-        let chainId = null;
-        for (const config of this.#configs) {
-          if (config._lastFatalError) {
-            continue;
-          }
-          const network = config._network;
-          if (chainId == null) {
-            chainId = network.chainId;
-          } else if (network.chainId !== chainId) {
-            assert(false, "cannot mix providers on different networks", "UNSUPPORTED_OPERATION", {
-              operation: "new FallbackProvider"
-            });
-          }
-        }
-      })();
-    }
-    await initialSync;
-  }
-  async #checkQuorum(running, req) {
-    const results = [];
-    for (const runner of running) {
-      if (runner.result != null) {
-        const { tag, value } = normalizeResult(req.method, runner.result);
-        results.push({ tag, value, weight: runner.config.weight });
-      }
-    }
-    if (results.reduce((a, r) => a + r.weight, 0) < this.quorum) {
-      return void 0;
-    }
-    switch (req.method) {
-      case "getBlockNumber": {
-        if (this.#height === -2) {
-          this.#height = Math.ceil(getNumber(getMedian(this.quorum, this.#configs.filter((c) => !c._lastFatalError).map((c) => ({
-            value: c.blockNumber,
-            tag: getNumber(c.blockNumber).toString(),
-            weight: c.weight
-          })))));
-        }
-        const mode = getFuzzyMode(this.quorum, results);
-        if (mode === void 0) {
-          return void 0;
-        }
-        if (mode > this.#height) {
-          this.#height = mode;
-        }
-        return this.#height;
-      }
-      case "getGasPrice":
-      case "getPriorityFee":
-      case "estimateGas":
-        return getMedian(this.quorum, results);
-      case "getBlock":
-        if ("blockTag" in req && req.blockTag === "pending") {
-          return getAnyResult(this.quorum, results);
-        }
-        return checkQuorum(this.quorum, results);
-      case "call":
-      case "chainId":
-      case "getBalance":
-      case "getTransactionCount":
-      case "getCode":
-      case "getStorage":
-      case "getTransaction":
-      case "getTransactionReceipt":
-      case "getLogs":
-        return checkQuorum(this.quorum, results);
-      case "broadcastTransaction":
-        return getAnyResult(this.quorum, results);
-    }
-    assert(false, "unsupported method", "UNSUPPORTED_OPERATION", {
-      operation: `_perform(${stringify2(req.method)})`
-    });
-  }
-  async #waitForQuorum(running, req) {
-    if (running.size === 0) {
-      throw new Error("no runners?!");
-    }
-    const interesting = [];
-    let newRunners = 0;
-    for (const runner of running) {
-      if (runner.perform) {
-        interesting.push(runner.perform);
-      }
-      if (runner.staller) {
-        interesting.push(runner.staller);
-        continue;
-      }
-      if (runner.didBump) {
-        continue;
-      }
-      runner.didBump = true;
-      newRunners++;
-    }
-    const value = await this.#checkQuorum(running, req);
-    if (value !== void 0) {
-      if (value instanceof Error) {
-        throw value;
-      }
-      return value;
-    }
-    for (let i = 0; i < newRunners; i++) {
-      this.#addRunner(running, req);
-    }
-    assert(interesting.length > 0, "quorum not met", "SERVER_ERROR", {
-      request: "%sub-requests",
-      info: { request: req, results: Array.from(running).map((r) => stringify2(r.result)) }
-    });
-    await Promise.race(interesting);
-    return await this.#waitForQuorum(running, req);
-  }
   async _perform(req) {
     if (req.method === "broadcastTransaction") {
-      const results = this.#configs.map((c) => null);
-      const broadcasts = this.#configs.map(async ({ provider, weight }, index) => {
+      const results = __privateGet(this, _configs).map((c) => null);
+      const broadcasts = __privateGet(this, _configs).map(async ({ provider, weight }, index) => {
         try {
           const result3 = await provider._perform(req);
           results[index] = Object.assign(normalizeResult(req.method, { result: result3 }), { weight });
@@ -21163,11 +21253,11 @@ var FallbackProvider = class extends AbstractProvider {
       }
       return result2;
     }
-    await this.#initialSync();
+    await __privateMethod(this, _FallbackProvider_instances, initialSync_fn).call(this);
     const running = /* @__PURE__ */ new Set();
     let inflightQuorum = 0;
     while (true) {
-      const runner = this.#addRunner(running, req);
+      const runner = __privateMethod(this, _FallbackProvider_instances, addRunner_fn).call(this, running, req);
       if (runner == null) {
         break;
       }
@@ -21176,7 +21266,7 @@ var FallbackProvider = class extends AbstractProvider {
         break;
       }
     }
-    const result = await this.#waitForQuorum(running, req);
+    const result = await __privateMethod(this, _FallbackProvider_instances, waitForQuorum_fn).call(this, running, req);
     for (const runner of running) {
       if (runner.perform && runner.result == null) {
         runner.config.lateResponses++;
@@ -21185,14 +21275,194 @@ var FallbackProvider = class extends AbstractProvider {
     return result;
   }
   async destroy() {
-    for (const { provider } of this.#configs) {
+    for (const { provider } of __privateGet(this, _configs)) {
       provider.destroy();
     }
     super.destroy();
   }
 };
+_configs = new WeakMap();
+_height = new WeakMap();
+_initialSyncPromise = new WeakMap();
+_FallbackProvider_instances = new WeakSet();
+// Grab the next (random) config that is not already part of
+// the running set
+getNextConfig_fn = function(running) {
+  const configs = Array.from(running).map((r) => r.config);
+  const allConfigs = __privateGet(this, _configs).slice();
+  shuffle(allConfigs);
+  allConfigs.sort((a, b2) => a.priority - b2.priority);
+  for (const config of allConfigs) {
+    if (config._lastFatalError) {
+      continue;
+    }
+    if (configs.indexOf(config) === -1) {
+      return config;
+    }
+  }
+  return null;
+};
+// Adds a new runner (if available) to running.
+addRunner_fn = function(running, req) {
+  const config = __privateMethod(this, _FallbackProvider_instances, getNextConfig_fn).call(this, running);
+  if (config == null) {
+    return null;
+  }
+  const runner = {
+    config,
+    result: null,
+    didBump: false,
+    perform: null,
+    staller: null
+  };
+  const now = getTime3();
+  runner.perform = (async () => {
+    try {
+      config.requests++;
+      const result = await this._translatePerform(config.provider, req);
+      runner.result = { result };
+    } catch (error) {
+      config.errorResponses++;
+      runner.result = { error };
+    }
+    const dt = getTime3() - now;
+    config._totalTime += dt;
+    config.rollingDuration = 0.95 * config.rollingDuration + 0.05 * dt;
+    runner.perform = null;
+  })();
+  runner.staller = (async () => {
+    await stall3(config.stallTimeout);
+    runner.staller = null;
+  })();
+  running.add(runner);
+  return runner;
+};
+initialSync_fn = async function() {
+  let initialSync = __privateGet(this, _initialSyncPromise);
+  if (!initialSync) {
+    const promises = [];
+    __privateGet(this, _configs).forEach((config) => {
+      promises.push((async () => {
+        await waitForSync(config, 0);
+        if (!config._lastFatalError) {
+          config._network = await config.provider.getNetwork();
+        }
+      })());
+    });
+    __privateSet(this, _initialSyncPromise, initialSync = (async () => {
+      await Promise.all(promises);
+      let chainId = null;
+      for (const config of __privateGet(this, _configs)) {
+        if (config._lastFatalError) {
+          continue;
+        }
+        const network = config._network;
+        if (chainId == null) {
+          chainId = network.chainId;
+        } else if (network.chainId !== chainId) {
+          assert(false, "cannot mix providers on different networks", "UNSUPPORTED_OPERATION", {
+            operation: "new FallbackProvider"
+          });
+        }
+      }
+    })());
+  }
+  await initialSync;
+};
+checkQuorum_fn = async function(running, req) {
+  const results = [];
+  for (const runner of running) {
+    if (runner.result != null) {
+      const { tag, value } = normalizeResult(req.method, runner.result);
+      results.push({ tag, value, weight: runner.config.weight });
+    }
+  }
+  if (results.reduce((a, r) => a + r.weight, 0) < this.quorum) {
+    return void 0;
+  }
+  switch (req.method) {
+    case "getBlockNumber": {
+      if (__privateGet(this, _height) === -2) {
+        __privateSet(this, _height, Math.ceil(getNumber(getMedian(this.quorum, __privateGet(this, _configs).filter((c) => !c._lastFatalError).map((c) => ({
+          value: c.blockNumber,
+          tag: getNumber(c.blockNumber).toString(),
+          weight: c.weight
+        }))))));
+      }
+      const mode = getFuzzyMode(this.quorum, results);
+      if (mode === void 0) {
+        return void 0;
+      }
+      if (mode > __privateGet(this, _height)) {
+        __privateSet(this, _height, mode);
+      }
+      return __privateGet(this, _height);
+    }
+    case "getGasPrice":
+    case "getPriorityFee":
+    case "estimateGas":
+      return getMedian(this.quorum, results);
+    case "getBlock":
+      if ("blockTag" in req && req.blockTag === "pending") {
+        return getAnyResult(this.quorum, results);
+      }
+      return checkQuorum(this.quorum, results);
+    case "call":
+    case "chainId":
+    case "getBalance":
+    case "getTransactionCount":
+    case "getCode":
+    case "getStorage":
+    case "getTransaction":
+    case "getTransactionReceipt":
+    case "getLogs":
+      return checkQuorum(this.quorum, results);
+    case "broadcastTransaction":
+      return getAnyResult(this.quorum, results);
+  }
+  assert(false, "unsupported method", "UNSUPPORTED_OPERATION", {
+    operation: `_perform(${stringify2(req.method)})`
+  });
+};
+waitForQuorum_fn = async function(running, req) {
+  if (running.size === 0) {
+    throw new Error("no runners?!");
+  }
+  const interesting = [];
+  let newRunners = 0;
+  for (const runner of running) {
+    if (runner.perform) {
+      interesting.push(runner.perform);
+    }
+    if (runner.staller) {
+      interesting.push(runner.staller);
+      continue;
+    }
+    if (runner.didBump) {
+      continue;
+    }
+    runner.didBump = true;
+    newRunners++;
+  }
+  const value = await __privateMethod(this, _FallbackProvider_instances, checkQuorum_fn).call(this, running, req);
+  if (value !== void 0) {
+    if (value instanceof Error) {
+      throw value;
+    }
+    return value;
+  }
+  for (let i = 0; i < newRunners; i++) {
+    __privateMethod(this, _FallbackProvider_instances, addRunner_fn).call(this, running, req);
+  }
+  assert(interesting.length > 0, "quorum not met", "SERVER_ERROR", {
+    request: "%sub-requests",
+    info: { request: req, results: Array.from(running).map((r) => stringify2(r.result)) }
+  });
+  await Promise.race(interesting);
+  return await __privateMethod(this, _FallbackProvider_instances, waitForQuorum_fn).call(this, running, req);
+};
 
-// node_modules/ethers/lib.esm/providers/default-provider.js
+// ../node_modules/ethers/lib.esm/providers/default-provider.js
 function isWebSocketLike(value) {
   return value && typeof value.send === "function" && typeof value.close === "function";
 }
@@ -21300,22 +21570,23 @@ function getDefaultProvider(network, options) {
   return new FallbackProvider(providers, void 0, { quorum });
 }
 
-// node_modules/ethers/lib.esm/providers/signer-noncemanager.js
-var NonceManager = class _NonceManager extends AbstractSigner {
-  /**
-   *  The Signer being managed.
-   */
-  signer;
-  #noncePromise;
-  #delta;
+// ../node_modules/ethers/lib.esm/providers/signer-noncemanager.js
+var _noncePromise, _delta;
+var _NonceManager = class _NonceManager extends AbstractSigner {
   /**
    *  Creates a new **NonceManager** to manage %%signer%%.
    */
   constructor(signer) {
     super(signer.provider);
+    /**
+     *  The Signer being managed.
+     */
+    __publicField(this, "signer");
+    __privateAdd(this, _noncePromise);
+    __privateAdd(this, _delta);
     defineProperties(this, { signer });
-    this.#noncePromise = null;
-    this.#delta = 0;
+    __privateSet(this, _noncePromise, null);
+    __privateSet(this, _delta, 0);
   }
   async getAddress() {
     return this.signer.getAddress();
@@ -21325,11 +21596,11 @@ var NonceManager = class _NonceManager extends AbstractSigner {
   }
   async getNonce(blockTag) {
     if (blockTag === "pending") {
-      if (this.#noncePromise == null) {
-        this.#noncePromise = super.getNonce("pending");
+      if (__privateGet(this, _noncePromise) == null) {
+        __privateSet(this, _noncePromise, super.getNonce("pending"));
       }
-      const delta = this.#delta;
-      return await this.#noncePromise + delta;
+      const delta = __privateGet(this, _delta);
+      return await __privateGet(this, _noncePromise) + delta;
     }
     return super.getNonce(blockTag);
   }
@@ -21338,15 +21609,15 @@ var NonceManager = class _NonceManager extends AbstractSigner {
    *  offline transactions.
    */
   increment() {
-    this.#delta++;
+    __privateWrapper(this, _delta)._++;
   }
   /**
    *  Resets the nonce, causing the **NonceManager** to reload the current
    *  nonce from the blockchain on the next transaction.
    */
   reset() {
-    this.#delta = 0;
-    this.#noncePromise = null;
+    __privateSet(this, _delta, 0);
+    __privateSet(this, _noncePromise, null);
   }
   async sendTransaction(tx) {
     const noncePromise = this.getNonce("pending");
@@ -21365,24 +21636,28 @@ var NonceManager = class _NonceManager extends AbstractSigner {
     return this.signer.signTypedData(domain, types, value);
   }
 };
+_noncePromise = new WeakMap();
+_delta = new WeakMap();
+var NonceManager = _NonceManager;
 
-// node_modules/ethers/lib.esm/providers/provider-browser.js
-var BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider {
-  #request;
-  #providerInfo;
+// ../node_modules/ethers/lib.esm/providers/provider-browser.js
+var _request2, _providerInfo;
+var _BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider {
   /**
    *  Connect to the %%ethereum%% provider, optionally forcing the
    *  %%network%%.
    */
-  constructor(ethereum, network, _options) {
-    const options = Object.assign({}, _options != null ? _options : {}, { batchMaxCount: 1 });
+  constructor(ethereum, network, _options4) {
+    const options = Object.assign({}, _options4 != null ? _options4 : {}, { batchMaxCount: 1 });
     assertArgument(ethereum && ethereum.request, "invalid EIP-1193 provider", "ethereum", ethereum);
     super(network, options);
-    this.#providerInfo = null;
-    if (_options && _options.providerInfo) {
-      this.#providerInfo = _options.providerInfo;
+    __privateAdd(this, _request2);
+    __privateAdd(this, _providerInfo);
+    __privateSet(this, _providerInfo, null);
+    if (_options4 && _options4.providerInfo) {
+      __privateSet(this, _providerInfo, _options4.providerInfo);
     }
-    this.#request = async (method, params) => {
+    __privateSet(this, _request2, async (method, params) => {
       const payload = { method, params };
       this.emit("debug", { action: "sendEip1193Request", payload });
       try {
@@ -21397,10 +21672,10 @@ var BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider {
         this.emit("debug", { action: "receiveEip1193Error", error });
         throw error;
       }
-    };
+    });
   }
   get providerInfo() {
-    return this.#providerInfo;
+    return __privateGet(this, _providerInfo);
   }
   async send(method, params) {
     await this._start();
@@ -21409,7 +21684,7 @@ var BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider {
   async _send(payload) {
     assertArgument(!Array.isArray(payload), "EIP-1193 does not support batch request", "payload", payload);
     try {
-      const result = await this.#request(payload.method, payload.params || []);
+      const result = await __privateGet(this, _request2).call(this, payload.method, payload.params || []);
       return [{ id: payload.id, result }];
     } catch (e) {
       return [{
@@ -21450,7 +21725,7 @@ var BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider {
     }
     if (!await this.hasSigner(address)) {
       try {
-        await this.#request("eth_requestAccounts", []);
+        await __privateGet(this, _request2).call(this, "eth_requestAccounts", []);
       } catch (error) {
         const payload = error.payload;
         throw this.getRpcError(payload, { id: payload.id, error });
@@ -21538,8 +21813,11 @@ var BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider {
     });
   }
 };
+_request2 = new WeakMap();
+_providerInfo = new WeakMap();
+var BrowserProvider = _BrowserProvider;
 
-// node_modules/ethers/lib.esm/providers/provider-blockscout.js
+// ../node_modules/ethers/lib.esm/providers/provider-blockscout.js
 function getUrl(name) {
   switch (name) {
     case "mainnet":
@@ -21570,22 +21848,22 @@ function getUrl(name) {
 var defaultApiKey3 = "proapi_gwcAAagyQKJ4r2KrAATyyCshiyUEpWfr2x7aKDOWFc56ZY8mBFcT9KZuP5Ce2jIfr_kHzUm";
 var BlockscoutProvider = class _BlockscoutProvider extends JsonRpcProvider {
   /**
-   *  The API key.
-   */
-  apiKey;
-  /**
    *  Creates a new **BlockscoutProvider**.
    */
-  constructor(_network, apiKey) {
-    if (_network == null) {
-      _network = "mainnet";
+  constructor(_network3, apiKey) {
+    if (_network3 == null) {
+      _network3 = "mainnet";
     }
-    const network = Network.from(_network);
+    const network = Network.from(_network3);
     if (apiKey == null) {
       apiKey = defaultApiKey3;
     }
     const request = _BlockscoutProvider.getRequest(network);
     super(request, network, { staticNetwork: network });
+    /**
+     *  The API key.
+     */
+    __publicField(this, "apiKey");
     defineProperties(this, { apiKey });
   }
   _getProvider(chainId) {
@@ -21606,8 +21884,8 @@ var BlockscoutProvider = class _BlockscoutProvider extends JsonRpcProvider {
     }
     return resp;
   }
-  getRpcError(payload, _error) {
-    const error = _error ? _error.error : null;
+  getRpcError(payload, _error2) {
+    const error = _error2 ? _error2.error : null;
     if (error && error.code === -32015 && !isHexString(error.data || "", true)) {
       const panicCodes = {
         "assert(false)": "01",
@@ -21631,7 +21909,7 @@ var BlockscoutProvider = class _BlockscoutProvider extends JsonRpcProvider {
         error.message += " (nonce too low)";
       }
     }
-    return super.getRpcError(payload, _error);
+    return super.getRpcError(payload, _error2);
   }
   /**
    *  Returns a prepared request for connecting to %%network%%
@@ -21644,7 +21922,7 @@ var BlockscoutProvider = class _BlockscoutProvider extends JsonRpcProvider {
   }
 };
 
-// node_modules/ethers/lib.esm/providers/provider-pocket.js
+// ../node_modules/ethers/lib.esm/providers/provider-pocket.js
 var defaultApplicationId = "62e1ad51b37b8e00394bda3b";
 function getHost6(name) {
   switch (name) {
@@ -21661,25 +21939,16 @@ function getHost6(name) {
 }
 var PocketProvider = class _PocketProvider extends JsonRpcProvider {
   /**
-   *  The Application ID for the Pocket connection.
-   */
-  applicationId;
-  /**
-   *  The Application Secret for making authenticated requests
-   *  to the Pocket connection.
-   */
-  applicationSecret;
-  /**
    *  Create a new **PocketProvider**.
    *
    *  By default connecting to ``mainnet`` with a highly throttled
    *  API key.
    */
-  constructor(_network, applicationId, applicationSecret) {
-    if (_network == null) {
-      _network = "mainnet";
+  constructor(_network3, applicationId, applicationSecret) {
+    if (_network3 == null) {
+      _network3 = "mainnet";
     }
-    const network = Network.from(_network);
+    const network = Network.from(_network3);
     if (applicationId == null) {
       applicationId = defaultApplicationId;
     }
@@ -21689,6 +21958,15 @@ var PocketProvider = class _PocketProvider extends JsonRpcProvider {
     const options = { staticNetwork: network };
     const request = _PocketProvider.getRequest(network, applicationId, applicationSecret);
     super(request, network, options);
+    /**
+     *  The Application ID for the Pocket connection.
+     */
+    __publicField(this, "applicationId");
+    /**
+     *  The Application Secret for making authenticated requests
+     *  to the Pocket connection.
+     */
+    __publicField(this, "applicationSecret");
     defineProperties(this, { applicationId, applicationSecret });
   }
   _getProvider(chainId) {
@@ -21724,16 +22002,12 @@ var PocketProvider = class _PocketProvider extends JsonRpcProvider {
   }
 };
 
-// node_modules/ethers/lib.esm/providers/provider-ipcsocket-browser.js
+// ../node_modules/ethers/lib.esm/providers/provider-ipcsocket-browser.js
 var IpcSocketProvider = void 0;
 
-// node_modules/ethers/lib.esm/wallet/base-wallet.js
-var BaseWallet = class _BaseWallet extends AbstractSigner {
-  /**
-   *  The wallet address.
-   */
-  address;
-  #signingKey;
+// ../node_modules/ethers/lib.esm/wallet/base-wallet.js
+var _signingKey;
+var _BaseWallet = class _BaseWallet extends AbstractSigner {
   /**
    *  Creates a new BaseWallet for %%privateKey%%, optionally
    *  connected to %%provider%%.
@@ -21743,8 +22017,13 @@ var BaseWallet = class _BaseWallet extends AbstractSigner {
    */
   constructor(privateKey, provider) {
     super(provider);
+    /**
+     *  The wallet address.
+     */
+    __publicField(this, "address");
+    __privateAdd(this, _signingKey);
     assertArgument(privateKey && typeof privateKey.sign === "function", "invalid private key", "privateKey", "[ REDACTED ]");
-    this.#signingKey = privateKey;
+    __privateSet(this, _signingKey, privateKey);
     const address = computeAddress(this.signingKey.publicKey);
     defineProperties(this, { address });
   }
@@ -21754,7 +22033,7 @@ var BaseWallet = class _BaseWallet extends AbstractSigner {
    *  The [[SigningKey]] used for signing payloads.
    */
   get signingKey() {
-    return this.#signingKey;
+    return __privateGet(this, _signingKey);
   }
   /**
    *  The private key for this wallet.
@@ -21766,7 +22045,7 @@ var BaseWallet = class _BaseWallet extends AbstractSigner {
     return this.address;
   }
   connect(provider) {
-    return new _BaseWallet(this.#signingKey, provider);
+    return new _BaseWallet(__privateGet(this, _signingKey), provider);
   }
   async signTransaction(tx) {
     tx = copyRequest(tx);
@@ -21835,8 +22114,10 @@ var BaseWallet = class _BaseWallet extends AbstractSigner {
     return this.signingKey.sign(TypedDataEncoder.hash(populated.domain, types, populated.value)).serialized;
   }
 };
+_signingKey = new WeakMap();
+var BaseWallet = _BaseWallet;
 
-// node_modules/ethers/lib.esm/wordlists/decode-owl.js
+// ../node_modules/ethers/lib.esm/wordlists/decode-owl.js
 var subsChrs = " !#$%&'()*+,-./<=>?@[]^_`{|}~";
 var Word = /^[a-z]*$/i;
 function unfold(words2, sep) {
@@ -21878,9 +22159,8 @@ function decodeOwl(data) {
   return decode(data.substring(1 + 2 * subsChrs.length), data.substring(1, 1 + 2 * subsChrs.length));
 }
 
-// node_modules/ethers/lib.esm/wordlists/wordlist.js
+// ../node_modules/ethers/lib.esm/wordlists/wordlist.js
 var Wordlist = class {
-  locale;
   /**
    *  Creates a new Wordlist instance.
    *
@@ -21892,6 +22172,7 @@ var Wordlist = class {
    *  there is no state kept internally, so they are safe to share.
    */
   constructor(locale) {
+    __publicField(this, "locale");
     defineProperties(this, { locale });
   }
   /**
@@ -21915,55 +22196,61 @@ var Wordlist = class {
   }
 };
 
-// node_modules/ethers/lib.esm/wordlists/wordlist-owl.js
+// ../node_modules/ethers/lib.esm/wordlists/wordlist-owl.js
+var _data4, _checksum, _words, _WordlistOwl_instances, loadWords_fn;
 var WordlistOwl = class extends Wordlist {
-  #data;
-  #checksum;
   /**
    *  Creates a new Wordlist for %%locale%% using the OWL %%data%%
    *  and validated against the %%checksum%%.
    */
   constructor(locale, data, checksum2) {
     super(locale);
-    this.#data = data;
-    this.#checksum = checksum2;
-    this.#words = null;
+    __privateAdd(this, _WordlistOwl_instances);
+    __privateAdd(this, _data4);
+    __privateAdd(this, _checksum);
+    __privateAdd(this, _words);
+    __privateSet(this, _data4, data);
+    __privateSet(this, _checksum, checksum2);
+    __privateSet(this, _words, null);
   }
   /**
    *  The OWL-encoded data.
    */
   get _data() {
-    return this.#data;
+    return __privateGet(this, _data4);
   }
   /**
    *  Decode all the words for the wordlist.
    */
   _decodeWords() {
-    return decodeOwl(this.#data);
-  }
-  #words;
-  #loadWords() {
-    if (this.#words == null) {
-      const words2 = this._decodeWords();
-      const checksum2 = id(words2.join("\n") + "\n");
-      if (checksum2 !== this.#checksum) {
-        throw new Error(`BIP39 Wordlist for ${this.locale} FAILED`);
-      }
-      this.#words = words2;
-    }
-    return this.#words;
+    return decodeOwl(__privateGet(this, _data4));
   }
   getWord(index) {
-    const words2 = this.#loadWords();
+    const words2 = __privateMethod(this, _WordlistOwl_instances, loadWords_fn).call(this);
     assertArgument(index >= 0 && index < words2.length, `invalid word index: ${index}`, "index", index);
     return words2[index];
   }
   getWordIndex(word) {
-    return this.#loadWords().indexOf(word);
+    return __privateMethod(this, _WordlistOwl_instances, loadWords_fn).call(this).indexOf(word);
   }
 };
+_data4 = new WeakMap();
+_checksum = new WeakMap();
+_words = new WeakMap();
+_WordlistOwl_instances = new WeakSet();
+loadWords_fn = function() {
+  if (__privateGet(this, _words) == null) {
+    const words2 = this._decodeWords();
+    const checksum2 = id(words2.join("\n") + "\n");
+    if (checksum2 !== __privateGet(this, _checksum)) {
+      throw new Error(`BIP39 Wordlist for ${this.locale} FAILED`);
+    }
+    __privateSet(this, _words, words2);
+  }
+  return __privateGet(this, _words);
+};
 
-// node_modules/ethers/lib.esm/wordlists/lang-en.js
+// ../node_modules/ethers/lib.esm/wordlists/lang-en.js
 var words = "0erleonalorenseinceregesticitStanvetearctssi#ch2Athck&tneLl0And#Il.yLeOutO=S|S%b/ra@SurdU'0Ce[Cid|CountCu'Hie=IdOu,-Qui*Ro[TT]T%T*[Tu$0AptDD-tD*[Ju,M.UltV<)Vi)0Rob-0FairF%dRaid0A(EEntRee0Ead0MRRp%tS!_rmBumCoholErtI&LLeyLowMo,O}PhaReadySoT Ways0A>urAz(gOngOuntU'd0Aly,Ch%Ci|G G!GryIm$K!Noun)Nu$O` Sw T&naTiqueXietyY1ArtOlogyPe?P!Pro=Ril1ChCt-EaEnaGueMMedM%MyOundR<+Re,Ri=RowTTefa@Ti,Tw%k0KPe@SaultSetSi,SumeThma0H!>OmTa{T&dT.udeTra@0Ct]D.Gu,NtTh%ToTumn0Era+OcadoOid0AkeA*AyEsomeFulKw?d0Is:ByChel%C#D+GL<)Lc#y~MbooN<aNn RRelyRga(R*lSeS-SketTt!3A^AnAutyCau'ComeEfF%eG(Ha=H(dLie=LowLtN^Nef./TrayTt Twe&Y#d3Cyc!DKeNdOlogyRdR`Tt _{AdeAmeAnketA,EakE[IndOodO[omOu'UeUrUsh_rdAtDyIlMbNeNusOkO,Rd R(gRrowSsTtomUn)XY_{etA(AndA[A=EadEezeI{Id+IefIghtIngIskOccoliOk&OnzeOomO` OwnUsh2Bb!DdyD+tFf$oIldLbLkL!tNd!Nk Rd&Rg R,SS(e[SyTt Y Zz:Bba+B(B!CtusGeKe~LmM aMpNN$N)lNdyNn#NoeNvasNy#Pab!P.$Pta(RRb#RdRgoRpetRryRtSeShS(o/!Su$TT$ogT^Teg%yTt!UghtU'Ut]Ve3Il(gL yM|NsusNturyRe$Rta(_irAlkAmp]An+AosApt Ar+A'AtEapE{Ee'EfErryE,I{&IefIldIm}yOi)Oo'R#-U{!UnkUrn0G?Nnam#Rc!Tiz&TyVil_imApArifyAwAyE<ErkEv I{I|IffImbIn-IpO{OgO'O`OudOwnUbUmpU, Ut^_^A,C#utDeFfeeIlInL!@L%LumnMb(eMeMf%tM-Mm#Mp<yNc tNdu@NfirmNg*[N}@Nsid NtrolNv()OkOlPp PyR$ReRnR*@/Tt#U^UntryUp!Ur'Us(V Yo>_{Ad!AftAmA}AshAt AwlAzyEamEd.EekEwI{etImeIspIt-OpO[Ou^OwdUci$UelUi'Umb!Un^UshYY,$2BeLtu*PPbo?dRiousRr|Rta(R=Sh]/omTe3C!:DMa+MpN)Ng R(gShUght WnY3AlBa>BrisCadeCemb CideCl(eC%a>C*a'ErF&'F(eFyG*eLayLiv M<dMi'Ni$Nti,NyP?tP&dPos.P`PutyRi=ScribeS tSignSkSpair/royTailTe@VelopVi)Vo>3AgramAlAm#dAryCeE'lEtFf G.$Gn.yLemmaNn NosaurRe@RtSag*eScov Sea'ShSmi[S%d Splay/<)V tVideV%)Zzy5Ct%Cum|G~Lph(Ma(Na>NkeyN%OrSeUb!Ve_ftAg#AmaA,-AwEamE[IftIllInkIpI=OpUmY2CkMbNeR(g/T^Ty1Arf1Nam-:G G!RlyRnR`Sily/Sy1HoOlogyOnomy0GeItUca>1F%t0G1GhtTh 2BowD E@r-Eg<tEm|Eph<tEvat%I>Se0B?kBodyBra)Er+Ot]PloyPow Pty0Ab!A@DD![D%'EmyErgyF%)Ga+G(eH<)JoyLi,OughR-hRollSu*T Ti*TryVelope1Isode0U$Uip0AA'OdeOs]R%Upt0CapeSayS&)Ta>0Ern$H-s1Id&)IlOkeOl=1A@Amp!Ce[Ch<+C.eCludeCu'Ecu>Erci'Hau,Hib.I!I,ItOt-P<dPe@Pi*Pla(Po'P*[T&dTra0EEbrow:Br-CeCultyDeIntI`~L'MeMilyMousNNcyNtasyRmSh]TT$Th TigueUltV%.e3Atu*Bru?yD $EEdElMa!N)/iv$T^V W3B Ct]EldGu*LeLmLt N$NdNeNg NishReRmR,Sc$ShTT}[X_gAmeAshAtAv%EeIghtIpOatO{O%Ow UidUshY_mCusGIlLd~owOdOtR)Re,R+tRkRtu}RumRw?dSsil/ UndX_gi!AmeEqu|EshI&dIn+OgOntO,OwnOz&U.2ElNNnyRna)RyTu*:D+tInLaxy~ yMePRa+Rba+Rd&Rl-Rm|SSpTeTh U+Ze3N $NiusN*Nt!Nu(e/u*2O,0AntFtGg!Ng RaffeRlVe_dAn)A*A[IdeImp'ObeOomOryO=OwUe_tDde[LdOdO'RillaSpelSsipV nWn_bA)A(AntApeA[Av.yEatE&IdIefItOc yOupOwUnt_rdE[IdeIltIt?N3M:B.IrLfMm M, NdPpyRb%RdRshR=,TVeWkZ?d3AdAl`ArtAvyD+hogIght~oLmetLpNRo3Dd&Gh~NtPRe/%y5BbyCkeyLdLeLiday~owMeNeyOdPeRnRr%R'Sp.$/TelUrV 5BGeM<Mb!M%Nd*dNgryNtRd!RryRtSb<d3Brid:1EOn0EaEntifyLe2N%e4LLeg$L}[0A+Ita>M&'Mu}Pa@Po'Pro=Pul'0ChCludeComeC*a'DexD-a>Do%Du,ryF<tFl-tF%mHa!H .Iti$Je@JuryMa>N Noc|PutQuiryS<eSe@SideSpi*/$lTa@T e,ToVe,V.eVol=3On0L<dOla>Sue0Em1Ory:CketGu?RZz3AlousAns~yWel9BInKeUr}yY5D+I)MpNg!Ni%Nk/:Ng?oo3EnEpT^upY3CkDD}yNdNgdomSsTT^&TeTt&Wi4EeIfeO{Ow:BBelB%Dd DyKeMpNgua+PtopR+T T(UghUndryVaWWnWsu.Y Zy3Ad AfArnA=Ctu*FtGG$G&dIsu*M#NdNg`NsOp?dSs#Tt Vel3ArB tyBr?yC&'FeFtGhtKeMbM.NkOnQuid/Tt!VeZ?d5AdAnB, C$CkG-NelyNgOpTt yUdUn+VeY$5CkyGga+Mb N?N^Xury3R-s:Ch(eDG-G}tIdIlInJ%KeMm$NNa+Nda>NgoNs]Nu$P!Rb!R^Rg(R(eRketRria+SkSs/ T^T i$ThTrixTt XimumZe3AdowAnAsu*AtCh<-D$DiaLodyLtMb M%yNt]NuRcyR+R.RryShSsa+T$Thod3Dd!DnightLk~]M-NdNimumN%Nu>Rac!Rr%S ySs/akeXXedXtu*5Bi!DelDifyMM|N.%NkeyN, N`OnR$ReRn(gSqu.oTh T]T%Unta(U'VeVie5ChFf(LeLtiplySc!SeumShroomS-/Tu$3Self/ yTh:I=MePk(Rrow/yT]Tu*3ArCkEdGati=G!@I` PhewR=/TTw%kUtr$V WsXt3CeGht5B!I'M(eeOd!Rm$R`SeTab!TeTh(gTi)VelW5C!?Mb R'T:K0EyJe@Li+Scu*S =Ta(Vious0CurE<Tob 0Or1FF Fi)T&2L1Ay0DI=Ymp-0It0CeEI#L(eLy1EnEraIn]Po'T]1An+B.Ch?dD D(?yG<I|Ig($Ph<0Tr-h0H 0Tdo%T TputTside0AlEnEr0NN 0Yg&0/ 0O}:CtDd!GeIrLa)LmNdaNelN-N` P RadeR|RkRrotRtySsT^ThTi|TrolTt nU'VeYm|3A)AnutArAs<tL-<NN$tyNcilOp!Pp Rfe@Rm.Rs#T2O}OtoRa'Ys-$0AnoCn-Ctu*E)GGe#~LotNkO} Pe/olT^Zza_)A}tA,-A>AyEa'Ed+U{UgUn+2EmEtIntL?LeLi)NdNyOlPul?Rt]S.]Ssib!/TatoTt yV tyWd W _@i)Ai'Ed-tEf Epa*Es|EttyEv|I)IdeIm?yIntI%.yIs#Iva>IzeOb!mO)[Odu)Of.OgramOje@Omo>OofOp tyOsp O>@OudOvide2Bl-Dd(g~LpL'Mpk(N^PilPpyR^a'R.yRpo'R'ShTZz!3Ramid:99Al.yAntumArt E,]I{ItIzO>:Bb.Cco#CeCkD?DioIlInI'~yMpN^NdomN+PidReTeTh V&WZ%3AdyAlAs#BelBuildC$lCei=CipeC%dCyc!Du)F!@F%mFu'G]G*tGul?Je@LaxLea'LiefLyMa(Memb M(dMo=Nd NewNtOp&PairPeatPla)P%tQui*ScueSemb!Si,Sour)Sp#'SultTi*T*atTurnUn]Ve$ViewW?d2Y`m0BBb#CeChDeD+F!GhtGidNgOtPp!SkTu$V$V 5AdA,BotBu,CketM<)OfOkieOmSeTa>UghUndU>Y$5Bb DeGLeNNwayR$:DDd!D}[FeIlLadLm#L#LtLu>MeMp!NdTisfyToshiU)Usa+VeY1A!AnA*Att E}HemeHoolI&)I[%sOrp]OutRapRe&RiptRub1AAr^As#AtC#dC*tCt]Cur.yEdEkGm|Le@~M(?Ni%N'Nt&)RiesRvi)Ss]Tt!TupV&_dowAftAllowA*EdEllEriffIeldIftI}IpIv O{OeOotOpOrtOuld O=RimpRugUff!Y0Bl(gCkDeE+GhtGnL|Lk~yLv Mil?Mp!N)NgR&/ Tua>XZe1A>Et^IIllInIrtUll0AbAmEepEnd I)IdeIghtImOg<OtOwUsh0AllArtI!OkeOo`0A{AkeApIffOw0ApCc Ci$CkDaFtL?Ldi LidLut]L=Me#eNgOnRryRtUlUndUpUr)U`0A)A*Ati$AwnEakEci$EedEllEndH eI)Id IkeInIr.L.OilOns%O#OrtOtRayReadR(gY0Ua*UeezeUir*l_b!AdiumAffA+AirsAmpAndArtA>AyEakEelEmEpE*oI{IllIngO{Oma^O}OolOryO=Ra>gyReetRikeR#gRugg!Ud|UffUmb!Y!0Bje@Bm.BwayC)[ChDd&Ff G?G+,ItMm NNnyN'tP PplyP*meReRfa)R+Rpri'RroundR=ySpe@/a(1AllowAmpApArmE?EetIftImIngIt^Ord1MbolMptomRup/em:B!Ck!GIlL|LkNkPeR+tSk/eTtooXi3A^Am~NN<tNnisNtRm/Xt_nkAtEmeEnE%yE*EyIngIsOughtReeRi=RowUmbUnd 0CketDeG LtMb MeNyPRedSsueT!5A,BaccoDayDdl EGe` I!tK&MatoM%rowNeNgueNightOlO`PP-Pp!R^RnadoRtoi'SsT$Uri,W?dW WnY_{AdeAff-Ag-A(Ansf ApAshA=lAyEatEeEndI$IbeI{Igg ImIpOphyOub!U{UeUlyUmpetU,U`Y2BeIt]Mb!NaN}lRkeyRnRt!1El=EntyI)InI,O1PeP-$:5Ly5B*lla0Ab!Awa*C!Cov D DoFairFoldHappyIf%mIqueItIv 'KnownLo{TilUsu$Veil1Da>GradeHoldOnP Set1B<Ge0A+EEdEfulE![U$0Il.y:C<tCuumGueLidL!yL=NNishP%Rious/Ult3H-!L=tNd%Ntu*NueRbRifyRs]RyS'lT <3Ab!Br<tCiousCt%yDeoEw~a+Nta+Ol(Rtu$RusSaS.Su$T$Vid5C$I)IdLc<oLumeTeYa+:GeG#ItLk~LnutNtRfa*RmRri%ShSp/eT VeY3Al`Ap#ArA'lA` BDd(gEk&dIrdLcome/T_!AtEatEelEnE*IpIsp 0DeD`FeLd~NNdowNeNgNkNn Nt ReSdomSeShT}[5LfM<Nd OdOlRdRkRldRryR`_pE{E,!I,I>Ong::Rd3Ar~ow9UUngU`:3BraRo9NeO";
 var checksum = "0x3c8acc1e7b08d8e76f9fda015ef48dc8c710a73cb7e0f77b2c18a9b5a7adde60";
 var wordlist = null;
@@ -21991,7 +22278,7 @@ var LangEn = class _LangEn extends WordlistOwl {
   }
 };
 
-// node_modules/ethers/lib.esm/wallet/mnemonic.js
+// ../node_modules/ethers/lib.esm/wallet/mnemonic.js
 function getUpperMask(bits) {
   return (1 << bits) - 1 << 8 - bits & 255;
 }
@@ -22052,28 +22339,28 @@ function entropyToMnemonic(entropy, wordlist2) {
 var _guard5 = {};
 var Mnemonic = class _Mnemonic {
   /**
-   *  The mnemonic phrase of 12, 15, 18, 21 or 24 words.
-   *
-   *  Use the [[wordlist]] ``split`` method to get the individual words.
-   */
-  phrase;
-  /**
-   *  The password used for this mnemonic. If no password is used this
-   *  is the empty string (i.e. ``""``) as per the specification.
-   */
-  password;
-  /**
-   *  The wordlist for this mnemonic.
-   */
-  wordlist;
-  /**
-   *  The underlying entropy which the mnemonic encodes.
-   */
-  entropy;
-  /**
    *  @private
    */
   constructor(guard, entropy, phrase, password, wordlist2) {
+    /**
+     *  The mnemonic phrase of 12, 15, 18, 21 or 24 words.
+     *
+     *  Use the [[wordlist]] ``split`` method to get the individual words.
+     */
+    __publicField(this, "phrase");
+    /**
+     *  The password used for this mnemonic. If no password is used this
+     *  is the empty string (i.e. ``""``) as per the specification.
+     */
+    __publicField(this, "password");
+    /**
+     *  The wordlist for this mnemonic.
+     */
+    __publicField(this, "wordlist");
+    /**
+     *  The underlying entropy which the mnemonic encodes.
+     */
+    __publicField(this, "entropy");
     if (password == null) {
       password = "";
     }
@@ -22141,7 +22428,7 @@ var Mnemonic = class _Mnemonic {
   }
 };
 
-// node_modules/aes-js/lib.esm/aes.js
+// ../node_modules/aes-js/lib.esm/aes.js
 var __classPrivateFieldGet = function(receiver, state2, kind, f2) {
   if (kind === "a" && !f2) throw new TypeError("Private accessor was defined without a getter");
   if (typeof state2 === "function" ? receiver !== state2 || !f2 : !state2.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -22303,7 +22590,7 @@ var AES = class _AES {
 };
 _AES_key = /* @__PURE__ */ new WeakMap(), _AES_Kd = /* @__PURE__ */ new WeakMap(), _AES_Ke = /* @__PURE__ */ new WeakMap();
 
-// node_modules/aes-js/lib.esm/mode.js
+// ../node_modules/aes-js/lib.esm/mode.js
 var ModeOfOperation = class {
   constructor(name, key, cls) {
     if (cls && !(this instanceof cls)) {
@@ -22316,7 +22603,7 @@ var ModeOfOperation = class {
   }
 };
 
-// node_modules/aes-js/lib.esm/mode-cbc.js
+// ../node_modules/aes-js/lib.esm/mode-cbc.js
 var __classPrivateFieldSet2 = function(receiver, state2, value, kind, f2) {
   if (kind === "m") throw new TypeError("Private method is not writable");
   if (kind === "a" && !f2) throw new TypeError("Private accessor was defined without a setter");
@@ -22379,7 +22666,7 @@ var CBC = class _CBC extends ModeOfOperation {
 };
 _CBC_iv = /* @__PURE__ */ new WeakMap(), _CBC_lastBlock = /* @__PURE__ */ new WeakMap();
 
-// node_modules/aes-js/lib.esm/mode-cfb.js
+// ../node_modules/aes-js/lib.esm/mode-cfb.js
 var __classPrivateFieldGet3 = function(receiver, state2, kind, f2) {
   if (kind === "a" && !f2) throw new TypeError("Private accessor was defined without a getter");
   if (typeof state2 === "function" ? receiver !== state2 || !f2 : !state2.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -22395,7 +22682,7 @@ _CFB_iv = /* @__PURE__ */ new WeakMap(), _CFB_shiftRegister = /* @__PURE__ */ ne
   __classPrivateFieldGet3(this, _CFB_shiftRegister, "f").set(data.subarray(0, segmentSize), 16 - segmentSize);
 };
 
-// node_modules/aes-js/lib.esm/mode-ctr.js
+// ../node_modules/aes-js/lib.esm/mode-ctr.js
 var __classPrivateFieldSet3 = function(receiver, state2, value, kind, f2) {
   if (kind === "m") throw new TypeError("Private method is not writable");
   if (kind === "a" && !f2) throw new TypeError("Private accessor was defined without a setter");
@@ -22458,7 +22745,7 @@ var CTR = class _CTR extends ModeOfOperation {
     }
   }
   encrypt(plaintext) {
-    var _a, _b;
+    var _a2, _b;
     const crypttext = new Uint8Array(plaintext);
     for (let i = 0; i < crypttext.length; i++) {
       if (__classPrivateFieldGet4(this, _CTR_remainingIndex, "f") === 16) {
@@ -22466,7 +22753,7 @@ var CTR = class _CTR extends ModeOfOperation {
         __classPrivateFieldSet3(this, _CTR_remainingIndex, 0, "f");
         this.increment();
       }
-      crypttext[i] ^= __classPrivateFieldGet4(this, _CTR_remaining, "f")[__classPrivateFieldSet3(this, _CTR_remainingIndex, (_b = __classPrivateFieldGet4(this, _CTR_remainingIndex, "f"), _a = _b++, _b), "f"), _a];
+      crypttext[i] ^= __classPrivateFieldGet4(this, _CTR_remaining, "f")[__classPrivateFieldSet3(this, _CTR_remainingIndex, (_b = __classPrivateFieldGet4(this, _CTR_remainingIndex, "f"), _a2 = _b++, _b), "f"), _a2];
     }
     return crypttext;
   }
@@ -22476,13 +22763,13 @@ var CTR = class _CTR extends ModeOfOperation {
 };
 _CTR_remaining = /* @__PURE__ */ new WeakMap(), _CTR_remainingIndex = /* @__PURE__ */ new WeakMap(), _CTR_counter = /* @__PURE__ */ new WeakMap();
 
-// node_modules/aes-js/lib.esm/mode-ofb.js
+// ../node_modules/aes-js/lib.esm/mode-ofb.js
 var _OFB_iv;
 var _OFB_lastPrecipher;
 var _OFB_lastPrecipherIndex;
 _OFB_iv = /* @__PURE__ */ new WeakMap(), _OFB_lastPrecipher = /* @__PURE__ */ new WeakMap(), _OFB_lastPrecipherIndex = /* @__PURE__ */ new WeakMap();
 
-// node_modules/aes-js/lib.esm/padding.js
+// ../node_modules/aes-js/lib.esm/padding.js
 function pkcs7Strip(data) {
   if (data.length < 16) {
     throw new TypeError("PKCS#7 invalid length");
@@ -22500,7 +22787,7 @@ function pkcs7Strip(data) {
   return new Uint8Array(data.subarray(0, length));
 }
 
-// node_modules/ethers/lib.esm/wallet/utils.js
+// ../node_modules/ethers/lib.esm/wallet/utils.js
 function looseArrayify(hexString) {
   if (typeof hexString === "string" && !hexString.startsWith("0x")) {
     hexString = "0x" + hexString;
@@ -22579,7 +22866,7 @@ function spelunk(object2, _path) {
   return cur;
 }
 
-// node_modules/ethers/lib.esm/wallet/json-keystore.js
+// ../node_modules/ethers/lib.esm/wallet/json-keystore.js
 var defaultPath = "m/44'/60'/0'/0/0";
 function isKeystoreJson(json) {
   try {
@@ -22795,7 +23082,7 @@ async function encryptKeystoreJson(account2, password, options) {
   return _encryptKeystore(getBytes(key), kdf, account2, options);
 }
 
-// node_modules/ethers/lib.esm/wallet/hdwallet.js
+// ../node_modules/ethers/lib.esm/wallet/hdwallet.js
 var defaultPath2 = "m/44'/60'/0'/0/0";
 var MasterSecret = new Uint8Array([66, 105, 116, 99, 111, 105, 110, 32, 115, 101, 101, 100]);
 var HardenedBit = 2147483648;
@@ -22812,8 +23099,8 @@ function zpad2(value, length) {
   }
   return "0x" + result;
 }
-function encodeBase58Check(_value) {
-  const value = getBytes(_value);
+function encodeBase58Check(_value2) {
+  const value = getBytes(_value2);
   const check = dataSlice(sha2562(sha2562(value)), 0, 4);
   const bytes2 = concat([value, check]);
   return encodeBase58(bytes2);
@@ -22859,58 +23146,60 @@ function derivePath(node, path) {
   }
   return result;
 }
-var HDNodeWallet = class _HDNodeWallet extends BaseWallet {
-  /**
-   *  The compressed public key.
-   */
-  publicKey;
-  /**
-   *  The fingerprint.
-   *
-   *  A fingerprint allows quick qay to detect parent and child nodes,
-   *  but developers should be prepared to deal with collisions as it
-   *  is only 4 bytes.
-   */
-  fingerprint;
-  /**
-   *  The parent fingerprint.
-   */
-  parentFingerprint;
-  /**
-   *  The mnemonic used to create this HD Node, if available.
-   *
-   *  Sources such as extended keys do not encode the mnemonic, in
-   *  which case this will be ``null``.
-   */
-  mnemonic;
-  /**
-   *  The chaincode, which is effectively a public key used
-   *  to derive children.
-   */
-  chainCode;
-  /**
-   *  The derivation path of this wallet.
-   *
-   *  Since extended keys do not provide full path details, this
-   *  may be ``null``, if instantiated from a source that does not
-   *  encode it.
-   */
-  path;
-  /**
-   *  The child index of this wallet. Values over ``2 *\* 31`` indicate
-   *  the node is hardened.
-   */
-  index;
-  /**
-   *  The depth of this wallet, which is the number of components
-   *  in its path.
-   */
-  depth;
+var _HDNodeWallet_instances, account_fn, _HDNodeWallet_static, fromSeed_fn;
+var _HDNodeWallet = class _HDNodeWallet extends BaseWallet {
   /**
    *  @private
    */
   constructor(guard, signingKey, parentFingerprint, chainCode, path, index, depth, mnemonic, provider) {
     super(signingKey, provider);
+    __privateAdd(this, _HDNodeWallet_instances);
+    /**
+     *  The compressed public key.
+     */
+    __publicField(this, "publicKey");
+    /**
+     *  The fingerprint.
+     *
+     *  A fingerprint allows quick qay to detect parent and child nodes,
+     *  but developers should be prepared to deal with collisions as it
+     *  is only 4 bytes.
+     */
+    __publicField(this, "fingerprint");
+    /**
+     *  The parent fingerprint.
+     */
+    __publicField(this, "parentFingerprint");
+    /**
+     *  The mnemonic used to create this HD Node, if available.
+     *
+     *  Sources such as extended keys do not encode the mnemonic, in
+     *  which case this will be ``null``.
+     */
+    __publicField(this, "mnemonic");
+    /**
+     *  The chaincode, which is effectively a public key used
+     *  to derive children.
+     */
+    __publicField(this, "chainCode");
+    /**
+     *  The derivation path of this wallet.
+     *
+     *  Since extended keys do not provide full path details, this
+     *  may be ``null``, if instantiated from a source that does not
+     *  encode it.
+     */
+    __publicField(this, "path");
+    /**
+     *  The child index of this wallet. Values over ``2 *\* 31`` indicate
+     *  the node is hardened.
+     */
+    __publicField(this, "index");
+    /**
+     *  The depth of this wallet, which is the number of components
+     *  in its path.
+     */
+    __publicField(this, "depth");
     assertPrivate(guard, _guard6, "HDNodeWallet");
     defineProperties(this, { publicKey: signingKey.compressedPublicKey });
     const fingerprint = dataSlice(ripemd1602(sha2562(this.publicKey)), 0, 4);
@@ -22927,18 +23216,6 @@ var HDNodeWallet = class _HDNodeWallet extends BaseWallet {
   connect(provider) {
     return new _HDNodeWallet(_guard6, this.signingKey, this.parentFingerprint, this.chainCode, this.path, this.index, this.depth, this.mnemonic, provider);
   }
-  #account() {
-    const account2 = { address: this.address, privateKey: this.privateKey };
-    const m = this.mnemonic;
-    if (this.path && m && m.wordlist.locale === "en" && m.password === "") {
-      account2.mnemonic = {
-        path: this.path,
-        locale: "en",
-        entropy: m.entropy
-      };
-    }
-    return account2;
-  }
   /**
    *  Resolves to a [JSON Keystore Wallet](json-wallets) encrypted with
    *  %%password%%.
@@ -22947,7 +23224,7 @@ var HDNodeWallet = class _HDNodeWallet extends BaseWallet {
    *  updates as the encryption process progreses.
    */
   async encrypt(password, progressCallback) {
-    return await encryptKeystoreJson(this.#account(), password, { progressCallback });
+    return await encryptKeystoreJson(__privateMethod(this, _HDNodeWallet_instances, account_fn).call(this), password, { progressCallback });
   }
   /**
    *  Returns a [JSON Keystore Wallet](json-wallets) encryped with
@@ -22960,7 +23237,7 @@ var HDNodeWallet = class _HDNodeWallet extends BaseWallet {
    *  it is complete, which may be a non-trivial duration.
    */
   encryptSync(password) {
-    return encryptKeystoreJsonSync(this.#account(), password);
+    return encryptKeystoreJsonSync(__privateMethod(this, _HDNodeWallet_instances, account_fn).call(this), password);
   }
   /**
    *  The extended key.
@@ -23019,14 +23296,6 @@ var HDNodeWallet = class _HDNodeWallet extends BaseWallet {
   derivePath(path) {
     return derivePath(this, path);
   }
-  static #fromSeed(_seed, mnemonic) {
-    assertArgument(isBytesLike(_seed), "invalid seed", "seed", "[REDACTED]");
-    const seed = getBytes(_seed, "seed");
-    assertArgument(seed.length >= 16 && seed.length <= 64, "invalid seed", "seed", "[REDACTED]");
-    const I = getBytes(computeHmac("sha512", MasterSecret, seed));
-    const signingKey = new SigningKey(hexlify(I.slice(0, 32)));
-    return new _HDNodeWallet(_guard6, signingKey, "0x00000000", hexlify(I.slice(32)), "m", 0, 0, mnemonic, null);
-  }
   /**
    *  Creates a new HD Node from %%extendedKey%%.
    *
@@ -23063,6 +23332,7 @@ var HDNodeWallet = class _HDNodeWallet extends BaseWallet {
    *  Creates a new random HDNode.
    */
   static createRandom(password, path, wordlist2) {
+    var _a2;
     if (password == null) {
       password = "";
     }
@@ -23073,21 +23343,23 @@ var HDNodeWallet = class _HDNodeWallet extends BaseWallet {
       wordlist2 = LangEn.wordlist();
     }
     const mnemonic = Mnemonic.fromEntropy(randomBytes3(16), password, wordlist2);
-    return _HDNodeWallet.#fromSeed(mnemonic.computeSeed(), mnemonic).derivePath(path);
+    return __privateMethod(_a2 = _HDNodeWallet, _HDNodeWallet_static, fromSeed_fn).call(_a2, mnemonic.computeSeed(), mnemonic).derivePath(path);
   }
   /**
    *  Create an HD Node from %%mnemonic%%.
    */
   static fromMnemonic(mnemonic, path) {
+    var _a2;
     if (!path) {
       path = defaultPath2;
     }
-    return _HDNodeWallet.#fromSeed(mnemonic.computeSeed(), mnemonic).derivePath(path);
+    return __privateMethod(_a2 = _HDNodeWallet, _HDNodeWallet_static, fromSeed_fn).call(_a2, mnemonic.computeSeed(), mnemonic).derivePath(path);
   }
   /**
    *  Creates an HD Node from a mnemonic %%phrase%%.
    */
   static fromPhrase(phrase, password, path, wordlist2) {
+    var _a2;
     if (password == null) {
       password = "";
     }
@@ -23098,60 +23370,85 @@ var HDNodeWallet = class _HDNodeWallet extends BaseWallet {
       wordlist2 = LangEn.wordlist();
     }
     const mnemonic = Mnemonic.fromPhrase(phrase, password, wordlist2);
-    return _HDNodeWallet.#fromSeed(mnemonic.computeSeed(), mnemonic).derivePath(path);
+    return __privateMethod(_a2 = _HDNodeWallet, _HDNodeWallet_static, fromSeed_fn).call(_a2, mnemonic.computeSeed(), mnemonic).derivePath(path);
   }
   /**
    *  Creates an HD Node from a %%seed%%.
    */
   static fromSeed(seed) {
-    return _HDNodeWallet.#fromSeed(seed, null);
+    var _a2;
+    return __privateMethod(_a2 = _HDNodeWallet, _HDNodeWallet_static, fromSeed_fn).call(_a2, seed, null);
   }
 };
+_HDNodeWallet_instances = new WeakSet();
+account_fn = function() {
+  const account2 = { address: this.address, privateKey: this.privateKey };
+  const m = this.mnemonic;
+  if (this.path && m && m.wordlist.locale === "en" && m.password === "") {
+    account2.mnemonic = {
+      path: this.path,
+      locale: "en",
+      entropy: m.entropy
+    };
+  }
+  return account2;
+};
+_HDNodeWallet_static = new WeakSet();
+fromSeed_fn = function(_seed, mnemonic) {
+  assertArgument(isBytesLike(_seed), "invalid seed", "seed", "[REDACTED]");
+  const seed = getBytes(_seed, "seed");
+  assertArgument(seed.length >= 16 && seed.length <= 64, "invalid seed", "seed", "[REDACTED]");
+  const I = getBytes(computeHmac("sha512", MasterSecret, seed));
+  const signingKey = new SigningKey(hexlify(I.slice(0, 32)));
+  return new _HDNodeWallet(_guard6, signingKey, "0x00000000", hexlify(I.slice(32)), "m", 0, 0, mnemonic, null);
+};
+__privateAdd(_HDNodeWallet, _HDNodeWallet_static);
+var HDNodeWallet = _HDNodeWallet;
 var HDNodeVoidWallet = class _HDNodeVoidWallet extends VoidSigner {
-  /**
-   *  The compressed public key.
-   */
-  publicKey;
-  /**
-   *  The fingerprint.
-   *
-   *  A fingerprint allows quick qay to detect parent and child nodes,
-   *  but developers should be prepared to deal with collisions as it
-   *  is only 4 bytes.
-   */
-  fingerprint;
-  /**
-   *  The parent node fingerprint.
-   */
-  parentFingerprint;
-  /**
-   *  The chaincode, which is effectively a public key used
-   *  to derive children.
-   */
-  chainCode;
-  /**
-   *  The derivation path of this wallet.
-   *
-   *  Since extended keys do not provider full path details, this
-   *  may be ``null``, if instantiated from a source that does not
-   *  enocde it.
-   */
-  path;
-  /**
-   *  The child index of this wallet. Values over ``2 *\* 31`` indicate
-   *  the node is hardened.
-   */
-  index;
-  /**
-   *  The depth of this wallet, which is the number of components
-   *  in its path.
-   */
-  depth;
   /**
    *  @private
    */
   constructor(guard, address, publicKey, parentFingerprint, chainCode, path, index, depth, provider) {
     super(address, provider);
+    /**
+     *  The compressed public key.
+     */
+    __publicField(this, "publicKey");
+    /**
+     *  The fingerprint.
+     *
+     *  A fingerprint allows quick qay to detect parent and child nodes,
+     *  but developers should be prepared to deal with collisions as it
+     *  is only 4 bytes.
+     */
+    __publicField(this, "fingerprint");
+    /**
+     *  The parent node fingerprint.
+     */
+    __publicField(this, "parentFingerprint");
+    /**
+     *  The chaincode, which is effectively a public key used
+     *  to derive children.
+     */
+    __publicField(this, "chainCode");
+    /**
+     *  The derivation path of this wallet.
+     *
+     *  Since extended keys do not provider full path details, this
+     *  may be ``null``, if instantiated from a source that does not
+     *  enocde it.
+     */
+    __publicField(this, "path");
+    /**
+     *  The child index of this wallet. Values over ``2 *\* 31`` indicate
+     *  the node is hardened.
+     */
+    __publicField(this, "index");
+    /**
+     *  The depth of this wallet, which is the number of components
+     *  in its path.
+     */
+    __publicField(this, "depth");
     assertPrivate(guard, _guard6, "HDNodeVoidWallet");
     defineProperties(this, { publicKey });
     const fingerprint = dataSlice(ripemd1602(sha2562(publicKey)), 0, 4);
@@ -23228,7 +23525,7 @@ function getIndexedAccountPath(_index) {
   return `m/44'/60'/0'/0/${index}`;
 }
 
-// node_modules/ethers/lib.esm/wallet/json-crowdsale.js
+// ../node_modules/ethers/lib.esm/wallet/json-crowdsale.js
 function isCrowdsaleJson(json) {
   try {
     const data = JSON.parse(json);
@@ -23257,7 +23554,7 @@ function decryptCrowdsaleJson(json, _password) {
   return { address, privateKey: id(seedHex) };
 }
 
-// node_modules/ethers/lib.esm/wallet/wallet.js
+// ../node_modules/ethers/lib.esm/wallet/wallet.js
 function stall5(duration) {
   return new Promise((resolve) => {
     setTimeout(() => {
@@ -23265,7 +23562,8 @@ function stall5(duration) {
     }, duration);
   });
 }
-var Wallet = class _Wallet extends BaseWallet {
+var _Wallet_static, fromAccount_fn;
+var _Wallet = class _Wallet extends BaseWallet {
   /**
    *  Create a new wallet for the private %%key%%, optionally connected
    *  to %%provider%%.
@@ -23305,20 +23603,6 @@ var Wallet = class _Wallet extends BaseWallet {
     const account2 = { address: this.address, privateKey: this.privateKey };
     return encryptKeystoreJsonSync(account2, password);
   }
-  static #fromAccount(account2) {
-    assertArgument(account2, "invalid JSON wallet", "json", "[ REDACTED ]");
-    if ("mnemonic" in account2 && account2.mnemonic && account2.mnemonic.locale === "en") {
-      const mnemonic = Mnemonic.fromEntropy(account2.mnemonic.entropy);
-      const wallet2 = HDNodeWallet.fromMnemonic(mnemonic, account2.mnemonic.path);
-      if (wallet2.address === account2.address && wallet2.privateKey === account2.privateKey) {
-        return wallet2;
-      }
-      console.log("WARNING: JSON mismatch address/privateKey != mnemonic; fallback onto private key");
-    }
-    const wallet = new _Wallet(account2.privateKey);
-    assertArgument(wallet.address === account2.address, "address/privateKey mismatch", "json", "[ REDACTED ]");
-    return wallet;
-  }
   /**
    *  Creates (asynchronously) a **Wallet** by decrypting the %%json%%
    *  with %%password%%.
@@ -23327,6 +23611,7 @@ var Wallet = class _Wallet extends BaseWallet {
    *  decryption so that any UI can be updated.
    */
   static async fromEncryptedJson(json, password, progress) {
+    var _a2;
     let account2 = null;
     if (isKeystoreJson(json)) {
       account2 = await decryptKeystoreJson(json, password, progress);
@@ -23341,7 +23626,7 @@ var Wallet = class _Wallet extends BaseWallet {
         await stall5(0);
       }
     }
-    return _Wallet.#fromAccount(account2);
+    return __privateMethod(_a2 = _Wallet, _Wallet_static, fromAccount_fn).call(_a2, account2);
   }
   /**
    *  Creates a **Wallet** by decrypting the %%json%% with %%password%%.
@@ -23351,6 +23636,7 @@ var Wallet = class _Wallet extends BaseWallet {
    *  some time.
    */
   static fromEncryptedJsonSync(json, password) {
+    var _a2;
     let account2 = null;
     if (isKeystoreJson(json)) {
       account2 = decryptKeystoreJsonSync(json, password);
@@ -23359,7 +23645,7 @@ var Wallet = class _Wallet extends BaseWallet {
     } else {
       assertArgument(false, "invalid JSON wallet", "json", "[ REDACTED ]");
     }
-    return _Wallet.#fromAccount(account2);
+    return __privateMethod(_a2 = _Wallet, _Wallet_static, fromAccount_fn).call(_a2, account2);
   }
   /**
    *  Creates a new random [[HDNodeWallet]] using the available
@@ -23385,8 +23671,25 @@ var Wallet = class _Wallet extends BaseWallet {
     return wallet;
   }
 };
+_Wallet_static = new WeakSet();
+fromAccount_fn = function(account2) {
+  assertArgument(account2, "invalid JSON wallet", "json", "[ REDACTED ]");
+  if ("mnemonic" in account2 && account2.mnemonic && account2.mnemonic.locale === "en") {
+    const mnemonic = Mnemonic.fromEntropy(account2.mnemonic.entropy);
+    const wallet2 = HDNodeWallet.fromMnemonic(mnemonic, account2.mnemonic.path);
+    if (wallet2.address === account2.address && wallet2.privateKey === account2.privateKey) {
+      return wallet2;
+    }
+    console.log("WARNING: JSON mismatch address/privateKey != mnemonic; fallback onto private key");
+  }
+  const wallet = new _Wallet(account2.privateKey);
+  assertArgument(wallet.address === account2.address, "address/privateKey mismatch", "json", "[ REDACTED ]");
+  return wallet;
+};
+__privateAdd(_Wallet, _Wallet_static);
+var Wallet = _Wallet;
 
-// node_modules/ethers/lib.esm/wordlists/bit-reader.js
+// ../node_modules/ethers/lib.esm/wordlists/bit-reader.js
 var Base64 = ")!@#$%^&*(ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
 function decodeBits(width, data) {
   const maxValue2 = (1 << width) - 1;
@@ -23410,7 +23713,7 @@ function decodeBits(width, data) {
   return result;
 }
 
-// node_modules/ethers/lib.esm/wordlists/decode-owla.js
+// ../node_modules/ethers/lib.esm/wordlists/decode-owla.js
 function decodeOwlA(data, accents) {
   let words2 = decodeOwl(data).join(",");
   accents.split(/,/g).forEach((accent) => {
@@ -23432,22 +23735,23 @@ function decodeOwlA(data, accents) {
   return words2.split(",");
 }
 
-// node_modules/ethers/lib.esm/wordlists/wordlist-owla.js
+// ../node_modules/ethers/lib.esm/wordlists/wordlist-owla.js
+var _accent;
 var WordlistOwlA = class extends WordlistOwl {
-  #accent;
   /**
    *  Creates a new Wordlist for %%locale%% using the OWLA %%data%%
    *  and %%accent%% data and validated against the %%checksum%%.
    */
   constructor(locale, data, accent, checksum2) {
     super(locale, data, checksum2);
-    this.#accent = accent;
+    __privateAdd(this, _accent);
+    __privateSet(this, _accent, accent);
   }
   /**
    *  The OWLA-encoded accent data.
    */
   get _accent() {
-    return this.#accent;
+    return __privateGet(this, _accent);
   }
   /**
    *  Decode all the words for the wordlist.
@@ -23456,8 +23760,9 @@ var WordlistOwlA = class extends WordlistOwl {
     return decodeOwlA(this._data, this._accent);
   }
 };
+_accent = new WeakMap();
 
-// node_modules/ethers/lib.esm/wordlists/wordlists-browser.js
+// ../node_modules/ethers/lib.esm/wordlists/wordlists-browser.js
 var wordlists = {
   en: LangEn.wordlist()
 };
@@ -23493,7 +23798,7 @@ var RECOVERY_PERMISSION_LABELS = [
   "Change profile data",
   "Call contracts",
   "Send LYX",
-  "Sign a relay call that another wallet can submit"
+  "Sign instructions for a browser wallet to send"
 ];
 var PROFILE_ABI = [
   "function getData(bytes32 dataKey) view returns (bytes)",
@@ -23624,7 +23929,7 @@ function pageRoot() {
   return found;
 }
 var state = null;
-var status = "Reading the coin on your profile.";
+var status = "Reading Nearfield Circuit Genesis on your profile.";
 var account = "";
 var replacement = "";
 var prepared = null;
@@ -23643,7 +23948,11 @@ function errorText(error) {
 }
 async function connectOnLukso() {
   const injected2 = injectedProvider();
-  if (!injected2) throw new Error("No wallet was found in this browser.");
+  if (!injected2) {
+    throw new Error(
+      "This browser has no Universal Profile extension. WalletConnect is not available on this page."
+    );
+  }
   const provider = new ethers_exports.BrowserProvider(injected2);
   let network = await provider.getNetwork();
   if (network.chainId !== LUKSO_CHAIN_ID) {
@@ -23674,14 +23983,14 @@ function render() {
   const owner = !state ? "Reading" : sameAddress(state.tokenOwner, PROFILE) ? "This profile" : state.tokenOwner;
   const controllerClass = state?.chipIsController ? "ok" : "wait";
   const controllerText = !state ? "Reading" : state.chipIsController ? "Already added" : "Not added yet";
-  const addLabel = state?.chipIsController ? "Update the coin's permissions" : "Add the coin as a recovery controller";
+  const addLabel = state?.chipIsController ? "Update permissions" : "Add Nearfield Circuit Genesis as a controller";
   pageRoot().innerHTML = `
     <main class="page">
       <p class="kicker">Universal Profile</p>
-      <h1>Coin recovery</h1>
-      <p class="lede">${TOKEN_NAME} sits on your profile as ${TOKEN_SYMBOL}. Its chip address can be added as a recovery controller. The coin signs from an Android phone in Chrome. Until then, this page can add the address that is already written on the token.</p>
+      <h1>Nearfield Circuit Genesis</h1>
+      <p class="lede">${TOKEN_NAME} is the ${TOKEN_SYMBOL} token on this profile. Its chip can be a controller, with permission to add other controllers and act for the profile. The chip signs. The Universal Profile extension in this browser pays the LYX fee.</p>
       <section class="card">
-        <h2>The coin</h2>
+        <h2>Nearfield Circuit Genesis</h2>
         <dl class="row">
           <dt>Profile</dt>
           <dd><a href="https://universaleverything.io/${PROFILE}">${PROFILE}</a></dd>
@@ -23696,20 +24005,20 @@ function render() {
         </dl>
       </section>
       <section class="card">
-        <h2>Add the coin</h2>
-        <p>Connect the profile above. This gives the chip address a recovery set, and no permission to change the profile owner or to delegate call.</p>
+        <h2>Add it as a controller</h2>
+        <p>Connect the profile above with the Universal Profile browser extension. That extension pays the fee. The chip can then add controllers, edit their permissions, change profile data, call contracts, and send LYX. It cannot change the profile owner.</p>
         <ul class="list">${RECOVERY_PERMISSION_LABELS.map((label) => `<li>${label}</li>`).join("")}</ul>
         <div class="actions">
           <button type="button" id="add" ${busy || !state ? "disabled" : ""}>${addLabel}</button>
         </div>
       </section>
       <section class="card">
-        <h2>Sign with the coin</h2>
-        <p>After the coin is a controller, name the address that should take over and hold the coin to an Android phone in Chrome. The coin signs a relay call. Any LUKSO wallet with a little LYX can submit it, because the chip itself cannot pay the fee.</p>
+        <h2>Add another controller</h2>
+        <p>Type the address that should become a controller. On an Android phone, open this page in Chrome and hold Nearfield Circuit Genesis to the phone. The chip signs the instruction. Submit it from a browser that has the Universal Profile extension, or another LUKSO wallet extension, with a little LYX. This page has no WalletConnect, so the UP mobile app cannot pay the fee from here.</p>
         <label for="replacement">New controller</label>
         <input id="replacement" value="${escapeHtml(replacement)}" placeholder="0x" spellcheck="false" autocapitalize="none" autocorrect="off" />
         <div class="actions">
-          <button type="button" id="sign" ${busy || !state?.chipIsController ? "disabled" : ""}>Sign with the coin</button>
+          <button type="button" id="sign" ${busy || !state?.chipIsController ? "disabled" : ""}>Sign with Nearfield Circuit Genesis</button>
           <button type="button" id="submit" ${busy || !prepared || !state?.chipIsController ? "disabled" : ""}>Submit the signed call</button>
         </div>
         ${prepared ? `<p class="status">Signed for ${shortAddress(prepared.replacement)}. Digest ${shortAddress(prepared.digest)}.</p>` : ""}
@@ -23734,7 +24043,7 @@ function render() {
 async function refresh() {
   const provider = new ethers_exports.JsonRpcProvider(LUKSO_RPC);
   state = await readCoinState(provider);
-  status = state.chipIsController ? "The coin is already a controller on this profile." : "The coin is on the profile, and it is not a controller yet.";
+  status = state.chipIsController ? "Nearfield Circuit Genesis is already a controller on this profile." : "Nearfield Circuit Genesis is on the profile, and it is not a controller yet.";
   render();
   return state;
 }
@@ -23761,12 +24070,12 @@ async function addCoin() {
     render();
     const profile = profileContract(connected.signer);
     const tx = await profile.setDataBatch(update.keys, update.values);
-    status = "Waiting for the profile to accept the coin.";
+    status = "Waiting for the profile to accept Nearfield Circuit Genesis.";
     render();
     await tx.wait();
     prepared = null;
     await refresh();
-    status = "The coin is now a recovery controller.";
+    status = "Nearfield Circuit Genesis is now a controller.";
   } catch (error) {
     status = errorText(error);
   } finally {
@@ -23777,7 +24086,7 @@ async function addCoin() {
 async function signWithCoin() {
   const latest = await refresh();
   if (!latest.chipIsController) {
-    status = "Add the coin as a controller before asking it to sign.";
+    status = "Add Nearfield Circuit Genesis as a controller before asking it to sign.";
     render();
     return;
   }
@@ -23790,13 +24099,13 @@ async function signWithCoin() {
     return;
   }
   if (sameAddress(nextController, latest.chip)) {
-    status = "The new controller has to be a different address from the coin.";
+    status = "The new controller has to be a different address from Nearfield Circuit Genesis.";
     render();
     return;
   }
   busy = true;
   prepared = null;
-  status = "Hold the coin against the phone.";
+  status = "Hold Nearfield Circuit Genesis against the phone.";
   render();
   try {
     const haloModule = "https://esm.sh/@arx-research/libhalo@1.22.0/api/web";
@@ -23805,7 +24114,7 @@ async function signWithCoin() {
     const seen = ethers_exports.getAddress(keys.etherAddresses[1]);
     if (!sameAddress(seen, latest.chip)) {
       throw new Error(
-        `This coin signs as ${shortAddress(seen)}. The token on your profile is bound to ${shortAddress(latest.chip)}.`
+        `This device signs as ${shortAddress(seen)}. The token on your profile is bound to ${shortAddress(latest.chip)}.`
       );
     }
     const update = controllerUpdate({
@@ -23822,7 +24131,7 @@ async function signWithCoin() {
       value: BigInt(0),
       payload
     });
-    status = "Hold the coin against the phone again to sign.";
+    status = "Hold Nearfield Circuit Genesis against the phone again to sign.";
     render();
     const signed2 = await execHaloCmdWeb({
       name: "sign",
@@ -23833,7 +24142,7 @@ async function signWithCoin() {
     const recovered = ethers_exports.recoverAddress(digest, signature);
     if (!sameAddress(recovered, latest.chip)) {
       throw new Error(
-        "The coin signed, but the signature does not recover to its on-chain address."
+        "Nearfield Circuit Genesis signed, but the signature does not recover to its on-chain address."
       );
     }
     prepared = {
@@ -23844,7 +24153,7 @@ async function signWithCoin() {
       digest,
       signature
     };
-    status = "The coin signed. A wallet with LYX can submit it.";
+    status = "Nearfield Circuit Genesis signed. Submit it from a browser wallet that has LYX.";
   } catch (error) {
     status = errorText(error);
   } finally {
@@ -23863,7 +24172,7 @@ async function submitRecovery() {
     const reader = new ethers_exports.JsonRpcProvider(LUKSO_RPC);
     const nonceNow = await keyManagerContract(reader).getNonce(prepared.chip, 0);
     if (nonceNow !== prepared.nonce) {
-      throw new Error("The coin's nonce changed. Sign with the coin again.");
+      throw new Error("The signature is out of date. Sign with Nearfield Circuit Genesis again.");
     }
     status = "Confirm the relay call in the wallet.";
     render();
@@ -23892,7 +24201,7 @@ function normalizeSignature(signature, digest) {
     const hex = signature.ether.startsWith("0x") ? signature.ether : `0x${signature.ether}`;
     return ethers_exports.Signature.from(hex).serialized;
   }
-  if (!signature.raw) throw new Error("The coin did not return a signature.");
+  if (!signature.raw) throw new Error("Nearfield Circuit Genesis did not return a signature.");
   return ethers_exports.Signature.from(signature.raw).serialized;
 }
 render();

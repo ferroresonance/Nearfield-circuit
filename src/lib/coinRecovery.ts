@@ -42,7 +42,7 @@ export const RECOVERY_PERMISSION_LABELS = [
   "Change profile data",
   "Call contracts",
   "Send LYX",
-  "Sign a relay call that another wallet can submit",
+  "Sign instructions for a browser wallet to send",
 ];
 
 const PROFILE_ABI = [
