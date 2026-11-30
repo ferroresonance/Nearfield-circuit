@@ -61,6 +61,7 @@ let replacement = "";
 let prepared: PreparedRecovery | null = null;
 let busy = false;
 let setupStep: SetupStep = "read";
+let statusPlace: "setup" | "add" | "sign" = "setup";
 let slot3Address = "";
 let slot3PublicKey = "";
 let slot3PasswordOn = false;
@@ -69,6 +70,18 @@ let chipPassword = "";
 let chipPasswordConfirm = "";
 
 const HALO_URL = "https://esm.sh/@arx-research/libhalo@1.22.0/api/web";
+const WALLETCONNECT_PROJECT_ID = "394af601d84a827215c9ce7e804b33d4";
+const SLOT_MEMORY = "nearfield-slot3";
+
+type WalletConnectProvider = {
+  connected: boolean;
+  accounts: string[];
+  request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
+  on: (event: string, listener: (uri: string) => void) => void;
+  connect: () => Promise<void>;
+};
+
+let walletConnectProvider: WalletConnectProvider | null = null;
 
 function captureFields() {
   const password = document.querySelector<HTMLInputElement>("#chip-password");
@@ -110,6 +123,57 @@ function rememberSlot3(publicKey: string, passwordOn: boolean) {
   slot3PublicKey = publicKey.startsWith("0x") ? publicKey : `0x${publicKey}`;
   slot3Address = addressFromPublicKey(slot3PublicKey);
   slot3PasswordOn = passwordOn;
+  saveSlot();
+}
+
+function saveSlot() {
+  if (typeof sessionStorage === "undefined") return;
+  sessionStorage.setItem(
+    SLOT_MEMORY,
+    JSON.stringify({
+      address: slot3Address,
+      publicKey: slot3PublicKey,
+      passwordOn: slot3PasswordOn,
+    }),
+  );
+}
+
+function loadSlot() {
+  if (typeof sessionStorage === "undefined") return;
+  const raw = sessionStorage.getItem(SLOT_MEMORY);
+  if (!raw) return;
+  const saved = JSON.parse(raw) as {
+    address?: string;
+    publicKey?: string;
+    passwordOn?: boolean;
+  };
+  if (saved.address) slot3Address = saved.address;
+  if (saved.publicKey) slot3PublicKey = saved.publicKey;
+  slot3PasswordOn = Boolean(saved.passwordOn);
+}
+
+function upAppLink(uri: string): string {
+  const dataUrl = new URL(uri);
+  const deepLink = `io.universaleverything.universalprofiles://wallet-connect/${dataUrl.pathname}${dataUrl.search}`;
+  const redirect = new URL(deepLink);
+  redirect.searchParams.append("redirectUrl", `${location.origin}${location.pathname}${location.search}`);
+  return redirect.toString();
+}
+
+function hideScanPrompt() {
+  const popup = document.getElementById("__libhalo_popup");
+  if (popup) popup.style.display = "none";
+}
+
+function placeStatus(place: "setup" | "add" | "sign", next: string) {
+  statusPlace = place;
+  status = next;
+}
+
+function statusHtml(place: "setup" | "add" | "sign"): string {
+  if (statusPlace !== place || !status) return "";
+  const connected = account ? ` Connected ${escapeHtml(shortAddress(account))}.` : "";
+  return `<p class="status">${escapeHtml(status)}${connected}</p>`;
 }
 
 function setupLabel(): string {
@@ -140,11 +204,7 @@ async function connectOnLukso(): Promise<{
   account: string;
 }> {
   const injected = injectedProvider();
-  if (!injected) {
-    throw new Error(
-      "This browser has no Universal Profile extension. WalletConnect is not available on this page.",
-    );
-  }
+  if (!injected) return connectUniversalProfileApp();
   const provider = new ethers.BrowserProvider(injected);
   let network = await provider.getNetwork();
   if (network.chainId !== LUKSO_CHAIN_ID) {
@@ -166,6 +226,50 @@ async function connectOnLukso(): Promise<{
   if (!connected) throw new Error("The wallet did not return an account.");
   const signer = await provider.getSigner(connected);
   return { signer, account: ethers.getAddress(connected) };
+}
+
+async function connectUniversalProfileApp(): Promise<{
+  signer: ethers.Signer;
+  account: string;
+}> {
+  const module = (await import("@walletconnect/ethereum-provider")) as {
+    EthereumProvider: { init: (options: Record<string, unknown>) => Promise<WalletConnectProvider> };
+  };
+  if (!walletConnectProvider) {
+    walletConnectProvider = await module.EthereumProvider.init({
+      projectId: WALLETCONNECT_PROJECT_ID,
+      chains: [42],
+      showQrModal: false,
+      rpcMap: { "42": LUKSO_RPC },
+      methods: [
+        "eth_sendTransaction",
+        "personal_sign",
+        "eth_signTypedData_v4",
+        "wallet_switchEthereumChain",
+      ],
+      events: ["chainChanged", "accountsChanged"],
+      metadata: {
+        name: "Nearfield Circuit Genesis",
+        description: "Add the password key as a controller on a Universal Profile.",
+        url: "https://ferroresonance.github.io/Nearfield-circuit/",
+        icons: ["https://universaleverything.io/favicon.ico"],
+      },
+    });
+    walletConnectProvider.on("display_uri", (uri: string) => {
+      window.location.href = upAppLink(uri);
+    });
+  }
+  if (!walletConnectProvider.connected) {
+    placeStatus("add", "Opening the Universal Profile app. Approve the connection, then return here.");
+    render();
+    await walletConnectProvider.connect();
+  }
+  const rawAccount = walletConnectProvider.accounts[0];
+  if (!rawAccount) throw new Error("The Universal Profile app did not return an account.");
+  const account = ethers.getAddress(rawAccount.split(":").pop() || rawAccount);
+  const provider = new ethers.BrowserProvider(walletConnectProvider);
+  const signer = await provider.getSigner(account);
+  return { signer, account };
 }
 
 function escapeHtml(value: string): string {
@@ -228,6 +332,7 @@ function render() {
         <div class="actions">
           <button type="button" id="setup" ${busy ? "disabled" : ""}>${setupLabel()}</button>
         </div>
+        ${statusHtml("setup")}
         ${
           state?.chipIsController
             ? `<p class="status">The factory key is already a controller. That key can still sign without a password.</p>`
@@ -236,28 +341,29 @@ function render() {
       </section>
       <section class="card">
         <h2>Add the password key</h2>
-        <p>Connect the profile with the Universal Profile browser extension. That extension pays the fee. The password key can then add controllers, edit their permissions, change profile data, call contracts, and send LYX. It cannot change the profile owner.</p>
+        <p>This opens the Universal Profile app on the phone. Approve the connection there, come back, and confirm the transaction. The app pays the fee. The password key can then add controllers, edit their permissions, change profile data, call contracts, and send LYX. It cannot change the profile owner.</p>
         <ul class="list">${RECOVERY_PERMISSION_LABELS.map((label) => `<li>${label}</li>`).join("")}</ul>
         <div class="actions">
           <button type="button" id="add" ${busy || !state || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>${addLabel}</button>
         </div>
+        ${statusHtml("add")}
       </section>
       <section class="card">
         <h2>Add another controller</h2>
-        <p>Type the address that should become a controller, and type the chip password above. Hold Nearfield Circuit Genesis to an Android phone in Chrome. The password key signs the instruction. Submit it from a browser that has the Universal Profile extension, or another LUKSO wallet extension, with a little LYX. This page has no WalletConnect, so the UP mobile app cannot pay the fee from here.</p>
+        <p>Type the address that should become a controller, and type the chip password above. Hold Nearfield Circuit Genesis to the phone. The password key signs the instruction. Submit opens the Universal Profile app, which pays the LYX fee.</p>
         <label for="replacement">New controller</label>
         <input id="replacement" value="${escapeHtml(replacement)}" placeholder="0x" spellcheck="false" autocapitalize="none" autocorrect="off" />
         <div class="actions">
           <button type="button" id="sign" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign with the password key</button>
           <button type="button" id="submit" ${busy || !prepared || !passwordKeyOnProfile ? "disabled" : ""}>Submit the signed call</button>
         </div>
+        ${statusHtml("sign")}
         ${
           prepared
             ? `<p class="status">Signed for ${shortAddress(prepared.replacement)}. Digest ${shortAddress(prepared.digest)}.</p>`
             : ""
         }
       </section>
-      <p class="status">${escapeHtml(status)}${account ? ` Connected ${escapeHtml(shortAddress(account))}.` : ""}</p>
     </main>
   `;
   document.querySelector<HTMLButtonElement>("#setup")?.addEventListener("click", () => {
@@ -272,6 +378,7 @@ function render() {
   document.querySelector<HTMLButtonElement>("#submit")?.addEventListener("click", () => {
     void submitRecovery();
   });
+  document.querySelector(".status")?.scrollIntoView({ block: "center" });
   const input = document.querySelector<HTMLInputElement>("#replacement");
   input?.addEventListener("input", () => {
     replacement = input.value;
@@ -367,6 +474,7 @@ async function advanceSetup() {
     if (setupStep === "set-password") {
       await halo({ name: "set_password", keyNo: 3, password: chipPassword });
       slot3PasswordOn = true;
+      saveSlot();
       setupStep = "check";
       status = "Password saved. Tap once more so the chip can confirm it is locked.";
       return;
@@ -393,9 +501,10 @@ async function advanceSetup() {
 }
 
 async function addCoin() {
+  hideScanPrompt();
   if (!state || !slot3Address || !slot3PasswordOn) return;
   busy = true;
-  status = "Connecting your profile.";
+  placeStatus("add", "Opening the Universal Profile app.");
   render();
   try {
     const connected = await connectOnLukso();
@@ -422,7 +531,7 @@ async function addCoin() {
     await refresh();
     status = "The password key is now a controller.";
   } catch (error) {
-    status = errorText(error);
+    placeStatus("add", errorText(error));
   } finally {
     busy = false;
     render();
@@ -432,19 +541,19 @@ async function addCoin() {
 async function signWithCoin() {
   captureFields();
   if (!slot3Address || !slot3PasswordOn || !slot3PublicKey) {
-    status = "Read the password key before asking it to sign.";
+    placeStatus("sign", "Read the password key before asking it to sign.");
     render();
     return;
   }
   if (!chipPassword) {
-    status = "Type the chip password. It is sent only to the chip.";
+    placeStatus("sign", "Type the chip password. It is sent only to the chip.");
     render();
     return;
   }
   const latest = await refresh();
   const onProfile = latest.controllers.some((controller) => sameAddress(controller, slot3Address));
   if (!onProfile) {
-    status = "Add the password key as a controller before asking it to sign.";
+    placeStatus("sign", "Add the password key as a controller before asking it to sign.");
     render();
     return;
   }
@@ -452,18 +561,18 @@ async function signWithCoin() {
   try {
     nextController = ethers.getAddress(replacement.trim());
   } catch {
-    status = "Enter the address that should become the new controller.";
+    placeStatus("sign", "Enter the address that should become the new controller.");
     render();
     return;
   }
   if (sameAddress(nextController, slot3Address) || sameAddress(nextController, latest.chip)) {
-    status = "The new controller has to be a different address.";
+    placeStatus("sign", "The new controller has to be a different address.");
     render();
     return;
   }
   busy = true;
   prepared = null;
-  status = "Hold Nearfield Circuit Genesis against the phone.";
+  placeStatus("sign", "Hold Nearfield Circuit Genesis against the phone.");
   render();
   try {
     const keys = await halo({ name: "get_pkeys" });
@@ -516,7 +625,7 @@ async function signWithCoin() {
     };
     status = "The password key signed. Submit it from a browser wallet that has LYX.";
   } catch (error) {
-    status = haloProblem(error, chipPassword);
+    placeStatus("sign", haloProblem(error, chipPassword));
   } finally {
     busy = false;
     render();
@@ -526,7 +635,7 @@ async function signWithCoin() {
 async function submitRecovery() {
   if (!prepared) return;
   busy = true;
-  status = "Connecting a wallet that can pay the LUKSO fee.";
+  placeStatus("sign", "Opening the Universal Profile app to pay the fee.");
   render();
   try {
     const connected = await connectOnLukso();
@@ -552,7 +661,7 @@ async function submitRecovery() {
     await refresh();
     status = `The new controller was added. Transaction ${receipt?.hash}.`;
   } catch (error) {
-    status = errorText(error);
+    placeStatus("sign", errorText(error));
   } finally {
     busy = false;
     render();
@@ -573,6 +682,7 @@ function normalizeSignature(
   return ethers.Signature.from(signature.raw).serialized;
 }
 
+loadSlot();
 render();
 refresh()
   .then(() => {
