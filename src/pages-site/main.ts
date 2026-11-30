@@ -7,7 +7,6 @@ import {
 import {
   CHIP,
   KEY_MANAGER,
-  LUKSO_CHAIN_ID,
   LUKSO_RPC,
   PROFILE,
   RECOVERY_PERMISSION_LABELS,
@@ -24,10 +23,6 @@ import {
   shortAddress,
   type CoinState,
 } from "../lib/coinRecovery";
-
-type Injected = {
-  request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
-};
 
 type PreparedRecovery = {
   chip: string;
@@ -73,16 +68,22 @@ const HALO_URL = "https://esm.sh/@arx-research/libhalo@1.22.0/api/web";
 const WALLETCONNECT_PROJECT_ID = "394af601d84a827215c9ce7e804b33d4";
 const SLOT_MEMORY = "nearfield-slot3";
 
-type WalletConnectProvider = {
-  connected: boolean;
-  accounts: string[];
-  request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
-  on: (event: string, listener: (uri: string) => void) => void;
-  connect: () => Promise<void>;
+type ProfileSession = {
+  signer: ethers.Signer;
+  account: string;
 };
 
-let walletConnectProvider: WalletConnectProvider | null = null;
-let upLink = "";
+type LuksoHandle = {
+  showSignInModal: () => void;
+  wagmiConfig: import("@wagmi/core").Config;
+};
+
+let luksoHandle: LuksoHandle | null = null;
+let connectorPromise: Promise<LuksoHandle> | null = null;
+let connectWait: {
+  resolve: (session: ProfileSession) => void;
+  reject: (error: Error) => void;
+} | null = null;
 let connectPlace: "connect" | "add" | "sign" = "connect";
 
 function captureFields() {
@@ -154,14 +155,6 @@ function loadSlot() {
   slot3PasswordOn = Boolean(saved.passwordOn);
 }
 
-function upAppLink(uri: string): string {
-  const dataUrl = new URL(uri);
-  const deepLink = `io.universaleverything.universalprofiles://wallet-connect/${dataUrl.pathname}${dataUrl.search}`;
-  const redirect = new URL(deepLink);
-  redirect.searchParams.append("redirectUrl", `${location.origin}${location.pathname}${location.search}`);
-  return redirect.toString();
-}
-
 function hideScanPrompt() {
   const popup = document.getElementById("__libhalo_popup");
   if (popup) popup.style.display = "none";
@@ -187,11 +180,6 @@ function setupLabel(): string {
   return "Read the chip";
 }
 
-function injectedProvider(): Injected | null {
-  const browser = window as Window & { lukso?: Injected; ethereum?: Injected };
-  return browser.lukso || browser.ethereum || null;
-}
-
 function errorText(error: unknown): string {
   if (error && typeof error === "object" && "shortMessage" in error) {
     const shortMessage = (error as { shortMessage?: string }).shortMessage;
@@ -201,93 +189,139 @@ function errorText(error: unknown): string {
   return "Something went wrong.";
 }
 
-async function connectOnLukso(): Promise<{
-  signer: ethers.Signer;
-  account: string;
-}> {
-  const injected = injectedProvider();
-  if (!injected) return connectUniversalProfileApp();
-  const provider = new ethers.BrowserProvider(injected);
-  let network = await provider.getNetwork();
-  if (network.chainId !== LUKSO_CHAIN_ID) {
-    try {
-      await injected.request({
-        method: "wallet_switchEthereumChain",
-        params: [{ chainId: "0x2a" }],
-      });
-    } catch {
-      throw new Error("Switch the wallet to LUKSO.");
-    }
-    network = await provider.getNetwork();
-    if (network.chainId !== LUKSO_CHAIN_ID) {
-      throw new Error("Switch the wallet to LUKSO.");
-    }
-  }
-  const accounts = (await provider.send("eth_requestAccounts", [])) as string[];
-  const connected = accounts[0];
-  if (!connected) throw new Error("The wallet did not return an account.");
-  const signer = await provider.getSigner(connected);
-  return { signer, account: ethers.getAddress(connected) };
+function openUniversalProfile(href: string) {
+  if (!href.startsWith("io.universaleverything.universalprofiles:")) return;
+  const anchor = document.createElement("a");
+  anchor.href = href;
+  anchor.rel = "noopener";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
 }
 
-async function connectUniversalProfileApp(): Promise<{
-  signer: ethers.Signer;
-  account: string;
-}> {
-  const module = (await import("@walletconnect/ethereum-provider")) as {
-    EthereumProvider: { init: (options: Record<string, unknown>) => Promise<WalletConnectProvider> };
-  };
-  if (!walletConnectProvider) {
-    walletConnectProvider = await module.EthereumProvider.init({
-      projectId: WALLETCONNECT_PROJECT_ID,
-      chains: [42],
-      showQrModal: false,
-      rpcMap: { "42": LUKSO_RPC },
-      methods: [
-        "eth_sendTransaction",
-        "personal_sign",
-        "eth_signTypedData_v4",
-        "wallet_switchEthereumChain",
-      ],
-      events: ["chainChanged", "accountsChanged"],
-      metadata: {
-        name: "Nearfield Circuit Genesis",
-        description: "Add the password key as a controller on a Universal Profile.",
-        url: "https://ferroresonance.github.io/Nearfield-circuit/",
-        icons: ["https://universaleverything.io/favicon.ico"],
-      },
-    });
-    walletConnectProvider.on("display_uri", (uri: string) => {
-      upLink = upAppLink(uri);
-      busy = false;
-      placeStatus(connectPlace, "Tap Open the Universal Profile app.");
-      render();
-    });
+function allowUniversalProfileLink() {
+  const browser = window as Window & { __nearfieldOpen?: typeof window.open };
+  if (browser.__nearfieldOpen) return;
+  const nativeOpen = window.open.bind(window);
+  browser.__nearfieldOpen = nativeOpen;
+  window.open = ((url, target, features) => {
+    const href = url == null ? "" : String(url);
+    if (href.startsWith("io.universaleverything.universalprofiles:")) {
+      openUniversalProfile(href);
+      let current = href;
+      return {
+        close() {},
+        get location() {
+          return {
+            get href() {
+              return current;
+            },
+            set href(next: string) {
+              current = next;
+              openUniversalProfile(next);
+            },
+          };
+        },
+      } as unknown as Window;
+    }
+    return nativeOpen(url, target, features);
+  }) as typeof window.open;
+}
+
+function failConnect(error: Error) {
+  const waiting = connectWait;
+  connectWait = null;
+  waiting?.reject(error);
+}
+
+async function sessionFromWagmi(): Promise<ProfileSession | null> {
+  if (!luksoHandle) return null;
+  const { getConnection, getConnectorClient } = await import("@wagmi/core");
+  const connection = getConnection(luksoHandle.wagmiConfig);
+  if (!connection.isConnected || !connection.address) return null;
+  const client = await getConnectorClient(luksoHandle.wagmiConfig);
+  const provider = new ethers.BrowserProvider({
+    request: (args) => client.request(args),
+  });
+  const address = ethers.getAddress(connection.address);
+  const signer = await provider.getSigner(address);
+  return { signer, account: address };
+}
+
+async function finishConnect() {
+  try {
+    const session = await sessionFromWagmi();
+    if (!session) return;
+    account = session.account;
+    const waiting = connectWait;
+    connectWait = null;
+    if (waiting) waiting.resolve(session);
+    else render();
+  } catch (error) {
+    failConnect(error instanceof Error ? error : new Error(errorText(error)));
   }
-  if (!walletConnectProvider.connected) {
-    placeStatus(connectPlace, "Starting the Universal Profile connection.");
-    render();
-    const connectPromise = walletConnectProvider.connect();
-    const stalled = new Promise<void>((_, reject) => {
-      window.setTimeout(() => {
-        if (!upLink && !walletConnectProvider?.connected) {
-          reject(
-            new Error(
-              "The phone did not start the Universal Profile connection. Turn Brave Shields off for this page and press the button again.",
-            ),
-          );
-        }
-      }, 15000);
-    });
-    await Promise.race([connectPromise, stalled]);
-    if (!walletConnectProvider.connected) await connectPromise;
+}
+
+function loadConnector(): Promise<LuksoHandle> {
+  if (!connectorPromise) {
+    connectorPromise = (async () => {
+      allowUniversalProfileLink();
+      const { setupLuksoConnector } = await import("@lukso/up-modal");
+      const connector = await setupLuksoConnector({
+        theme: "light",
+        walletConnect: { projectId: WALLETCONNECT_PROJECT_ID },
+        connectors: { eoa: false },
+        onConnect: () => {
+          void finishConnect();
+        },
+        onError: (event) => {
+          const detail = event.detail as { error?: unknown } | undefined;
+          failConnect(new Error(errorText(detail?.error ?? "The Universal Profile connection failed.")));
+        },
+        onClose: () => {
+          window.setTimeout(() => {
+            if (!connectWait || !luksoHandle) return;
+            void import("@wagmi/core").then(({ getConnection }) => {
+              if (!luksoHandle || !connectWait) return;
+              const current = getConnection(luksoHandle.wagmiConfig);
+              if (current.isConnected) {
+                void finishConnect();
+                return;
+              }
+              failConnect(new Error("The Universal Profile window was closed."));
+            });
+          }, 400);
+        },
+      });
+      luksoHandle = connector;
+      const existing = await sessionFromWagmi();
+      if (existing) account = existing.account;
+      return connector;
+    })();
   }
-  const rawAccount = walletConnectProvider.accounts[0];
-  if (!rawAccount) throw new Error("The Universal Profile app did not return an account.");
-  const account = ethers.getAddress(rawAccount.split(":").pop() || rawAccount);
-  const provider = new ethers.BrowserProvider(walletConnectProvider);
-  const signer = await provider.getSigner(account);
-  return { signer, account };
+  return connectorPromise;
+}
+
+async function connectOnLukso(): Promise<ProfileSession> {
+  const connector = await loadConnector();
+  let session = await sessionFromWagmi();
+  if (!session) {
+    const pending = new Promise<ProfileSession>((resolve, reject) => {
+      connectWait = { resolve, reject };
+    });
+    connector.showSignInModal();
+    session = await pending;
+  }
+  if (!sameAddress(session.account, PROFILE)) {
+    const { disconnect } = await import("@wagmi/core");
+    await disconnect(connector.wagmiConfig);
+    account = "";
+    throw new Error(
+      `Connect ${shortAddress(PROFILE)}. This wallet is ${shortAddress(session.account)}.`,
+    );
+  }
+  account = session.account;
+  return session;
 }
 
 function escapeHtml(value: string): string {
@@ -342,10 +376,9 @@ function render() {
       </section>
       <section class="card">
         <h2>Universal Profile</h2>
-        <p>Connect the profile before adding the password key. On this phone, the next button opens the Universal Profile app.</p>
+        <p>Connect the profile before adding the password key. This opens the Universal Profile window. On this phone, choose Mobile Application. That choice opens the UP app.</p>
         <div class="actions">
           <button type="button" id="connect" ${busy ? "disabled" : ""}>${account ? `Connected ${escapeHtml(shortAddress(account))}` : "Connect UP"}</button>
-          ${upLink && !walletConnectProvider?.connected ? `<a class="button" href="${escapeHtml(upLink)}">Open the Universal Profile app</a>` : ""}
         </div>
         ${statusHtml("connect")}
       </section>
@@ -372,7 +405,6 @@ function render() {
         <ul class="list">${RECOVERY_PERMISSION_LABELS.map((label) => `<li>${label}</li>`).join("")}</ul>
         <div class="actions">
           <button type="button" id="add" ${busy || !state || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>${addLabel}</button>
-          ${statusPlace === "add" && upLink && !walletConnectProvider?.connected ? `<a class="button" href="${escapeHtml(upLink)}">Open the Universal Profile app</a>` : ""}
         </div>
         ${statusHtml("add")}
       </section>
@@ -384,7 +416,6 @@ function render() {
         <div class="actions">
           <button type="button" id="sign" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign with the password key</button>
           <button type="button" id="submit" ${busy || !prepared || !passwordKeyOnProfile ? "disabled" : ""}>Submit the signed call</button>
-          ${statusPlace === "sign" && upLink && !walletConnectProvider?.connected ? `<a class="button" href="${escapeHtml(upLink)}">Open the Universal Profile app</a>` : ""}
         </div>
         ${statusHtml("sign")}
         ${
@@ -534,30 +565,13 @@ async function advanceSetup() {
 
 async function connectProfile() {
   hideScanPrompt();
-  if (account && (injectedProvider() || walletConnectProvider?.connected)) {
-    placeStatus("connect", `Connected ${shortAddress(account)}.`);
-    render();
-    return;
-  }
-  if (upLink && walletConnectProvider && !walletConnectProvider.connected) {
-    placeStatus("connect", "Tap Open the Universal Profile app.");
-    render();
-    return;
-  }
   busy = true;
   connectPlace = "connect";
-  placeStatus("connect", "Starting the Universal Profile connection.");
+  placeStatus("connect", "Choose Mobile Application in the Universal Profile window.");
   render();
   try {
     const connected = await connectOnLukso();
-    account = connected.account;
-    if (!sameAddress(account, PROFILE)) {
-      throw new Error(
-        `Connect ${shortAddress(PROFILE)}. This wallet is ${shortAddress(account)}.`,
-      );
-    }
-    upLink = "";
-    placeStatus("connect", `Connected ${shortAddress(account)}.`);
+    placeStatus("connect", `Connected ${shortAddress(connected.account)}.`);
   } catch (error) {
     placeStatus("connect", errorText(error));
   } finally {
@@ -569,19 +583,13 @@ async function connectProfile() {
 async function addCoin() {
   hideScanPrompt();
   if (!state || !slot3Address || !slot3PasswordOn) return;
-  if (!account && upLink && walletConnectProvider && !walletConnectProvider.connected) {
-    connectPlace = "add";
-    placeStatus("add", "Tap Open the Universal Profile app, then press add again.");
-    render();
-    return;
-  }
   busy = true;
   connectPlace = "add";
   placeStatus(
     "add",
     account
       ? "Connected. Confirm the controller update in the Universal Profile app."
-      : "Connect UP first. Starting the Universal Profile connection.",
+      : "Choose Mobile Application in the Universal Profile window.",
   );
   render();
   try {
@@ -714,7 +722,7 @@ async function submitRecovery() {
   if (!prepared) return;
   busy = true;
   connectPlace = "sign";
-  placeStatus("sign", "Opening the Universal Profile app to pay the fee.");
+  placeStatus("sign", "Confirm the fee in the Universal Profile window. On this phone, choose Mobile Application.");
   render();
   try {
     const connected = await connectOnLukso();
@@ -762,6 +770,7 @@ function normalizeSignature(
 }
 
 loadSlot();
+void loadConnector();
 render();
 refresh()
   .then(() => {
