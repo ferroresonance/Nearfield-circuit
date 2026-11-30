@@ -95,6 +95,17 @@ body {
   background: #b7afa6;
 }
 
+.page a.button {
+  display: inline-block;
+  border-radius: 999px;
+  background: #1c1915;
+  color: #fffdf9;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

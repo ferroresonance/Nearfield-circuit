@@ -82,6 +82,7 @@ type WalletConnectProvider = {
 };
 
 let walletConnectProvider: WalletConnectProvider | null = null;
+let upLink = "";
 
 function captureFields() {
   const password = document.querySelector<HTMLInputElement>("#chip-password");
@@ -256,13 +257,29 @@ async function connectUniversalProfileApp(): Promise<{
       },
     });
     walletConnectProvider.on("display_uri", (uri: string) => {
-      window.location.href = upAppLink(uri);
+      upLink = upAppLink(uri);
+      busy = false;
+      placeStatus("add", "Tap Open the Universal Profile app.");
+      render();
     });
   }
   if (!walletConnectProvider.connected) {
-    placeStatus("add", "Opening the Universal Profile app. Approve the connection, then return here.");
+    placeStatus("add", "Starting the Universal Profile connection.");
     render();
-    await walletConnectProvider.connect();
+    const connectPromise = walletConnectProvider.connect();
+    const stalled = new Promise<void>((_, reject) => {
+      window.setTimeout(() => {
+        if (!upLink && !walletConnectProvider?.connected) {
+          reject(
+            new Error(
+              "The phone did not start the Universal Profile connection. Turn Brave Shields off for this page and press the button again.",
+            ),
+          );
+        }
+      }, 15000);
+    });
+    await Promise.race([connectPromise, stalled]);
+    if (!walletConnectProvider.connected) await connectPromise;
   }
   const rawAccount = walletConnectProvider.accounts[0];
   if (!rawAccount) throw new Error("The Universal Profile app did not return an account.");
@@ -345,6 +362,7 @@ function render() {
         <ul class="list">${RECOVERY_PERMISSION_LABELS.map((label) => `<li>${label}</li>`).join("")}</ul>
         <div class="actions">
           <button type="button" id="add" ${busy || !state || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>${addLabel}</button>
+          ${upLink ? `<a class="button" href="${escapeHtml(upLink)}">Open the Universal Profile app</a>` : ""}
         </div>
         ${statusHtml("add")}
       </section>
@@ -503,8 +521,13 @@ async function advanceSetup() {
 async function addCoin() {
   hideScanPrompt();
   if (!state || !slot3Address || !slot3PasswordOn) return;
+  if (upLink && walletConnectProvider && !walletConnectProvider.connected) {
+    placeStatus("add", "Tap Open the Universal Profile app.");
+    render();
+    return;
+  }
   busy = true;
-  placeStatus("add", "Opening the Universal Profile app.");
+  placeStatus("add", "Starting the Universal Profile connection.");
   render();
   try {
     const connected = await connectOnLukso();
