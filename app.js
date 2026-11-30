@@ -293496,7 +293496,7 @@ function placeStatus(place, next) {
 function statusHtml(place) {
   if (statusPlace !== place || !status) return "";
   const connected = account2 ? ` Connected ${escapeHtml(shortAddress(account2))}.` : "";
-  return `<p class="status">${escapeHtml(status)}${connected}</p>`;
+  return `<p class="status" data-status="${place}">${escapeHtml(status)}${connected}</p>`;
 }
 function setupLabel() {
   if (setupStep === "generate") return "Create the password key";
@@ -293784,10 +293784,12 @@ function render() {
         <div class="actions">
           <button type="button" id="allow-transfer" ${busy || !state27 || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>Allow this recipient</button>
           <button type="button" id="sign-transfer" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign the test transfer</button>
-          <button type="button" id="submit-transfer" ${busy || !preparedTransfer ? "disabled" : ""}>Submit the test transfer</button>
         </div>
         ${statusHtml("test")}
-        ${preparedTransfer ? `<p class="status">Signed ${escapeHtml(ethers_exports.formatEther(preparedTransfer.amount))} LYX to ${escapeHtml(shortAddress(preparedTransfer.recipient))}.</p>` : ""}
+        ${preparedTransfer ? `<p class="status" data-status="test">Signed ${escapeHtml(ethers_exports.formatEther(preparedTransfer.amount))} LYX. The app is not waiting yet.</p>` : ""}
+        <div class="actions">
+          <button type="button" id="submit-transfer" ${busy || !preparedTransfer ? "disabled" : ""}>${preparedTransfer ? "Open the UP app and submit" : "Submit the test transfer"}</button>
+        </div>
       </section>
       <section class="card">
         <h2>Add another controller</h2>
@@ -293849,7 +293851,10 @@ function render() {
   document.querySelector("#submit")?.addEventListener("click", () => {
     void submitRecovery();
   });
-  document.querySelector(".status")?.scrollIntoView({ block: "center" });
+  const signedButton = document.querySelector("#submit-transfer:not([disabled])");
+  (signedButton ?? document.querySelector(`[data-status="${statusPlace}"]`))?.scrollIntoView({
+    block: "center"
+  });
   const input = document.querySelector("#replacement");
   input?.addEventListener("input", () => {
     replacement = input.value;
@@ -294205,7 +294210,7 @@ async function signTransfer() {
       digest: digest2,
       signature
     };
-    status = "The password key signed the transfer. Submit it in the Universal Profile app.";
+    status = "The password key signed the transfer. Press Open the UP app and submit on this page. The app has nothing to confirm until you do.";
   } catch (error2) {
     placeStatus("test", haloProblem(error2, chipPassword));
   } finally {
