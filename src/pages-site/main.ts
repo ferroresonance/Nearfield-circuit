@@ -1,5 +1,10 @@
 import { ethers } from "ethers";
 import {
+  addressFromPublicKey,
+  haloProblem,
+  passwordIssue,
+} from "../lib/chipPassword";
+import {
   CHIP,
   KEY_MANAGER,
   LUKSO_CHAIN_ID,
@@ -39,12 +44,73 @@ function pageRoot(): HTMLElement {
   return found;
 }
 
+type SetupStep = "read" | "generate" | "confirm" | "finalize" | "set-password" | "check" | "ready";
+
+type HaloResult = {
+  etherAddresses?: Record<string, string>;
+  publicKey?: string;
+  needsConfirmPK?: boolean;
+  keyState?: { isPasswordProtected?: boolean };
+  signature?: { ether?: string; raw?: { r: string; s: string; v: number } };
+};
+
 let state: CoinState | null = null;
 let status = "Reading Nearfield Circuit Genesis on your profile.";
 let account = "";
 let replacement = "";
 let prepared: PreparedRecovery | null = null;
 let busy = false;
+let setupStep: SetupStep = "read";
+let slot3Address = "";
+let slot3PublicKey = "";
+let slot3PasswordOn = false;
+let pendingPublicKey = "";
+let chipPassword = "";
+let chipPasswordConfirm = "";
+
+const HALO_URL = "https://esm.sh/@arx-research/libhalo@1.22.0/api/web";
+
+function captureFields() {
+  const password = document.querySelector<HTMLInputElement>("#chip-password");
+  const confirm = document.querySelector<HTMLInputElement>("#chip-password-confirm");
+  const next = document.querySelector<HTMLInputElement>("#replacement");
+  if (password) chipPassword = password.value;
+  if (confirm) chipPasswordConfirm = confirm.value;
+  if (next) replacement = next.value;
+}
+
+function randomEntropy(): string {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function recordValue(record: Record<string, string> | undefined, key: string): string {
+  if (!record) return "";
+  return record[key] || record[Number(key)] || "";
+}
+
+async function halo(command: Record<string, unknown>): Promise<HaloResult> {
+  const module = (await import(HALO_URL)) as {
+    execHaloCmdWeb: (command: Record<string, unknown>) => Promise<HaloResult>;
+  };
+  return module.execHaloCmdWeb(command);
+}
+
+function rememberSlot3(publicKey: string, passwordOn: boolean) {
+  slot3PublicKey = publicKey.startsWith("0x") ? publicKey : `0x${publicKey}`;
+  slot3Address = addressFromPublicKey(slot3PublicKey);
+  slot3PasswordOn = passwordOn;
+}
+
+function setupLabel(): string {
+  if (setupStep === "generate") return "Create the password key";
+  if (setupStep === "confirm") return "Confirm the new key";
+  if (setupStep === "finalize" || setupStep === "set-password") return "Save the password on the chip";
+  if (setupStep === "check") return "Check the password";
+  if (setupStep === "ready") return "Read the chip again";
+  return "Read the chip";
+}
 
 function injectedProvider(): Injected | null {
   const browser = window as Window & { lukso?: Injected; ethereum?: Injected };
@@ -102,26 +168,30 @@ function escapeHtml(value: string): string {
 }
 
 function render() {
+  captureFields();
   const chip = state?.chip ?? CHIP;
   const owner = !state
     ? "Reading"
     : sameAddress(state.tokenOwner, PROFILE)
       ? "This profile"
       : state.tokenOwner;
-  const controllerClass = state?.chipIsController ? "ok" : "wait";
-  const controllerText = !state
-    ? "Reading"
-    : state.chipIsController
-      ? "Already added"
-      : "Not added yet";
-  const addLabel = state?.chipIsController
+  const passwordKeyOnProfile = Boolean(
+    state && slot3Address && state.controllers.some((controller) => sameAddress(controller, slot3Address)),
+  );
+  const controllerClass = passwordKeyOnProfile ? "ok" : "wait";
+  const controllerText = !slot3Address
+    ? "Read the chip"
+    : passwordKeyOnProfile
+      ? "Password key added"
+      : "Password key not added yet";
+  const addLabel = passwordKeyOnProfile
     ? "Update permissions"
-    : "Add Nearfield Circuit Genesis as a controller";
+    : "Add the password key as a controller";
   pageRoot().innerHTML = `
     <main class="page">
       <p class="kicker">Universal Profile</p>
       <h1>Nearfield Circuit Genesis</h1>
-      <p class="lede">${TOKEN_NAME} is the ${TOKEN_SYMBOL} token on this profile. Its chip can be a controller, with permission to add other controllers and act for the profile. The chip signs. The Universal Profile extension in this browser pays the LYX fee.</p>
+      <p class="lede">${TOKEN_NAME} is the ${TOKEN_SYMBOL} token on this profile. The factory key inside the chip signs for anyone who taps it. This page can create a second key, in slot 3, that signs only when the chip is given a password. That second address is the one to add as a controller.</p>
       <section class="card">
         <h2>Nearfield Circuit Genesis</h2>
         <dl class="row">
@@ -131,28 +201,46 @@ function render() {
           <dd><a href="https://explorer.execution.mainnet.lukso.network/address/${TOKEN}">${TOKEN_NAME}</a></dd>
           <dt>Owner</dt>
           <dd>${escapeHtml(owner)}</dd>
-          <dt>Chip</dt>
+          <dt>Factory key</dt>
           <dd>${escapeHtml(chip)}</dd>
+          <dt>Password key</dt>
+          <dd>${slot3Address ? escapeHtml(slot3Address) : "Not created yet"}</dd>
           <dt>Controller</dt>
           <dd class="${controllerClass}">${controllerText}</dd>
         </dl>
       </section>
       <section class="card">
-        <h2>Add it as a controller</h2>
-        <p>Connect the profile above with the Universal Profile browser extension. That extension pays the fee. The chip can then add controllers, edit their permissions, change profile data, call contracts, and send LYX. It cannot change the profile owner.</p>
+        <h2>Password on the chip</h2>
+        <p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. Chrome starts a new NFC read every time. The password is sent only to the chip. This page does not store it, and the chip will not show it again.</p>
+        <label for="chip-password">Chip password</label>
+        <input id="chip-password" type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
+        <label for="chip-password-confirm">Repeat the password</label>
+        <input id="chip-password-confirm" type="password" value="${escapeHtml(chipPasswordConfirm)}" autocomplete="off" spellcheck="false" />
+        <div class="actions">
+          <button type="button" id="setup" ${busy ? "disabled" : ""}>${setupLabel()}</button>
+        </div>
+        ${
+          state?.chipIsController
+            ? `<p class="status">The factory key is already a controller. That key can still sign without a password.</p>`
+            : ""
+        }
+      </section>
+      <section class="card">
+        <h2>Add the password key</h2>
+        <p>Connect the profile with the Universal Profile browser extension. That extension pays the fee. The password key can then add controllers, edit their permissions, change profile data, call contracts, and send LYX. It cannot change the profile owner.</p>
         <ul class="list">${RECOVERY_PERMISSION_LABELS.map((label) => `<li>${label}</li>`).join("")}</ul>
         <div class="actions">
-          <button type="button" id="add" ${busy || !state ? "disabled" : ""}>${addLabel}</button>
+          <button type="button" id="add" ${busy || !state || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>${addLabel}</button>
         </div>
       </section>
       <section class="card">
         <h2>Add another controller</h2>
-        <p>Type the address that should become a controller. On an Android phone, open this page in Chrome and hold Nearfield Circuit Genesis to the phone. The chip signs the instruction. Submit it from a browser that has the Universal Profile extension, or another LUKSO wallet extension, with a little LYX. This page has no WalletConnect, so the UP mobile app cannot pay the fee from here.</p>
+        <p>Type the address that should become a controller, and type the chip password above. Hold Nearfield Circuit Genesis to an Android phone in Chrome. The password key signs the instruction. Submit it from a browser that has the Universal Profile extension, or another LUKSO wallet extension, with a little LYX. This page has no WalletConnect, so the UP mobile app cannot pay the fee from here.</p>
         <label for="replacement">New controller</label>
         <input id="replacement" value="${escapeHtml(replacement)}" placeholder="0x" spellcheck="false" autocapitalize="none" autocorrect="off" />
         <div class="actions">
-          <button type="button" id="sign" ${busy || !state?.chipIsController ? "disabled" : ""}>Sign with Nearfield Circuit Genesis</button>
-          <button type="button" id="submit" ${busy || !prepared || !state?.chipIsController ? "disabled" : ""}>Submit the signed call</button>
+          <button type="button" id="sign" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign with the password key</button>
+          <button type="button" id="submit" ${busy || !prepared || !passwordKeyOnProfile ? "disabled" : ""}>Submit the signed call</button>
         </div>
         ${
           prepared
@@ -163,6 +251,9 @@ function render() {
       <p class="status">${escapeHtml(status)}${account ? ` Connected ${escapeHtml(shortAddress(account))}.` : ""}</p>
     </main>
   `;
+  document.querySelector<HTMLButtonElement>("#setup")?.addEventListener("click", () => {
+    void advanceSetup();
+  });
   document.querySelector<HTMLButtonElement>("#add")?.addEventListener("click", () => {
     void addCoin();
   });
@@ -181,15 +272,119 @@ function render() {
 async function refresh() {
   const provider = new ethers.JsonRpcProvider(LUKSO_RPC);
   state = await readCoinState(provider);
-  status = state.chipIsController
-    ? "Nearfield Circuit Genesis is already a controller on this profile."
-    : "Nearfield Circuit Genesis is on the profile, and it is not a controller yet.";
-  render();
   return state;
 }
 
+function profileStatus(): string {
+  if (!state) return "Reading Nearfield Circuit Genesis on your profile.";
+  const passwordOnProfile =
+    slot3Address && state.controllers.some((controller) => sameAddress(controller, slot3Address));
+  if (passwordOnProfile) return "The password key is a controller on this profile.";
+  if (state.chipIsController) {
+    return "The factory key is a controller. It can sign without a password.";
+  }
+  return "Nearfield Circuit Genesis is on the profile. The password key is not a controller yet.";
+}
+
+async function advanceSetup() {
+  captureFields();
+  if (setupStep === "ready") setupStep = "read";
+  if (setupStep !== "read" && setupStep !== "check") {
+    const issue = passwordIssue(chipPassword, chipPasswordConfirm);
+    if (issue) {
+      status = issue;
+      render();
+      return;
+    }
+  }
+  busy = true;
+  status =
+    setupStep === "read"
+      ? "Hold Nearfield Circuit Genesis to the phone to read it."
+      : "Hold Nearfield Circuit Genesis to the phone for the next step.";
+  render();
+  try {
+    if (setupStep === "read") {
+      const keys = await halo({ name: "get_pkeys" });
+      const seen = ethers.getAddress(recordValue(keys.etherAddresses, "1"));
+      const expected = state?.chip ?? CHIP;
+      if (!sameAddress(seen, expected)) {
+        throw new Error(
+          `This device signs as ${shortAddress(seen)}. The token is bound to ${shortAddress(expected)}.`,
+        );
+      }
+      const third = recordValue(keys.etherAddresses, "3");
+      if (third) {
+        slot3Address = ethers.getAddress(third);
+        setupStep = "check";
+        status = "Slot 3 already has a key. Tap again to see whether a password is saved.";
+      } else {
+        setupStep = "generate";
+        status = "Slot 3 is empty. Tap again to create the password key. Keep this page open until the password is saved.";
+      }
+      return;
+    }
+    if (setupStep === "generate") {
+      const created = await halo({ name: "gen_key", keyNo: 3, entropy: randomEntropy() });
+      if (created.needsConfirmPK) {
+        if (!created.publicKey) throw new Error("The chip did not return the new public key.");
+        pendingPublicKey = created.publicKey;
+        setupStep = "confirm";
+        status = "The chip started the new key. Tap again to confirm it.";
+      } else {
+        setupStep = "finalize";
+        status = "The chip started the new key. Tap again to save the password.";
+      }
+      return;
+    }
+    if (setupStep === "confirm") {
+      await halo({ name: "gen_key_confirm", keyNo: 3, publicKey: pendingPublicKey });
+      setupStep = "finalize";
+      status = "The new key is confirmed. Tap again to save the password.";
+      return;
+    }
+    if (setupStep === "finalize") {
+      const done = await halo({
+        name: "gen_key_finalize",
+        keyNo: 3,
+        password: chipPassword,
+      });
+      if (!done.publicKey) throw new Error("The chip did not return the password key.");
+      rememberSlot3(done.publicKey, true);
+      setupStep = "check";
+      status = "Password saved. Tap once more so the chip can confirm it is locked.";
+      return;
+    }
+    if (setupStep === "set-password") {
+      await halo({ name: "set_password", keyNo: 3, password: chipPassword });
+      slot3PasswordOn = true;
+      setupStep = "check";
+      status = "Password saved. Tap once more so the chip can confirm it is locked.";
+      return;
+    }
+    const info = await halo({ name: "get_key_info", keyNo: 3 });
+    if (!info.publicKey) throw new Error("Slot 3 has no key yet.");
+    const protectedKey = Boolean(info.keyState?.isPasswordProtected);
+    rememberSlot3(info.publicKey, protectedKey);
+    if (!protectedKey) {
+      setupStep = "set-password";
+      status = "Slot 3 has a key with no password. Tap again to save the password.";
+      return;
+    }
+    setupStep = "ready";
+    status = `The password key is ${shortAddress(slot3Address)}. You can add it to the profile.`;
+  } catch (error) {
+    const problem = haloProblem(error, chipPassword);
+    if (problem.includes("already has a key")) setupStep = "check";
+    status = problem;
+  } finally {
+    busy = false;
+    render();
+  }
+}
+
 async function addCoin() {
-  if (!state) return;
+  if (!state || !slot3Address || !slot3PasswordOn) return;
   busy = true;
   status = "Connecting your profile.";
   render();
@@ -204,19 +399,19 @@ async function addCoin() {
     const latest = await refresh();
     const update = controllerUpdate({
       controllers: latest.controllers,
-      controller: latest.chip,
+      controller: slot3Address,
     });
     status = "Confirm the controller update in your wallet.";
     busy = true;
     render();
     const profile = profileContract(connected.signer);
     const tx = await profile.setDataBatch(update.keys, update.values);
-    status = "Waiting for the profile to accept Nearfield Circuit Genesis.";
+    status = "Waiting for the profile to accept the password key.";
     render();
     await tx.wait();
     prepared = null;
     await refresh();
-    status = "Nearfield Circuit Genesis is now a controller.";
+    status = "The password key is now a controller.";
   } catch (error) {
     status = errorText(error);
   } finally {
@@ -226,9 +421,21 @@ async function addCoin() {
 }
 
 async function signWithCoin() {
+  captureFields();
+  if (!slot3Address || !slot3PasswordOn || !slot3PublicKey) {
+    status = "Read the password key before asking it to sign.";
+    render();
+    return;
+  }
+  if (!chipPassword) {
+    status = "Type the chip password. It is sent only to the chip.";
+    render();
+    return;
+  }
   const latest = await refresh();
-  if (!latest.chipIsController) {
-    status = "Add Nearfield Circuit Genesis as a controller before asking it to sign.";
+  const onProfile = latest.controllers.some((controller) => sameAddress(controller, slot3Address));
+  if (!onProfile) {
+    status = "Add the password key as a controller before asking it to sign.";
     render();
     return;
   }
@@ -240,8 +447,8 @@ async function signWithCoin() {
     render();
     return;
   }
-  if (sameAddress(nextController, latest.chip)) {
-    status = "The new controller has to be a different address from Nearfield Circuit Genesis.";
+  if (sameAddress(nextController, slot3Address) || sameAddress(nextController, latest.chip)) {
+    status = "The new controller has to be a different address.";
     render();
     return;
   }
@@ -250,23 +457,16 @@ async function signWithCoin() {
   status = "Hold Nearfield Circuit Genesis against the phone.";
   render();
   try {
-    const haloModule = "https://esm.sh/@arx-research/libhalo@1.22.0/api/web";
-    const { execHaloCmdWeb } = (await import(haloModule)) as {
-      execHaloCmdWeb: (command: {
-        name: string;
-        keyNo?: number;
-        digest?: string;
-      }) => Promise<{
-        etherAddresses: Record<number, string>;
-        signature: { ether?: string; raw?: { r: string; s: string; v: number } };
-      }>;
-    };
-    const keys = await execHaloCmdWeb({ name: "get_pkeys" });
-    const seen = ethers.getAddress(keys.etherAddresses[1]);
+    const keys = await halo({ name: "get_pkeys" });
+    const seen = ethers.getAddress(recordValue(keys.etherAddresses, "1"));
     if (!sameAddress(seen, latest.chip)) {
       throw new Error(
-        `This device signs as ${shortAddress(seen)}. The token on your profile is bound to ${shortAddress(latest.chip)}.`,
+        `This device signs as ${shortAddress(seen)}. The token is bound to ${shortAddress(latest.chip)}.`,
       );
+    }
+    const third = recordValue(keys.etherAddresses, "3");
+    if (!third || !sameAddress(ethers.getAddress(third), slot3Address)) {
+      throw new Error("This chip's password key does not match the one read earlier.");
     }
     const update = controllerUpdate({
       controllers: latest.controllers,
@@ -274,7 +474,7 @@ async function signWithCoin() {
     });
     const payload = setDataBatchCalldata(update.keys, update.values);
     const reader = new ethers.JsonRpcProvider(LUKSO_RPC);
-    const nonce = (await keyManagerContract(reader).getNonce(latest.chip, 0)) as bigint;
+    const nonce = (await keyManagerContract(reader).getNonce(slot3Address, 0)) as bigint;
     const digest = lsp25Digest({
       keyManager: KEY_MANAGER,
       nonce,
@@ -282,31 +482,32 @@ async function signWithCoin() {
       value: BigInt(0),
       payload,
     });
-    status = "Hold Nearfield Circuit Genesis against the phone again to sign.";
+    status = "Hold Nearfield Circuit Genesis against the phone again. The page sends the password to the chip with the signature.";
     render();
-    const signed = await execHaloCmdWeb({
+    const signed = await halo({
       name: "sign",
-      keyNo: 1,
+      keyNo: 3,
       digest: digest.slice(2),
+      password: chipPassword,
+      publicKeyHex: slot3PublicKey.replace(/^0x/, ""),
     });
+    if (!signed.signature) throw new Error("The chip did not return a signature.");
     const signature = normalizeSignature(signed.signature, digest);
     const recovered = ethers.recoverAddress(digest, signature);
-    if (!sameAddress(recovered, latest.chip)) {
-      throw new Error(
-        "Nearfield Circuit Genesis signed, but the signature does not recover to its on-chain address.",
-      );
+    if (!sameAddress(recovered, slot3Address)) {
+      throw new Error("The chip signed, but the signature does not recover to the password key.");
     }
     prepared = {
-      chip: latest.chip,
+      chip: slot3Address,
       replacement: nextController,
       nonce,
       payload,
       digest,
       signature,
     };
-    status = "Nearfield Circuit Genesis signed. Submit it from a browser wallet that has LYX.";
+    status = "The password key signed. Submit it from a browser wallet that has LYX.";
   } catch (error) {
-    status = errorText(error);
+    status = haloProblem(error, chipPassword);
   } finally {
     busy = false;
     render();
@@ -364,7 +565,12 @@ function normalizeSignature(
 }
 
 render();
-refresh().catch((error: unknown) => {
-  status = errorText(error);
-  render();
-});
+refresh()
+  .then(() => {
+    status = profileStatus();
+    render();
+  })
+  .catch((error: unknown) => {
+    status = errorText(error);
+    render();
+  });
