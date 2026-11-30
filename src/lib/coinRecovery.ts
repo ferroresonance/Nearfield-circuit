@@ -15,35 +15,38 @@ export const TOKEN_SYMBOL = "NFC1";
 const CONTROLLER_ARRAY_KEY =
   "0xdf30dba06db6a30e65354d9a64c609861f089545ca58c6b4dbe31a5f338cb0e3";
 
-const PERMISSIONS = {
-  ADDCONTROLLER: BigInt(0x02),
-  EDITPERMISSIONS: BigInt(0x04),
-  TRANSFERVALUE: BigInt(0x200),
-  CALL: BigInt(0x800),
-  SETDATA: BigInt(0x40000),
-  EXECUTE_RELAY_CALL: BigInt(0x400000),
-};
+export const PERMISSION_CHOICES = [
+  { id: "add", bit: BigInt(0x02), label: "Add a controller" },
+  { id: "edit", bit: BigInt(0x04), label: "Edit a controller's permissions" },
+  { id: "data", bit: BigInt(0x40000), label: "Change profile data" },
+  { id: "call", bit: BigInt(0x800), label: "Call contracts" },
+  { id: "lyx", bit: BigInt(0x200), label: "Send LYX" },
+  { id: "relay", bit: BigInt(0x400000), label: "Sign instructions for a browser wallet to send" },
+] as const;
 
-export const RECOVERY_PERMISSIONS = ethers.zeroPadValue(
-  ethers.toBeHex(
-    PERMISSIONS.ADDCONTROLLER |
-      PERMISSIONS.EDITPERMISSIONS |
-      PERMISSIONS.TRANSFERVALUE |
-      PERMISSIONS.CALL |
-      PERMISSIONS.SETDATA |
-      PERMISSIONS.EXECUTE_RELAY_CALL,
-  ),
-  32,
+export type PermissionChoiceId = (typeof PERMISSION_CHOICES)[number]["id"];
+
+export function encodePermissionBits(bits: bigint): string {
+  return ethers.zeroPadValue(ethers.toBeHex(bits), 32);
+}
+
+export function permissionBits(value: string): bigint {
+  if (!value || value === "0x") return BigInt(0);
+  return BigInt(value);
+}
+
+export function bitsForChoices(selected: readonly string[]): bigint {
+  return PERMISSION_CHOICES.reduce(
+    (bits, choice) => (selected.includes(choice.id) ? bits | choice.bit : bits),
+    BigInt(0),
+  );
+}
+
+export const RECOVERY_PERMISSIONS = encodePermissionBits(
+  PERMISSION_CHOICES.reduce((bits, choice) => bits | choice.bit, BigInt(0)),
 );
 
-export const RECOVERY_PERMISSION_LABELS = [
-  "Add a controller",
-  "Edit a controller's permissions",
-  "Change profile data",
-  "Call contracts",
-  "Send LYX",
-  "Sign instructions for a browser wallet to send",
-];
+export const RECOVERY_PERMISSION_LABELS = PERMISSION_CHOICES.map((choice) => choice.label);
 
 const PROFILE_ABI = [
   "function getData(bytes32 dataKey) view returns (bytes)",
@@ -137,6 +140,7 @@ export function executeRelayCallCalldata(args: {
 export function controllerUpdate(args: {
   controllers: string[];
   controller: string;
+  permissions: string;
 }): { keys: string[]; values: string[] } {
   const controller = ethers.getAddress(args.controller);
   const controllers = args.controllers.map((item) => ethers.getAddress(item));
@@ -153,14 +157,23 @@ export function controllerUpdate(args: {
       values: [
         encodeControllerLength(controllers.length + 1),
         controller,
-        RECOVERY_PERMISSIONS,
+        args.permissions,
       ],
     };
   }
   return {
     keys: [permissionsKey(controller)],
-    values: [RECOVERY_PERMISSIONS],
+    values: [args.permissions],
   };
+}
+
+export async function readPermissionBits(
+  provider: ethers.Provider,
+  controller: string,
+): Promise<bigint> {
+  const profile = new ethers.Contract(PROFILE, PROFILE_ABI, provider);
+  const raw = (await profile.getData(permissionsKey(controller))) as string;
+  return permissionBits(raw);
 }
 
 export type CoinState = {

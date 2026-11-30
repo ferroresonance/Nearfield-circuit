@@ -8,16 +8,20 @@ import {
   CHIP,
   KEY_MANAGER,
   LUKSO_RPC,
+  PERMISSION_CHOICES,
   PROFILE,
-  RECOVERY_PERMISSION_LABELS,
+  RECOVERY_PERMISSIONS,
   TOKEN,
   TOKEN_NAME,
   TOKEN_SYMBOL,
+  bitsForChoices,
   controllerUpdate,
+  encodePermissionBits,
   executeRelayCallCalldata,
   keyManagerContract,
   lsp25Digest,
   readCoinState,
+  readPermissionBits,
   sameAddress,
   setDataBatchCalldata,
   shortAddress,
@@ -63,6 +67,16 @@ let slot3PasswordOn = false;
 let pendingPublicKey = "";
 let chipPassword = "";
 let chipPasswordConfirm = "";
+let grantedBits = BigInt(0);
+let permissionChoiceTouched = false;
+const permissionChoice: Record<string, boolean> = {
+  add: false,
+  edit: false,
+  data: false,
+  call: false,
+  lyx: true,
+  relay: false,
+};
 
 const HALO_URL = "https://esm.sh/@arx-research/libhalo@1.22.0/api/web";
 const SLOT_MEMORY = "nearfield-slot3";
@@ -407,14 +421,18 @@ function render() {
     state && slot3Address && state.controllers.some((controller) => sameAddress(controller, slot3Address)),
   );
   const controllerClass = passwordKeyOnProfile ? "ok" : "wait";
+  const grantedLabels = PERMISSION_CHOICES.filter(
+    (choice) => (grantedBits & choice.bit) === choice.bit,
+  ).map((choice) => choice.label);
   const controllerText = !slot3Address
     ? "Read the chip"
     : passwordKeyOnProfile
-      ? "Password key added"
+      ? grantedLabels.join(", ")
       : "Password key not added yet";
+  const chosen = PERMISSION_CHOICES.filter((choice) => permissionChoice[choice.id]);
   const addLabel = passwordKeyOnProfile
-    ? "Update permissions"
-    : "Add the password key as a controller";
+    ? "Update the selected controls"
+    : "Add the password key";
   pageRoot().innerHTML = `
     <main class="page">
       <p class="kicker">Universal Profile</p>
@@ -464,16 +482,20 @@ function render() {
       </section>
       <section class="card">
         <h2>Add the password key</h2>
-        <p>Uses the Universal Profile connection above. The app pays the fee. The password key can then add controllers, edit their permissions, change profile data, call contracts, and send LYX. It cannot change the profile owner.</p>
-        <ul class="list">${RECOVERY_PERMISSION_LABELS.map((label) => `<li>${label}</li>`).join("")}</ul>
+        <p>Tick the controls to give the password key. Send LYX starts selected so you can test with that alone, then tick the others and press the button again. It cannot change the profile owner.</p>
+        <ul class="choices">
+          ${PERMISSION_CHOICES.map(
+            (choice) => `<li><label><input type="checkbox" data-permission="${choice.id}" ${permissionChoice[choice.id] ? "checked" : ""} />${escapeHtml(choice.label)}</label></li>`,
+          ).join("")}
+        </ul>
         <div class="actions">
-          <button type="button" id="add" ${busy || !state || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>${addLabel}</button>
+          <button type="button" id="add" ${busy || !state || !slot3Address || !slot3PasswordOn || chosen.length === 0 ? "disabled" : ""}>${addLabel}</button>
         </div>
         ${statusHtml("add")}
       </section>
       <section class="card">
         <h2>Add another controller</h2>
-        <p>Type the address that should become a controller, and type the chip password above. Hold Nearfield Circuit Genesis to the phone. The password key signs the instruction. Submit opens the Universal Profile app, which pays the LYX fee.</p>
+        <p>Type the address that should become a controller, and type the chip password above. Hold Nearfield Circuit Genesis to the phone. The password key signs the instruction, so it needs Add a controller, Edit a controller's permissions, and Sign instructions selected above. Submit opens the Universal Profile app, which pays the LYX fee.</p>
         <label for="replacement">New controller</label>
         <input id="replacement" value="${escapeHtml(replacement)}" placeholder="0x" spellcheck="false" autocapitalize="none" autocorrect="off" />
         <div class="actions">
@@ -495,6 +517,18 @@ function render() {
   document.querySelector<HTMLButtonElement>("#setup")?.addEventListener("click", () => {
     void advanceSetup();
   });
+  document.querySelectorAll<HTMLInputElement>("input[data-permission]").forEach((box) => {
+    box.addEventListener("change", () => {
+      const id = box.dataset.permission;
+      if (!id) return;
+      permissionChoiceTouched = true;
+      permissionChoice[id] = box.checked;
+      const add = document.querySelector<HTMLButtonElement>("#add");
+      if (!add) return;
+      const anyChecked = PERMISSION_CHOICES.some((choice) => permissionChoice[choice.id]);
+      add.disabled = busy || !state || !slot3Address || !slot3PasswordOn || !anyChecked;
+    });
+  });
   document.querySelector<HTMLButtonElement>("#add")?.addEventListener("click", () => {
     void addCoin();
   });
@@ -514,7 +548,24 @@ function render() {
 async function refresh() {
   const provider = new ethers.JsonRpcProvider(LUKSO_RPC);
   state = await readCoinState(provider);
+  if (slot3Address) {
+    grantedBits = await readPermissionBits(provider, slot3Address);
+    const onProfile = state.controllers.some((controller) => sameAddress(controller, slot3Address));
+    if (onProfile && !permissionChoiceTouched) {
+      for (const choice of PERMISSION_CHOICES) {
+        permissionChoice[choice.id] = (grantedBits & choice.bit) === choice.bit;
+      }
+    }
+  }
   return state;
+}
+
+function selectedPermissions(): string {
+  const bits = bitsForChoices(
+    PERMISSION_CHOICES.filter((choice) => permissionChoice[choice.id]).map((choice) => choice.id),
+  );
+  if (bits === BigInt(0)) throw new Error("Choose at least one control.");
+  return encodePermissionBits(bits);
 }
 
 function profileStatus(): string {
@@ -651,7 +702,7 @@ async function addCoin() {
   placeStatus(
     "add",
     account
-      ? "Connected. Confirm the controller update in the Universal Profile app."
+      ? "Connected. Confirm the selected controls in the Universal Profile app."
       : "Choose Mobile Application in the Universal Profile window.",
   );
   render();
@@ -667,8 +718,9 @@ async function addCoin() {
     const update = controllerUpdate({
       controllers: latest.controllers,
       controller: slot3Address,
+      permissions: selectedPermissions(),
     });
-    placeStatus("add", "Confirm the controller update in the Universal Profile app.");
+    placeStatus("add", "Confirm the selected controls in the Universal Profile app.");
     busy = true;
     render();
     await sendFromConnectedProfile({
@@ -677,8 +729,9 @@ async function addCoin() {
       gas: 300_000n,
     });
     prepared = null;
+    permissionChoiceTouched = false;
     await refresh();
-    status = "The password key is now a controller.";
+    status = "The password key now has the selected controls.";
   } catch (error) {
     placeStatus("add", errorText(error));
   } finally {
@@ -738,6 +791,7 @@ async function signWithCoin() {
     const update = controllerUpdate({
       controllers: latest.controllers,
       controller: nextController,
+      permissions: RECOVERY_PERMISSIONS,
     });
     const payload = setDataBatchCalldata(update.keys, update.values);
     const reader = new ethers.JsonRpcProvider(LUKSO_RPC);

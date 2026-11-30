@@ -293205,28 +293205,31 @@ var CHIP = "0x8958Af8E9F9721C52323882d6d18f13098E905e5";
 var TOKEN_NAME = "Near Field Circuit";
 var TOKEN_SYMBOL = "NFC1";
 var CONTROLLER_ARRAY_KEY = "0xdf30dba06db6a30e65354d9a64c609861f089545ca58c6b4dbe31a5f338cb0e3";
-var PERMISSIONS = {
-  ADDCONTROLLER: BigInt(2),
-  EDITPERMISSIONS: BigInt(4),
-  TRANSFERVALUE: BigInt(512),
-  CALL: BigInt(2048),
-  SETDATA: BigInt(262144),
-  EXECUTE_RELAY_CALL: BigInt(4194304)
-};
-var RECOVERY_PERMISSIONS = ethers_exports.zeroPadValue(
-  ethers_exports.toBeHex(
-    PERMISSIONS.ADDCONTROLLER | PERMISSIONS.EDITPERMISSIONS | PERMISSIONS.TRANSFERVALUE | PERMISSIONS.CALL | PERMISSIONS.SETDATA | PERMISSIONS.EXECUTE_RELAY_CALL
-  ),
-  32
-);
-var RECOVERY_PERMISSION_LABELS = [
-  "Add a controller",
-  "Edit a controller's permissions",
-  "Change profile data",
-  "Call contracts",
-  "Send LYX",
-  "Sign instructions for a browser wallet to send"
+var PERMISSION_CHOICES = [
+  { id: "add", bit: BigInt(2), label: "Add a controller" },
+  { id: "edit", bit: BigInt(4), label: "Edit a controller's permissions" },
+  { id: "data", bit: BigInt(262144), label: "Change profile data" },
+  { id: "call", bit: BigInt(2048), label: "Call contracts" },
+  { id: "lyx", bit: BigInt(512), label: "Send LYX" },
+  { id: "relay", bit: BigInt(4194304), label: "Sign instructions for a browser wallet to send" }
 ];
+function encodePermissionBits(bits) {
+  return ethers_exports.zeroPadValue(ethers_exports.toBeHex(bits), 32);
+}
+function permissionBits(value) {
+  if (!value || value === "0x") return BigInt(0);
+  return BigInt(value);
+}
+function bitsForChoices(selected) {
+  return PERMISSION_CHOICES.reduce(
+    (bits, choice) => selected.includes(choice.id) ? bits | choice.bit : bits,
+    BigInt(0)
+  );
+}
+var RECOVERY_PERMISSIONS = encodePermissionBits(
+  PERMISSION_CHOICES.reduce((bits, choice) => bits | choice.bit, BigInt(0))
+);
+var RECOVERY_PERMISSION_LABELS = PERMISSION_CHOICES.map((choice) => choice.label);
 var PROFILE_ABI = [
   "function getData(bytes32 dataKey) view returns (bytes)",
   "function setDataBatch(bytes32[] dataKeys, bytes[] dataValues)",
@@ -293312,14 +293315,19 @@ function controllerUpdate(args) {
       values: [
         encodeControllerLength(controllers.length + 1),
         controller17,
-        RECOVERY_PERMISSIONS
+        args.permissions
       ]
     };
   }
   return {
     keys: [permissionsKey(controller17)],
-    values: [RECOVERY_PERMISSIONS]
+    values: [args.permissions]
   };
+}
+async function readPermissionBits(provider, controller17) {
+  const profile2 = new ethers_exports.Contract(PROFILE, PROFILE_ABI, provider);
+  const raw = await profile2.getData(permissionsKey(controller17));
+  return permissionBits(raw);
 }
 async function readCoinState(provider) {
   const profile2 = new ethers_exports.Contract(PROFILE, PROFILE_ABI, provider);
@@ -293375,6 +293383,16 @@ var slot3PasswordOn = false;
 var pendingPublicKey = "";
 var chipPassword = "";
 var chipPasswordConfirm = "";
+var grantedBits = BigInt(0);
+var permissionChoiceTouched = false;
+var permissionChoice = {
+  add: false,
+  edit: false,
+  data: false,
+  call: false,
+  lyx: true,
+  relay: false
+};
 var HALO_URL = "https://esm.sh/@arx-research/libhalo@1.22.0/api/web";
 var SLOT_MEMORY = "nearfield-slot3";
 var luksoHandle = null;
@@ -293658,8 +293676,12 @@ function render() {
     state27 && slot3Address && state27.controllers.some((controller17) => sameAddress(controller17, slot3Address))
   );
   const controllerClass = passwordKeyOnProfile ? "ok" : "wait";
-  const controllerText = !slot3Address ? "Read the chip" : passwordKeyOnProfile ? "Password key added" : "Password key not added yet";
-  const addLabel = passwordKeyOnProfile ? "Update permissions" : "Add the password key as a controller";
+  const grantedLabels = PERMISSION_CHOICES.filter(
+    (choice) => (grantedBits & choice.bit) === choice.bit
+  ).map((choice) => choice.label);
+  const controllerText = !slot3Address ? "Read the chip" : passwordKeyOnProfile ? grantedLabels.join(", ") : "Password key not added yet";
+  const chosen = PERMISSION_CHOICES.filter((choice) => permissionChoice[choice.id]);
+  const addLabel = passwordKeyOnProfile ? "Update the selected controls" : "Add the password key";
   pageRoot().innerHTML = `
     <main class="page">
       <p class="kicker">Universal Profile</p>
@@ -293705,16 +293727,20 @@ function render() {
       </section>
       <section class="card">
         <h2>Add the password key</h2>
-        <p>Uses the Universal Profile connection above. The app pays the fee. The password key can then add controllers, edit their permissions, change profile data, call contracts, and send LYX. It cannot change the profile owner.</p>
-        <ul class="list">${RECOVERY_PERMISSION_LABELS.map((label) => `<li>${label}</li>`).join("")}</ul>
+        <p>Tick the controls to give the password key. Send LYX starts selected so you can test with that alone, then tick the others and press the button again. It cannot change the profile owner.</p>
+        <ul class="choices">
+          ${PERMISSION_CHOICES.map(
+    (choice) => `<li><label><input type="checkbox" data-permission="${choice.id}" ${permissionChoice[choice.id] ? "checked" : ""} />${escapeHtml(choice.label)}</label></li>`
+  ).join("")}
+        </ul>
         <div class="actions">
-          <button type="button" id="add" ${busy || !state27 || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>${addLabel}</button>
+          <button type="button" id="add" ${busy || !state27 || !slot3Address || !slot3PasswordOn || chosen.length === 0 ? "disabled" : ""}>${addLabel}</button>
         </div>
         ${statusHtml("add")}
       </section>
       <section class="card">
         <h2>Add another controller</h2>
-        <p>Type the address that should become a controller, and type the chip password above. Hold Nearfield Circuit Genesis to the phone. The password key signs the instruction. Submit opens the Universal Profile app, which pays the LYX fee.</p>
+        <p>Type the address that should become a controller, and type the chip password above. Hold Nearfield Circuit Genesis to the phone. The password key signs the instruction, so it needs Add a controller, Edit a controller's permissions, and Sign instructions selected above. Submit opens the Universal Profile app, which pays the LYX fee.</p>
         <label for="replacement">New controller</label>
         <input id="replacement" value="${escapeHtml(replacement)}" placeholder="0x" spellcheck="false" autocapitalize="none" autocorrect="off" />
         <div class="actions">
@@ -293731,6 +293757,18 @@ function render() {
   });
   document.querySelector("#setup")?.addEventListener("click", () => {
     void advanceSetup();
+  });
+  document.querySelectorAll("input[data-permission]").forEach((box) => {
+    box.addEventListener("change", () => {
+      const id2 = box.dataset.permission;
+      if (!id2) return;
+      permissionChoiceTouched = true;
+      permissionChoice[id2] = box.checked;
+      const add5 = document.querySelector("#add");
+      if (!add5) return;
+      const anyChecked = PERMISSION_CHOICES.some((choice) => permissionChoice[choice.id]);
+      add5.disabled = busy || !state27 || !slot3Address || !slot3PasswordOn || !anyChecked;
+    });
   });
   document.querySelector("#add")?.addEventListener("click", () => {
     void addCoin();
@@ -293750,7 +293788,23 @@ function render() {
 async function refresh() {
   const provider = new ethers_exports.JsonRpcProvider(LUKSO_RPC);
   state27 = await readCoinState(provider);
+  if (slot3Address) {
+    grantedBits = await readPermissionBits(provider, slot3Address);
+    const onProfile = state27.controllers.some((controller17) => sameAddress(controller17, slot3Address));
+    if (onProfile && !permissionChoiceTouched) {
+      for (const choice of PERMISSION_CHOICES) {
+        permissionChoice[choice.id] = (grantedBits & choice.bit) === choice.bit;
+      }
+    }
+  }
   return state27;
+}
+function selectedPermissions() {
+  const bits = bitsForChoices(
+    PERMISSION_CHOICES.filter((choice) => permissionChoice[choice.id]).map((choice) => choice.id)
+  );
+  if (bits === BigInt(0)) throw new Error("Choose at least one control.");
+  return encodePermissionBits(bits);
 }
 function profileStatus() {
   if (!state27) return "Reading Nearfield Circuit Genesis on your profile.";
@@ -293878,7 +293932,7 @@ async function addCoin() {
   connectPlace = "add";
   placeStatus(
     "add",
-    account2 ? "Connected. Confirm the controller update in the Universal Profile app." : "Choose Mobile Application in the Universal Profile window."
+    account2 ? "Connected. Confirm the selected controls in the Universal Profile app." : "Choose Mobile Application in the Universal Profile window."
   );
   render();
   try {
@@ -293892,9 +293946,10 @@ async function addCoin() {
     const latest = await refresh();
     const update = controllerUpdate({
       controllers: latest.controllers,
-      controller: slot3Address
+      controller: slot3Address,
+      permissions: selectedPermissions()
     });
-    placeStatus("add", "Confirm the controller update in the Universal Profile app.");
+    placeStatus("add", "Confirm the selected controls in the Universal Profile app.");
     busy = true;
     render();
     await sendFromConnectedProfile({
@@ -293903,8 +293958,9 @@ async function addCoin() {
       gas: 300000n
     });
     prepared = null;
+    permissionChoiceTouched = false;
     await refresh();
-    status = "The password key is now a controller.";
+    status = "The password key now has the selected controls.";
   } catch (error2) {
     placeStatus("add", errorText(error2));
   } finally {
@@ -293962,7 +294018,8 @@ async function signWithCoin() {
     }
     const update = controllerUpdate({
       controllers: latest.controllers,
-      controller: nextController
+      controller: nextController,
+      permissions: RECOVERY_PERMISSIONS
     });
     const payload = setDataBatchCalldata(update.keys, update.values);
     const reader = new ethers_exports.JsonRpcProvider(LUKSO_RPC);
