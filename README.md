@@ -11,7 +11,7 @@ Live page: https://ferroresonance.github.io/Nearfield-circuit/
 - Can create a second key in slot 3 of the chip and save a password there. The chip then refuses to sign with that key unless the password is sent to it.
 - Connects that profile through the Universal Profile window. On a phone, choose Mobile Application so the UP app opens. The browser extension is the other choice. The slot 3 address is then added as a controller. The factory key in slot 1 is left off the profile, because that key signs for anyone who taps the object.
 - The page asks which controls to grant: add a controller, edit permissions, change profile data, call contracts, send LYX, and sign instructions for a browser wallet. Send LYX starts selected. The others can be added later with the same button. The password key cannot change the profile owner.
-- A test transfer lets the password key sign a small LYX payment. The recipient starts as the profile, so that amount stays there. The connected Universal Profile pays the LYX fee, because the chip cannot send a transaction.
+- The password key can send its own transaction. The phone controller first places a little LYX on that key for the fee. The chip signs, and the page broadcasts the transaction. 0.001 LYX moves from the profile back to the profile, and the password key is the sender.
 - On an Android phone, Chrome or Brave can hold Nearfield Circuit Genesis to the page so the chip can sign.
 
 The page does not ask for a seed phrase. It does not change the profile owner, and it does not grant delegate call.

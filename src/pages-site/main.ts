@@ -7,6 +7,7 @@ import {
 import {
   CHIP,
   KEY_MANAGER,
+  LUKSO_CHAIN_ID,
   LUKSO_RPC,
   PERMISSION_CHOICES,
   PROFILE,
@@ -19,6 +20,7 @@ import {
   controllerUpdate,
   encodePermissionBits,
   executeRelayCallCalldata,
+  keyManagerExecuteCalldata,
   lyxTransferAllowance,
   lyxTransferPayload,
   keyManagerContract,
@@ -34,16 +36,6 @@ import {
 type PreparedRecovery = {
   chip: string;
   replacement: string;
-  nonce: bigint;
-  payload: string;
-  digest: string;
-  signature: string;
-};
-
-type PreparedTransfer = {
-  chip: string;
-  recipient: string;
-  amount: bigint;
   nonce: bigint;
   payload: string;
   digest: string;
@@ -76,9 +68,8 @@ let prepared: PreparedRecovery | null = null;
 let busy = false;
 let setupStep: SetupStep = "read";
 let statusPlace: StatusPlace = "setup";
-let testRecipient = PROFILE;
-let testAmount = "0.001";
-let preparedTransfer: PreparedTransfer | null = null;
+const CHIP_FEE_LYX = "0.005";
+const CHIP_PROOF_LYX = "0.001";
 let slot3Address = "";
 let slot3PublicKey = "";
 let slot3PasswordOn = false;
@@ -127,11 +118,7 @@ function captureFields() {
   }
   const confirm = document.querySelector<HTMLInputElement>("#chip-password-confirm");
   const next = document.querySelector<HTMLInputElement>("#replacement");
-  const recipient = document.querySelector<HTMLInputElement>("#test-recipient");
-  const amount = document.querySelector<HTMLInputElement>("#test-amount");
   if (confirm) chipPasswordConfirm = confirm.value;
-  if (recipient) testRecipient = recipient.value;
-  if (amount) testAmount = amount.value;
   if (next) replacement = next.value;
 }
 
@@ -521,27 +508,15 @@ function render() {
         ${statusHtml("add")}
       </section>
       <section class="card">
-        <h2>Test a transfer</h2>
-        <p>The password key can sign a LYX transfer, and the connected profile pays the fee. Send LYX also needs one allowed recipient. The recipient starts as this profile, so the test amount stays here and only the fee is spent.</p>
-        <label for="test-amount">Amount in LYX</label>
-        <input id="test-amount" value="${escapeHtml(testAmount)}" inputmode="decimal" spellcheck="false" />
-        <label for="test-recipient">Recipient</label>
-        <input id="test-recipient" value="${escapeHtml(testRecipient)}" spellcheck="false" autocapitalize="none" autocorrect="off" />
+        <h2>Send from the password key</h2>
+        <p>The last payment was sent by the controller already in the Universal Profile app. This step makes the password key the sender. The phone controller first places ${CHIP_FEE_LYX} LYX on that key for the fee. The chip then signs one transaction, and this page sends it. ${CHIP_PROOF_LYX} LYX moves from the profile back to the profile.</p>
         <label for="test-password">Chip password</label>
         <input id="test-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <div class="actions">
-          <button type="button" id="allow-transfer" ${busy || !state || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>Allow this recipient</button>
-          <button type="button" id="sign-transfer" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign the test transfer</button>
+          <button type="button" id="fund-chip" ${busy || !state || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>Put ${CHIP_FEE_LYX} LYX on the password key</button>
+          <button type="button" id="send-chip" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign and send from the chip</button>
         </div>
         ${statusHtml("test")}
-        ${
-          preparedTransfer
-            ? `<p class="status" data-status="test">Signed ${escapeHtml(ethers.formatEther(preparedTransfer.amount))} LYX. The app is not waiting yet.</p>`
-            : ""
-        }
-        <div class="actions">
-          <button type="button" id="submit-transfer" ${busy || !preparedTransfer ? "disabled" : ""}>${preparedTransfer ? "Open the UP app and submit" : "Submit the test transfer"}</button>
-        </div>
       </section>
       <section class="card">
         <h2>Add another controller</h2>
@@ -592,14 +567,11 @@ function render() {
       });
     });
   });
-  document.querySelector<HTMLButtonElement>("#allow-transfer")?.addEventListener("click", () => {
-    void allowTransfer();
+  document.querySelector<HTMLButtonElement>("#fund-chip")?.addEventListener("click", () => {
+    void fundChip();
   });
-  document.querySelector<HTMLButtonElement>("#sign-transfer")?.addEventListener("click", () => {
-    void signTransfer();
-  });
-  document.querySelector<HTMLButtonElement>("#submit-transfer")?.addEventListener("click", () => {
-    void submitTransfer();
+  document.querySelector<HTMLButtonElement>("#send-chip")?.addEventListener("click", () => {
+    void sendFromChip();
   });
   document.querySelector<HTMLButtonElement>("#sign")?.addEventListener("click", () => {
     void signWithCoin();
@@ -607,10 +579,7 @@ function render() {
   document.querySelector<HTMLButtonElement>("#submit")?.addEventListener("click", () => {
     void submitRecovery();
   });
-  const signedButton = document.querySelector<HTMLButtonElement>("#submit-transfer:not([disabled])");
-  (signedButton ?? document.querySelector(`[data-status="${statusPlace}"]`))?.scrollIntoView({
-    block: "center",
-  });
+  document.querySelector(`[data-status="${statusPlace}"]`)?.scrollIntoView({ block: "center" });
   const input = document.querySelector<HTMLInputElement>("#replacement");
   input?.addEventListener("input", () => {
     replacement = input.value;
@@ -812,32 +781,12 @@ async function addCoin() {
   }
 }
 
-function parseTestRecipient(): string {
-  try {
-    return ethers.getAddress(testRecipient.trim());
-  } catch {
-    throw new Error("Enter the recipient address.");
-  }
-}
+const CHIP_GAS_LIMIT = 200_000n;
 
-function parseTestAmount(): bigint {
-  let amount: bigint;
-  try {
-    amount = ethers.parseEther(testAmount.trim());
-  } catch {
-    throw new Error("Enter the amount in LYX, such as 0.001.");
-  }
-  if (amount <= BigInt(0)) throw new Error("Enter an amount greater than 0.");
-  if (amount > ethers.parseEther("1")) throw new Error("Keep the test at 1 LYX or less.");
-  return amount;
-}
-
-function requireTransferControls() {
+function requireSendLyx() {
   const lyx = PERMISSION_CHOICES.find((choice) => choice.id === "lyx");
-  const relay = PERMISSION_CHOICES.find((choice) => choice.id === "relay");
-  if (!lyx || !relay) throw new Error("The transfer controls are missing.");
-  if ((grantedBits & lyx.bit) !== lyx.bit || (grantedBits & relay.bit) !== relay.bit) {
-    throw new Error("Tick Send LYX and Sign instructions, then update the selected controls.");
+  if (!lyx || (grantedBits & lyx.bit) !== lyx.bit) {
+    throw new Error("Tick Send LYX, then update the selected controls.");
   }
 }
 
@@ -852,40 +801,34 @@ async function readAllowance(controller: string): Promise<string> {
   return raw && raw !== "0x" ? raw.toLowerCase() : "0x";
 }
 
-async function allowTransfer() {
-  captureFields();
+async function fundChip() {
   hideScanPrompt();
   if (!slot3Address || !slot3PasswordOn) return;
   busy = true;
   connectPlace = "test";
   placeStatus(
     "test",
-    account
-      ? "Connected. Confirm the allowed recipient in the Universal Profile app."
-      : "Choose Mobile Application in the Universal Profile window.",
+    "The phone controller places the fee on the password key. Confirm it in the Universal Profile app.",
   );
   render();
   try {
-    const recipient = parseTestRecipient();
     const latest = await refresh();
     if (!latest.controllers.some((controller) => sameAddress(controller, slot3Address))) {
-      throw new Error("Add the password key before allowing a recipient.");
+      throw new Error("Add the password key before placing the fee on it.");
     }
-    requireTransferControls();
-    const allowance = lyxTransferAllowance(recipient);
-    if ((await readAllowance(slot3Address)) === allowance.toLowerCase()) {
-      placeStatus("test", "This recipient is already allowed. Sign the test transfer with the chip.");
-      return;
-    }
+    requireSendLyx();
     await connectOnLukso();
-    placeStatus("test", "Confirm the allowed recipient in the Universal Profile app.");
-    render();
     await sendFromConnectedProfile({
       to: PROFILE,
-      data: setDataBatchCalldata([allowedCallsKey(slot3Address)], [allowance]),
+      data: lyxTransferPayload(slot3Address, ethers.parseEther(CHIP_FEE_LYX)),
       gas: 300_000n,
     });
-    placeStatus("test", "This recipient can receive the test. Sign it with the chip.");
+    const provider = new ethers.JsonRpcProvider(LUKSO_RPC);
+    const balance = await provider.getBalance(slot3Address);
+    placeStatus(
+      "test",
+      `The password key holds ${ethers.formatEther(balance)} LYX for fees. Sign and send from the chip.`,
+    );
   } catch (error) {
     placeStatus("test", errorText(error));
   } finally {
@@ -894,7 +837,7 @@ async function allowTransfer() {
   }
 }
 
-async function signTransfer() {
+async function sendFromChip() {
   captureFields();
   if (!slot3Address || !slot3PasswordOn || !slot3PublicKey) {
     placeStatus("test", "Read the password key before asking it to sign.");
@@ -907,126 +850,77 @@ async function signTransfer() {
     document.querySelector<HTMLInputElement>("#test-password")?.focus();
     return;
   }
-  let recipient: string;
-  let amount: bigint;
-  try {
-    recipient = parseTestRecipient();
-    amount = parseTestAmount();
-  } catch (error) {
-    placeStatus("test", errorText(error));
-    render();
-    return;
-  }
   const latest = await refresh();
   if (!latest.controllers.some((controller) => sameAddress(controller, slot3Address))) {
-    placeStatus("test", "Add the password key before signing a transfer.");
+    placeStatus("test", "Add the password key before sending from it.");
     render();
     return;
   }
   try {
-    requireTransferControls();
+    requireSendLyx();
   } catch (error) {
     placeStatus("test", errorText(error));
     render();
     return;
   }
-  if ((await readAllowance(slot3Address)) !== lyxTransferAllowance(recipient).toLowerCase()) {
-    placeStatus("test", "Allow this recipient before signing the transfer.");
+  if ((await readAllowance(slot3Address)) !== lyxTransferAllowance(PROFILE).toLowerCase()) {
+    placeStatus("test", "The password key is not allowed to send LYX back to this profile.");
     render();
     return;
   }
   busy = true;
-  prepared = null;
-  preparedTransfer = null;
-  placeStatus("test", "Hold Nearfield Circuit Genesis against the phone.");
+  placeStatus("test", "Hold Nearfield Circuit Genesis against the phone until the signature is done.");
   render();
   try {
-    const keys = await halo({ name: "get_pkeys" });
-    const seen = ethers.getAddress(recordValue(keys.etherAddresses, "1"));
-    if (!sameAddress(seen, latest.chip)) {
+    const provider = new ethers.JsonRpcProvider(LUKSO_RPC);
+    const balance = await provider.getBalance(slot3Address);
+    const fee = await provider.getFeeData();
+    const maxPriorityFeePerGas = fee.maxPriorityFeePerGas ?? 100_000_000n;
+    const maxFeePerGas = (fee.maxFeePerGas ?? fee.gasPrice ?? 2_000_000_000n) * 2n;
+    const feeCost = CHIP_GAS_LIMIT * maxFeePerGas;
+    if (balance < feeCost) {
       throw new Error(
-        `This device signs as ${shortAddress(seen)}. The token is bound to ${shortAddress(latest.chip)}.`,
+        `The password key holds ${ethers.formatEther(balance)} LYX. Put ${CHIP_FEE_LYX} LYX on it first.`,
       );
     }
-    const third = recordValue(keys.etherAddresses, "3");
-    if (!third || !sameAddress(ethers.getAddress(third), slot3Address)) {
-      throw new Error("This chip's password key does not match the one read earlier.");
-    }
-    const payload = lyxTransferPayload(recipient, amount);
-    const reader = new ethers.JsonRpcProvider(LUKSO_RPC);
-    const nonce = (await keyManagerContract(reader).getNonce(slot3Address, 0)) as bigint;
-    const digest = lsp25Digest({
-      keyManager: KEY_MANAGER,
+    const nonce = await provider.getTransactionCount(slot3Address);
+    const unsigned = ethers.Transaction.from({
+      type: 2,
+      chainId: LUKSO_CHAIN_ID,
       nonce,
-      validityTimestamps: BigInt(0),
-      value: BigInt(0),
-      payload,
+      to: KEY_MANAGER,
+      data: keyManagerExecuteCalldata(lyxTransferPayload(PROFILE, ethers.parseEther(CHIP_PROOF_LYX))),
+      value: 0,
+      gasLimit: CHIP_GAS_LIMIT,
+      maxFeePerGas,
+      maxPriorityFeePerGas,
     });
-    status = "Hold Nearfield Circuit Genesis against the phone again. The page sends the password to the chip with the signature.";
-    render();
     const signed = await halo({
       name: "sign",
       keyNo: 3,
-      digest: digest.slice(2),
+      digest: unsigned.unsignedHash.slice(2),
       password: chipPassword,
       publicKeyHex: slot3PublicKey.replace(/^0x/, ""),
     });
     if (!signed.signature) throw new Error("The chip did not return a signature.");
-    const signature = normalizeSignature(signed.signature, digest);
-    const recovered = ethers.recoverAddress(digest, signature);
+    const signature = ethers.Signature.from(normalizeSignature(signed.signature, unsigned.unsignedHash));
+    unsigned.signature = ethers.Signature.from({
+      r: signature.r,
+      s: signature.s,
+      yParity: signature.yParity,
+    });
+    const recovered = ethers.recoverAddress(unsigned.unsignedHash, unsigned.signature);
     if (!sameAddress(recovered, slot3Address)) {
       throw new Error("The chip signed, but the signature does not recover to the password key.");
     }
-    preparedTransfer = {
-      chip: slot3Address,
-      recipient,
-      amount,
-      nonce,
-      payload,
-      digest,
-      signature,
-    };
-    status = "The password key signed the transfer. Press Open the UP app and submit on this page. The app has nothing to confirm until you do.";
+    placeStatus("test", "The password key signed. Sending its transaction.");
+    render();
+    const sent = await provider.broadcastTransaction(unsigned.serialized);
+    const receipt = await sent.wait();
+    if (!receipt || receipt.status !== 1) throw new Error("The password key's transaction failed.");
+    status = `The password key ${shortAddress(slot3Address)} sent this transaction: ${sent.hash}.`;
   } catch (error) {
     placeStatus("test", haloProblem(error, chipPassword));
-  } finally {
-    busy = false;
-    render();
-  }
-}
-
-async function submitTransfer() {
-  if (!preparedTransfer) return;
-  busy = true;
-  connectPlace = "test";
-  placeStatus("test", "Confirm the fee in the Universal Profile window. On this phone, choose Mobile Application.");
-  render();
-  try {
-    await connectOnLukso();
-    const reader = new ethers.JsonRpcProvider(LUKSO_RPC);
-    const nonceNow = (await keyManagerContract(reader).getNonce(preparedTransfer.chip, 0)) as bigint;
-    if (nonceNow !== preparedTransfer.nonce) {
-      throw new Error("The signature is out of date. Sign the test transfer again.");
-    }
-    placeStatus("test", "Confirm the test transfer in the Universal Profile app.");
-    render();
-    const hash = await sendFromConnectedProfile({
-      to: KEY_MANAGER,
-      data: executeRelayCallCalldata({
-        signature: preparedTransfer.signature,
-        nonce: preparedTransfer.nonce,
-        validityTimestamps: BigInt(0),
-        payload: preparedTransfer.payload,
-      }),
-      gas: 500_000n,
-    });
-    const amount = ethers.formatEther(preparedTransfer.amount);
-    const recipient = shortAddress(preparedTransfer.recipient);
-    preparedTransfer = null;
-    await refresh();
-    status = `The test transfer was sent. ${amount} LYX to ${recipient}. Transaction ${hash}.`;
-  } catch (error) {
-    placeStatus("test", errorText(error));
   } finally {
     busy = false;
     render();
@@ -1068,7 +962,6 @@ async function signWithCoin() {
   }
   busy = true;
   prepared = null;
-  preparedTransfer = null;
   placeStatus("sign", "Hold Nearfield Circuit Genesis against the phone.");
   render();
   try {

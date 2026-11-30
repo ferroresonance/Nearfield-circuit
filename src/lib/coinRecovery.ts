@@ -106,6 +106,13 @@ export function lyxTransferPayload(recipient: string, amount: bigint): string {
   ]);
 }
 
+export function keyManagerExecuteCalldata(payload: string): string {
+  const iface = new ethers.Interface([
+    "function execute(bytes payload) payable returns (bytes)",
+  ]);
+  return iface.encodeFunctionData("execute", [payload]);
+}
+
 export function controllerSlotKey(index: number): string {
   const prefix = ethers.dataSlice(CONTROLLER_ARRAY_KEY, 0, 16);
   return ethers.hexlify(
