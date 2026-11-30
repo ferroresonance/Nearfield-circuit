@@ -61,7 +61,7 @@ let replacement = "";
 let prepared: PreparedRecovery | null = null;
 let busy = false;
 let setupStep: SetupStep = "read";
-let statusPlace: "setup" | "add" | "sign" = "setup";
+let statusPlace: "setup" | "connect" | "add" | "sign" = "setup";
 let slot3Address = "";
 let slot3PublicKey = "";
 let slot3PasswordOn = false;
@@ -83,6 +83,7 @@ type WalletConnectProvider = {
 
 let walletConnectProvider: WalletConnectProvider | null = null;
 let upLink = "";
+let connectPlace: "connect" | "add" | "sign" = "connect";
 
 function captureFields() {
   const password = document.querySelector<HTMLInputElement>("#chip-password");
@@ -166,12 +167,12 @@ function hideScanPrompt() {
   if (popup) popup.style.display = "none";
 }
 
-function placeStatus(place: "setup" | "add" | "sign", next: string) {
+function placeStatus(place: "setup" | "connect" | "add" | "sign", next: string) {
   statusPlace = place;
   status = next;
 }
 
-function statusHtml(place: "setup" | "add" | "sign"): string {
+function statusHtml(place: "setup" | "connect" | "add" | "sign"): string {
   if (statusPlace !== place || !status) return "";
   const connected = account ? ` Connected ${escapeHtml(shortAddress(account))}.` : "";
   return `<p class="status">${escapeHtml(status)}${connected}</p>`;
@@ -259,12 +260,12 @@ async function connectUniversalProfileApp(): Promise<{
     walletConnectProvider.on("display_uri", (uri: string) => {
       upLink = upAppLink(uri);
       busy = false;
-      placeStatus("add", "Tap Open the Universal Profile app.");
+      placeStatus(connectPlace, "Tap Open the Universal Profile app.");
       render();
     });
   }
   if (!walletConnectProvider.connected) {
-    placeStatus("add", "Starting the Universal Profile connection.");
+    placeStatus(connectPlace, "Starting the Universal Profile connection.");
     render();
     const connectPromise = walletConnectProvider.connect();
     const stalled = new Promise<void>((_, reject) => {
@@ -340,6 +341,15 @@ function render() {
         </dl>
       </section>
       <section class="card">
+        <h2>Universal Profile</h2>
+        <p>Connect the profile before adding the password key. On this phone, the next button opens the Universal Profile app.</p>
+        <div class="actions">
+          <button type="button" id="connect" ${busy ? "disabled" : ""}>${account ? `Connected ${escapeHtml(shortAddress(account))}` : "Connect UP"}</button>
+          ${upLink && !walletConnectProvider?.connected ? `<a class="button" href="${escapeHtml(upLink)}">Open the Universal Profile app</a>` : ""}
+        </div>
+        ${statusHtml("connect")}
+      </section>
+      <section class="card">
         <h2>Password on the chip</h2>
         <p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. If the phone loses the tap, hold Nearfield Circuit Genesis steady and press the same button again. The password is sent only to the chip. This page does not store it, and the chip will not show it again.</p>
         <label for="chip-password">Chip password</label>
@@ -358,11 +368,11 @@ function render() {
       </section>
       <section class="card">
         <h2>Add the password key</h2>
-        <p>This opens the Universal Profile app on the phone. Approve the connection there, come back, and confirm the transaction. The app pays the fee. The password key can then add controllers, edit their permissions, change profile data, call contracts, and send LYX. It cannot change the profile owner.</p>
+        <p>Uses the Universal Profile connection above. The app pays the fee. The password key can then add controllers, edit their permissions, change profile data, call contracts, and send LYX. It cannot change the profile owner.</p>
         <ul class="list">${RECOVERY_PERMISSION_LABELS.map((label) => `<li>${label}</li>`).join("")}</ul>
         <div class="actions">
           <button type="button" id="add" ${busy || !state || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>${addLabel}</button>
-          ${upLink ? `<a class="button" href="${escapeHtml(upLink)}">Open the Universal Profile app</a>` : ""}
+          ${statusPlace === "add" && upLink && !walletConnectProvider?.connected ? `<a class="button" href="${escapeHtml(upLink)}">Open the Universal Profile app</a>` : ""}
         </div>
         ${statusHtml("add")}
       </section>
@@ -374,6 +384,7 @@ function render() {
         <div class="actions">
           <button type="button" id="sign" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign with the password key</button>
           <button type="button" id="submit" ${busy || !prepared || !passwordKeyOnProfile ? "disabled" : ""}>Submit the signed call</button>
+          ${statusPlace === "sign" && upLink && !walletConnectProvider?.connected ? `<a class="button" href="${escapeHtml(upLink)}">Open the Universal Profile app</a>` : ""}
         </div>
         ${statusHtml("sign")}
         ${
@@ -384,6 +395,9 @@ function render() {
       </section>
     </main>
   `;
+  document.querySelector<HTMLButtonElement>("#connect")?.addEventListener("click", () => {
+    void connectProfile();
+  });
   document.querySelector<HTMLButtonElement>("#setup")?.addEventListener("click", () => {
     void advanceSetup();
   });
@@ -518,16 +532,57 @@ async function advanceSetup() {
   }
 }
 
-async function addCoin() {
+async function connectProfile() {
   hideScanPrompt();
-  if (!state || !slot3Address || !slot3PasswordOn) return;
+  if (account && (injectedProvider() || walletConnectProvider?.connected)) {
+    placeStatus("connect", `Connected ${shortAddress(account)}.`);
+    render();
+    return;
+  }
   if (upLink && walletConnectProvider && !walletConnectProvider.connected) {
-    placeStatus("add", "Tap Open the Universal Profile app.");
+    placeStatus("connect", "Tap Open the Universal Profile app.");
     render();
     return;
   }
   busy = true;
-  placeStatus("add", "Starting the Universal Profile connection.");
+  connectPlace = "connect";
+  placeStatus("connect", "Starting the Universal Profile connection.");
+  render();
+  try {
+    const connected = await connectOnLukso();
+    account = connected.account;
+    if (!sameAddress(account, PROFILE)) {
+      throw new Error(
+        `Connect ${shortAddress(PROFILE)}. This wallet is ${shortAddress(account)}.`,
+      );
+    }
+    upLink = "";
+    placeStatus("connect", `Connected ${shortAddress(account)}.`);
+  } catch (error) {
+    placeStatus("connect", errorText(error));
+  } finally {
+    busy = false;
+    render();
+  }
+}
+
+async function addCoin() {
+  hideScanPrompt();
+  if (!state || !slot3Address || !slot3PasswordOn) return;
+  if (!account && upLink && walletConnectProvider && !walletConnectProvider.connected) {
+    connectPlace = "add";
+    placeStatus("add", "Tap Open the Universal Profile app, then press add again.");
+    render();
+    return;
+  }
+  busy = true;
+  connectPlace = "add";
+  placeStatus(
+    "add",
+    account
+      ? "Connected. Confirm the controller update in the Universal Profile app."
+      : "Connect UP first. Starting the Universal Profile connection.",
+  );
   render();
   try {
     const connected = await connectOnLukso();
@@ -658,6 +713,7 @@ async function signWithCoin() {
 async function submitRecovery() {
   if (!prepared) return;
   busy = true;
+  connectPlace = "sign";
   placeStatus("sign", "Opening the Universal Profile app to pay the fee.");
   render();
   try {
