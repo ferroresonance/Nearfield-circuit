@@ -65,7 +65,6 @@ let chipPassword = "";
 let chipPasswordConfirm = "";
 
 const HALO_URL = "https://esm.sh/@arx-research/libhalo@1.22.0/api/web";
-const WALLETCONNECT_PROJECT_ID = "394af601d84a827215c9ce7e804b33d4";
 const SLOT_MEMORY = "nearfield-slot3";
 
 type ProfileSession = {
@@ -220,20 +219,34 @@ function mobilePopupProxy(nativeOpen: typeof window.open): Window {
   } as unknown as Window;
 }
 
+let restoreInjectedWallet = () => {};
+
+function hideNonProfileWallet() {
+  restoreInjectedWallet();
+  const browser = window as Window & { ethereum?: unknown; lukso?: unknown };
+  if (browser.lukso || !browser.ethereum) return;
+  const saved = browser.ethereum;
+  delete browser.ethereum;
+  restoreInjectedWallet = () => {
+    if (!browser.ethereum) browser.ethereum = saved;
+    restoreInjectedWallet = () => {};
+  };
+}
+
 function allowUniversalProfileLink() {
   const browser = window as Window & { __nearfieldOpen?: typeof window.open };
   if (browser.__nearfieldOpen) return;
   const nativeOpen = window.open.bind(window);
   browser.__nearfieldOpen = nativeOpen;
-  window.open = ((url, target) => {
+  window.open = ((url, target, features) => {
     const href = url == null ? "" : String(url);
-    if (target === "_blank" && navigateToUPApp(href)) return mobilePopupProxy(nativeOpen);
-    if (target === "_blank" && !href) return mobilePopupProxy(nativeOpen);
-    return nativeOpen(url, target);
+    if (target === "_blank" && (navigateToUPApp(href) || !href)) return mobilePopupProxy(nativeOpen);
+    return nativeOpen(url, target, features);
   }) as typeof window.open;
 }
 
 function failConnect(error: Error) {
+  restoreInjectedWallet();
   const waiting = connectWait;
   connectWait = null;
   waiting?.reject(error);
@@ -257,6 +270,7 @@ async function finishConnect() {
   try {
     const session = await sessionFromWagmi();
     if (!session) return;
+    restoreInjectedWallet();
     account = session.account;
     const waiting = connectWait;
     connectWait = null;
@@ -274,8 +288,8 @@ function loadConnector(): Promise<LuksoHandle> {
       const { setupLuksoConnector } = await import("@lukso/up-modal");
       const connector = await setupLuksoConnector({
         theme: "light",
-        walletConnect: { projectId: WALLETCONNECT_PROJECT_ID },
-        connectors: { eoa: false },
+        storage: { key: "nearfield-up" },
+        connectors: { upMobile: true, upExtension: false, eoa: false },
         onConnect: () => {
           void finishConnect();
         },
@@ -327,6 +341,8 @@ async function connectOnLukso(): Promise<ProfileSession> {
     const pending = new Promise<ProfileSession>((resolve, reject) => {
       connectWait = { resolve, reject };
     });
+    hideNonProfileWallet();
+    allowUniversalProfileLink();
     connector.showSignInModal();
     session = await pending;
   }
