@@ -293425,12 +293425,17 @@ var connectorPromise = null;
 var connectWait = null;
 var connectPlace = "connect";
 function captureFields() {
-  const password = document.querySelector("#chip-password");
+  const passwords = [...document.querySelectorAll("input[data-chip-password]")];
+  const typed = passwords.filter((field) => field.value !== "");
+  if (typed.length > 0) {
+    chipPassword = (typed.find((field) => field.value !== chipPassword) ?? typed[0]).value;
+  } else if (passwords.length > 0) {
+    chipPassword = "";
+  }
   const confirm = document.querySelector("#chip-password-confirm");
   const next = document.querySelector("#replacement");
   const recipient = document.querySelector("#test-recipient");
   const amount = document.querySelector("#test-amount");
-  if (password) chipPassword = password.value;
   if (confirm) chipPasswordConfirm = confirm.value;
   if (recipient) testRecipient = recipient.value;
   if (amount) testAmount = amount.value;
@@ -293745,7 +293750,7 @@ function render() {
         <h2>Password on the chip</h2>
         <p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. If the phone loses the tap, hold Nearfield Circuit Genesis steady and press the same button again. The password is sent only to the chip. This page does not store it, and the chip will not show it again.</p>
         <label for="chip-password">Chip password</label>
-        <input id="chip-password" type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
+        <input id="chip-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <label for="chip-password-confirm">Repeat the password</label>
         <input id="chip-password-confirm" type="password" value="${escapeHtml(chipPasswordConfirm)}" autocomplete="off" spellcheck="false" />
         <div class="actions">
@@ -293774,6 +293779,8 @@ function render() {
         <input id="test-amount" value="${escapeHtml(testAmount)}" inputmode="decimal" spellcheck="false" />
         <label for="test-recipient">Recipient</label>
         <input id="test-recipient" value="${escapeHtml(testRecipient)}" spellcheck="false" autocapitalize="none" autocorrect="off" />
+        <label for="test-password">Chip password</label>
+        <input id="test-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <div class="actions">
           <button type="button" id="allow-transfer" ${busy || !state27 || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>Allow this recipient</button>
           <button type="button" id="sign-transfer" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign the test transfer</button>
@@ -293784,9 +293791,11 @@ function render() {
       </section>
       <section class="card">
         <h2>Add another controller</h2>
-        <p>Type the address that should become a controller, and type the chip password above. Hold Nearfield Circuit Genesis to the phone. The password key signs the instruction, so it needs Add a controller, Edit a controller's permissions, and Sign instructions selected above. Submit opens the Universal Profile app, which pays the LYX fee.</p>
+        <p>Type the address that should become a controller. Hold Nearfield Circuit Genesis to the phone. The password key signs the instruction, so it needs Add a controller, Edit a controller's permissions, and Sign instructions selected above. Submit opens the Universal Profile app, which pays the LYX fee.</p>
         <label for="replacement">New controller</label>
         <input id="replacement" value="${escapeHtml(replacement)}" placeholder="0x" spellcheck="false" autocapitalize="none" autocorrect="off" />
+        <label for="sign-password">Chip password</label>
+        <input id="sign-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <div class="actions">
           <button type="button" id="sign" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign with the password key</button>
           <button type="button" id="submit" ${busy || !prepared || !passwordKeyOnProfile ? "disabled" : ""}>Submit the signed call</button>
@@ -293816,6 +293825,14 @@ function render() {
   });
   document.querySelector("#add")?.addEventListener("click", () => {
     void addCoin();
+  });
+  document.querySelectorAll("input[data-chip-password]").forEach((box) => {
+    box.addEventListener("input", () => {
+      chipPassword = box.value;
+      document.querySelectorAll("input[data-chip-password]").forEach((other) => {
+        if (other !== box) other.value = box.value;
+      });
+    });
   });
   document.querySelector("#allow-transfer")?.addEventListener("click", () => {
     void allowTransfer();
@@ -294104,8 +294121,9 @@ async function signTransfer() {
     return;
   }
   if (!chipPassword) {
-    placeStatus("test", "Type the chip password. It is sent only to the chip.");
+    placeStatus("test", "Type the chip password in this card. It is sent only to the chip.");
     render();
+    document.querySelector("#test-password")?.focus();
     return;
   }
   let recipient;
@@ -294240,8 +294258,9 @@ async function signWithCoin() {
     return;
   }
   if (!chipPassword) {
-    placeStatus("sign", "Type the chip password. It is sent only to the chip.");
+    placeStatus("sign", "Type the chip password in this card. It is sent only to the chip.");
     render();
+    document.querySelector("#sign-password")?.focus();
     return;
   }
   const latest = await refresh();
