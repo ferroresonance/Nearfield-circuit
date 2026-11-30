@@ -64,20 +64,46 @@ const KEY_MANAGER_ABI = [
   "function executeRelayCall(bytes signature, uint256 nonce, uint256 validityTimestamps, bytes payload) payable returns (bytes)",
 ];
 
-export function permissionsKey(controller: string): string {
+function addressPermissionKey(name: string, controller: string): string {
   const first = ethers.dataSlice(
     ethers.keccak256(ethers.toUtf8Bytes("AddressPermissions")),
     0,
     6,
   );
-  const second = ethers.dataSlice(
-    ethers.keccak256(ethers.toUtf8Bytes("Permissions")),
-    0,
-    4,
-  );
+  const second = ethers.dataSlice(ethers.keccak256(ethers.toUtf8Bytes(name)), 0, 4);
   return ethers.hexlify(
     ethers.concat([first, second, "0x0000", ethers.getAddress(controller)]),
   );
+}
+
+export function permissionsKey(controller: string): string {
+  return addressPermissionKey("Permissions", controller);
+}
+
+export function allowedCallsKey(controller: string): string {
+  return addressPermissionKey("AllowedCalls", controller);
+}
+
+export function lyxTransferAllowance(recipient: string): string {
+  const entry = ethers.concat([
+    "0x00000001",
+    ethers.getAddress(recipient),
+    "0xffffffff",
+    "0xffffffff",
+  ]);
+  return ethers.hexlify(ethers.concat(["0x0020", entry]));
+}
+
+export function lyxTransferPayload(recipient: string, amount: bigint): string {
+  const iface = new ethers.Interface([
+    "function execute(uint256 operationType, address target, uint256 value, bytes data) payable returns (bytes)",
+  ]);
+  return iface.encodeFunctionData("execute", [
+    BigInt(0),
+    ethers.getAddress(recipient),
+    amount,
+    "0x",
+  ]);
 }
 
 export function controllerSlotKey(index: number): string {
