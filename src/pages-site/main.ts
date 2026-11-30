@@ -78,7 +78,6 @@ type LuksoHandle = {
   wagmiConfig: import("@wagmi/core").Config;
 };
 
-let upLink = "";
 let luksoHandle: LuksoHandle | null = null;
 let connectorPromise: Promise<LuksoHandle> | null = null;
 let connectWait: {
@@ -190,32 +189,34 @@ function errorText(error: unknown): string {
   return "Something went wrong.";
 }
 
-function openUniversalProfile(href: string) {
-  if (!href.startsWith("io.universaleverything.universalprofiles:")) return;
-  upLink = href;
-  const modal = document.querySelector("connect-modal");
-  if (modal) modal.removeAttribute("open");
-  busy = false;
-  placeStatus(connectPlace, "Tap Open the UP app. That link opens the app and leaves this page where it is.");
-  render();
+const UP_MOBILE_DEEP_LINK_PREFIX = "io.universaleverything.universalprofiles://wallet-connect/";
+
+function navigateToUPApp(value: unknown): boolean {
+  const href = String(value || "");
+  if (!href.startsWith(UP_MOBILE_DEEP_LINK_PREFIX)) return false;
+  window.location.href = href;
+  return true;
 }
 
-function samePageWindow(href: string): Window {
-  let current = href;
-  if (href.startsWith("io.universaleverything.universalprofiles:")) openUniversalProfile(href);
-  return {
-    close() {},
-    get location() {
-      return {
-        get href() {
-          return current;
-        },
-        set href(next: string) {
-          current = next;
-          openUniversalProfile(next);
-        },
-      };
+function mobilePopupProxy(nativeOpen: typeof window.open): Window {
+  const locationProxy = {
+    get href() {
+      return "";
     },
+    set href(value: string) {
+      if (!navigateToUPApp(value) && value) nativeOpen(value, "_blank");
+    },
+  };
+  let proxyClosed = false;
+  return {
+    get closed() {
+      return proxyClosed;
+    },
+    close() {
+      proxyClosed = true;
+    },
+    focus() {},
+    location: locationProxy,
   } as unknown as Window;
 }
 
@@ -224,16 +225,11 @@ function allowUniversalProfileLink() {
   if (browser.__nearfieldOpen) return;
   const nativeOpen = window.open.bind(window);
   browser.__nearfieldOpen = nativeOpen;
-  window.open = ((url, target, features) => {
+  window.open = ((url, target) => {
     const href = url == null ? "" : String(url);
-    if (
-      href === "" ||
-      href === "about:blank" ||
-      href.startsWith("io.universaleverything.universalprofiles:")
-    ) {
-      return samePageWindow(href);
-    }
-    return nativeOpen(url, target, features);
+    if (target === "_blank" && navigateToUPApp(href)) return mobilePopupProxy(nativeOpen);
+    if (target === "_blank" && !href) return mobilePopupProxy(nativeOpen);
+    return nativeOpen(url, target);
   }) as typeof window.open;
 }
 
@@ -398,10 +394,9 @@ function render() {
       </section>
       <section class="card">
         <h2>Universal Profile</h2>
-        <p>Connect the profile before adding the password key. Choose Mobile Application, then tap Open the UP app. This page stays open.</p>
+        <p>Connect the profile before adding the password key. Choose Mobile Application. That opens the UP app from this page.</p>
         <div class="actions">
           <button type="button" id="connect" ${busy ? "disabled" : ""}>${account ? `Connected ${escapeHtml(shortAddress(account))}` : "Connect UP"}</button>
-          ${upLink ? `<a class="button" id="open-up" href="${escapeHtml(upLink)}" target="up-app">Open the UP app</a>` : ""}
         </div>
         ${statusHtml("connect")}
       </section>
