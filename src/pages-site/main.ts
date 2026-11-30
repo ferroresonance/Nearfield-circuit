@@ -78,6 +78,7 @@ type LuksoHandle = {
   wagmiConfig: import("@wagmi/core").Config;
 };
 
+let upLink = "";
 let luksoHandle: LuksoHandle | null = null;
 let connectorPromise: Promise<LuksoHandle> | null = null;
 let connectWait: {
@@ -189,15 +190,14 @@ function errorText(error: unknown): string {
   return "Something went wrong.";
 }
 
-function upIntent(href: string): string {
-  const parsed = new URL(href);
-  const scheme = parsed.protocol.replace(/:$/, "");
-  return `intent://${parsed.host}${parsed.pathname}${parsed.search}#Intent;scheme=${scheme};package=io.universaleverything.universalprofiles;end`;
-}
-
 function openUniversalProfile(href: string) {
   if (!href.startsWith("io.universaleverything.universalprofiles:")) return;
-  window.location.assign(upIntent(href));
+  upLink = href;
+  const modal = document.querySelector("connect-modal");
+  if (modal) modal.removeAttribute("open");
+  busy = false;
+  placeStatus(connectPlace, "Tap Open the UP app. That link opens the app and leaves this page where it is.");
+  render();
 }
 
 function samePageWindow(href: string): Window {
@@ -398,9 +398,10 @@ function render() {
       </section>
       <section class="card">
         <h2>Universal Profile</h2>
-        <p>Connect the profile before adding the password key. This opens the Universal Profile window. On this phone, choose Mobile Application. The UP app opens in front of this page.</p>
+        <p>Connect the profile before adding the password key. Choose Mobile Application, then tap Open the UP app. This page stays open.</p>
         <div class="actions">
           <button type="button" id="connect" ${busy ? "disabled" : ""}>${account ? `Connected ${escapeHtml(shortAddress(account))}` : "Connect UP"}</button>
+          ${upLink ? `<a class="button" id="open-up" href="${escapeHtml(upLink)}" target="up-app">Open the UP app</a>` : ""}
         </div>
         ${statusHtml("connect")}
       </section>
