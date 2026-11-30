@@ -293457,14 +293457,33 @@ function errorText(error2) {
   if (error2 instanceof Error) return error2.message;
   return "Something went wrong.";
 }
+function upIntent(href) {
+  const parsed = new URL(href);
+  const scheme = parsed.protocol.replace(/:$/, "");
+  return `intent://${parsed.host}${parsed.pathname}${parsed.search}#Intent;scheme=${scheme};package=io.universaleverything.universalprofiles;end`;
+}
 function openUniversalProfile(href) {
   if (!href.startsWith("io.universaleverything.universalprofiles:")) return;
-  const anchor = document.createElement("a");
-  anchor.href = href;
-  anchor.rel = "noopener";
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
+  window.location.assign(upIntent(href));
+}
+function samePageWindow(href) {
+  let current = href;
+  if (href.startsWith("io.universaleverything.universalprofiles:")) openUniversalProfile(href);
+  return {
+    close() {
+    },
+    get location() {
+      return {
+        get href() {
+          return current;
+        },
+        set href(next) {
+          current = next;
+          openUniversalProfile(next);
+        }
+      };
+    }
+  };
 }
 function allowUniversalProfileLink() {
   const browser = window;
@@ -293473,24 +293492,8 @@ function allowUniversalProfileLink() {
   browser.__nearfieldOpen = nativeOpen;
   window.open = ((url, target, features) => {
     const href = url == null ? "" : String(url);
-    if (href.startsWith("io.universaleverything.universalprofiles:")) {
-      openUniversalProfile(href);
-      let current = href;
-      return {
-        close() {
-        },
-        get location() {
-          return {
-            get href() {
-              return current;
-            },
-            set href(next) {
-              current = next;
-              openUniversalProfile(next);
-            }
-          };
-        }
-      };
+    if (href === "" || href === "about:blank" || href.startsWith("io.universaleverything.universalprofiles:")) {
+      return samePageWindow(href);
     }
     return nativeOpen(url, target, features);
   });
@@ -293558,6 +293561,19 @@ function loadConnector() {
         }
       });
       luksoHandle = connector;
+      const { watchConnection: watchConnection3 } = await Promise.resolve().then(() => (init_exports2(), exports_exports2));
+      watchConnection3(connector.wagmiConfig, {
+        onChange(connection) {
+          if (!connection.isConnected || !connection.address) return;
+          account2 = ethers_exports.getAddress(connection.address);
+          if (connectWait) {
+            void finishConnect();
+            return;
+          }
+          placeStatus("connect", `Connected ${shortAddress(account2)}.`);
+          if (!busy) render();
+        }
+      });
       const existing = await sessionFromWagmi();
       if (existing) account2 = existing.account;
       return connector;
@@ -293623,7 +293639,7 @@ function render() {
       </section>
       <section class="card">
         <h2>Universal Profile</h2>
-        <p>Connect the profile before adding the password key. This opens the Universal Profile window. On this phone, choose Mobile Application. That choice opens the UP app.</p>
+        <p>Connect the profile before adding the password key. This opens the Universal Profile window. On this phone, choose Mobile Application. The UP app opens in front of this page.</p>
         <div class="actions">
           <button type="button" id="connect" ${busy ? "disabled" : ""}>${account2 ? `Connected ${escapeHtml(shortAddress(account2))}` : "Connect UP"}</button>
         </div>
