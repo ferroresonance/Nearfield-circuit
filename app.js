@@ -23802,6 +23802,9 @@ function haloProblem(error, secret) {
   if (text.includes("CRYPTO_ERROR")) {
     return "The chip could not continue that step. Hold it steady and try again.";
   }
+  if (text.includes("NotReadableError") || text.includes("credential manager")) {
+    return "The phone lost the tap. The password key is still on the chip. Hold Nearfield Circuit Genesis to the back of the phone until the prompt finishes, then try this step again.";
+  }
   return text;
 }
 
@@ -23997,9 +24000,23 @@ function recordValue(record, key) {
   if (!record) return "";
   return record[key] || record[Number(key)] || "";
 }
+function phoneHasWebNfc() {
+  const browser = window;
+  return typeof browser.NDEFReader === "function";
+}
+function usingBrave() {
+  const nav = navigator;
+  return Boolean(nav.brave);
+}
 async function halo(command) {
+  if (!phoneHasWebNfc()) {
+    const browser = usingBrave() ? "Brave" : "This browser";
+    throw new Error(
+      `${browser} cannot read the chip. Open this page in Chrome on the Android phone. A password key already on the chip stays there.`
+    );
+  }
   const module = await import(HALO_URL);
-  return module.execHaloCmdWeb(command);
+  return module.execHaloCmdWeb(command, { method: "webnfc" });
 }
 function rememberSlot3(publicKey, passwordOn) {
   slot3PublicKey = publicKey.startsWith("0x") ? publicKey : `0x${publicKey}`;
@@ -24092,7 +24109,7 @@ function render() {
       </section>
       <section class="card">
         <h2>Password on the chip</h2>
-        <p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. Chrome starts a new NFC read every time. The password is sent only to the chip. This page does not store it, and the chip will not show it again.</p>
+        <p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap, in Chrome on an Android phone. Brave cannot read the chip. The password is sent only to the chip. This page does not store it, and the chip will not show it again.</p>
         <label for="chip-password">Chip password</label>
         <input id="chip-password" type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <label for="chip-password-confirm">Repeat the password</label>

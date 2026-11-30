@@ -36,5 +36,8 @@ export function haloProblem(error: unknown, secret: string): string {
   if (text.includes("CRYPTO_ERROR")) {
     return "The chip could not continue that step. Hold it steady and try again.";
   }
+  if (text.includes("NotReadableError") || text.includes("credential manager")) {
+    return "The phone lost the tap. The password key is still on the chip. Hold Nearfield Circuit Genesis to the back of the phone until the prompt finishes, then try this step again.";
+  }
   return text;
 }
