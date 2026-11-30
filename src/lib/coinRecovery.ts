@@ -119,6 +119,21 @@ export function setDataBatchCalldata(keys: string[], values: string[]): string {
   return iface.encodeFunctionData("setDataBatch", [keys, values]);
 }
 
+export function executeRelayCallCalldata(args: {
+  signature: string;
+  nonce: bigint;
+  validityTimestamps: bigint;
+  payload: string;
+}): string {
+  const iface = new ethers.Interface(KEY_MANAGER_ABI);
+  return iface.encodeFunctionData("executeRelayCall", [
+    args.signature,
+    args.nonce,
+    args.validityTimestamps,
+    args.payload,
+  ]);
+}
+
 export function controllerUpdate(args: {
   controllers: string[];
   controller: string;

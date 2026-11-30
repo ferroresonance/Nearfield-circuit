@@ -14,9 +14,9 @@ import {
   TOKEN_NAME,
   TOKEN_SYMBOL,
   controllerUpdate,
+  executeRelayCallCalldata,
   keyManagerContract,
   lsp25Digest,
-  profileContract,
   readCoinState,
   sameAddress,
   setDataBatchCalldata,
@@ -188,13 +188,18 @@ function errorText(error: unknown): string {
   return "Something went wrong.";
 }
 
-const UP_MOBILE_DEEP_LINK_PREFIX = "io.universaleverything.universalprofiles://wallet-connect/";
+const UP_APP_SCHEME = "io.universaleverything.universalprofiles://";
+const UP_MOBILE_DEEP_LINK_PREFIX = `${UP_APP_SCHEME}wallet-connect/`;
 
 function navigateToUPApp(value: unknown): boolean {
   const href = String(value || "");
   if (!href.startsWith(UP_MOBILE_DEEP_LINK_PREFIX)) return false;
   window.location.href = href;
   return true;
+}
+
+function openPairedUniversalProfileApp() {
+  window.location.href = UP_APP_SCHEME;
 }
 
 function mobilePopupProxy(nativeOpen: typeof window.open): Window {
@@ -264,6 +269,30 @@ async function sessionFromWagmi(): Promise<ProfileSession | null> {
   const address = ethers.getAddress(connection.address);
   const signer = await provider.getSigner(address);
   return { signer, account: address };
+}
+
+async function sendFromConnectedProfile(args: {
+  to: string;
+  data: string;
+  gas: bigint;
+}): Promise<string> {
+  if (!luksoHandle) throw new Error("Connect the Universal Profile first.");
+  const { sendTransaction, waitForTransactionReceipt } = await import("@wagmi/core");
+  const pending = sendTransaction(luksoHandle.wagmiConfig, {
+    to: args.to as `0x${string}`,
+    data: args.data as `0x${string}`,
+    gas: args.gas,
+  });
+  const opener = window.setTimeout(openPairedUniversalProfileApp, 400);
+  try {
+    const hash = await pending;
+    window.clearTimeout(opener);
+    await waitForTransactionReceipt(luksoHandle.wagmiConfig, { hash });
+    return hash;
+  } catch (error) {
+    window.clearTimeout(opener);
+    throw error;
+  }
 }
 
 async function finishConnect() {
@@ -639,14 +668,14 @@ async function addCoin() {
       controllers: latest.controllers,
       controller: slot3Address,
     });
-    status = "Confirm the controller update in your wallet.";
+    placeStatus("add", "Confirm the controller update in the Universal Profile app.");
     busy = true;
     render();
-    const profile = profileContract(connected.signer);
-    const tx = await profile.setDataBatch(update.keys, update.values);
-    status = "Waiting for the profile to accept the password key.";
-    render();
-    await tx.wait();
+    await sendFromConnectedProfile({
+      to: PROFILE,
+      data: setDataBatchCalldata(update.keys, update.values),
+      gas: 300_000n,
+    });
     prepared = null;
     await refresh();
     status = "The password key is now a controller.";
@@ -766,21 +795,21 @@ async function submitRecovery() {
     if (nonceNow !== prepared.nonce) {
       throw new Error("The signature is out of date. Sign with Nearfield Circuit Genesis again.");
     }
-    status = "Confirm the relay call in the wallet.";
+    placeStatus("sign", "Confirm the relay call in the Universal Profile app.");
     render();
-    const manager = keyManagerContract(connected.signer);
-    const tx = await manager.executeRelayCall(
-      prepared.signature,
-      prepared.nonce,
-      0,
-      prepared.payload,
-    );
-    status = "Waiting for the relay call.";
-    render();
-    const receipt = await tx.wait();
+    const hash = await sendFromConnectedProfile({
+      to: KEY_MANAGER,
+      data: executeRelayCallCalldata({
+        signature: prepared.signature,
+        nonce: prepared.nonce,
+        validityTimestamps: BigInt(0),
+        payload: prepared.payload,
+      }),
+      gas: 800_000n,
+    });
     prepared = null;
     await refresh();
-    status = `The new controller was added. Transaction ${receipt?.hash}.`;
+    status = `The new controller was added. Transaction ${hash}.`;
   } catch (error) {
     placeStatus("sign", errorText(error));
   } finally {
