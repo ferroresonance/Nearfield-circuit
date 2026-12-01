@@ -4,10 +4,6 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __typeError = (msg) => {
-  throw TypeError(msg);
-};
-var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __esm = (fn3, res, err) => function __init() {
   if (err) throw err[0];
   try {
@@ -45,20 +41,6 @@ var __toESM = (mod8, isNodeMode, target) => (target = mod8 != null ? __create(__
   mod8
 ));
 var __toCommonJS = (mod8) => __copyProps(__defProp({}, "__esModule", { value: true }), mod8);
-var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-var __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg);
-var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
-var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
-var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
-var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
-var __privateWrapper = (obj, member, setter, getter) => ({
-  set _(value) {
-    __privateSet(obj, member, value, setter);
-  },
-  get _() {
-    return __privateGet(obj, member, getter);
-  }
-});
 
 // ../node_modules/@adraffy/ens-normalize/dist/index.mjs
 function decode_arithmetic(bytes2) {
@@ -3572,7 +3554,7 @@ var init_toHex = __esm({
     init_encoding();
     init_pad();
     init_fromHex();
-    hexes2 = /* @__PURE__ */ Array.from({ length: 256 }, (_v3, i17) => i17.toString(16).padStart(2, "0"));
+    hexes2 = /* @__PURE__ */ Array.from({ length: 256 }, (_v, i17) => i17.toString(16).padStart(2, "0"));
     encoder = /* @__PURE__ */ new TextEncoder();
   }
 });
@@ -3801,7 +3783,7 @@ var init_utils = __esm({
   "../node_modules/viem/node_modules/@noble/hashes/esm/utils.js"() {
     init_crypto();
     isLE2 = /* @__PURE__ */ (() => new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68)();
-    swap32IfBE = isLE2 ? (u35) => u35 : byteSwap32;
+    swap32IfBE = isLE2 ? (u37) => u37 : byteSwap32;
     Hash2 = class {
     };
   }
@@ -8773,7 +8755,7 @@ var init_Hex = __esm({
     init_hex();
     init_Json();
     encoder4 = /* @__PURE__ */ new TextEncoder();
-    hexes4 = /* @__PURE__ */ Array.from({ length: 256 }, (_v3, i17) => i17.toString(16).padStart(2, "0"));
+    hexes4 = /* @__PURE__ */ Array.from({ length: 256 }, (_v, i17) => i17.toString(16).padStart(2, "0"));
     IntegerOutOfRangeError2 = class extends BaseError3 {
       constructor({ max, min, signed: signed2, size: size12, value }) {
         super(`Number \`${value}\` is not in safe${size12 ? ` ${size12 * 8}-bit` : ""}${signed2 ? " signed" : " unsigned"} integer range ${max ? `(\`${min}\` to \`${max}\`)` : `(above \`${min}\`)`}`);
@@ -11544,13 +11526,13 @@ function invert2(number2, modulo) {
     throw new Error("invert: expected positive modulus, got " + modulo);
   let a25 = mod2(number2, modulo);
   let b16 = modulo;
-  let x15 = _0n10, y18 = _1n10, u35 = _1n10, v20 = _0n10;
+  let x15 = _0n10, y18 = _1n10, u37 = _1n10, v20 = _0n10;
   while (a25 !== _0n10) {
     const q8 = b16 / a25;
     const r19 = b16 % a25;
-    const m12 = x15 - u35 * q8;
+    const m12 = x15 - u37 * q8;
     const n25 = y18 - v20 * q8;
-    b16 = a25, a25 = r19, x15 = u35, y18 = v20, u35 = m12, v20 = n25;
+    b16 = a25, a25 = r19, x15 = u37, y18 = v20, u37 = m12, v20 = n25;
   }
   const gcd2 = b16;
   if (gcd2 !== _1n10)
@@ -12085,7 +12067,7 @@ function weierstrassPoints2(opts) {
   const CURVE = validatePointOpts2(opts);
   const { Fp: Fp3 } = CURVE;
   const Fn6 = Field2(CURVE.n, CURVE.nBitLength);
-  const toBytes21 = CURVE.toBytes || ((_c4, point, _isCompressed) => {
+  const toBytes21 = CURVE.toBytes || ((_c2, point, _isCompressed) => {
     const a25 = point.toAffine();
     return concatBytes6(Uint8Array.from([4]), Fp3.toBytes(a25.x), Fp3.toBytes(a25.y));
   });
@@ -12510,7 +12492,7 @@ function weierstrass2(curveDef) {
   }
   const { ProjectivePoint: Point3, normPrivateKeyToScalar, weierstrassEquation, isWithinCurveOrder } = weierstrassPoints2({
     ...CURVE,
-    toBytes(_c4, point, isCompressed) {
+    toBytes(_c2, point, isCompressed) {
       const a25 = point.toAffine();
       const x15 = Fp3.toBytes(a25.x);
       const cat = concatBytes6;
@@ -12773,33 +12755,33 @@ function weierstrass2(curveDef) {
     const isObj = !isHex2 && !format2 && typeof sg === "object" && sg !== null && typeof sg.r === "bigint" && typeof sg.s === "bigint";
     if (!isHex2 && !isObj)
       throw new Error("invalid signature, expected Uint8Array, hex string or Signature instance");
-    let _sig2 = void 0;
+    let _sig = void 0;
     let P15;
     try {
       if (isObj)
-        _sig2 = new Signature2(sg.r, sg.s);
+        _sig = new Signature2(sg.r, sg.s);
       if (isHex2) {
         try {
           if (format2 !== "compact")
-            _sig2 = Signature2.fromDER(sg);
+            _sig = Signature2.fromDER(sg);
         } catch (derError) {
           if (!(derError instanceof DER2.Err))
             throw derError;
         }
-        if (!_sig2 && format2 !== "der")
-          _sig2 = Signature2.fromCompact(sg);
+        if (!_sig && format2 !== "der")
+          _sig = Signature2.fromCompact(sg);
       }
       P15 = Point3.fromHex(publicKey);
     } catch (error2) {
       return false;
     }
-    if (!_sig2)
+    if (!_sig)
       return false;
-    if (lowS && _sig2.hasHighS())
+    if (lowS && _sig.hasHighS())
       return false;
     if (prehash)
       msgHash = CURVE.hash(msgHash);
-    const { r: r19, s: s27 } = _sig2;
+    const { r: r19, s: s27 } = _sig;
     const h20 = bits2int_modN(msgHash);
     const is3 = invN(s27);
     const u1 = modN2(h20 * is3);
@@ -12835,16 +12817,16 @@ function SWUFpSqrtRatio(Fp3, Z11) {
   const c52 = _2n_pow_c1_1;
   const c62 = Fp3.pow(Z11, c210);
   const c72 = Fp3.pow(Z11, (c210 + _1n12) / _2n8);
-  let sqrtRatio = (u35, v20) => {
+  let sqrtRatio = (u37, v20) => {
     let tv1 = c62;
     let tv2 = Fp3.pow(v20, c42);
     let tv3 = Fp3.sqr(tv2);
     tv3 = Fp3.mul(tv3, v20);
-    let tv5 = Fp3.mul(u35, tv3);
+    let tv5 = Fp3.mul(u37, tv3);
     tv5 = Fp3.pow(tv5, c32);
     tv5 = Fp3.mul(tv5, tv2);
     tv2 = Fp3.mul(tv5, v20);
-    tv3 = Fp3.mul(tv5, u35);
+    tv3 = Fp3.mul(tv5, u37);
     let tv4 = Fp3.mul(tv3, tv2);
     tv5 = Fp3.pow(tv4, c52);
     let isQR = Fp3.eql(tv5, Fp3.ONE);
@@ -12868,15 +12850,15 @@ function SWUFpSqrtRatio(Fp3, Z11) {
   if (Fp3.ORDER % _4n4 === _3n4) {
     const c110 = (Fp3.ORDER - _3n4) / _4n4;
     const c211 = Fp3.sqrt(Fp3.neg(Z11));
-    sqrtRatio = (u35, v20) => {
+    sqrtRatio = (u37, v20) => {
       let tv1 = Fp3.sqr(v20);
-      const tv2 = Fp3.mul(u35, v20);
+      const tv2 = Fp3.mul(u37, v20);
       tv1 = Fp3.mul(tv1, tv2);
       let y1 = Fp3.pow(tv1, c110);
       y1 = Fp3.mul(y1, tv2);
       const y22 = Fp3.mul(y1, c211);
       const tv3 = Fp3.mul(Fp3.sqr(y1), v20);
-      const isQR = Fp3.eql(tv3, u35);
+      const isQR = Fp3.eql(tv3, u37);
       let y18 = Fp3.cmov(y22, y1, isQR);
       return { isValid: isQR, value: y18 };
     };
@@ -12890,9 +12872,9 @@ function mapToCurveSimpleSWU(Fp3, opts) {
   const sqrtRatio = SWUFpSqrtRatio(Fp3, opts.Z);
   if (!Fp3.isOdd)
     throw new Error("Fp.isOdd is not implemented!");
-  return (u35) => {
+  return (u37) => {
     let tv1, tv2, tv3, tv4, tv5, tv6, x15, y18;
-    tv1 = Fp3.sqr(u35);
+    tv1 = Fp3.sqr(u37);
     tv1 = Fp3.mul(tv1, opts.Z);
     tv2 = Fp3.sqr(tv1);
     tv2 = Fp3.add(tv2, tv1);
@@ -12910,11 +12892,11 @@ function mapToCurveSimpleSWU(Fp3, opts) {
     tv2 = Fp3.add(tv2, tv5);
     x15 = Fp3.mul(tv1, tv3);
     const { isValid: isValid3, value } = sqrtRatio(tv2, tv6);
-    y18 = Fp3.mul(tv1, u35);
+    y18 = Fp3.mul(tv1, u37);
     y18 = Fp3.mul(y18, value);
     x15 = Fp3.cmov(x15, tv3, isValid3);
     y18 = Fp3.cmov(y18, value, isValid3);
-    const e1 = Fp3.isOdd(u35) === Fp3.isOdd(y18);
+    const e1 = Fp3.isOdd(u37) === Fp3.isOdd(y18);
     y18 = Fp3.cmov(Fp3.neg(y18), y18, e1);
     const tv4_inv = FpInvertBatch2(Fp3, [tv4], true)[0];
     x15 = Fp3.mul(x15, tv4_inv);
@@ -13144,7 +13126,7 @@ function hash_to_field(msg, count, options) {
   } else {
     throw new Error('expand must be "xmd" or "xof"');
   }
-  const u35 = new Array(count);
+  const u37 = new Array(count);
   for (let i17 = 0; i17 < count; i17++) {
     const e15 = new Array(m12);
     for (let j15 = 0; j15 < m12; j15++) {
@@ -13152,9 +13134,9 @@ function hash_to_field(msg, count, options) {
       const tv2 = prb.subarray(elm_offset, elm_offset + L8);
       e15[j15] = mod2(os2ip(tv2), p17);
     }
-    u35[i17] = e15;
+    u37[i17] = e15;
   }
-  return u35;
+  return u37;
 }
 function isogenyMap(field, map) {
   const coeff = map.map((i17) => Array.from(i17).reverse());
@@ -13184,16 +13166,16 @@ function createHasher2(Point3, mapToCurve, defaults) {
     // Encodes byte string to elliptic curve.
     // hash_to_curve from https://www.rfc-editor.org/rfc/rfc9380#section-3
     hashToCurve(msg, options) {
-      const u35 = hash_to_field(msg, 2, { ...defaults, DST: defaults.DST, ...options });
-      const u0 = map(u35[0]);
-      const u1 = map(u35[1]);
+      const u37 = hash_to_field(msg, 2, { ...defaults, DST: defaults.DST, ...options });
+      const u0 = map(u37[0]);
+      const u1 = map(u37[1]);
       return clear2(u0.add(u1));
     },
     // Encodes byte string to elliptic curve.
     // encode_to_curve from https://www.rfc-editor.org/rfc/rfc9380#section-3
     encodeToCurve(msg, options) {
-      const u35 = hash_to_field(msg, 1, { ...defaults, DST: defaults.encodeDST, ...options });
-      return clear2(map(u35[0]));
+      const u37 = hash_to_field(msg, 1, { ...defaults, DST: defaults.encodeDST, ...options });
+      return clear2(map(u37[0]));
     },
     // Same as encodeToCurve, but without hash
     mapToCurve(scalars) {
@@ -14448,8 +14430,8 @@ var init_fillTransaction = __esm({
 // ../node_modules/viem/_esm/actions/wallet/prepareTransactionRequest.js
 async function prepareTransactionRequest(client, args) {
   let request2 = args;
-  request2.account ?? (request2.account = client.account);
-  request2.parameters ?? (request2.parameters = defaultParameters);
+  request2.account ??= client.account;
+  request2.parameters ??= defaultParameters;
   const { account: account_, chain: chain2 = client.chain, nonceManager: nonceManager2, parameters } = request2;
   const prepareTransactionRequest3 = (() => {
     if (typeof chain2?.prepareTransactionRequest === "function")
@@ -14491,7 +14473,7 @@ async function prepareTransactionRequest(client, args) {
       client,
       phase: "beforeFillTransaction"
     });
-    nonce2 ?? (nonce2 = request2.nonce);
+    nonce2 ??= request2.nonce;
   }
   const attemptFill = (() => {
     if ((parameters.includes("blobVersionedHashes") || parameters.includes("sidecars")) && request2.kzg && request2.blobs)
@@ -14549,7 +14531,7 @@ async function prepareTransactionRequest(client, args) {
       supportsFillTransaction.set(client.uid, false);
     return request2;
   }) : request2;
-  nonce2 ?? (nonce2 = fillResult.nonce);
+  nonce2 ??= fillResult.nonce;
   request2 = {
     ...fillResult,
     ...account3 ? { from: account3?.address } : {},
@@ -15555,7 +15537,7 @@ function encode(type2, value, isArray = false) {
     return pad(boolToHex(value), { size: isArray ? 32 : 1 });
   const intMatch = type2.match(integerRegex);
   if (intMatch) {
-    const [_type2, baseType, bits = "256"] = intMatch;
+    const [_type, baseType, bits = "256"] = intMatch;
     const size12 = Number.parseInt(bits, 10) / 8;
     return numberToHex(value, {
       size: isArray ? 32 : size12,
@@ -15564,7 +15546,7 @@ function encode(type2, value, isArray = false) {
   }
   const bytesMatch = type2.match(bytesRegex);
   if (bytesMatch) {
-    const [_type2, size12] = bytesMatch;
+    const [_type, size12] = bytesMatch;
     if (Number.parseInt(size12, 10) !== (value.length - 2) / 2)
       throw new BytesSizeMismatchError({
         expectedSize: Number.parseInt(size12, 10),
@@ -15574,7 +15556,7 @@ function encode(type2, value, isArray = false) {
   }
   const arrayMatch = type2.match(arrayRegex);
   if (arrayMatch && Array.isArray(value)) {
-    const [_type2, childType] = arrayMatch;
+    const [_type, childType] = arrayMatch;
     const data = [];
     for (let i17 = 0; i17 < value.length; i17++) {
       data.push(encode(childType, value[i17], true));
@@ -17201,8 +17183,8 @@ async function getWebSocketRpcClient(url, options = {}) {
         if (typeof data === "string" && data.trim().length === 0)
           return;
         try {
-          const _data5 = JSON.parse(data);
-          onResponse(_data5);
+          const _data = JSON.parse(data);
+          onResponse(_data);
         } catch (error2) {
           onError(error2);
         }
@@ -17445,7 +17427,7 @@ function validateTypedData(parameters) {
       const value = data[name2];
       const integerMatch = type2.match(integerRegex);
       if (integerMatch && (typeof value === "number" || typeof value === "bigint")) {
-        const [_type2, base5, size_] = integerMatch;
+        const [_type, base5, size_] = integerMatch;
         numberToHex(value, {
           signed: base5 === "int",
           size: Number.parseInt(size_, 10) / 8
@@ -17455,7 +17437,7 @@ function validateTypedData(parameters) {
         throw new InvalidAddressError({ address: value });
       const bytesMatch = type2.match(bytesRegex);
       if (bytesMatch) {
-        const [_type2, size_] = bytesMatch;
+        const [_type, size_] = bytesMatch;
         if (size_ && size(value) !== Number.parseInt(size_, 10))
           throw new BytesSizeMismatchError({
             expectedSize: Number.parseInt(size_, 10),
@@ -17821,7 +17803,7 @@ var init_utils8 = __esm({
   "../node_modules/ox/node_modules/@noble/hashes/esm/utils.js"() {
     init_crypto2();
     isLE3 = /* @__PURE__ */ (() => new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68)();
-    swap32IfBE2 = isLE3 ? (u35) => u35 : byteSwap322;
+    swap32IfBE2 = isLE3 ? (u37) => u37 : byteSwap322;
     Hash3 = class {
     };
   }
@@ -18088,7 +18070,7 @@ var init_u642 = __esm({
   "../node_modules/ox/node_modules/@noble/hashes/esm/_u64.js"() {
     U32_MASK643 = /* @__PURE__ */ BigInt(2 ** 32 - 1);
     _32n3 = /* @__PURE__ */ BigInt(32);
-    shrSH2 = (h20, _l2, s27) => h20 >>> s27;
+    shrSH2 = (h20, _l, s27) => h20 >>> s27;
     shrSL2 = (h20, l22, s27) => h20 << 32 - s27 | l22 >>> s27;
     rotrSH2 = (h20, l22, s27) => h20 >>> s27 | l22 << 32 - s27;
     rotrSL2 = (h20, l22, s27) => h20 << 32 - s27 | l22 >>> s27;
@@ -19777,7 +19759,7 @@ var init_AbiParameters = __esm({
           return padLeft(fromBoolean(value), isArray ? 32 : 1);
         const intMatch = type2.match(integerRegex3);
         if (intMatch) {
-          const [_type2, baseType, bits = "256"] = intMatch;
+          const [_type, baseType, bits = "256"] = intMatch;
           const size12 = Number.parseInt(bits, 10) / 8;
           return fromNumber(value, {
             size: isArray ? 32 : size12,
@@ -19786,7 +19768,7 @@ var init_AbiParameters = __esm({
         }
         const bytesMatch = type2.match(bytesRegex3);
         if (bytesMatch) {
-          const [_type2, size12] = bytesMatch;
+          const [_type, size12] = bytesMatch;
           if (Number.parseInt(size12, 10) !== (value.length - 2) / 2)
             throw new BytesSizeMismatchError2({
               expectedSize: Number.parseInt(size12, 10),
@@ -19796,7 +19778,7 @@ var init_AbiParameters = __esm({
         }
         const arrayMatch = type2.match(arrayRegex2);
         if (arrayMatch && Array.isArray(value)) {
-          const [_type2, childType] = arrayMatch;
+          const [_type, childType] = arrayMatch;
           const data = [];
           for (let i17 = 0; i17 < value.length; i17++) {
             data.push(encode10(childType, value[i17], true));
@@ -20075,13 +20057,13 @@ function invert3(number2, modulo) {
     throw new Error("invert: expected positive modulus, got " + modulo);
   let a25 = mod3(number2, modulo);
   let b16 = modulo;
-  let x15 = _0n15, y18 = _1n15, u35 = _1n15, v20 = _0n15;
+  let x15 = _0n15, y18 = _1n15, u37 = _1n15, v20 = _0n15;
   while (a25 !== _0n15) {
     const q8 = b16 / a25;
     const r19 = b16 % a25;
-    const m12 = x15 - u35 * q8;
+    const m12 = x15 - u37 * q8;
     const n25 = y18 - v20 * q8;
-    b16 = a25, a25 = r19, x15 = u35, y18 = v20, u35 = m12, v20 = n25;
+    b16 = a25, a25 = r19, x15 = u37, y18 = v20, u37 = m12, v20 = n25;
   }
   const gcd2 = b16;
   if (gcd2 !== _1n15)
@@ -20616,7 +20598,7 @@ function weierstrassPoints3(opts) {
   const CURVE = validatePointOpts3(opts);
   const { Fp: Fp3 } = CURVE;
   const Fn6 = Field3(CURVE.n, CURVE.nBitLength);
-  const toBytes21 = CURVE.toBytes || ((_c4, point, _isCompressed) => {
+  const toBytes21 = CURVE.toBytes || ((_c2, point, _isCompressed) => {
     const a25 = point.toAffine();
     return concatBytes5(Uint8Array.from([4]), Fp3.toBytes(a25.x), Fp3.toBytes(a25.y));
   });
@@ -21041,7 +21023,7 @@ function weierstrass3(curveDef) {
   }
   const { ProjectivePoint: Point3, normPrivateKeyToScalar, weierstrassEquation, isWithinCurveOrder } = weierstrassPoints3({
     ...CURVE,
-    toBytes(_c4, point, isCompressed) {
+    toBytes(_c2, point, isCompressed) {
       const a25 = point.toAffine();
       const x15 = Fp3.toBytes(a25.x);
       const cat = concatBytes5;
@@ -21304,33 +21286,33 @@ function weierstrass3(curveDef) {
     const isObj = !isHex2 && !format2 && typeof sg === "object" && sg !== null && typeof sg.r === "bigint" && typeof sg.s === "bigint";
     if (!isHex2 && !isObj)
       throw new Error("invalid signature, expected Uint8Array, hex string or Signature instance");
-    let _sig2 = void 0;
+    let _sig = void 0;
     let P15;
     try {
       if (isObj)
-        _sig2 = new Signature2(sg.r, sg.s);
+        _sig = new Signature2(sg.r, sg.s);
       if (isHex2) {
         try {
           if (format2 !== "compact")
-            _sig2 = Signature2.fromDER(sg);
+            _sig = Signature2.fromDER(sg);
         } catch (derError) {
           if (!(derError instanceof DER3.Err))
             throw derError;
         }
-        if (!_sig2 && format2 !== "der")
-          _sig2 = Signature2.fromCompact(sg);
+        if (!_sig && format2 !== "der")
+          _sig = Signature2.fromCompact(sg);
       }
       P15 = Point3.fromHex(publicKey);
     } catch (error2) {
       return false;
     }
-    if (!_sig2)
+    if (!_sig)
       return false;
-    if (lowS && _sig2.hasHighS())
+    if (lowS && _sig.hasHighS())
       return false;
     if (prehash)
       msgHash = CURVE.hash(msgHash);
-    const { r: r19, s: s27 } = _sig2;
+    const { r: r19, s: s27 } = _sig;
     const h20 = bits2int_modN(msgHash);
     const is3 = invN(s27);
     const u1 = modN2(h20 * is3);
@@ -28109,14 +28091,14 @@ function fallback(transports_, config2 = {}) {
               throw err;
             if (i17 === transports.length - 1)
               throw err;
-            includes ?? (includes = transports.slice(i17 + 1).some((transport3) => {
+            includes ??= transports.slice(i17 + 1).some((transport3) => {
               const { include, exclude } = transport3({ chain: chain2 }).config.methods || {};
               if (include)
                 return include.includes(method);
               if (exclude)
                 return !exclude.includes(method);
               return true;
-            }));
+            });
             if (!includes)
               throw err;
             return fetch2(i17 + 1);
@@ -31450,7 +31432,7 @@ function mock(parameters) {
       const chainId = Number(chain2);
       config2.emitter.emit("change", { chainId });
     },
-    async onDisconnect(_error2) {
+    async onDisconnect(_error) {
       config2.emitter.emit("disconnect");
       connected = false;
     },
@@ -31699,14 +31681,14 @@ function createJSONStorage(getStorage, options) {
   }
   const persistStorage = {
     getItem: (name2) => {
-      var _a16;
+      var _a2;
       const parse6 = (str2) => {
         if (str2 === null) {
           return null;
         }
         return JSON.parse(str2, options == null ? void 0 : options.reviver);
       };
-      const str = (_a16 = storage2.getItem(name2)) != null ? _a16 : null;
+      const str = (_a2 = storage2.getItem(name2)) != null ? _a2 : null;
       if (str instanceof Promise) {
         return str.then(parse6);
       }
@@ -31822,14 +31804,14 @@ var init_middleware = __esm({
       api5.getInitialState = () => configResult;
       let stateFromStorage;
       const hydrate2 = () => {
-        var _a16, _b3;
+        var _a2, _b;
         if (!storage2) return;
         hasHydrated = false;
         hydrationListeners.forEach((cb) => {
           var _a22;
           return cb((_a22 = get3()) != null ? _a22 : configResult);
         });
-        const postRehydrationCallback = ((_b3 = options.onRehydrateStorage) == null ? void 0 : _b3.call(options, (_a16 = get3()) != null ? _a16 : configResult)) || void 0;
+        const postRehydrationCallback = ((_b = options.onRehydrateStorage) == null ? void 0 : _b.call(options, (_a2 = get3()) != null ? _a2 : configResult)) || void 0;
         return toThenable(storage2.getItem.bind(storage2))(options.name).then((deserializedStorageValue) => {
           if (deserializedStorageValue) {
             if (typeof deserializedStorageValue.version === "number" && deserializedStorageValue.version !== options.version) {
@@ -33132,10 +33114,10 @@ var init_reactive_element = __esm({
     } };
     f2 = (t48, s27) => !i2(t48, s27);
     b2 = { attribute: true, type: String, converter: u, reflect: false, useDefault: false, hasChanged: f2 };
-    Symbol.metadata ?? (Symbol.metadata = /* @__PURE__ */ Symbol("metadata")), a.litPropertyMetadata ?? (a.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
+    Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), a.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
     y = class extends HTMLElement {
       static addInitializer(t48) {
-        this._$Ei(), (this.l ?? (this.l = [])).push(t48);
+        this._$Ei(), (this.l ??= []).push(t48);
       }
       static get observedAttributes() {
         return this.finalize(), this._$Eh && [...this._$Eh.keys()];
@@ -33202,7 +33184,7 @@ var init_reactive_element = __esm({
         this._$ES = new Promise((t48) => this.enableUpdating = t48), this._$AL = /* @__PURE__ */ new Map(), this._$E_(), this.requestUpdate(), this.constructor.l?.forEach((t48) => t48(this));
       }
       addController(t48) {
-        (this._$EO ?? (this._$EO = /* @__PURE__ */ new Set())).add(t48), void 0 !== this.renderRoot && this.isConnected && t48.hostConnected?.();
+        (this._$EO ??= /* @__PURE__ */ new Set()).add(t48), void 0 !== this.renderRoot && this.isConnected && t48.hostConnected?.();
       }
       removeController(t48) {
         this._$EO?.delete(t48);
@@ -33217,7 +33199,7 @@ var init_reactive_element = __esm({
         return S2(t48, this.constructor.elementStyles), t48;
       }
       connectedCallback() {
-        this.renderRoot ?? (this.renderRoot = this.createRenderRoot()), this.enableUpdating(true), this._$EO?.forEach((t48) => t48.hostConnected?.());
+        this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(true), this._$EO?.forEach((t48) => t48.hostConnected?.());
       }
       enableUpdating(t48) {
       }
@@ -33246,13 +33228,13 @@ var init_reactive_element = __esm({
       requestUpdate(t48, s27, i17, e15 = false, h20) {
         if (void 0 !== t48) {
           const r19 = this.constructor;
-          if (false === e15 && (h20 = this[t48]), i17 ?? (i17 = r19.getPropertyOptions(t48)), !((i17.hasChanged ?? f2)(h20, s27) || i17.useDefault && i17.reflect && h20 === this._$Ej?.get(t48) && !this.hasAttribute(r19._$Eu(t48, i17)))) return;
+          if (false === e15 && (h20 = this[t48]), i17 ??= r19.getPropertyOptions(t48), !((i17.hasChanged ?? f2)(h20, s27) || i17.useDefault && i17.reflect && h20 === this._$Ej?.get(t48) && !this.hasAttribute(r19._$Eu(t48, i17)))) return;
           this.C(t48, s27, i17);
         }
         false === this.isUpdatePending && (this._$ES = this._$EP());
       }
       C(t48, s27, { useDefault: i17, reflect: e15, wrapped: h20 }, r19) {
-        i17 && !(this._$Ej ?? (this._$Ej = /* @__PURE__ */ new Map())).has(t48) && (this._$Ej.set(t48, r19 ?? s27 ?? this[t48]), true !== h20 || void 0 !== r19) || (this._$AL.has(t48) || (this.hasUpdated || i17 || (s27 = void 0), this._$AL.set(t48, s27)), true === e15 && this._$Em !== t48 && (this._$Eq ?? (this._$Eq = /* @__PURE__ */ new Set())).add(t48));
+        i17 && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(t48) && (this._$Ej.set(t48, r19 ?? s27 ?? this[t48]), true !== h20 || void 0 !== r19) || (this._$AL.has(t48) || (this.hasUpdated || i17 || (s27 = void 0), this._$AL.set(t48, s27)), true === e15 && this._$Em !== t48 && (this._$Eq ??= /* @__PURE__ */ new Set()).add(t48));
       }
       async _$EP() {
         this.isUpdatePending = true;
@@ -33270,7 +33252,7 @@ var init_reactive_element = __esm({
       performUpdate() {
         if (!this.isUpdatePending) return;
         if (!this.hasUpdated) {
-          if (this.renderRoot ?? (this.renderRoot = this.createRenderRoot()), this._$Ep) {
+          if (this.renderRoot ??= this.createRenderRoot(), this._$Ep) {
             for (const [t50, s28] of this._$Ep) this[t50] = s28;
             this._$Ep = void 0;
           }
@@ -33307,14 +33289,14 @@ var init_reactive_element = __esm({
         return true;
       }
       update(t48) {
-        this._$Eq && (this._$Eq = this._$Eq.forEach((t49) => this._$ET(t49, this[t49]))), this._$EM();
+        this._$Eq &&= this._$Eq.forEach((t49) => this._$ET(t49, this[t49])), this._$EM();
       }
       updated(t48) {
       }
       firstUpdated(t48) {
       }
     };
-    y.elementStyles = [], y.shadowRootOptions = { mode: "open" }, y[d("elementProperties")] = /* @__PURE__ */ new Map(), y[d("finalized")] = /* @__PURE__ */ new Map(), p?.({ ReactiveElement: y }), (a.reactiveElementVersions ?? (a.reactiveElementVersions = [])).push("2.1.2");
+    y.elementStyles = [], y.shadowRootOptions = { mode: "open" }, y[d("elementProperties")] = /* @__PURE__ */ new Map(), y[d("finalized")] = /* @__PURE__ */ new Map(), p?.({ ReactiveElement: y }), (a.reactiveElementVersions ??= []).push("2.1.2");
   }
 });
 
@@ -33327,7 +33309,7 @@ function M(t48, i17, s27 = t48, e15) {
   if (i17 === E) return i17;
   let h20 = void 0 !== e15 ? s27._$Co?.[e15] : s27._$Cl;
   const o41 = a2(i17) ? void 0 : i17._$litDirective$;
-  return h20?.constructor !== o41 && (h20?._$AO?.(false), void 0 === o41 ? h20 = void 0 : (h20 = new o41(t48), h20._$AT(t48, s27, e15)), void 0 !== e15 ? (s27._$Co ?? (s27._$Co = []))[e15] = h20 : s27._$Cl = h20), void 0 !== h20 && (i17 = M(t48, h20._$AS(t48, i17.values), h20, e15)), i17;
+  return h20?.constructor !== o41 && (h20?._$AO?.(false), void 0 === o41 ? h20 = void 0 : (h20 = new o41(t48), h20._$AT(t48, s27, e15)), void 0 !== e15 ? (s27._$Co ??= [])[e15] = h20 : s27._$Cl = h20), void 0 !== h20 && (i17 = M(t48, h20._$AS(t48, i17.values), h20, e15)), i17;
 }
 var t2, i3, s2, e3, h2, o3, n4, r3, l2, c3, a2, u2, d2, f3, v, _, m, p2, g, $, y2, x, b3, w, T, E, A, C, P, N3, S3, R, k, H, I, L, z, Z, j, B, D;
 var init_lit_html = __esm({
@@ -33367,24 +33349,24 @@ var init_lit_html = __esm({
       let n25, l22 = 2 === i17 ? "<svg>" : 3 === i17 ? "<math>" : "", c32 = v;
       for (let i18 = 0; i18 < s27; i18++) {
         const s28 = t48[i18];
-        let a25, u35, d20 = -1, f34 = 0;
-        for (; f34 < s28.length && (c32.lastIndex = f34, u35 = c32.exec(s28), null !== u35); ) f34 = c32.lastIndex, c32 === v ? "!--" === u35[1] ? c32 = _ : void 0 !== u35[1] ? c32 = m : void 0 !== u35[2] ? (y2.test(u35[2]) && (n25 = RegExp("</" + u35[2], "g")), c32 = p2) : void 0 !== u35[3] && (c32 = p2) : c32 === p2 ? ">" === u35[0] ? (c32 = n25 ?? v, d20 = -1) : void 0 === u35[1] ? d20 = -2 : (d20 = c32.lastIndex - u35[2].length, a25 = u35[1], c32 = void 0 === u35[3] ? p2 : '"' === u35[3] ? $ : g) : c32 === $ || c32 === g ? c32 = p2 : c32 === _ || c32 === m ? c32 = v : (c32 = p2, n25 = void 0);
+        let a25, u37, d20 = -1, f34 = 0;
+        for (; f34 < s28.length && (c32.lastIndex = f34, u37 = c32.exec(s28), null !== u37); ) f34 = c32.lastIndex, c32 === v ? "!--" === u37[1] ? c32 = _ : void 0 !== u37[1] ? c32 = m : void 0 !== u37[2] ? (y2.test(u37[2]) && (n25 = RegExp("</" + u37[2], "g")), c32 = p2) : void 0 !== u37[3] && (c32 = p2) : c32 === p2 ? ">" === u37[0] ? (c32 = n25 ?? v, d20 = -1) : void 0 === u37[1] ? d20 = -2 : (d20 = c32.lastIndex - u37[2].length, a25 = u37[1], c32 = void 0 === u37[3] ? p2 : '"' === u37[3] ? $ : g) : c32 === $ || c32 === g ? c32 = p2 : c32 === _ || c32 === m ? c32 = v : (c32 = p2, n25 = void 0);
         const x15 = c32 === p2 && t48[i18 + 1].startsWith("/>") ? " " : "";
         l22 += c32 === v ? s28 + r3 : d20 >= 0 ? (e15.push(a25), s28.slice(0, d20) + h2 + s28.slice(d20) + o3 + x15) : s28 + o3 + (-2 === d20 ? i18 : x15);
       }
       return [V(t48, l22 + (t48[s27] || "<?>") + (2 === i17 ? "</svg>" : 3 === i17 ? "</math>" : "")), e15];
     };
-    S3 = class _S2 {
+    S3 = class _S {
       constructor({ strings: t48, _$litType$: i17 }, e15) {
         let r19;
         this.parts = [];
         let l22 = 0, a25 = 0;
-        const u35 = t48.length - 1, d20 = this.parts, [f34, v20] = N3(t48, i17);
-        if (this.el = _S2.createElement(f34, e15), P.currentNode = this.el.content, 2 === i17 || 3 === i17) {
+        const u37 = t48.length - 1, d20 = this.parts, [f34, v20] = N3(t48, i17);
+        if (this.el = _S.createElement(f34, e15), P.currentNode = this.el.content, 2 === i17 || 3 === i17) {
           const t49 = this.el.content.firstChild;
           t49.replaceWith(...t49.childNodes);
         }
-        for (; null !== (r19 = P.nextNode()) && d20.length < u35; ) {
+        for (; null !== (r19 = P.nextNode()) && d20.length < u37; ) {
           if (1 === r19.nodeType) {
             if (r19.hasAttributes()) for (const t49 of r19.getAttributeNames()) if (t49.endsWith(h2)) {
               const i18 = v20[a25++], s27 = r19.getAttribute(t49).split(o3), e16 = /([.?@])?(.*)/.exec(i18);
@@ -33515,7 +33497,7 @@ var init_lit_html = __esm({
         else {
           const e16 = t48;
           let n25, r19;
-          for (t48 = h20[0], n25 = 0; n25 < h20.length - 1; n25++) r19 = M(this, e16[s27 + n25], i17, n25), r19 === E && (r19 = this._$AH[n25]), o41 || (o41 = !a2(r19) || r19 !== this._$AH[n25]), r19 === A ? t48 = A : t48 !== A && (t48 += (r19 ?? "") + h20[n25 + 1]), this._$AH[n25] = r19;
+          for (t48 = h20[0], n25 = 0; n25 < h20.length - 1; n25++) r19 = M(this, e16[s27 + n25], i17, n25), r19 === E && (r19 = this._$AH[n25]), o41 ||= !a2(r19) || r19 !== this._$AH[n25], r19 === A ? t48 = A : t48 !== A && (t48 += (r19 ?? "") + h20[n25 + 1]), this._$AH[n25] = r19;
         }
         o41 && !e15 && this.j(t48);
       }
@@ -33565,7 +33547,7 @@ var init_lit_html = __esm({
     };
     j = { M: h2, P: o3, A: n4, C: 1, L: N3, R, D: d2, V: M, I: k, H, N: L, U: z, B: I, F: Z };
     B = t2.litHtmlPolyfillSupport;
-    B?.(S3, k), (t2.litHtmlVersions ?? (t2.litHtmlVersions = [])).push("3.3.3");
+    B?.(S3, k), (t2.litHtmlVersions ??= []).push("3.3.3");
     D = (t48, i17, s27) => {
       const e15 = s27?.renderBefore ?? i17;
       let h20 = e15._$litPart$;
@@ -33592,9 +33574,8 @@ var init_lit_element = __esm({
         super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
       }
       createRenderRoot() {
-        var _a16;
         const t48 = super.createRenderRoot();
-        return (_a16 = this.renderOptions).renderBefore ?? (_a16.renderBefore = t48.firstChild), t48;
+        return this.renderOptions.renderBefore ??= t48.firstChild, t48;
       }
       update(t48) {
         const r19 = this.render();
@@ -33613,7 +33594,7 @@ var init_lit_element = __esm({
     i4._$litElement$ = true, i4["finalized"] = true, s3.litElementHydrateSupport?.({ LitElement: i4 });
     o4 = s3.litElementPolyfillSupport;
     o4?.({ LitElement: i4 });
-    (s3.litElementVersions ?? (s3.litElementVersions = [])).push("4.2.2");
+    (s3.litElementVersions ??= []).push("4.2.2");
   }
 });
 
@@ -38597,7 +38578,7 @@ function createDefaultFormatters(cache = {
     })
   };
 }
-var ErrorCode, FormatError, InvalidValueError, InvalidValueTypeError, MissingValueError, _a2, IntlMessageFormat;
+var ErrorCode, FormatError, InvalidValueError, InvalidValueTypeError, MissingValueError, IntlMessageFormat;
 var init_intl_messageformat = __esm({
   "../node_modules/intl-messageformat/index.js"() {
     init_fast_memoize();
@@ -38633,8 +38614,8 @@ var init_intl_messageformat = __esm({
         super(`The intl string context variable "${variableId}" was not provided to the string "${originalMessage}"`, "MISSING_VALUE", originalMessage);
       }
     };
-    IntlMessageFormat = (_a2 = class {
-      constructor(message, locales = _a2.defaultLocale, overrideFormats, opts) {
+    IntlMessageFormat = class IntlMessageFormat2 {
+      constructor(message, locales = IntlMessageFormat2.defaultLocale, overrideFormats, opts) {
         this.formatterCache = {
           number: {},
           dateTime: {},
@@ -38655,82 +38636,94 @@ var init_intl_messageformat = __esm({
         this.resolvedOptions = () => ({ locale: this.resolvedLocale?.toString() || Intl.NumberFormat.supportedLocalesOf(this.locales)[0] });
         this.getAst = () => this.ast;
         this.locales = locales;
-        this.resolvedLocale = _a2.resolveLocale(locales);
+        this.resolvedLocale = IntlMessageFormat2.resolveLocale(locales);
         if (typeof message === "string") {
           this.message = message;
-          if (!_a2.__parse) throw new TypeError("IntlMessageFormat.__parse must be set to process `message` of type `string`");
+          if (!IntlMessageFormat2.__parse) throw new TypeError("IntlMessageFormat.__parse must be set to process `message` of type `string`");
           const { ...parseOpts2 } = opts || {};
-          this.ast = _a2.__parse(message, {
+          this.ast = IntlMessageFormat2.__parse(message, {
             ...parseOpts2,
             locale: this.resolvedLocale
           });
         } else this.ast = message;
         if (!Array.isArray(this.ast)) throw new TypeError("A message must be provided as a String or AST.");
-        this.formats = mergeConfigs(_a2.formats, overrideFormats);
+        this.formats = mergeConfigs(IntlMessageFormat2.formats, overrideFormats);
         this.formatters = opts && opts.formatters || createDefaultFormatters(this.formatterCache);
       }
+      static {
+        this.memoizedDefaultLocale = null;
+      }
       static get defaultLocale() {
-        if (!_a2.memoizedDefaultLocale) _a2.memoizedDefaultLocale = new Intl.NumberFormat().resolvedOptions().locale;
-        return _a2.memoizedDefaultLocale;
+        if (!IntlMessageFormat2.memoizedDefaultLocale) IntlMessageFormat2.memoizedDefaultLocale = new Intl.NumberFormat().resolvedOptions().locale;
+        return IntlMessageFormat2.memoizedDefaultLocale;
       }
-    }, _a2.memoizedDefaultLocale = null, _a2.resolveLocale = (locales) => {
-      if (typeof Intl.Locale === "undefined") return;
-      const supportedLocales = Intl.NumberFormat.supportedLocalesOf(locales);
-      if (supportedLocales.length > 0) return new Intl.Locale(supportedLocales[0]);
-      return new Intl.Locale(typeof locales === "string" ? locales : locales[0]);
-    }, _a2.__parse = parse, _a2.formats = {
-      number: {
-        integer: { maximumFractionDigits: 0 },
-        currency: { style: "currency" },
-        percent: { style: "percent" }
-      },
-      date: {
-        short: {
-          month: "numeric",
-          day: "numeric",
-          year: "2-digit"
-        },
-        medium: {
-          month: "short",
-          day: "numeric",
-          year: "numeric"
-        },
-        long: {
-          month: "long",
-          day: "numeric",
-          year: "numeric"
-        },
-        full: {
-          weekday: "long",
-          month: "long",
-          day: "numeric",
-          year: "numeric"
-        }
-      },
-      time: {
-        short: {
-          hour: "numeric",
-          minute: "numeric"
-        },
-        medium: {
-          hour: "numeric",
-          minute: "numeric",
-          second: "numeric"
-        },
-        long: {
-          hour: "numeric",
-          minute: "numeric",
-          second: "numeric",
-          timeZoneName: "short"
-        },
-        full: {
-          hour: "numeric",
-          minute: "numeric",
-          second: "numeric",
-          timeZoneName: "short"
-        }
+      static {
+        this.resolveLocale = (locales) => {
+          if (typeof Intl.Locale === "undefined") return;
+          const supportedLocales = Intl.NumberFormat.supportedLocalesOf(locales);
+          if (supportedLocales.length > 0) return new Intl.Locale(supportedLocales[0]);
+          return new Intl.Locale(typeof locales === "string" ? locales : locales[0]);
+        };
       }
-    }, _a2);
+      static {
+        this.__parse = parse;
+      }
+      static {
+        this.formats = {
+          number: {
+            integer: { maximumFractionDigits: 0 },
+            currency: { style: "currency" },
+            percent: { style: "percent" }
+          },
+          date: {
+            short: {
+              month: "numeric",
+              day: "numeric",
+              year: "2-digit"
+            },
+            medium: {
+              month: "short",
+              day: "numeric",
+              year: "numeric"
+            },
+            long: {
+              month: "long",
+              day: "numeric",
+              year: "numeric"
+            },
+            full: {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+              year: "numeric"
+            }
+          },
+          time: {
+            short: {
+              hour: "numeric",
+              minute: "numeric"
+            },
+            medium: {
+              hour: "numeric",
+              minute: "numeric",
+              second: "numeric"
+            },
+            long: {
+              hour: "numeric",
+              minute: "numeric",
+              second: "numeric",
+              timeZoneName: "short"
+            },
+            full: {
+              hour: "numeric",
+              minute: "numeric",
+              second: "numeric",
+              timeZoneName: "short"
+            }
+          }
+        };
+      }
+    };
   }
 });
 
@@ -39249,12 +39242,12 @@ function createIntlService(config2 = defaultConfig2) {
       if (value === null || value === void 0) {
         return "0";
       }
-      const _value2 = typeof value === "string" ? Number.parseFloat(value) : value;
+      const _value = typeof value === "string" ? Number.parseFloat(value) : value;
       const mergedOptions = {
         ...formatNumberDefaultOptions,
         ...options
       };
-      return intl.formatNumber(_value2, mergedOptions) || "";
+      return intl.formatNumber(_value, mergedOptions) || "";
     },
     formatRelativeTime: (value, unit, options) => {
       return intl.formatRelativeTime(value, unit, options);
@@ -62830,7 +62823,7 @@ var init_TokenRole = __esm({
 });
 
 // ../node_modules/ox/_esm/core/Transaction.js
-function fromRpc7(transaction, _options4 = {}) {
+function fromRpc7(transaction, _options = {}) {
   if (!transaction)
     return null;
   const signature = extract2(transaction);
@@ -62864,7 +62857,7 @@ function fromRpc7(transaction, _options4 = {}) {
     transaction_.v = yParityToV(signature.yParity);
   return transaction_;
 }
-function toRpc8(transaction, _options4) {
+function toRpc8(transaction, _options) {
   const rpc2 = {};
   rpc2.blockHash = transaction.blockHash;
   rpc2.blockNumber = typeof transaction.blockNumber === "bigint" ? fromNumber(transaction.blockNumber) : null;
@@ -62938,7 +62931,7 @@ __export(Transaction_exports, {
   toRpc: () => toRpc9,
   toRpcType: () => toRpcType2
 });
-function fromRpc8(transaction, _options4 = {}) {
+function fromRpc8(transaction, _options = {}) {
   if (!transaction)
     return null;
   const transaction_ = fromRpc7(transaction);
@@ -62972,7 +62965,7 @@ function fromRpc8(transaction, _options4 = {}) {
   }
   return transaction_;
 }
-function toRpc9(transaction, _options4) {
+function toRpc9(transaction, _options) {
   const rpc2 = toRpc8(transaction);
   rpc2.type = toRpcType2[transaction.type];
   if (transaction.authorizationList)
@@ -79078,19 +79071,22 @@ var init_style_css = __esm({
 });
 
 // ../node_modules/@lukso/web-components/dist/shared/tailwind-element/index.js
-var tailwindElement, TailwindStyledElement, _a3, TailwindElement;
+var tailwindElement, TailwindStyledElement, TailwindElement;
 var init_tailwind_element = __esm({
   "../node_modules/@lukso/web-components/dist/shared/tailwind-element/index.js"() {
     init_style_css();
     init_lit();
     tailwindElement = r(style_default);
-    TailwindStyledElement = (style2) => {
-      var _a16;
-      return _a16 = class extends i4 {
-      }, _a16.styles = style2 ? [tailwindElement, r(style2)] : [tailwindElement], _a16;
+    TailwindStyledElement = (style2) => class extends i4 {
+      static {
+        this.styles = style2 ? [tailwindElement, r(style2)] : [tailwindElement];
+      }
     };
-    TailwindElement = (_a3 = class extends i4 {
-    }, _a3.styles = [tailwindElement], _a3);
+    TailwindElement = class extends i4 {
+      static {
+        this.styles = [tailwindElement];
+      }
+    };
   }
 });
 
@@ -82993,7 +82989,7 @@ var init_task = __esm({
       }
       async run(t48) {
         let s27, h20;
-        t48 ?? (t48 = this.T()), this.O = t48, 1 === this.i ? this.q?.abort() : (this.t = void 0, this.o = void 0, this.h = void 0), this.i = 1, "afterUpdate" === this.autoRun ? queueMicrotask((() => this._.requestUpdate())) : this._.requestUpdate();
+        t48 ??= this.T(), this.O = t48, 1 === this.i ? this.q?.abort() : (this.t = void 0, this.o = void 0, this.h = void 0), this.i = 1, "afterUpdate" === this.autoRun ? queueMicrotask((() => this._.requestUpdate())) : this._.requestUpdate();
         const r19 = ++this.p;
         this.q = new AbortController();
         let e15 = false;
@@ -87774,7 +87770,7 @@ var init_tools = __esm({
     rotlBH4 = (h20, l22, s27) => l22 << s27 - 32 | h20 >>> 64 - s27;
     rotlBL4 = (h20, l22, s27) => h20 << s27 - 32 | l22 >>> 64 - s27;
     isLE4 = new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68;
-    swap32IfBE3 = isLE4 ? (u35) => u35 : byteSwap323;
+    swap32IfBE3 = isLE4 ? (u37) => u37 : byteSwap323;
     typeof Uint8Array.from([]).toHex === "function" && Uint8Array.fromHex;
     Hash4 = class {
     };
@@ -109765,10 +109761,10 @@ var require_qr_code_styling = __commonJS({
               for (h22 = 0; h22 < 15; h22 += 1) d21 = !t52 && 1 == (s28 >> h22 & 1), h22 < 8 ? n27[8][o42 - h22 - 1] = d21 : h22 < 9 ? n27[8][15 - h22 - 1 + 1] = d21 : n27[8][15 - h22 - 1] = d21;
               n27[o42 - 8][8] = !t52;
             }, A14 = function(t52, e19) {
-              for (var i21 = -1, r23 = o42 - 1, s28 = 7, h22 = 0, d21 = a25.getMaskFunction(e19), u36 = o42 - 1; u36 > 0; u36 -= 2) for (6 == u36 && (u36 -= 1); ; ) {
-                for (var c33 = 0; c33 < 2; c33 += 1) if (null == n27[r23][u36 - c33]) {
+              for (var i21 = -1, r23 = o42 - 1, s28 = 7, h22 = 0, d21 = a25.getMaskFunction(e19), u38 = o42 - 1; u38 > 0; u38 -= 2) for (6 == u38 && (u38 -= 1); ; ) {
+                for (var c33 = 0; c33 < 2; c33 += 1) if (null == n27[r23][u38 - c33]) {
                   var l23 = false;
-                  h22 < t52.length && (l23 = 1 == (t52[h22] >>> s28 & 1)), d21(r23, u36 - c33) && (l23 = !l23), n27[r23][u36 - c33] = l23, -1 == (s28 -= 1) && (h22 += 1, s28 = 7);
+                  h22 < t52.length && (l23 = 1 == (t52[h22] >>> s28 & 1)), d21(r23, u38 - c33) && (l23 = !l23), n27[r23][u38 - c33] = l23, -1 == (s28 -= 1) && (h22 += 1, s28 = 7);
                 }
                 if ((r23 += i21) < 0 || o42 <= r23) {
                   r23 -= i21, i21 = -i21;
@@ -109776,7 +109772,7 @@ var require_qr_code_styling = __commonJS({
                 }
               }
             }, M18 = function(t52, e19, i21) {
-              for (var r23 = u35.getRSBlocks(t52, e19), n28 = c32(), o43 = 0; o43 < i21.length; o43 += 1) {
+              for (var r23 = u37.getRSBlocks(t52, e19), n28 = c32(), o43 = 0; o43 < i21.length; o43 += 1) {
                 var s28 = i21[o43];
                 n28.put(s28.getMode(), 4), n28.put(s28.getLength(), a25.getLengthInBits(s28.getMode(), t52)), s28.write(n28);
               }
@@ -109787,10 +109783,10 @@ var require_qr_code_styling = __commonJS({
               for (; !(n28.getLengthInBits() >= 8 * h22 || (n28.put(236, 8), n28.getLengthInBits() >= 8 * h22)); ) n28.put(17, 8);
               return (function(t53, e20) {
                 for (var i22 = 0, r24 = 0, n29 = 0, o44 = new Array(e20.length), s29 = new Array(e20.length), h23 = 0; h23 < e20.length; h23 += 1) {
-                  var u36 = e20[h23].dataCount, c33 = e20[h23].totalCount - u36;
-                  r24 = Math.max(r24, u36), n29 = Math.max(n29, c33), o44[h23] = new Array(u36);
+                  var u38 = e20[h23].dataCount, c33 = e20[h23].totalCount - u38;
+                  r24 = Math.max(r24, u38), n29 = Math.max(n29, c33), o44[h23] = new Array(u38);
                   for (var l23 = 0; l23 < o44[h23].length; l23 += 1) o44[h23][l23] = 255 & t53.getBuffer()[l23 + i22];
-                  i22 += u36;
+                  i22 += u38;
                   var g27 = a25.getErrorCorrectPolynomial(c33), f35 = d20(o44[h23], g27.getLength() - 1).mod(g27);
                   for (s29[h23] = new Array(g27.getLength() - 1), l23 = 0; l23 < s29[h23].length; l23 += 1) {
                     var w24 = l23 + f35.getLength() - s29[h23].length;
@@ -109832,7 +109828,7 @@ var require_qr_code_styling = __commonJS({
             }, v21.make = function() {
               if (i20 < 1) {
                 for (var t52 = 1; t52 < 40; t52++) {
-                  for (var e19 = u35.getRSBlocks(t52, r22), n28 = c32(), o43 = 0; o43 < p18.length; o43++) {
+                  for (var e19 = u37.getRSBlocks(t52, r22), n28 = c32(), o43 = 0; o43 < p18.length; o43++) {
                     var s28 = p18[o43];
                     n28.put(s28.getMode(), 4), n28.put(s28.getLength(), a25.getLengthInBits(s28.getMode(), t52)), s28.write(n28);
                   }
@@ -109863,9 +109859,9 @@ var require_qr_code_styling = __commonJS({
             }, v21.createSvgTag = function(t52, e19, i21, r23) {
               var n28 = {};
               "object" == typeof arguments[0] && (t52 = (n28 = arguments[0]).cellSize, e19 = n28.margin, i21 = n28.alt, r23 = n28.title), t52 = t52 || 2, e19 = void 0 === e19 ? 4 * t52 : e19, (i21 = "string" == typeof i21 ? { text: i21 } : i21 || {}).text = i21.text || null, i21.id = i21.text ? i21.id || "qrcode-description" : null, (r23 = "string" == typeof r23 ? { text: r23 } : r23 || {}).text = r23.text || null, r23.id = r23.text ? r23.id || "qrcode-title" : null;
-              var o43, s28, a26, h22, d21 = v21.getModuleCount() * t52 + 2 * e19, u36 = "";
-              for (h22 = "l" + t52 + ",0 0," + t52 + " -" + t52 + ",0 0,-" + t52 + "z ", u36 += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"', u36 += n28.scalable ? "" : ' width="' + d21 + 'px" height="' + d21 + 'px"', u36 += ' viewBox="0 0 ' + d21 + " " + d21 + '" ', u36 += ' preserveAspectRatio="xMinYMin meet"', u36 += r23.text || i21.text ? ' role="img" aria-labelledby="' + $13([r23.id, i21.id].join(" ").trim()) + '"' : "", u36 += ">", u36 += r23.text ? '<title id="' + $13(r23.id) + '">' + $13(r23.text) + "</title>" : "", u36 += i21.text ? '<description id="' + $13(i21.id) + '">' + $13(i21.text) + "</description>" : "", u36 += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>', u36 += '<path d="', s28 = 0; s28 < v21.getModuleCount(); s28 += 1) for (a26 = s28 * t52 + e19, o43 = 0; o43 < v21.getModuleCount(); o43 += 1) v21.isDark(s28, o43) && (u36 += "M" + (o43 * t52 + e19) + "," + a26 + h22);
-              return (u36 += '" stroke="transparent" fill="black"/>') + "</svg>";
+              var o43, s28, a26, h22, d21 = v21.getModuleCount() * t52 + 2 * e19, u38 = "";
+              for (h22 = "l" + t52 + ",0 0," + t52 + " -" + t52 + ",0 0,-" + t52 + "z ", u38 += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"', u38 += n28.scalable ? "" : ' width="' + d21 + 'px" height="' + d21 + 'px"', u38 += ' viewBox="0 0 ' + d21 + " " + d21 + '" ', u38 += ' preserveAspectRatio="xMinYMin meet"', u38 += r23.text || i21.text ? ' role="img" aria-labelledby="' + $13([r23.id, i21.id].join(" ").trim()) + '"' : "", u38 += ">", u38 += r23.text ? '<title id="' + $13(r23.id) + '">' + $13(r23.text) + "</title>" : "", u38 += i21.text ? '<description id="' + $13(i21.id) + '">' + $13(i21.text) + "</description>" : "", u38 += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>', u38 += '<path d="', s28 = 0; s28 < v21.getModuleCount(); s28 += 1) for (a26 = s28 * t52 + e19, o43 = 0; o43 < v21.getModuleCount(); o43 += 1) v21.isDark(s28, o43) && (u38 += "M" + (o43 * t52 + e19) + "," + a26 + h22);
+              return (u38 += '" stroke="transparent" fill="black"/>') + "</svg>";
             }, v21.createDataURL = function(t52, e19) {
               t52 = t52 || 2, e19 = void 0 === e19 ? 4 * t52 : e19;
               var i21 = v21.getModuleCount() * t52 + 2 * e19, r23 = e19, n28 = i21 - e19;
@@ -109906,17 +109902,17 @@ var require_qr_code_styling = __commonJS({
             return v21.createASCII = function(t52, e19) {
               if ((t52 = t52 || 1) < 2) return (function(t53) {
                 t53 = void 0 === t53 ? 2 : t53;
-                var e20, i22, r24, n29, o44, s29 = 1 * v21.getModuleCount() + 2 * t53, a27 = t53, h23 = s29 - t53, d22 = { "\u2588\u2588": "\u2588", "\u2588 ": "\u2580", " \u2588": "\u2584", "  ": " " }, u37 = { "\u2588\u2588": "\u2580", "\u2588 ": "\u2580", " \u2588": " ", "  ": " " }, c34 = "";
+                var e20, i22, r24, n29, o44, s29 = 1 * v21.getModuleCount() + 2 * t53, a27 = t53, h23 = s29 - t53, d22 = { "\u2588\u2588": "\u2588", "\u2588 ": "\u2580", " \u2588": "\u2584", "  ": " " }, u39 = { "\u2588\u2588": "\u2580", "\u2588 ": "\u2580", " \u2588": " ", "  ": " " }, c34 = "";
                 for (e20 = 0; e20 < s29; e20 += 2) {
-                  for (r24 = Math.floor((e20 - a27) / 1), n29 = Math.floor((e20 + 1 - a27) / 1), i22 = 0; i22 < s29; i22 += 1) o44 = "\u2588", a27 <= i22 && i22 < h23 && a27 <= e20 && e20 < h23 && v21.isDark(r24, Math.floor((i22 - a27) / 1)) && (o44 = " "), a27 <= i22 && i22 < h23 && a27 <= e20 + 1 && e20 + 1 < h23 && v21.isDark(n29, Math.floor((i22 - a27) / 1)) ? o44 += " " : o44 += "\u2588", c34 += t53 < 1 && e20 + 1 >= h23 ? u37[o44] : d22[o44];
+                  for (r24 = Math.floor((e20 - a27) / 1), n29 = Math.floor((e20 + 1 - a27) / 1), i22 = 0; i22 < s29; i22 += 1) o44 = "\u2588", a27 <= i22 && i22 < h23 && a27 <= e20 && e20 < h23 && v21.isDark(r24, Math.floor((i22 - a27) / 1)) && (o44 = " "), a27 <= i22 && i22 < h23 && a27 <= e20 + 1 && e20 + 1 < h23 && v21.isDark(n29, Math.floor((i22 - a27) / 1)) ? o44 += " " : o44 += "\u2588", c34 += t53 < 1 && e20 + 1 >= h23 ? u39[o44] : d22[o44];
                   c34 += "\n";
                 }
                 return s29 % 2 && t53 > 0 ? c34.substring(0, c34.length - s29 - 1) + Array(s29 + 1).join("\u2580") : c34.substring(0, c34.length - 1);
               })(e19);
               t52 -= 1, e19 = void 0 === e19 ? 2 * t52 : e19;
-              var i21, r23, n28, o43, s28 = v21.getModuleCount() * t52 + 2 * e19, a26 = e19, h22 = s28 - e19, d21 = Array(t52 + 1).join("\u2588\u2588"), u36 = Array(t52 + 1).join("  "), c33 = "", l23 = "";
+              var i21, r23, n28, o43, s28 = v21.getModuleCount() * t52 + 2 * e19, a26 = e19, h22 = s28 - e19, d21 = Array(t52 + 1).join("\u2588\u2588"), u38 = Array(t52 + 1).join("  "), c33 = "", l23 = "";
               for (i21 = 0; i21 < s28; i21 += 1) {
-                for (n28 = Math.floor((i21 - a26) / t52), l23 = "", r23 = 0; r23 < s28; r23 += 1) o43 = 1, a26 <= r23 && r23 < h22 && a26 <= i21 && i21 < h22 && v21.isDark(n28, Math.floor((r23 - a26) / t52)) && (o43 = 0), l23 += o43 ? d21 : u36;
+                for (n28 = Math.floor((i21 - a26) / t52), l23 = "", r23 = 0; r23 < s28; r23 += 1) o43 = 1, a26 <= r23 && r23 < h22 && a26 <= i21 && i21 < h22 && v21.isDark(n28, Math.floor((r23 - a26) / t52)) && (o43 = 0), l23 += o43 ? d21 : u38;
                 for (n28 = 0; n28 < t52; n28 += 1) c33 += l23 + "\n";
               }
               return c33.substring(0, c33.length - 1);
@@ -110059,9 +110055,9 @@ var require_qr_code_styling = __commonJS({
             }
             for (r22 = 0; r22 < e18; r22 += 1) for (n27 = 0; n27 < e18 - 6; n27 += 1) t51.isDark(r22, n27) && !t51.isDark(r22, n27 + 1) && t51.isDark(r22, n27 + 2) && t51.isDark(r22, n27 + 3) && t51.isDark(r22, n27 + 4) && !t51.isDark(r22, n27 + 5) && t51.isDark(r22, n27 + 6) && (i20 += 40);
             for (n27 = 0; n27 < e18; n27 += 1) for (r22 = 0; r22 < e18 - 6; r22 += 1) t51.isDark(r22, n27) && !t51.isDark(r22 + 1, n27) && t51.isDark(r22 + 2, n27) && t51.isDark(r22 + 3, n27) && t51.isDark(r22 + 4, n27) && !t51.isDark(r22 + 5, n27) && t51.isDark(r22 + 6, n27) && (i20 += 40);
-            var u36 = 0;
-            for (n27 = 0; n27 < e18; n27 += 1) for (r22 = 0; r22 < e18; r22 += 1) t51.isDark(r22, n27) && (u36 += 1);
-            return i20 + Math.abs(100 * u36 / e18 / e18 - 50) / 5 * 10;
+            var u38 = 0;
+            for (n27 = 0; n27 < e18; n27 += 1) for (r22 = 0; r22 < e18; r22 += 1) t51.isDark(r22, n27) && (u38 += 1);
+            return i20 + Math.abs(100 * u38 / e18 / e18 - 50) / 5 * 10;
           }, n26), h20 = (function() {
             for (var t51 = new Array(256), e18 = new Array(256), i20 = 0; i20 < 8; i20 += 1) t51[i20] = 1 << i20;
             for (i20 = 8; i20 < 256; i20 += 1) t51[i20] = t51[i20 - 4] ^ t51[i20 - 5] ^ t51[i20 - 6] ^ t51[i20 - 8];
@@ -110096,7 +110092,7 @@ var require_qr_code_styling = __commonJS({
             } };
             return r22;
           }
-          var u35 = /* @__PURE__ */ (function() {
+          var u37 = /* @__PURE__ */ (function() {
             var t51 = [[1, 26, 19], [1, 26, 16], [1, 26, 13], [1, 26, 9], [1, 44, 34], [1, 44, 28], [1, 44, 22], [1, 44, 16], [1, 70, 55], [1, 70, 44], [2, 35, 17], [2, 35, 13], [1, 100, 80], [2, 50, 32], [2, 50, 24], [4, 25, 9], [1, 134, 108], [2, 67, 43], [2, 33, 15, 2, 34, 16], [2, 33, 11, 2, 34, 12], [2, 86, 68], [4, 43, 27], [4, 43, 19], [4, 43, 15], [2, 98, 78], [4, 49, 31], [2, 32, 14, 4, 33, 15], [4, 39, 13, 1, 40, 14], [2, 121, 97], [2, 60, 38, 2, 61, 39], [4, 40, 18, 2, 41, 19], [4, 40, 14, 2, 41, 15], [2, 146, 116], [3, 58, 36, 2, 59, 37], [4, 36, 16, 4, 37, 17], [4, 36, 12, 4, 37, 13], [2, 86, 68, 2, 87, 69], [4, 69, 43, 1, 70, 44], [6, 43, 19, 2, 44, 20], [6, 43, 15, 2, 44, 16], [4, 101, 81], [1, 80, 50, 4, 81, 51], [4, 50, 22, 4, 51, 23], [3, 36, 12, 8, 37, 13], [2, 116, 92, 2, 117, 93], [6, 58, 36, 2, 59, 37], [4, 46, 20, 6, 47, 21], [7, 42, 14, 4, 43, 15], [4, 133, 107], [8, 59, 37, 1, 60, 38], [8, 44, 20, 4, 45, 21], [12, 33, 11, 4, 34, 12], [3, 145, 115, 1, 146, 116], [4, 64, 40, 5, 65, 41], [11, 36, 16, 5, 37, 17], [11, 36, 12, 5, 37, 13], [5, 109, 87, 1, 110, 88], [5, 65, 41, 5, 66, 42], [5, 54, 24, 7, 55, 25], [11, 36, 12, 7, 37, 13], [5, 122, 98, 1, 123, 99], [7, 73, 45, 3, 74, 46], [15, 43, 19, 2, 44, 20], [3, 45, 15, 13, 46, 16], [1, 135, 107, 5, 136, 108], [10, 74, 46, 1, 75, 47], [1, 50, 22, 15, 51, 23], [2, 42, 14, 17, 43, 15], [5, 150, 120, 1, 151, 121], [9, 69, 43, 4, 70, 44], [17, 50, 22, 1, 51, 23], [2, 42, 14, 19, 43, 15], [3, 141, 113, 4, 142, 114], [3, 70, 44, 11, 71, 45], [17, 47, 21, 4, 48, 22], [9, 39, 13, 16, 40, 14], [3, 135, 107, 5, 136, 108], [3, 67, 41, 13, 68, 42], [15, 54, 24, 5, 55, 25], [15, 43, 15, 10, 44, 16], [4, 144, 116, 4, 145, 117], [17, 68, 42], [17, 50, 22, 6, 51, 23], [19, 46, 16, 6, 47, 17], [2, 139, 111, 7, 140, 112], [17, 74, 46], [7, 54, 24, 16, 55, 25], [34, 37, 13], [4, 151, 121, 5, 152, 122], [4, 75, 47, 14, 76, 48], [11, 54, 24, 14, 55, 25], [16, 45, 15, 14, 46, 16], [6, 147, 117, 4, 148, 118], [6, 73, 45, 14, 74, 46], [11, 54, 24, 16, 55, 25], [30, 46, 16, 2, 47, 17], [8, 132, 106, 4, 133, 107], [8, 75, 47, 13, 76, 48], [7, 54, 24, 22, 55, 25], [22, 45, 15, 13, 46, 16], [10, 142, 114, 2, 143, 115], [19, 74, 46, 4, 75, 47], [28, 50, 22, 6, 51, 23], [33, 46, 16, 4, 47, 17], [8, 152, 122, 4, 153, 123], [22, 73, 45, 3, 74, 46], [8, 53, 23, 26, 54, 24], [12, 45, 15, 28, 46, 16], [3, 147, 117, 10, 148, 118], [3, 73, 45, 23, 74, 46], [4, 54, 24, 31, 55, 25], [11, 45, 15, 31, 46, 16], [7, 146, 116, 7, 147, 117], [21, 73, 45, 7, 74, 46], [1, 53, 23, 37, 54, 24], [19, 45, 15, 26, 46, 16], [5, 145, 115, 10, 146, 116], [19, 75, 47, 10, 76, 48], [15, 54, 24, 25, 55, 25], [23, 45, 15, 25, 46, 16], [13, 145, 115, 3, 146, 116], [2, 74, 46, 29, 75, 47], [42, 54, 24, 1, 55, 25], [23, 45, 15, 28, 46, 16], [17, 145, 115], [10, 74, 46, 23, 75, 47], [10, 54, 24, 35, 55, 25], [19, 45, 15, 35, 46, 16], [17, 145, 115, 1, 146, 116], [14, 74, 46, 21, 75, 47], [29, 54, 24, 19, 55, 25], [11, 45, 15, 46, 46, 16], [13, 145, 115, 6, 146, 116], [14, 74, 46, 23, 75, 47], [44, 54, 24, 7, 55, 25], [59, 46, 16, 1, 47, 17], [12, 151, 121, 7, 152, 122], [12, 75, 47, 26, 76, 48], [39, 54, 24, 14, 55, 25], [22, 45, 15, 41, 46, 16], [6, 151, 121, 14, 152, 122], [6, 75, 47, 34, 76, 48], [46, 54, 24, 10, 55, 25], [2, 45, 15, 64, 46, 16], [17, 152, 122, 4, 153, 123], [29, 74, 46, 14, 75, 47], [49, 54, 24, 10, 55, 25], [24, 45, 15, 46, 46, 16], [4, 152, 122, 18, 153, 123], [13, 74, 46, 32, 75, 47], [48, 54, 24, 14, 55, 25], [42, 45, 15, 32, 46, 16], [20, 147, 117, 4, 148, 118], [40, 75, 47, 7, 76, 48], [43, 54, 24, 22, 55, 25], [10, 45, 15, 67, 46, 16], [19, 148, 118, 6, 149, 119], [18, 75, 47, 31, 76, 48], [34, 54, 24, 34, 55, 25], [20, 45, 15, 61, 46, 16]], e18 = function(t52, e19) {
               var i21 = {};
               return i21.totalCount = t52, i21.dataCount = e19, i21;
@@ -110116,7 +110112,7 @@ var require_qr_code_styling = __commonJS({
                 }
               })(i21, r22);
               if (void 0 === n27) throw "bad rs block @ typeNumber:" + i21 + "/errorCorrectionLevel:" + r22;
-              for (var o42 = n27.length / 3, a26 = [], h21 = 0; h21 < o42; h21 += 1) for (var d21 = n27[3 * h21 + 0], u36 = n27[3 * h21 + 1], c33 = n27[3 * h21 + 2], l23 = 0; l23 < d21; l23 += 1) a26.push(e18(u36, c33));
+              for (var o42 = n27.length / 3, a26 = [], h21 = 0; h21 < o42; h21 += 1) for (var d21 = n27[3 * h21 + 0], u38 = n27[3 * h21 + 1], c33 = n27[3 * h21 + 2], l23 = 0; l23 < d21; l23 += 1) a26.push(e18(u38, c33));
               return a26;
             } };
             return i20;
@@ -110273,12 +110269,12 @@ var require_qr_code_styling = __commonJS({
               } }, s29 = function(t53) {
                 for (var e20 = 1 << t53, i22 = 1 + (1 << t53), r24 = t53 + 1, o44 = a27(), s30 = 0; s30 < e20; s30 += 1) o44.add(String.fromCharCode(s30));
                 o44.add(String.fromCharCode(e20)), o44.add(String.fromCharCode(i22));
-                var h22, d22, u36, c33 = p17(), l23 = (h22 = c33, d22 = 0, u36 = 0, { write: function(t54, e21) {
+                var h22, d22, u38, c33 = p17(), l23 = (h22 = c33, d22 = 0, u38 = 0, { write: function(t54, e21) {
                   if (t54 >>> e21 != 0) throw "length over";
-                  for (; d22 + e21 >= 8; ) h22.writeByte(255 & (t54 << d22 | u36)), e21 -= 8 - d22, t54 >>>= 8 - d22, u36 = 0, d22 = 0;
-                  u36 |= t54 << d22, d22 += e21;
+                  for (; d22 + e21 >= 8; ) h22.writeByte(255 & (t54 << d22 | u38)), e21 -= 8 - d22, t54 >>>= 8 - d22, u38 = 0, d22 = 0;
+                  u38 |= t54 << d22, d22 += e21;
                 }, flush: function() {
-                  d22 > 0 && h22.writeByte(u36);
+                  d22 > 0 && h22.writeByte(u38);
                 } });
                 l23.write(e20, r24);
                 var g27 = 0, f35 = String.fromCharCode(n28[g27]);
@@ -110537,14 +110533,14 @@ var require_qr_code_styling = __commonJS({
             this._basicExtraRounded({ x: t50, y: e17, size: i18, rotation: r20 });
           }
         }
-        const u35 = { dot: "dot", square: "square" }, c32 = Object.values(u35);
+        const u37 = { dot: "dot", square: "square" }, c32 = Object.values(u37);
         class l22 {
           constructor({ svg: t50, type: e17, window: i18 }) {
             this._svg = t50, this._type = e17, this._window = i18;
           }
           draw(t50, e17, i18, r20) {
             let n26;
-            n26 = this._type === u35.square ? this._drawSquare : this._drawDot, n26.call(this, { x: t50, y: e17, size: i18, rotation: r20 });
+            n26 = this._type === u37.square ? this._drawSquare : this._drawDot, n26.call(this, { x: t50, y: e17, size: i18, rotation: r20 });
           }
           _rotateFigure({ x: t50, y: e17, size: i18, rotation: r20 = 0, draw: n26 }) {
             var o42;
@@ -110619,11 +110615,11 @@ var require_qr_code_styling = __commonJS({
             if (!this._qr) throw "QR code is not defined";
             const r20 = this._options, n26 = this._qr.getModuleCount();
             if (n26 > r20.width || n26 > r20.height) throw "The canvas is too small.";
-            const o42 = Math.min(r20.width, r20.height) - 2 * r20.margin, a26 = r20.shape === g26 ? o42 / Math.sqrt(2) : o42, h21 = this._roundSize(a26 / n26), d21 = this._roundSize((r20.width - n26 * h21) / 2), u36 = this._roundSize((r20.height - n26 * h21) / 2), c33 = new s27({ svg: this._element, type: r20.dotsOptions.type, window: this._window });
+            const o42 = Math.min(r20.width, r20.height) - 2 * r20.margin, a26 = r20.shape === g26 ? o42 / Math.sqrt(2) : o42, h21 = this._roundSize(a26 / n26), d21 = this._roundSize((r20.width - n26 * h21) / 2), u38 = this._roundSize((r20.height - n26 * h21) / 2), c33 = new s27({ svg: this._element, type: r20.dotsOptions.type, window: this._window });
             this._dotsClipPath = this._window.document.createElementNS("http://www.w3.org/2000/svg", "clipPath"), this._dotsClipPath.setAttribute("id", `clip-path-dot-color-${this._instanceId}`), this._defs.appendChild(this._dotsClipPath), this._createColor({ options: null === (e17 = r20.dotsOptions) || void 0 === e17 ? void 0 : e17.gradient, color: r20.dotsOptions.color, additionalRotation: 0, x: 0, y: 0, height: r20.height, width: r20.width, name: `dot-color-${this._instanceId}` });
-            for (let e18 = 0; e18 < n26; e18++) for (let r21 = 0; r21 < n26; r21++) t50 && !t50(e18, r21) || (null === (i18 = this._qr) || void 0 === i18 ? void 0 : i18.isDark(e18, r21)) && (c33.draw(d21 + r21 * h21, u36 + e18 * h21, h21, ((i19, o43) => !(r21 + i19 < 0 || e18 + o43 < 0 || r21 + i19 >= n26 || e18 + o43 >= n26) && !(t50 && !t50(e18 + o43, r21 + i19)) && !!this._qr && this._qr.isDark(e18 + o43, r21 + i19))), c33._element && this._dotsClipPath && this._dotsClipPath.appendChild(c33._element));
+            for (let e18 = 0; e18 < n26; e18++) for (let r21 = 0; r21 < n26; r21++) t50 && !t50(e18, r21) || (null === (i18 = this._qr) || void 0 === i18 ? void 0 : i18.isDark(e18, r21)) && (c33.draw(d21 + r21 * h21, u38 + e18 * h21, h21, ((i19, o43) => !(r21 + i19 < 0 || e18 + o43 < 0 || r21 + i19 >= n26 || e18 + o43 >= n26) && !(t50 && !t50(e18 + o43, r21 + i19)) && !!this._qr && this._qr.isDark(e18 + o43, r21 + i19))), c33._element && this._dotsClipPath && this._dotsClipPath.appendChild(c33._element));
             if (r20.shape === g26) {
-              const t51 = this._roundSize((o42 / h21 - n26) / 2), e18 = n26 + 2 * t51, i19 = d21 - t51 * h21, r21 = u36 - t51 * h21, s28 = [], a27 = this._roundSize(e18 / 2);
+              const t51 = this._roundSize((o42 / h21 - n26) / 2), e18 = n26 + 2 * t51, i19 = d21 - t51 * h21, r21 = u38 - t51 * h21, s28 = [], a27 = this._roundSize(e18 / 2);
               for (let i20 = 0; i20 < e18; i20++) {
                 s28[i20] = [];
                 for (let r22 = 0; r22 < e18; r22++) i20 >= t51 - 1 && i20 <= e18 - t51 && r22 >= t51 - 1 && r22 <= e18 - t51 || Math.sqrt((i20 - a27) * (i20 - a27) + (r22 - a27) * (r22 - a27)) > a27 ? s28[i20][r22] = 0 : s28[i20][r22] = this._qr.isDark(r22 - 2 * t51 < 0 ? r22 : r22 >= n26 ? r22 - 2 * t51 : r22 - t51, i20 - 2 * t51 < 0 ? i20 : i20 >= n26 ? i20 - 2 * t51 : i20 - t51) ? 1 : 0;
@@ -110638,7 +110634,7 @@ var require_qr_code_styling = __commonJS({
             if (!this._qr) throw "QR code is not defined";
             const t50 = this._element, e17 = this._options;
             if (!t50) throw "Element code is not defined";
-            const i18 = this._qr.getModuleCount(), r20 = Math.min(e17.width, e17.height) - 2 * e17.margin, n26 = e17.shape === g26 ? r20 / Math.sqrt(2) : r20, o42 = this._roundSize(n26 / i18), a26 = 7 * o42, u36 = 3 * o42, p18 = this._roundSize((e17.width - i18 * o42) / 2), v21 = this._roundSize((e17.height - i18 * o42) / 2);
+            const i18 = this._qr.getModuleCount(), r20 = Math.min(e17.width, e17.height) - 2 * e17.margin, n26 = e17.shape === g26 ? r20 / Math.sqrt(2) : r20, o42 = this._roundSize(n26 / i18), a26 = 7 * o42, u38 = 3 * o42, p18 = this._roundSize((e17.width - i18 * o42) / 2), v21 = this._roundSize((e17.height - i18 * o42) / 2);
             [[0, 0, 0], [1, 0, Math.PI / 2], [0, 1, -Math.PI / 2]].forEach((([t51, r21, n27]) => {
               var g27, _11, m13, b17, y19, x16, S18, C11, A15, M19, $14, O14, D10, k13;
               const z12 = p18 + t51 * o42 * (i18 - 7), B10 = v21 + r21 * o42 * (i18 - 7);
@@ -110653,9 +110649,9 @@ var require_qr_code_styling = __commonJS({
                   return !!(null === (n28 = f34[e18 + r22]) || void 0 === n28 ? void 0 : n28[i19 + t53]);
                 })), t52._element && P15 && P15.appendChild(t52._element));
               }
-              if (((null === (C11 = e17.cornersDotOptions) || void 0 === C11 ? void 0 : C11.gradient) || (null === (A15 = e17.cornersDotOptions) || void 0 === A15 ? void 0 : A15.color)) && (I8 = this._window.document.createElementNS("http://www.w3.org/2000/svg", "clipPath"), I8.setAttribute("id", `clip-path-corners-dot-color-${t51}-${r21}-${this._instanceId}`), this._defs.appendChild(I8), this._cornersDotClipPath = I8, this._createColor({ options: null === (M19 = e17.cornersDotOptions) || void 0 === M19 ? void 0 : M19.gradient, color: null === ($14 = e17.cornersDotOptions) || void 0 === $14 ? void 0 : $14.color, additionalRotation: n27, x: z12 + 2 * o42, y: B10 + 2 * o42, height: u36, width: u36, name: `corners-dot-color-${t51}-${r21}-${this._instanceId}` })), (null === (O14 = e17.cornersDotOptions) || void 0 === O14 ? void 0 : O14.type) && c32.includes(e17.cornersDotOptions.type)) {
+              if (((null === (C11 = e17.cornersDotOptions) || void 0 === C11 ? void 0 : C11.gradient) || (null === (A15 = e17.cornersDotOptions) || void 0 === A15 ? void 0 : A15.color)) && (I8 = this._window.document.createElementNS("http://www.w3.org/2000/svg", "clipPath"), I8.setAttribute("id", `clip-path-corners-dot-color-${t51}-${r21}-${this._instanceId}`), this._defs.appendChild(I8), this._cornersDotClipPath = I8, this._createColor({ options: null === (M19 = e17.cornersDotOptions) || void 0 === M19 ? void 0 : M19.gradient, color: null === ($14 = e17.cornersDotOptions) || void 0 === $14 ? void 0 : $14.color, additionalRotation: n27, x: z12 + 2 * o42, y: B10 + 2 * o42, height: u38, width: u38, name: `corners-dot-color-${t51}-${r21}-${this._instanceId}` })), (null === (O14 = e17.cornersDotOptions) || void 0 === O14 ? void 0 : O14.type) && c32.includes(e17.cornersDotOptions.type)) {
                 const t52 = new l22({ svg: this._element, type: e17.cornersDotOptions.type, window: this._window });
-                t52.draw(z12 + 2 * o42, B10 + 2 * o42, u36, n27), t52._element && I8 && I8.appendChild(t52._element);
+                t52.draw(z12 + 2 * o42, B10 + 2 * o42, u38, n27), t52._element && I8 && I8.appendChild(t52._element);
               } else {
                 const t52 = new s27({ svg: this._element, type: (null === (D10 = e17.cornersDotOptions) || void 0 === D10 ? void 0 : D10.type) || e17.dotsOptions.type, window: this._window });
                 for (let e18 = 0; e18 < w23.length; e18++) for (let i19 = 0; i19 < w23[e18].length; i19++) (null === (k13 = w23[e18]) || void 0 === k13 ? void 0 : k13[i19]) && (t52.draw(z12 + i19 * o42, B10 + e18 * o42, o42, ((t53, r22) => {
@@ -110697,8 +110693,8 @@ var require_qr_code_styling = __commonJS({
             }));
           }
           async drawImage({ width: t50, height: e17, count: i18, dotSize: r20 }) {
-            const n26 = this._options, o42 = this._roundSize((n26.width - i18 * r20) / 2), s28 = this._roundSize((n26.height - i18 * r20) / 2), a26 = o42 + this._roundSize(n26.imageOptions.margin + (i18 * r20 - t50) / 2), h21 = s28 + this._roundSize(n26.imageOptions.margin + (i18 * r20 - e17) / 2), d21 = t50 - 2 * n26.imageOptions.margin, u36 = e17 - 2 * n26.imageOptions.margin, c33 = this._window.document.createElementNS("http://www.w3.org/2000/svg", "image");
-            c33.setAttribute("href", this._imageUri || ""), c33.setAttribute("xlink:href", this._imageUri || ""), c33.setAttribute("x", String(a26)), c33.setAttribute("y", String(h21)), c33.setAttribute("width", `${d21}px`), c33.setAttribute("height", `${u36}px`), this._element.appendChild(c33);
+            const n26 = this._options, o42 = this._roundSize((n26.width - i18 * r20) / 2), s28 = this._roundSize((n26.height - i18 * r20) / 2), a26 = o42 + this._roundSize(n26.imageOptions.margin + (i18 * r20 - t50) / 2), h21 = s28 + this._roundSize(n26.imageOptions.margin + (i18 * r20 - e17) / 2), d21 = t50 - 2 * n26.imageOptions.margin, u38 = e17 - 2 * n26.imageOptions.margin, c33 = this._window.document.createElementNS("http://www.w3.org/2000/svg", "image");
+            c33.setAttribute("href", this._imageUri || ""), c33.setAttribute("xlink:href", this._imageUri || ""), c33.setAttribute("x", String(a26)), c33.setAttribute("y", String(h21)), c33.setAttribute("width", `${d21}px`), c33.setAttribute("height", `${u38}px`), this._element.appendChild(c33);
           }
           _createColor({ options: t50, color: e17, additionalRotation: i18, x: r20, y: n26, height: o42, width: s28, name: a26 }) {
             const h21 = s28 > o42 ? s28 : o42, d21 = this._window.document.createElementNS("http://www.w3.org/2000/svg", "rect");
@@ -110707,8 +110703,8 @@ var require_qr_code_styling = __commonJS({
               if ("radial" === t50.type) e18 = this._window.document.createElementNS("http://www.w3.org/2000/svg", "radialGradient"), e18.setAttribute("id", a26), e18.setAttribute("gradientUnits", "userSpaceOnUse"), e18.setAttribute("fx", String(r20 + s28 / 2)), e18.setAttribute("fy", String(n26 + o42 / 2)), e18.setAttribute("cx", String(r20 + s28 / 2)), e18.setAttribute("cy", String(n26 + o42 / 2)), e18.setAttribute("r", String(h21 / 2));
               else {
                 const h22 = ((t50.rotation || 0) + i18) % (2 * Math.PI), d22 = (h22 + 2 * Math.PI) % (2 * Math.PI);
-                let u36 = r20 + s28 / 2, c33 = n26 + o42 / 2, l23 = r20 + s28 / 2, g27 = n26 + o42 / 2;
-                d22 >= 0 && d22 <= 0.25 * Math.PI || d22 > 1.75 * Math.PI && d22 <= 2 * Math.PI ? (u36 -= s28 / 2, c33 -= o42 / 2 * Math.tan(h22), l23 += s28 / 2, g27 += o42 / 2 * Math.tan(h22)) : d22 > 0.25 * Math.PI && d22 <= 0.75 * Math.PI ? (c33 -= o42 / 2, u36 -= s28 / 2 / Math.tan(h22), g27 += o42 / 2, l23 += s28 / 2 / Math.tan(h22)) : d22 > 0.75 * Math.PI && d22 <= 1.25 * Math.PI ? (u36 += s28 / 2, c33 += o42 / 2 * Math.tan(h22), l23 -= s28 / 2, g27 -= o42 / 2 * Math.tan(h22)) : d22 > 1.25 * Math.PI && d22 <= 1.75 * Math.PI && (c33 += o42 / 2, u36 += s28 / 2 / Math.tan(h22), g27 -= o42 / 2, l23 -= s28 / 2 / Math.tan(h22)), e18 = this._window.document.createElementNS("http://www.w3.org/2000/svg", "linearGradient"), e18.setAttribute("id", a26), e18.setAttribute("gradientUnits", "userSpaceOnUse"), e18.setAttribute("x1", String(Math.round(u36))), e18.setAttribute("y1", String(Math.round(c33))), e18.setAttribute("x2", String(Math.round(l23))), e18.setAttribute("y2", String(Math.round(g27)));
+                let u38 = r20 + s28 / 2, c33 = n26 + o42 / 2, l23 = r20 + s28 / 2, g27 = n26 + o42 / 2;
+                d22 >= 0 && d22 <= 0.25 * Math.PI || d22 > 1.75 * Math.PI && d22 <= 2 * Math.PI ? (u38 -= s28 / 2, c33 -= o42 / 2 * Math.tan(h22), l23 += s28 / 2, g27 += o42 / 2 * Math.tan(h22)) : d22 > 0.25 * Math.PI && d22 <= 0.75 * Math.PI ? (c33 -= o42 / 2, u38 -= s28 / 2 / Math.tan(h22), g27 += o42 / 2, l23 += s28 / 2 / Math.tan(h22)) : d22 > 0.75 * Math.PI && d22 <= 1.25 * Math.PI ? (u38 += s28 / 2, c33 += o42 / 2 * Math.tan(h22), l23 -= s28 / 2, g27 -= o42 / 2 * Math.tan(h22)) : d22 > 1.25 * Math.PI && d22 <= 1.75 * Math.PI && (c33 += o42 / 2, u38 += s28 / 2 / Math.tan(h22), g27 -= o42 / 2, l23 -= s28 / 2 / Math.tan(h22)), e18 = this._window.document.createElementNS("http://www.w3.org/2000/svg", "linearGradient"), e18.setAttribute("id", a26), e18.setAttribute("gradientUnits", "userSpaceOnUse"), e18.setAttribute("x1", String(Math.round(u38))), e18.setAttribute("y1", String(Math.round(c33))), e18.setAttribute("x2", String(Math.round(l23))), e18.setAttribute("y2", String(Math.round(g27)));
               }
               t50.colorStops.forEach((({ offset: t51, color: i19 }) => {
                 const r21 = this._window.document.createElementNS("http://www.w3.org/2000/svg", "stop");
@@ -111145,7 +111141,7 @@ function isUpExtensionInstalled(timeout = 200) {
     }, timeout);
   });
 }
-var import_debug, import_debug2, import_debug3, import_debug4, import_debug5, __defProp3, __getOwnPropDesc3, __decorateClass2, styles_default, style, _a4, ConnectModalBase, logInfo, UP_EXTENSION_ID, WagmiService, wagmiService, SUPPORTED_WALLET_IDS_MOBILE, SUPPORTED_WALLET_IDS_DESKTOP, WALLETS_API_URL, REOWN_PROJECT_ID, MOBILE_APP_DEEP_LINK_PREFIX, up_cube_glass_default, renderCloseButton, renderBackButton, renderLogo, renderTitle, renderPlaceholder, styles_default2, baseStyle, buttonStyles, _a5, UpModalButton, LUKSO_MAINNET_ID, ModalHeader, logInfo2, prewarmWalletConnectUri, walletConnectDeepLinkUrl, logInfo3, EoaConnectionView, UP_EXTENSION_RDNS, logInfo4, ConnectionView, QrCodeView, SignUpView, logInfo5, ConnectModal;
+var import_debug, import_debug2, import_debug3, import_debug4, import_debug5, __defProp3, __getOwnPropDesc3, __decorateClass2, styles_default, style, ConnectModalBase, logInfo, UP_EXTENSION_ID, WagmiService, wagmiService, SUPPORTED_WALLET_IDS_MOBILE, SUPPORTED_WALLET_IDS_DESKTOP, WALLETS_API_URL, REOWN_PROJECT_ID, MOBILE_APP_DEEP_LINK_PREFIX, up_cube_glass_default, renderCloseButton, renderBackButton, renderLogo, renderTitle, renderPlaceholder, styles_default2, baseStyle, buttonStyles, UpModalButton, LUKSO_MAINNET_ID, ModalHeader, logInfo2, prewarmWalletConnectUri, walletConnectDeepLinkUrl, logInfo3, EoaConnectionView, UP_EXTENSION_RDNS, logInfo4, ConnectionView, QrCodeView, SignUpView, logInfo5, ConnectModal;
 var init_chunk_UNZJGZS4 = __esm({
   "../node_modules/@lukso/up-modal/dist/chunk-UNZJGZS4.js"() {
     init_lit();
@@ -111211,8 +111207,11 @@ var init_chunk_UNZJGZS4 = __esm({
   ${r(styles_default)}
 `;
     injectGlobalStyles();
-    ConnectModalBase = (_a4 = class extends i4 {
-    }, _a4.styles = [style], _a4);
+    ConnectModalBase = class extends i4 {
+      static {
+        this.styles = [style];
+      }
+    };
     logInfo = (0, import_debug2.default)("connect-modal:info");
     UP_EXTENSION_ID = "cloud.universalprofile";
     WagmiService = class {
@@ -111305,12 +111304,15 @@ var init_chunk_UNZJGZS4 = __esm({
     buttonStyles = i`
   ${r(styles_default2)}
 `;
-    UpModalButton = (_a5 = class extends withTheme(withDeviceService(i4)) {
+    UpModalButton = class extends withTheme(withDeviceService(i4)) {
       constructor() {
         super(...arguments);
         this.disabled = false;
         this.isLoading = false;
         this.loadingText = "";
+      }
+      static {
+        this.styles = [baseStyle, buttonStyles];
       }
       get size() {
         return this.device?.isMobile ? "medium" : "large";
@@ -111336,7 +111338,7 @@ var init_chunk_UNZJGZS4 = __esm({
           event.stopPropagation();
         }
       }
-    }, _a5.styles = [baseStyle, buttonStyles], _a5);
+    };
     __decorateClass2([
       n6({ type: Boolean })
     ], UpModalButton.prototype, "disabled", 2);
@@ -111793,7 +111795,7 @@ var init_chunk_UNZJGZS4 = __esm({
             )
           )}`,
           // Error state
-          error: (_error2) => {
+          error: (_error) => {
             return b3`<div class="flex flex-col justify-center items-center py-10">
           <div class="mb-4">${this.formatMessage("connect_modal_failed_to_load")}</div>
           <up-modal-button .theme=${this.theme} @click=${() => this.walletsTask.run()}>${this.formatMessage("connect_modal_try_again")}</up-modal-button>
@@ -113247,14 +113249,14 @@ function createJSONStorage2(getStorage, options) {
   }
   const persistStorage = {
     getItem: (name2) => {
-      var _a16;
+      var _a2;
       const parse6 = (str2) => {
         if (str2 === null) {
           return null;
         }
         return JSON.parse(str2, options == null ? void 0 : options.reviver);
       };
-      const str = (_a16 = storage2.getItem(name2)) != null ? _a16 : null;
+      const str = (_a2 = storage2.getItem(name2)) != null ? _a2 : null;
       if (str instanceof Promise) {
         return str.then(parse6);
       }
@@ -113346,14 +113348,14 @@ var init_middleware2 = __esm({
       api5.getInitialState = () => configResult;
       let stateFromStorage;
       const hydrate2 = () => {
-        var _a16, _b3;
+        var _a2, _b;
         if (!storage2) return;
         hasHydrated = false;
         hydrationListeners.forEach((cb) => {
           var _a22;
           return cb((_a22 = get3()) != null ? _a22 : configResult);
         });
-        const postRehydrationCallback = ((_b3 = options.onRehydrateStorage) == null ? void 0 : _b3.call(options, (_a16 = get3()) != null ? _a16 : configResult)) || void 0;
+        const postRehydrationCallback = ((_b = options.onRehydrateStorage) == null ? void 0 : _b.call(options, (_a2 = get3()) != null ? _a2 : configResult)) || void 0;
         return toThenable2(storage2.getItem.bind(storage2))(options.name).then((deserializedStorageValue) => {
           if (deserializedStorageValue) {
             if (typeof deserializedStorageValue.version === "number" && deserializedStorageValue.version !== options.version) {
@@ -115146,12 +115148,12 @@ function isValidCode(code2) {
 function serialize6(error2, { shouldIncludeStack = false } = {}) {
   const serialized = {};
   if (error2 && typeof error2 === "object" && !Array.isArray(error2) && hasKey(error2, "code") && isValidCode(error2.code)) {
-    const _error2 = error2;
-    serialized.code = _error2.code;
-    if (_error2.message && typeof _error2.message === "string") {
-      serialized.message = _error2.message;
-      if (hasKey(_error2, "data")) {
-        serialized.data = _error2.data;
+    const _error = error2;
+    serialized.code = _error.code;
+    if (_error.message && typeof _error.message === "string") {
+      serialized.message = _error.message;
+      if (hasKey(_error, "data")) {
+        serialized.data = _error.data;
       }
     } else {
       serialized.message = getMessageFromCode(serialized.code);
@@ -115293,6 +115295,8 @@ var init_errors4 = __esm({
       }
     };
     EthereumRpcError = class extends Error {
+      code;
+      data;
       constructor(code2, message, data) {
         if (!Number.isInteger(code2)) {
           throw new Error('"code" must be an integer.');
@@ -115301,8 +115305,6 @@ var init_errors4 = __esm({
           throw new Error('"message" must be a nonempty string.');
         }
         super(message);
-        __publicField(this, "code");
-        __publicField(this, "data");
         this.code = code2;
         if (data !== void 0) {
           this.data = data;
@@ -115574,15 +115576,15 @@ var init_injectFontStyle = __esm({
 
 // ../node_modules/preact/dist/preact.module.js
 function d4(n25, l22) {
-  for (var u35 in l22) n25[u35] = l22[u35];
+  for (var u37 in l22) n25[u37] = l22[u37];
   return n25;
 }
 function w3(n25) {
   n25 && n25.parentNode && n25.parentNode.removeChild(n25);
 }
-function _3(l22, u35, t48) {
+function _3(l22, u37, t48) {
   var i17, o41, r19, f34 = {};
-  for (r19 in u35) "key" == r19 ? i17 = u35[r19] : "ref" == r19 ? o41 = u35[r19] : f34[r19] = u35[r19];
+  for (r19 in u37) "key" == r19 ? i17 = u37[r19] : "ref" == r19 ? o41 = u37[r19] : f34[r19] = u37[r19];
   if (arguments.length > 2 && (f34.children = arguments.length > 3 ? n8.call(arguments, 2) : t48), "function" == typeof l22 && null != l22.defaultProps) for (r19 in l22.defaultProps) void 0 === f34[r19] && (f34[r19] = l22.defaultProps[r19]);
   return g2(l22, f34, i17, o41, null);
 }
@@ -115598,14 +115600,14 @@ function k2(n25, l22) {
 }
 function x3(n25, l22) {
   if (null == l22) return n25.__ ? x3(n25.__, n25.__i + 1) : null;
-  for (var u35; l22 < n25.__k.length; l22++) if (null != (u35 = n25.__k[l22]) && null != u35.__e) return u35.__e;
+  for (var u37; l22 < n25.__k.length; l22++) if (null != (u37 = n25.__k[l22]) && null != u37.__e) return u37.__e;
   return "function" == typeof n25.type ? x3(n25) : null;
 }
 function C2(n25) {
-  var l22, u35;
+  var l22, u37;
   if (null != (n25 = n25.__) && null != n25.__c) {
-    for (n25.__e = n25.__c.base = null, l22 = 0; l22 < n25.__k.length; l22++) if (null != (u35 = n25.__k[l22]) && null != u35.__e) {
-      n25.__e = n25.__c.base = u35.__e;
+    for (n25.__e = n25.__c.base = null, l22 = 0; l22 < n25.__k.length; l22++) if (null != (u37 = n25.__k[l22]) && null != u37.__e) {
+      n25.__e = n25.__c.base = u37.__e;
       break;
     }
     return C2(n25);
@@ -115615,35 +115617,35 @@ function M2(n25) {
   (!n25.__d && (n25.__d = true) && i10.push(n25) && !P2.__r++ || o9 !== l4.debounceRendering) && ((o9 = l4.debounceRendering) || r11)(P2);
 }
 function P2() {
-  var n25, u35, t48, o41, r19, e15, c32, s27;
-  for (i10.sort(f5); n25 = i10.shift(); ) n25.__d && (u35 = i10.length, o41 = void 0, e15 = (r19 = (t48 = n25).__v).__e, c32 = [], s27 = [], t48.__P && ((o41 = d4({}, r19)).__v = r19.__v + 1, l4.vnode && l4.vnode(o41), O(t48.__P, o41, r19, t48.__n, t48.__P.namespaceURI, 32 & r19.__u ? [e15] : null, c32, null == e15 ? x3(r19) : e15, !!(32 & r19.__u), s27), o41.__v = r19.__v, o41.__.__k[o41.__i] = o41, j3(c32, o41, s27), o41.__e != e15 && C2(o41)), i10.length > u35 && i10.sort(f5));
+  var n25, u37, t48, o41, r19, e15, c32, s27;
+  for (i10.sort(f5); n25 = i10.shift(); ) n25.__d && (u37 = i10.length, o41 = void 0, e15 = (r19 = (t48 = n25).__v).__e, c32 = [], s27 = [], t48.__P && ((o41 = d4({}, r19)).__v = r19.__v + 1, l4.vnode && l4.vnode(o41), O(t48.__P, o41, r19, t48.__n, t48.__P.namespaceURI, 32 & r19.__u ? [e15] : null, c32, null == e15 ? x3(r19) : e15, !!(32 & r19.__u), s27), o41.__v = r19.__v, o41.__.__k[o41.__i] = o41, j3(c32, o41, s27), o41.__e != e15 && C2(o41)), i10.length > u37 && i10.sort(f5));
   P2.__r = 0;
 }
-function S5(n25, l22, u35, t48, i17, o41, r19, f34, e15, c32, s27) {
+function S5(n25, l22, u37, t48, i17, o41, r19, f34, e15, c32, s27) {
   var a25, p17, y18, d20, w23, _10 = t48 && t48.__k || v3, g26 = l22.length;
-  for (u35.__d = e15, $2(u35, l22, _10), e15 = u35.__d, a25 = 0; a25 < g26; a25++) null != (y18 = u35.__k[a25]) && (p17 = -1 === y18.__i ? h5 : _10[y18.__i] || h5, y18.__i = a25, O(n25, y18, p17, i17, o41, r19, f34, e15, c32, s27), d20 = y18.__e, y18.ref && p17.ref != y18.ref && (p17.ref && N4(p17.ref, null, y18), s27.push(y18.ref, y18.__c || d20, y18)), null == w23 && null != d20 && (w23 = d20), 65536 & y18.__u || p17.__k === y18.__k ? e15 = I2(y18, e15, n25) : "function" == typeof y18.type && void 0 !== y18.__d ? e15 = y18.__d : d20 && (e15 = d20.nextSibling), y18.__d = void 0, y18.__u &= -196609);
-  u35.__d = e15, u35.__e = w23;
+  for (u37.__d = e15, $2(u37, l22, _10), e15 = u37.__d, a25 = 0; a25 < g26; a25++) null != (y18 = u37.__k[a25]) && (p17 = -1 === y18.__i ? h5 : _10[y18.__i] || h5, y18.__i = a25, O(n25, y18, p17, i17, o41, r19, f34, e15, c32, s27), d20 = y18.__e, y18.ref && p17.ref != y18.ref && (p17.ref && N4(p17.ref, null, y18), s27.push(y18.ref, y18.__c || d20, y18)), null == w23 && null != d20 && (w23 = d20), 65536 & y18.__u || p17.__k === y18.__k ? e15 = I2(y18, e15, n25) : "function" == typeof y18.type && void 0 !== y18.__d ? e15 = y18.__d : d20 && (e15 = d20.nextSibling), y18.__d = void 0, y18.__u &= -196609);
+  u37.__d = e15, u37.__e = w23;
 }
-function $2(n25, l22, u35) {
-  var t48, i17, o41, r19, f34, e15 = l22.length, c32 = u35.length, s27 = c32, a25 = 0;
-  for (n25.__k = [], t48 = 0; t48 < e15; t48++) null != (i17 = l22[t48]) && "boolean" != typeof i17 && "function" != typeof i17 ? (r19 = t48 + a25, (i17 = n25.__k[t48] = "string" == typeof i17 || "number" == typeof i17 || "bigint" == typeof i17 || i17.constructor == String ? g2(null, i17, null, null, null) : y4(i17) ? g2(b5, { children: i17 }, null, null, null) : void 0 === i17.constructor && i17.__b > 0 ? g2(i17.type, i17.props, i17.key, i17.ref ? i17.ref : null, i17.__v) : i17).__ = n25, i17.__b = n25.__b + 1, o41 = null, -1 !== (f34 = i17.__i = L2(i17, u35, r19, s27)) && (s27--, (o41 = u35[f34]) && (o41.__u |= 131072)), null == o41 || null === o41.__v ? (-1 == f34 && a25--, "function" != typeof i17.type && (i17.__u |= 65536)) : f34 !== r19 && (f34 == r19 - 1 ? a25-- : f34 == r19 + 1 ? a25++ : (f34 > r19 ? a25-- : a25++, i17.__u |= 65536))) : i17 = n25.__k[t48] = null;
-  if (s27) for (t48 = 0; t48 < c32; t48++) null != (o41 = u35[t48]) && 0 == (131072 & o41.__u) && (o41.__e == n25.__d && (n25.__d = x3(o41)), V2(o41, o41));
+function $2(n25, l22, u37) {
+  var t48, i17, o41, r19, f34, e15 = l22.length, c32 = u37.length, s27 = c32, a25 = 0;
+  for (n25.__k = [], t48 = 0; t48 < e15; t48++) null != (i17 = l22[t48]) && "boolean" != typeof i17 && "function" != typeof i17 ? (r19 = t48 + a25, (i17 = n25.__k[t48] = "string" == typeof i17 || "number" == typeof i17 || "bigint" == typeof i17 || i17.constructor == String ? g2(null, i17, null, null, null) : y4(i17) ? g2(b5, { children: i17 }, null, null, null) : void 0 === i17.constructor && i17.__b > 0 ? g2(i17.type, i17.props, i17.key, i17.ref ? i17.ref : null, i17.__v) : i17).__ = n25, i17.__b = n25.__b + 1, o41 = null, -1 !== (f34 = i17.__i = L2(i17, u37, r19, s27)) && (s27--, (o41 = u37[f34]) && (o41.__u |= 131072)), null == o41 || null === o41.__v ? (-1 == f34 && a25--, "function" != typeof i17.type && (i17.__u |= 65536)) : f34 !== r19 && (f34 == r19 - 1 ? a25-- : f34 == r19 + 1 ? a25++ : (f34 > r19 ? a25-- : a25++, i17.__u |= 65536))) : i17 = n25.__k[t48] = null;
+  if (s27) for (t48 = 0; t48 < c32; t48++) null != (o41 = u37[t48]) && 0 == (131072 & o41.__u) && (o41.__e == n25.__d && (n25.__d = x3(o41)), V2(o41, o41));
 }
-function I2(n25, l22, u35) {
+function I2(n25, l22, u37) {
   var t48, i17;
   if ("function" == typeof n25.type) {
-    for (t48 = n25.__k, i17 = 0; t48 && i17 < t48.length; i17++) t48[i17] && (t48[i17].__ = n25, l22 = I2(t48[i17], l22, u35));
+    for (t48 = n25.__k, i17 = 0; t48 && i17 < t48.length; i17++) t48[i17] && (t48[i17].__ = n25, l22 = I2(t48[i17], l22, u37));
     return l22;
   }
-  n25.__e != l22 && (l22 && n25.type && !u35.contains(l22) && (l22 = x3(n25)), u35.insertBefore(n25.__e, l22 || null), l22 = n25.__e);
+  n25.__e != l22 && (l22 && n25.type && !u37.contains(l22) && (l22 = x3(n25)), u37.insertBefore(n25.__e, l22 || null), l22 = n25.__e);
   do {
     l22 = l22 && l22.nextSibling;
   } while (null != l22 && 8 === l22.nodeType);
   return l22;
 }
-function L2(n25, l22, u35, t48) {
-  var i17 = n25.key, o41 = n25.type, r19 = u35 - 1, f34 = u35 + 1, e15 = l22[u35];
-  if (null === e15 || e15 && i17 == e15.key && o41 === e15.type && 0 == (131072 & e15.__u)) return u35;
+function L2(n25, l22, u37, t48) {
+  var i17 = n25.key, o41 = n25.type, r19 = u37 - 1, f34 = u37 + 1, e15 = l22[u37];
+  if (null === e15 || e15 && i17 == e15.key && o41 === e15.type && 0 == (131072 & e15.__u)) return u37;
   if (t48 > (null != e15 && 0 == (131072 & e15.__u) ? 1 : 0)) for (; r19 >= 0 || f34 < l22.length; ) {
     if (r19 >= 0) {
       if ((e15 = l22[r19]) && 0 == (131072 & e15.__u) && i17 == e15.key && o41 === e15.type) return r19;
@@ -115656,47 +115658,47 @@ function L2(n25, l22, u35, t48) {
   }
   return -1;
 }
-function T9(n25, l22, u35) {
-  "-" === l22[0] ? n25.setProperty(l22, null == u35 ? "" : u35) : n25[l22] = null == u35 ? "" : "number" != typeof u35 || p5.test(l22) ? u35 : u35 + "px";
+function T9(n25, l22, u37) {
+  "-" === l22[0] ? n25.setProperty(l22, null == u37 ? "" : u37) : n25[l22] = null == u37 ? "" : "number" != typeof u37 || p5.test(l22) ? u37 : u37 + "px";
 }
-function A2(n25, l22, u35, t48, i17) {
+function A2(n25, l22, u37, t48, i17) {
   var o41;
-  n: if ("style" === l22) if ("string" == typeof u35) n25.style.cssText = u35;
+  n: if ("style" === l22) if ("string" == typeof u37) n25.style.cssText = u37;
   else {
-    if ("string" == typeof t48 && (n25.style.cssText = t48 = ""), t48) for (l22 in t48) u35 && l22 in u35 || T9(n25.style, l22, "");
-    if (u35) for (l22 in u35) t48 && u35[l22] === t48[l22] || T9(n25.style, l22, u35[l22]);
+    if ("string" == typeof t48 && (n25.style.cssText = t48 = ""), t48) for (l22 in t48) u37 && l22 in u37 || T9(n25.style, l22, "");
+    if (u37) for (l22 in u37) t48 && u37[l22] === t48[l22] || T9(n25.style, l22, u37[l22]);
   }
-  else if ("o" === l22[0] && "n" === l22[1]) o41 = l22 !== (l22 = l22.replace(/(PointerCapture)$|Capture$/i, "$1")), l22 = l22.toLowerCase() in n25 || "onFocusOut" === l22 || "onFocusIn" === l22 ? l22.toLowerCase().slice(2) : l22.slice(2), n25.l || (n25.l = {}), n25.l[l22 + o41] = u35, u35 ? t48 ? u35.u = t48.u : (u35.u = e8, n25.addEventListener(l22, o41 ? s6 : c5, o41)) : n25.removeEventListener(l22, o41 ? s6 : c5, o41);
+  else if ("o" === l22[0] && "n" === l22[1]) o41 = l22 !== (l22 = l22.replace(/(PointerCapture)$|Capture$/i, "$1")), l22 = l22.toLowerCase() in n25 || "onFocusOut" === l22 || "onFocusIn" === l22 ? l22.toLowerCase().slice(2) : l22.slice(2), n25.l || (n25.l = {}), n25.l[l22 + o41] = u37, u37 ? t48 ? u37.u = t48.u : (u37.u = e8, n25.addEventListener(l22, o41 ? s6 : c5, o41)) : n25.removeEventListener(l22, o41 ? s6 : c5, o41);
   else {
     if ("http://www.w3.org/2000/svg" == i17) l22 = l22.replace(/xlink(H|:h)/, "h").replace(/sName$/, "s");
     else if ("width" != l22 && "height" != l22 && "href" != l22 && "list" != l22 && "form" != l22 && "tabIndex" != l22 && "download" != l22 && "rowSpan" != l22 && "colSpan" != l22 && "role" != l22 && "popover" != l22 && l22 in n25) try {
-      n25[l22] = null == u35 ? "" : u35;
+      n25[l22] = null == u37 ? "" : u37;
       break n;
     } catch (n26) {
     }
-    "function" == typeof u35 || (null == u35 || false === u35 && "-" !== l22[4] ? n25.removeAttribute(l22) : n25.setAttribute(l22, "popover" == l22 && 1 == u35 ? "" : u35));
+    "function" == typeof u37 || (null == u37 || false === u37 && "-" !== l22[4] ? n25.removeAttribute(l22) : n25.setAttribute(l22, "popover" == l22 && 1 == u37 ? "" : u37));
   }
 }
 function F(n25) {
-  return function(u35) {
+  return function(u37) {
     if (this.l) {
-      var t48 = this.l[u35.type + n25];
-      if (null == u35.t) u35.t = e8++;
-      else if (u35.t < t48.u) return;
-      return t48(l4.event ? l4.event(u35) : u35);
+      var t48 = this.l[u37.type + n25];
+      if (null == u37.t) u37.t = e8++;
+      else if (u37.t < t48.u) return;
+      return t48(l4.event ? l4.event(u37) : u37);
     }
   };
 }
-function O(n25, u35, t48, i17, o41, r19, f34, e15, c32, s27) {
-  var a25, h20, v20, p17, w23, _10, g26, m12, x15, C10, M18, P15, $13, I8, H10, L8, T22 = u35.type;
-  if (void 0 !== u35.constructor) return null;
-  128 & t48.__u && (c32 = !!(32 & t48.__u), r19 = [e15 = u35.__e = t48.__e]), (a25 = l4.__b) && a25(u35);
+function O(n25, u37, t48, i17, o41, r19, f34, e15, c32, s27) {
+  var a25, h20, v20, p17, w23, _10, g26, m12, x15, C10, M18, P15, $13, I8, H10, L8, T22 = u37.type;
+  if (void 0 !== u37.constructor) return null;
+  128 & t48.__u && (c32 = !!(32 & t48.__u), r19 = [e15 = u37.__e = t48.__e]), (a25 = l4.__b) && a25(u37);
   n: if ("function" == typeof T22) try {
-    if (m12 = u35.props, x15 = "prototype" in T22 && T22.prototype.render, C10 = (a25 = T22.contextType) && i17[a25.__c], M18 = a25 ? C10 ? C10.props.value : a25.__ : i17, t48.__c ? g26 = (h20 = u35.__c = t48.__c).__ = h20.__E : (x15 ? u35.__c = h20 = new T22(m12, M18) : (u35.__c = h20 = new k2(m12, M18), h20.constructor = T22, h20.render = q), C10 && C10.sub(h20), h20.props = m12, h20.state || (h20.state = {}), h20.context = M18, h20.__n = i17, v20 = h20.__d = true, h20.__h = [], h20._sb = []), x15 && null == h20.__s && (h20.__s = h20.state), x15 && null != T22.getDerivedStateFromProps && (h20.__s == h20.state && (h20.__s = d4({}, h20.__s)), d4(h20.__s, T22.getDerivedStateFromProps(m12, h20.__s))), p17 = h20.props, w23 = h20.state, h20.__v = u35, v20) x15 && null == T22.getDerivedStateFromProps && null != h20.componentWillMount && h20.componentWillMount(), x15 && null != h20.componentDidMount && h20.__h.push(h20.componentDidMount);
+    if (m12 = u37.props, x15 = "prototype" in T22 && T22.prototype.render, C10 = (a25 = T22.contextType) && i17[a25.__c], M18 = a25 ? C10 ? C10.props.value : a25.__ : i17, t48.__c ? g26 = (h20 = u37.__c = t48.__c).__ = h20.__E : (x15 ? u37.__c = h20 = new T22(m12, M18) : (u37.__c = h20 = new k2(m12, M18), h20.constructor = T22, h20.render = q), C10 && C10.sub(h20), h20.props = m12, h20.state || (h20.state = {}), h20.context = M18, h20.__n = i17, v20 = h20.__d = true, h20.__h = [], h20._sb = []), x15 && null == h20.__s && (h20.__s = h20.state), x15 && null != T22.getDerivedStateFromProps && (h20.__s == h20.state && (h20.__s = d4({}, h20.__s)), d4(h20.__s, T22.getDerivedStateFromProps(m12, h20.__s))), p17 = h20.props, w23 = h20.state, h20.__v = u37, v20) x15 && null == T22.getDerivedStateFromProps && null != h20.componentWillMount && h20.componentWillMount(), x15 && null != h20.componentDidMount && h20.__h.push(h20.componentDidMount);
     else {
-      if (x15 && null == T22.getDerivedStateFromProps && m12 !== p17 && null != h20.componentWillReceiveProps && h20.componentWillReceiveProps(m12, M18), !h20.__e && (null != h20.shouldComponentUpdate && false === h20.shouldComponentUpdate(m12, h20.__s, M18) || u35.__v === t48.__v)) {
-        for (u35.__v !== t48.__v && (h20.props = m12, h20.state = h20.__s, h20.__d = false), u35.__e = t48.__e, u35.__k = t48.__k, u35.__k.some(function(n26) {
-          n26 && (n26.__ = u35);
+      if (x15 && null == T22.getDerivedStateFromProps && m12 !== p17 && null != h20.componentWillReceiveProps && h20.componentWillReceiveProps(m12, M18), !h20.__e && (null != h20.shouldComponentUpdate && false === h20.shouldComponentUpdate(m12, h20.__s, M18) || u37.__v === t48.__v)) {
+        for (u37.__v !== t48.__v && (h20.props = m12, h20.state = h20.__s, h20.__d = false), u37.__e = t48.__e, u37.__k = t48.__k, u37.__k.some(function(n26) {
+          n26 && (n26.__ = u37);
         }), P15 = 0; P15 < h20._sb.length; P15++) h20.__h.push(h20._sb[P15]);
         h20._sb = [], h20.__h.length && f34.push(h20);
         break n;
@@ -115706,92 +115708,92 @@ function O(n25, u35, t48, i17, o41, r19, f34, e15, c32, s27) {
       });
     }
     if (h20.context = M18, h20.props = m12, h20.__P = n25, h20.__e = false, $13 = l4.__r, I8 = 0, x15) {
-      for (h20.state = h20.__s, h20.__d = false, $13 && $13(u35), a25 = h20.render(h20.props, h20.state, h20.context), H10 = 0; H10 < h20._sb.length; H10++) h20.__h.push(h20._sb[H10]);
+      for (h20.state = h20.__s, h20.__d = false, $13 && $13(u37), a25 = h20.render(h20.props, h20.state, h20.context), H10 = 0; H10 < h20._sb.length; H10++) h20.__h.push(h20._sb[H10]);
       h20._sb = [];
     } else do {
-      h20.__d = false, $13 && $13(u35), a25 = h20.render(h20.props, h20.state, h20.context), h20.state = h20.__s;
+      h20.__d = false, $13 && $13(u37), a25 = h20.render(h20.props, h20.state, h20.context), h20.state = h20.__s;
     } while (h20.__d && ++I8 < 25);
-    h20.state = h20.__s, null != h20.getChildContext && (i17 = d4(d4({}, i17), h20.getChildContext())), x15 && !v20 && null != h20.getSnapshotBeforeUpdate && (_10 = h20.getSnapshotBeforeUpdate(p17, w23)), S5(n25, y4(L8 = null != a25 && a25.type === b5 && null == a25.key ? a25.props.children : a25) ? L8 : [L8], u35, t48, i17, o41, r19, f34, e15, c32, s27), h20.base = u35.__e, u35.__u &= -161, h20.__h.length && f34.push(h20), g26 && (h20.__E = h20.__ = null);
+    h20.state = h20.__s, null != h20.getChildContext && (i17 = d4(d4({}, i17), h20.getChildContext())), x15 && !v20 && null != h20.getSnapshotBeforeUpdate && (_10 = h20.getSnapshotBeforeUpdate(p17, w23)), S5(n25, y4(L8 = null != a25 && a25.type === b5 && null == a25.key ? a25.props.children : a25) ? L8 : [L8], u37, t48, i17, o41, r19, f34, e15, c32, s27), h20.base = u37.__e, u37.__u &= -161, h20.__h.length && f34.push(h20), g26 && (h20.__E = h20.__ = null);
   } catch (n26) {
-    if (u35.__v = null, c32 || null != r19) {
-      for (u35.__u |= c32 ? 160 : 32; e15 && 8 === e15.nodeType && e15.nextSibling; ) e15 = e15.nextSibling;
-      r19[r19.indexOf(e15)] = null, u35.__e = e15;
-    } else u35.__e = t48.__e, u35.__k = t48.__k;
-    l4.__e(n26, u35, t48);
+    if (u37.__v = null, c32 || null != r19) {
+      for (u37.__u |= c32 ? 160 : 32; e15 && 8 === e15.nodeType && e15.nextSibling; ) e15 = e15.nextSibling;
+      r19[r19.indexOf(e15)] = null, u37.__e = e15;
+    } else u37.__e = t48.__e, u37.__k = t48.__k;
+    l4.__e(n26, u37, t48);
   }
-  else null == r19 && u35.__v === t48.__v ? (u35.__k = t48.__k, u35.__e = t48.__e) : u35.__e = z2(t48.__e, u35, t48, i17, o41, r19, f34, c32, s27);
-  (a25 = l4.diffed) && a25(u35);
+  else null == r19 && u37.__v === t48.__v ? (u37.__k = t48.__k, u37.__e = t48.__e) : u37.__e = z2(t48.__e, u37, t48, i17, o41, r19, f34, c32, s27);
+  (a25 = l4.diffed) && a25(u37);
 }
-function j3(n25, u35, t48) {
-  u35.__d = void 0;
+function j3(n25, u37, t48) {
+  u37.__d = void 0;
   for (var i17 = 0; i17 < t48.length; i17++) N4(t48[i17], t48[++i17], t48[++i17]);
-  l4.__c && l4.__c(u35, n25), n25.some(function(u36) {
+  l4.__c && l4.__c(u37, n25), n25.some(function(u38) {
     try {
-      n25 = u36.__h, u36.__h = [], n25.some(function(n26) {
-        n26.call(u36);
+      n25 = u38.__h, u38.__h = [], n25.some(function(n26) {
+        n26.call(u38);
       });
     } catch (n26) {
-      l4.__e(n26, u36.__v);
+      l4.__e(n26, u38.__v);
     }
   });
 }
-function z2(u35, t48, i17, o41, r19, f34, e15, c32, s27) {
+function z2(u37, t48, i17, o41, r19, f34, e15, c32, s27) {
   var a25, v20, p17, d20, _10, g26, m12, b16 = i17.props, k13 = t48.props, C10 = t48.type;
   if ("svg" === C10 ? r19 = "http://www.w3.org/2000/svg" : "math" === C10 ? r19 = "http://www.w3.org/1998/Math/MathML" : r19 || (r19 = "http://www.w3.org/1999/xhtml"), null != f34) {
     for (a25 = 0; a25 < f34.length; a25++) if ((_10 = f34[a25]) && "setAttribute" in _10 == !!C10 && (C10 ? _10.localName === C10 : 3 === _10.nodeType)) {
-      u35 = _10, f34[a25] = null;
+      u37 = _10, f34[a25] = null;
       break;
     }
   }
-  if (null == u35) {
+  if (null == u37) {
     if (null === C10) return document.createTextNode(k13);
-    u35 = document.createElementNS(r19, C10, k13.is && k13), c32 && (l4.__m && l4.__m(t48, f34), c32 = false), f34 = null;
+    u37 = document.createElementNS(r19, C10, k13.is && k13), c32 && (l4.__m && l4.__m(t48, f34), c32 = false), f34 = null;
   }
-  if (null === C10) b16 === k13 || c32 && u35.data === k13 || (u35.data = k13);
+  if (null === C10) b16 === k13 || c32 && u37.data === k13 || (u37.data = k13);
   else {
-    if (f34 = f34 && n8.call(u35.childNodes), b16 = i17.props || h5, !c32 && null != f34) for (b16 = {}, a25 = 0; a25 < u35.attributes.length; a25++) b16[(_10 = u35.attributes[a25]).name] = _10.value;
+    if (f34 = f34 && n8.call(u37.childNodes), b16 = i17.props || h5, !c32 && null != f34) for (b16 = {}, a25 = 0; a25 < u37.attributes.length; a25++) b16[(_10 = u37.attributes[a25]).name] = _10.value;
     for (a25 in b16) if (_10 = b16[a25], "children" == a25) ;
     else if ("dangerouslySetInnerHTML" == a25) p17 = _10;
     else if (!(a25 in k13)) {
       if ("value" == a25 && "defaultValue" in k13 || "checked" == a25 && "defaultChecked" in k13) continue;
-      A2(u35, a25, null, _10, r19);
+      A2(u37, a25, null, _10, r19);
     }
-    for (a25 in k13) _10 = k13[a25], "children" == a25 ? d20 = _10 : "dangerouslySetInnerHTML" == a25 ? v20 = _10 : "value" == a25 ? g26 = _10 : "checked" == a25 ? m12 = _10 : c32 && "function" != typeof _10 || b16[a25] === _10 || A2(u35, a25, _10, b16[a25], r19);
-    if (v20) c32 || p17 && (v20.__html === p17.__html || v20.__html === u35.innerHTML) || (u35.innerHTML = v20.__html), t48.__k = [];
-    else if (p17 && (u35.innerHTML = ""), S5(u35, y4(d20) ? d20 : [d20], t48, i17, o41, "foreignObject" === C10 ? "http://www.w3.org/1999/xhtml" : r19, f34, e15, f34 ? f34[0] : i17.__k && x3(i17, 0), c32, s27), null != f34) for (a25 = f34.length; a25--; ) w3(f34[a25]);
-    c32 || (a25 = "value", "progress" === C10 && null == g26 ? u35.removeAttribute("value") : void 0 !== g26 && (g26 !== u35[a25] || "progress" === C10 && !g26 || "option" === C10 && g26 !== b16[a25]) && A2(u35, a25, g26, b16[a25], r19), a25 = "checked", void 0 !== m12 && m12 !== u35[a25] && A2(u35, a25, m12, b16[a25], r19));
+    for (a25 in k13) _10 = k13[a25], "children" == a25 ? d20 = _10 : "dangerouslySetInnerHTML" == a25 ? v20 = _10 : "value" == a25 ? g26 = _10 : "checked" == a25 ? m12 = _10 : c32 && "function" != typeof _10 || b16[a25] === _10 || A2(u37, a25, _10, b16[a25], r19);
+    if (v20) c32 || p17 && (v20.__html === p17.__html || v20.__html === u37.innerHTML) || (u37.innerHTML = v20.__html), t48.__k = [];
+    else if (p17 && (u37.innerHTML = ""), S5(u37, y4(d20) ? d20 : [d20], t48, i17, o41, "foreignObject" === C10 ? "http://www.w3.org/1999/xhtml" : r19, f34, e15, f34 ? f34[0] : i17.__k && x3(i17, 0), c32, s27), null != f34) for (a25 = f34.length; a25--; ) w3(f34[a25]);
+    c32 || (a25 = "value", "progress" === C10 && null == g26 ? u37.removeAttribute("value") : void 0 !== g26 && (g26 !== u37[a25] || "progress" === C10 && !g26 || "option" === C10 && g26 !== b16[a25]) && A2(u37, a25, g26, b16[a25], r19), a25 = "checked", void 0 !== m12 && m12 !== u37[a25] && A2(u37, a25, m12, b16[a25], r19));
   }
-  return u35;
+  return u37;
 }
-function N4(n25, u35, t48) {
+function N4(n25, u37, t48) {
   try {
     if ("function" == typeof n25) {
       var i17 = "function" == typeof n25.__u;
-      i17 && n25.__u(), i17 && null == u35 || (n25.__u = n25(u35));
-    } else n25.current = u35;
+      i17 && n25.__u(), i17 && null == u37 || (n25.__u = n25(u37));
+    } else n25.current = u37;
   } catch (n26) {
     l4.__e(n26, t48);
   }
 }
-function V2(n25, u35, t48) {
+function V2(n25, u37, t48) {
   var i17, o41;
-  if (l4.unmount && l4.unmount(n25), (i17 = n25.ref) && (i17.current && i17.current !== n25.__e || N4(i17, null, u35)), null != (i17 = n25.__c)) {
+  if (l4.unmount && l4.unmount(n25), (i17 = n25.ref) && (i17.current && i17.current !== n25.__e || N4(i17, null, u37)), null != (i17 = n25.__c)) {
     if (i17.componentWillUnmount) try {
       i17.componentWillUnmount();
     } catch (n26) {
-      l4.__e(n26, u35);
+      l4.__e(n26, u37);
     }
     i17.base = i17.__P = null;
   }
-  if (i17 = n25.__k) for (o41 = 0; o41 < i17.length; o41++) i17[o41] && V2(i17[o41], u35, t48 || "function" != typeof n25.type);
+  if (i17 = n25.__k) for (o41 = 0; o41 < i17.length; o41++) i17[o41] && V2(i17[o41], u37, t48 || "function" != typeof n25.type);
   t48 || w3(n25.__e), n25.__c = n25.__ = n25.__e = n25.__d = void 0;
 }
-function q(n25, l22, u35) {
-  return this.constructor(n25, u35);
+function q(n25, l22, u37) {
+  return this.constructor(n25, u37);
 }
-function B2(u35, t48, i17) {
+function B2(u37, t48, i17) {
   var o41, r19, f34, e15;
-  l4.__ && l4.__(u35, t48), r19 = (o41 = "function" == typeof i17) ? null : i17 && i17.__k || t48.__k, f34 = [], e15 = [], O(t48, u35 = (!o41 && i17 || t48).__k = _3(b5, null, [u35]), r19 || h5, h5, t48.namespaceURI, !o41 && i17 ? [i17] : r19 ? null : t48.firstChild ? n8.call(t48.childNodes) : null, f34, !o41 && i17 ? i17 : r19 ? r19.__e : t48.firstChild, o41, e15), j3(f34, u35, e15);
+  l4.__ && l4.__(u37, t48), r19 = (o41 = "function" == typeof i17) ? null : i17 && i17.__k || t48.__k, f34 = [], e15 = [], O(t48, u37 = (!o41 && i17 || t48).__k = _3(b5, null, [u37]), r19 || h5, h5, t48.namespaceURI, !o41 && i17 ? [i17] : r19 ? null : t48.firstChild ? n8.call(t48.childNodes) : null, f34, !o41 && i17 ? i17 : r19 ? r19.__e : t48.firstChild, o41, e15), j3(f34, u37, e15);
 }
 var n8, l4, u4, t6, i10, o9, r11, f5, e8, c5, s6, a4, h5, v3, p5, y4;
 var init_preact_module = __esm({
@@ -115800,7 +115802,7 @@ var init_preact_module = __esm({
     v3 = [];
     p5 = /acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i;
     y4 = Array.isArray;
-    n8 = v3.slice, l4 = { __e: function(n25, l22, u35, t48) {
+    n8 = v3.slice, l4 = { __e: function(n25, l22, u37, t48) {
       for (var i17, o41, r19; l22 = l22.__; ) if ((i17 = l22.__c) && !i17.__) try {
         if ((o41 = i17.constructor) && null != o41.getDerivedStateFromError && (i17.setState(o41.getDerivedStateFromError(n25)), r19 = i17.__d), null != i17.componentDidCatch && (i17.componentDidCatch(n25, t48 || {}), r19 = i17.__d), r19) return i17.__E = i17;
       } catch (l23) {
@@ -115810,8 +115812,8 @@ var init_preact_module = __esm({
     } }, u4 = 0, t6 = function(n25) {
       return null != n25 && null == n25.constructor;
     }, k2.prototype.setState = function(n25, l22) {
-      var u35;
-      u35 = null != this.__s && this.__s !== this.state ? this.__s : this.__s = d4({}, this.state), "function" == typeof n25 && (n25 = n25(d4({}, u35), this.props)), n25 && d4(u35, n25), null != n25 && this.__v && (l22 && this._sb.push(l22), M2(this));
+      var u37;
+      u37 = null != this.__s && this.__s !== this.state ? this.__s : this.__s = d4({}, this.state), "function" == typeof n25 && (n25 = n25(d4({}, u37), this.props)), n25 && d4(u37, n25), null != n25 && this.__v && (l22 && this._sb.push(l22), M2(this));
     }, k2.prototype.forceUpdate = function(n25) {
       this.__v && (this.__e = true, n25 && this.__h.push(n25), M2(this));
     }, k2.prototype.render = b5, i10 = [], r11 = "function" == typeof Promise ? Promise.prototype.then.bind(Promise.resolve()) : setTimeout, f5 = function(n25, l22) {
@@ -115821,11 +115823,11 @@ var init_preact_module = __esm({
 });
 
 // ../node_modules/preact/jsx-runtime/dist/jsxRuntime.module.js
-function u5(e15, t48, n25, o41, i17, u35) {
+function u5(e15, t48, n25, o41, i17, u37) {
   t48 || (t48 = {});
   var a25, c32, l22 = t48;
   "ref" in t48 && (a25 = t48.ref, delete t48.ref);
-  var p17 = { type: e15, props: l22, key: n25, ref: a25, __k: null, __: null, __b: 0, __e: null, __d: void 0, __c: null, constructor: void 0, __v: --f6, __i: -1, __u: 0, __source: i17, __self: u35 };
+  var p17 = { type: e15, props: l22, key: n25, ref: a25, __k: null, __: null, __b: 0, __e: null, __d: void 0, __c: null, constructor: void 0, __v: --f6, __i: -1, __u: 0, __source: i17, __self: u37 };
   if ("function" == typeof e15 && (a25 = e15.defaultProps)) for (c32 in a25) void 0 === l22[c32] && (l22[c32] = a25[c32]);
   return l4.vnode && l4.vnode(p17), p17;
 }
@@ -115892,28 +115894,28 @@ var init_BaseLogo = __esm({
 // ../node_modules/preact/hooks/dist/hooks.module.js
 function d5(n25, t48) {
   c6.__h && c6.__h(r13, n25, o10 || t48), o10 = 0;
-  var u35 = r13.__H || (r13.__H = { __: [], __h: [] });
-  return n25 >= u35.__.length && u35.__.push({}), u35.__[n25];
+  var u37 = r13.__H || (r13.__H = { __: [], __h: [] });
+  return n25 >= u37.__.length && u37.__.push({}), u37.__[n25];
 }
 function h6(n25) {
   return o10 = 1, p6(D2, n25);
 }
-function p6(n25, u35, i17) {
+function p6(n25, u37, i17) {
   var o41 = d5(t7++, 2);
-  if (o41.t = n25, !o41.__c && (o41.__ = [i17 ? i17(u35) : D2(void 0, u35), function(n26) {
+  if (o41.t = n25, !o41.__c && (o41.__ = [i17 ? i17(u37) : D2(void 0, u37), function(n26) {
     var t48 = o41.__N ? o41.__N[0] : o41.__[0], r19 = o41.t(t48, n26);
     t48 !== r19 && (o41.__N = [r19, o41.__[1]], o41.__c.setState({}));
   }], o41.__c = r13, !r13.u)) {
     var f34 = function(n26, t48, r19) {
       if (!o41.__c.__H) return true;
-      var u36 = o41.__c.__H.__.filter(function(n27) {
+      var u38 = o41.__c.__H.__.filter(function(n27) {
         return !!n27.__c;
       });
-      if (u36.every(function(n27) {
+      if (u38.every(function(n27) {
         return !n27.__N;
       })) return !c32 || c32.call(this, n26, t48, r19);
       var i18 = false;
-      return u36.forEach(function(n27) {
+      return u38.forEach(function(n27) {
         if (n27.__N) {
           var t49 = n27.__[0];
           n27.__ = n27.__N, n27.__N = void 0, t49 !== n27.__[0] && (i18 = true);
@@ -115924,21 +115926,21 @@ function p6(n25, u35, i17) {
     var c32 = r13.shouldComponentUpdate, e15 = r13.componentWillUpdate;
     r13.componentWillUpdate = function(n26, t48, r19) {
       if (this.__e) {
-        var u36 = c32;
-        c32 = void 0, f34(n26, t48, r19), c32 = u36;
+        var u38 = c32;
+        c32 = void 0, f34(n26, t48, r19), c32 = u38;
       }
       e15 && e15.call(this, n26, t48, r19);
     }, r13.shouldComponentUpdate = f34;
   }
   return o41.__N || o41.__;
 }
-function y5(n25, u35) {
+function y5(n25, u37) {
   var i17 = d5(t7++, 3);
-  !c6.__s && C3(i17.__H, u35) && (i17.__ = n25, i17.i = u35, r13.__H.__h.push(i17));
+  !c6.__s && C3(i17.__H, u37) && (i17.__ = n25, i17.i = u37, r13.__H.__h.push(i17));
 }
 function T10(n25, r19) {
-  var u35 = d5(t7++, 7);
-  return C3(u35.__H, r19) && (u35.__ = n25(), u35.__H = r19, u35.__h = n25), u35.__;
+  var u37 = d5(t7++, 7);
+  return C3(u37.__H, r19) && (u37.__ = n25(), u37.__H = r19, u37.__h = n25), u37.__;
 }
 function j4() {
   for (var n25; n25 = f7.shift(); ) if (n25.__P && n25.__H) try {
@@ -115949,13 +115951,13 @@ function j4() {
 }
 function w4(n25) {
   var t48, r19 = function() {
-    clearTimeout(u35), k3 && cancelAnimationFrame(t48), setTimeout(n25);
-  }, u35 = setTimeout(r19, 100);
+    clearTimeout(u37), k3 && cancelAnimationFrame(t48), setTimeout(n25);
+  }, u37 = setTimeout(r19, 100);
   k3 && (t48 = requestAnimationFrame(r19));
 }
 function z3(n25) {
-  var t48 = r13, u35 = n25.__c;
-  "function" == typeof u35 && (n25.__c = void 0, u35()), r13 = t48;
+  var t48 = r13, u37 = n25.__c;
+  "function" == typeof u37 && (n25.__c = void 0, u37()), r13 = t48;
 }
 function B3(n25) {
   var t48 = r13;
@@ -116070,10 +116072,10 @@ var init_Dialog = __esm({
       return u5("div", { class: "-base-acc-sdk-dialog-handle-bar" });
     };
     Dialog = class {
+      items = /* @__PURE__ */ new Map();
+      nextItemKey = 0;
+      root = null;
       constructor() {
-        __publicField(this, "items", /* @__PURE__ */ new Map());
-        __publicField(this, "nextItemKey", 0);
-        __publicField(this, "root", null);
       }
       attach(el) {
         this.root = document.createElement("div");
@@ -116305,95 +116307,95 @@ var init_Communicator = __esm({
     init_communicator();
     init_web();
     Communicator = class {
+      metadata;
+      preference;
+      url;
+      popup = null;
+      listeners = /* @__PURE__ */ new Map();
       constructor({ url = CB_KEYS_URL, metadata, preference }) {
-        __publicField(this, "metadata");
-        __publicField(this, "preference");
-        __publicField(this, "url");
-        __publicField(this, "popup", null);
-        __publicField(this, "listeners", /* @__PURE__ */ new Map());
-        /**
-         * Posts a message to the popup window
-         */
-        __publicField(this, "postMessage", async (message) => {
-          const popup = await this.waitForPopupLoaded();
-          popup.postMessage(message, this.url.origin);
-        });
-        /**
-         * Posts a request to the popup window and waits for a response
-         */
-        __publicField(this, "postRequestAndWaitForResponse", async (request2) => {
-          const responsePromise = this.onMessage(({ requestId }) => requestId === request2.id);
-          this.postMessage(request2);
-          return await responsePromise;
-        });
-        /**
-         * Listens for messages from the popup window that match a given predicate.
-         */
-        __publicField(this, "onMessage", async (predicate) => {
-          return new Promise((resolve2, reject) => {
-            const listener = (event) => {
-              if (event.origin !== this.url.origin)
-                return;
-              const message = event.data;
-              if (predicate(message)) {
-                resolve2(message);
-                window.removeEventListener("message", listener);
-                this.listeners.delete(listener);
-              }
-            };
-            window.addEventListener("message", listener);
-            this.listeners.set(listener, { reject });
-          });
-        });
-        /**
-         * Closes the popup, rejects all requests and clears the listeners
-         */
-        __publicField(this, "disconnect", () => {
-          closePopup(this.popup);
-          this.popup = null;
-          this.listeners.forEach(({ reject }, listener) => {
-            reject(standardErrors.provider.userRejectedRequest("Request rejected"));
-            window.removeEventListener("message", listener);
-          });
-          this.listeners.clear();
-        });
-        /**
-         * Waits for the popup window to fully load and then sends a version message.
-         */
-        __publicField(this, "waitForPopupLoaded", async () => {
-          if (this.popup && !this.popup.closed) {
-            this.popup.focus();
-            return this.popup;
-          }
-          logPopupSetupStarted();
-          this.popup = await openPopup(this.url);
-          this.onMessage(({ event }) => event === "PopupUnload").then(() => {
-            this.disconnect();
-            logPopupUnloadReceived();
-          }).catch(() => {
-          });
-          return this.onMessage(({ event }) => event === "PopupLoaded").then((message) => {
-            this.postMessage({
-              requestId: message.id,
-              data: {
-                version: PACKAGE_VERSION,
-                sdkName: PACKAGE_NAME,
-                metadata: this.metadata,
-                preference: this.preference,
-                location: window.location.toString()
-              }
-            });
-          }).then(() => {
-            if (!this.popup)
-              throw standardErrors.rpc.internal();
-            logPopupSetupCompleted();
-            return this.popup;
-          });
-        });
         this.url = new URL(url);
         this.metadata = metadata;
         this.preference = preference;
       }
+      /**
+       * Posts a message to the popup window
+       */
+      postMessage = async (message) => {
+        const popup = await this.waitForPopupLoaded();
+        popup.postMessage(message, this.url.origin);
+      };
+      /**
+       * Posts a request to the popup window and waits for a response
+       */
+      postRequestAndWaitForResponse = async (request2) => {
+        const responsePromise = this.onMessage(({ requestId }) => requestId === request2.id);
+        this.postMessage(request2);
+        return await responsePromise;
+      };
+      /**
+       * Listens for messages from the popup window that match a given predicate.
+       */
+      onMessage = async (predicate) => {
+        return new Promise((resolve2, reject) => {
+          const listener = (event) => {
+            if (event.origin !== this.url.origin)
+              return;
+            const message = event.data;
+            if (predicate(message)) {
+              resolve2(message);
+              window.removeEventListener("message", listener);
+              this.listeners.delete(listener);
+            }
+          };
+          window.addEventListener("message", listener);
+          this.listeners.set(listener, { reject });
+        });
+      };
+      /**
+       * Closes the popup, rejects all requests and clears the listeners
+       */
+      disconnect = () => {
+        closePopup(this.popup);
+        this.popup = null;
+        this.listeners.forEach(({ reject }, listener) => {
+          reject(standardErrors.provider.userRejectedRequest("Request rejected"));
+          window.removeEventListener("message", listener);
+        });
+        this.listeners.clear();
+      };
+      /**
+       * Waits for the popup window to fully load and then sends a version message.
+       */
+      waitForPopupLoaded = async () => {
+        if (this.popup && !this.popup.closed) {
+          this.popup.focus();
+          return this.popup;
+        }
+        logPopupSetupStarted();
+        this.popup = await openPopup(this.url);
+        this.onMessage(({ event }) => event === "PopupUnload").then(() => {
+          this.disconnect();
+          logPopupUnloadReceived();
+        }).catch(() => {
+        });
+        return this.onMessage(({ event }) => event === "PopupLoaded").then((message) => {
+          this.postMessage({
+            requestId: message.id,
+            data: {
+              version: PACKAGE_VERSION,
+              sdkName: PACKAGE_NAME,
+              metadata: this.metadata,
+              preference: this.preference,
+              location: window.location.toString()
+            }
+          });
+        }).then(() => {
+          if (!this.popup)
+            throw standardErrors.rpc.internal();
+          logPopupSetupCompleted();
+          return this.popup;
+        });
+      };
     };
   }
 });
@@ -120042,7 +120044,7 @@ var isLE5, swap32IfBE4, Hash5;
 var init_utils18 = __esm({
   "../node_modules/@base-org/account/node_modules/ox/node_modules/@noble/hashes/esm/utils.js"() {
     isLE5 = /* @__PURE__ */ (() => new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68)();
-    swap32IfBE4 = isLE5 ? (u35) => u35 : byteSwap324;
+    swap32IfBE4 = isLE5 ? (u37) => u37 : byteSwap324;
     Hash5 = class {
     };
   }
@@ -121227,7 +121229,7 @@ var init_Hex2 = __esm({
     init_bytes3();
     init_hex2();
     encoder6 = /* @__PURE__ */ new TextEncoder();
-    hexes7 = /* @__PURE__ */ Array.from({ length: 256 }, (_v3, i17) => i17.toString(16).padStart(2, "0"));
+    hexes7 = /* @__PURE__ */ Array.from({ length: 256 }, (_v, i17) => i17.toString(16).padStart(2, "0"));
     IntegerOutOfRangeError3 = class extends BaseError5 {
       constructor({ max, min, signed: signed2, size: size12, value }) {
         super(`Number \`${value}\` is not in safe${size12 ? ` ${size12 * 8}-bit` : ""}${signed2 ? " signed" : " unsigned"} integer range ${max ? `(\`${min}\` to \`${max}\`)` : `(above \`${min}\`)`}`);
@@ -122087,7 +122089,7 @@ var init_AbiParameters2 = __esm({
           return padLeft2(fromBoolean2(value), isArray ? 32 : 1);
         const intMatch = type2.match(integerRegex4);
         if (intMatch) {
-          const [_type2, baseType, bits = "256"] = intMatch;
+          const [_type, baseType, bits = "256"] = intMatch;
           const size12 = Number.parseInt(bits) / 8;
           return fromNumber2(value, {
             size: isArray ? 32 : size12,
@@ -122096,7 +122098,7 @@ var init_AbiParameters2 = __esm({
         }
         const bytesMatch = type2.match(bytesRegex4);
         if (bytesMatch) {
-          const [_type2, size12] = bytesMatch;
+          const [_type, size12] = bytesMatch;
           if (Number.parseInt(size12) !== (value.length - 2) / 2)
             throw new BytesSizeMismatchError3({
               expectedSize: Number.parseInt(size12),
@@ -122106,7 +122108,7 @@ var init_AbiParameters2 = __esm({
         }
         const arrayMatch = type2.match(arrayRegex3);
         if (arrayMatch && Array.isArray(value)) {
-          const [_type2, childType] = arrayMatch;
+          const [_type, childType] = arrayMatch;
           const data = [];
           for (let i17 = 0; i17 < value.length; i17++) {
             data.push(encode10(childType, value[i17], true));
@@ -122394,7 +122396,7 @@ var init_u644 = __esm({
   "../node_modules/@base-org/account/node_modules/@noble/curves/node_modules/@noble/hashes/esm/_u64.js"() {
     U32_MASK646 = /* @__PURE__ */ BigInt(2 ** 32 - 1);
     _32n6 = /* @__PURE__ */ BigInt(32);
-    shrSH3 = (h20, _l2, s27) => h20 >>> s27;
+    shrSH3 = (h20, _l, s27) => h20 >>> s27;
     shrSL3 = (h20, l22, s27) => h20 << 32 - s27 | l22 >>> s27;
     rotrSH3 = (h20, l22, s27) => h20 >>> s27 | l22 << 32 - s27;
     rotrSL3 = (h20, l22, s27) => h20 << 32 - s27 | l22 >>> s27;
@@ -122871,13 +122873,13 @@ function invert4(number2, modulo) {
     throw new Error("invert: expected positive modulus, got " + modulo);
   let a25 = mod4(number2, modulo);
   let b16 = modulo;
-  let x15 = _0n22, y18 = _1n22, u35 = _1n22, v20 = _0n22;
+  let x15 = _0n22, y18 = _1n22, u37 = _1n22, v20 = _0n22;
   while (a25 !== _0n22) {
     const q8 = b16 / a25;
     const r19 = b16 % a25;
-    const m12 = x15 - u35 * q8;
+    const m12 = x15 - u37 * q8;
     const n25 = y18 - v20 * q8;
-    b16 = a25, a25 = r19, x15 = u35, y18 = v20, u35 = m12, v20 = n25;
+    b16 = a25, a25 = r19, x15 = u37, y18 = v20, u37 = m12, v20 = n25;
   }
   const gcd2 = b16;
   if (gcd2 !== _1n22)
@@ -123339,8 +123341,8 @@ function _createCurveFields(type2, CURVE, curveOpts = {}, FpFnLE) {
   }
   const Fp3 = createField(CURVE.p, curveOpts.Fp, FpFnLE);
   const Fn6 = createField(CURVE.n, curveOpts.Fn, FpFnLE);
-  const _b3 = type2 === "weierstrass" ? "b" : "d";
-  const params = ["Gx", "Gy", "a", _b3];
+  const _b = type2 === "weierstrass" ? "b" : "d";
+  const params = ["Gx", "Gy", "a", _b];
   for (const p17 of params) {
     if (!Fp3.isValid(CURVE[p17]))
       throw new Error(`CURVE.${p17} must be valid field element of CURVE.Fp`);
@@ -123564,7 +123566,7 @@ function weierstrassN(params, extraOpts = {}) {
     if (!Fp3.isOdd)
       throw new Error("compression is not supported: Field does not have .isOdd()");
   }
-  function pointToBytes2(_c4, point, isCompressed) {
+  function pointToBytes2(_c2, point, isCompressed) {
     const { x: x15, y: y18 } = point.toAffine();
     const bx = Fp3.toBytes(x15);
     _abool2(isCompressed, "isCompressed");
@@ -126350,12 +126352,12 @@ var init_SCWKeyManager = __esm({
       keyType: "public"
     };
     SCWKeyManager = class {
+      ownPrivateKey = null;
+      ownPublicKey = null;
+      peerPublicKey = null;
+      sharedSecret = null;
+      storeHelpers;
       constructor(storeInstance) {
-        __publicField(this, "ownPrivateKey", null);
-        __publicField(this, "ownPublicKey", null);
-        __publicField(this, "peerPublicKey", null);
-        __publicField(this, "sharedSecret", null);
-        __publicField(this, "storeHelpers");
         this.storeHelpers = createStoreHelpers(storeInstance);
       }
       async getOwnPublicKey() {
@@ -127733,173 +127735,14 @@ var init_Signer = __esm({
     init_withSignerMeasurement();
     ALL_CHAINS_KEY = "0x0";
     Signer = class {
+      communicator;
+      keyManager;
+      callback;
+      storeHelpers;
+      storeInstance;
+      accounts;
+      chain;
       constructor(params) {
-        __publicField(this, "communicator");
-        __publicField(this, "keyManager");
-        __publicField(this, "callback");
-        __publicField(this, "storeHelpers");
-        __publicField(this, "storeInstance");
-        __publicField(this, "accounts");
-        __publicField(this, "chain");
-        __publicField(this, "handshake", withHandshakeMeasurement(() => ({ isEphemeral: this.isEphemeral }), async (args) => {
-          const correlationId = correlationIds.get(args);
-          await this.communicator.waitForPopupLoaded?.();
-          const handshakeMessage = await this.createRequestMessage({
-            handshake: {
-              method: args.method,
-              params: args.params ?? []
-            }
-          }, correlationId);
-          const response = await this.communicator.postRequestAndWaitForResponse(handshakeMessage);
-          if ("failure" in response.content) {
-            throw response.content.failure;
-          }
-          const peerPublicKey = await importKeyFromHexString("public", response.sender);
-          await this.keyManager.setPeerPublicKey(peerPublicKey);
-          const decrypted = await this.decryptResponseMessage(response);
-          this.handleResponse(args, decrypted);
-        }));
-        __publicField(this, "request", withSignerRequestMeasurement(() => ({ isEphemeral: this.isEphemeral }), async (request2) => {
-          if (this.accounts.length === 0) {
-            switch (request2.method) {
-              case "wallet_switchEthereumChain": {
-                assertParamsChainId(request2.params);
-                this.chain.id = Number(request2.params[0].chainId);
-                return void 0;
-              }
-              case "wallet_connect": {
-                await this.communicator.waitForPopupLoaded?.();
-                await initSubAccountConfig();
-                const subAccountsConfig2 = this.storeHelpers.subAccountsConfig.get();
-                const modifiedRequest = injectRequestCapabilities(request2, subAccountsConfig2?.capabilities ?? {});
-                return this.sendRequestToPopup(modifiedRequest);
-              }
-              case "experimental_requestInfo":
-              case "wallet_sendCalls":
-              case "wallet_sign": {
-                return this.sendRequestToPopup(request2);
-              }
-              default:
-                throw standardErrors.provider.unauthorized();
-            }
-          }
-          if (this.shouldRequestUseSubAccountSigner(request2)) {
-            const correlationId = correlationIds.get(request2);
-            logSubAccountRequestStarted({ method: request2.method, correlationId });
-            try {
-              const result = await this.sendRequestToSubAccountSigner(request2);
-              logSubAccountRequestCompleted({ method: request2.method, correlationId });
-              return result;
-            } catch (error2) {
-              logSubAccountRequestError({
-                method: request2.method,
-                correlationId,
-                errorMessage: parseErrorMessageFromAny(error2)
-              });
-              throw error2;
-            }
-          }
-          if (request2.method.startsWith("experimental_")) {
-            return this.sendRequestToPopup(request2);
-          }
-          switch (request2.method) {
-            case "eth_requestAccounts":
-            case "eth_accounts": {
-              const subAccount = this.storeHelpers.subAccounts.get();
-              const subAccountsConfig2 = this.storeHelpers.subAccountsConfig.get();
-              if (subAccount?.address) {
-                this.accounts = subAccountsConfig2?.defaultAccount === "sub" ? prependWithoutDuplicates(this.accounts, subAccount.address) : appendWithoutDuplicates(this.accounts, subAccount.address);
-              }
-              this.callback?.("connect", { chainId: numberToHex(this.chain.id) });
-              return this.accounts;
-            }
-            case "eth_coinbase":
-              return this.accounts[0];
-            case "net_version":
-              return this.chain.id;
-            case "eth_chainId":
-              return numberToHex(this.chain.id);
-            case "wallet_getCapabilities":
-              return this.handleGetCapabilitiesRequest(request2);
-            case "wallet_switchEthereumChain":
-              return this.handleSwitchChainRequest(request2);
-            case "eth_ecRecover":
-            case "personal_sign":
-            case "wallet_sign":
-            case "personal_ecRecover":
-            case "eth_signTransaction":
-            case "eth_sendTransaction":
-            case "eth_signTypedData_v1":
-            case "eth_signTypedData_v3":
-            case "eth_signTypedData_v4":
-            case "eth_signTypedData":
-            case "wallet_addEthereumChain":
-            case "wallet_watchAsset":
-            case "wallet_sendCalls":
-            case "wallet_showCallsStatus":
-            case "wallet_grantPermissions":
-              return this.sendRequestToPopup(request2);
-            case "wallet_connect": {
-              await this.communicator.waitForPopupLoaded?.();
-              await initSubAccountConfig();
-              const subAccountsConfig2 = this.storeHelpers.subAccountsConfig.get();
-              const modifiedRequest = injectRequestCapabilities(request2, subAccountsConfig2?.capabilities ?? {});
-              const result = await this.sendRequestToPopup(modifiedRequest);
-              this.callback?.("connect", { chainId: numberToHex(this.chain.id) });
-              return result;
-            }
-            // Sub Account Support
-            case "wallet_getSubAccounts": {
-              const subAccount = this.storeHelpers.subAccounts.get();
-              if (subAccount?.address) {
-                return {
-                  subAccounts: [subAccount]
-                };
-              }
-              if (!this.chain.rpcUrl) {
-                throw standardErrors.rpc.internal("No RPC URL set for chain");
-              }
-              const response = await fetchRPCRequest(request2, this.chain.rpcUrl);
-              assertArrayPresence(response.subAccounts, "subAccounts");
-              if (response.subAccounts.length > 0) {
-                assertSubAccount(response.subAccounts[0]);
-                const subAccount2 = response.subAccounts[0];
-                this.storeHelpers.subAccounts.set({
-                  address: subAccount2.address,
-                  factory: subAccount2.factory,
-                  factoryData: subAccount2.factoryData
-                });
-              }
-              return response;
-            }
-            case "wallet_addSubAccount":
-              return this.addSubAccount(request2);
-            case "coinbase_fetchPermissions": {
-              assertFetchPermissionsRequest(request2);
-              const completeRequest = fillMissingParamsForFetchPermissions(request2);
-              const permissions = await fetchRPCRequest(completeRequest, CB_WALLET_RPC_URL);
-              const requestedChainId = hexToNumber2(completeRequest.params?.[0].chainId);
-              this.storeHelpers.spendPermissions.set(permissions.permissions.map((permission) => ({
-                ...permission,
-                chainId: requestedChainId
-              })));
-              return permissions;
-            }
-            case "coinbase_fetchPermission": {
-              const fetchPermissionRequest = request2;
-              const response = await fetchRPCRequest(fetchPermissionRequest, CB_WALLET_RPC_URL);
-              if (response.permission && response.permission.chainId) {
-                this.storeHelpers.spendPermissions.set([response.permission]);
-              }
-              return response;
-            }
-            default:
-              if (!this.chain.rpcUrl) {
-                throw standardErrors.rpc.internal("No RPC URL set for chain");
-              }
-              return fetchRPCRequest(request2, this.chain.rpcUrl);
-          }
-        }));
         this.communicator = params.communicator;
         this.callback = params.callback;
         this.storeInstance = params.storeInstance ?? store;
@@ -127921,6 +127764,165 @@ var init_Signer = __esm({
       get isEphemeral() {
         return false;
       }
+      handshake = withHandshakeMeasurement(() => ({ isEphemeral: this.isEphemeral }), async (args) => {
+        const correlationId = correlationIds.get(args);
+        await this.communicator.waitForPopupLoaded?.();
+        const handshakeMessage = await this.createRequestMessage({
+          handshake: {
+            method: args.method,
+            params: args.params ?? []
+          }
+        }, correlationId);
+        const response = await this.communicator.postRequestAndWaitForResponse(handshakeMessage);
+        if ("failure" in response.content) {
+          throw response.content.failure;
+        }
+        const peerPublicKey = await importKeyFromHexString("public", response.sender);
+        await this.keyManager.setPeerPublicKey(peerPublicKey);
+        const decrypted = await this.decryptResponseMessage(response);
+        this.handleResponse(args, decrypted);
+      });
+      request = withSignerRequestMeasurement(() => ({ isEphemeral: this.isEphemeral }), async (request2) => {
+        if (this.accounts.length === 0) {
+          switch (request2.method) {
+            case "wallet_switchEthereumChain": {
+              assertParamsChainId(request2.params);
+              this.chain.id = Number(request2.params[0].chainId);
+              return void 0;
+            }
+            case "wallet_connect": {
+              await this.communicator.waitForPopupLoaded?.();
+              await initSubAccountConfig();
+              const subAccountsConfig2 = this.storeHelpers.subAccountsConfig.get();
+              const modifiedRequest = injectRequestCapabilities(request2, subAccountsConfig2?.capabilities ?? {});
+              return this.sendRequestToPopup(modifiedRequest);
+            }
+            case "experimental_requestInfo":
+            case "wallet_sendCalls":
+            case "wallet_sign": {
+              return this.sendRequestToPopup(request2);
+            }
+            default:
+              throw standardErrors.provider.unauthorized();
+          }
+        }
+        if (this.shouldRequestUseSubAccountSigner(request2)) {
+          const correlationId = correlationIds.get(request2);
+          logSubAccountRequestStarted({ method: request2.method, correlationId });
+          try {
+            const result = await this.sendRequestToSubAccountSigner(request2);
+            logSubAccountRequestCompleted({ method: request2.method, correlationId });
+            return result;
+          } catch (error2) {
+            logSubAccountRequestError({
+              method: request2.method,
+              correlationId,
+              errorMessage: parseErrorMessageFromAny(error2)
+            });
+            throw error2;
+          }
+        }
+        if (request2.method.startsWith("experimental_")) {
+          return this.sendRequestToPopup(request2);
+        }
+        switch (request2.method) {
+          case "eth_requestAccounts":
+          case "eth_accounts": {
+            const subAccount = this.storeHelpers.subAccounts.get();
+            const subAccountsConfig2 = this.storeHelpers.subAccountsConfig.get();
+            if (subAccount?.address) {
+              this.accounts = subAccountsConfig2?.defaultAccount === "sub" ? prependWithoutDuplicates(this.accounts, subAccount.address) : appendWithoutDuplicates(this.accounts, subAccount.address);
+            }
+            this.callback?.("connect", { chainId: numberToHex(this.chain.id) });
+            return this.accounts;
+          }
+          case "eth_coinbase":
+            return this.accounts[0];
+          case "net_version":
+            return this.chain.id;
+          case "eth_chainId":
+            return numberToHex(this.chain.id);
+          case "wallet_getCapabilities":
+            return this.handleGetCapabilitiesRequest(request2);
+          case "wallet_switchEthereumChain":
+            return this.handleSwitchChainRequest(request2);
+          case "eth_ecRecover":
+          case "personal_sign":
+          case "wallet_sign":
+          case "personal_ecRecover":
+          case "eth_signTransaction":
+          case "eth_sendTransaction":
+          case "eth_signTypedData_v1":
+          case "eth_signTypedData_v3":
+          case "eth_signTypedData_v4":
+          case "eth_signTypedData":
+          case "wallet_addEthereumChain":
+          case "wallet_watchAsset":
+          case "wallet_sendCalls":
+          case "wallet_showCallsStatus":
+          case "wallet_grantPermissions":
+            return this.sendRequestToPopup(request2);
+          case "wallet_connect": {
+            await this.communicator.waitForPopupLoaded?.();
+            await initSubAccountConfig();
+            const subAccountsConfig2 = this.storeHelpers.subAccountsConfig.get();
+            const modifiedRequest = injectRequestCapabilities(request2, subAccountsConfig2?.capabilities ?? {});
+            const result = await this.sendRequestToPopup(modifiedRequest);
+            this.callback?.("connect", { chainId: numberToHex(this.chain.id) });
+            return result;
+          }
+          // Sub Account Support
+          case "wallet_getSubAccounts": {
+            const subAccount = this.storeHelpers.subAccounts.get();
+            if (subAccount?.address) {
+              return {
+                subAccounts: [subAccount]
+              };
+            }
+            if (!this.chain.rpcUrl) {
+              throw standardErrors.rpc.internal("No RPC URL set for chain");
+            }
+            const response = await fetchRPCRequest(request2, this.chain.rpcUrl);
+            assertArrayPresence(response.subAccounts, "subAccounts");
+            if (response.subAccounts.length > 0) {
+              assertSubAccount(response.subAccounts[0]);
+              const subAccount2 = response.subAccounts[0];
+              this.storeHelpers.subAccounts.set({
+                address: subAccount2.address,
+                factory: subAccount2.factory,
+                factoryData: subAccount2.factoryData
+              });
+            }
+            return response;
+          }
+          case "wallet_addSubAccount":
+            return this.addSubAccount(request2);
+          case "coinbase_fetchPermissions": {
+            assertFetchPermissionsRequest(request2);
+            const completeRequest = fillMissingParamsForFetchPermissions(request2);
+            const permissions = await fetchRPCRequest(completeRequest, CB_WALLET_RPC_URL);
+            const requestedChainId = hexToNumber2(completeRequest.params?.[0].chainId);
+            this.storeHelpers.spendPermissions.set(permissions.permissions.map((permission) => ({
+              ...permission,
+              chainId: requestedChainId
+            })));
+            return permissions;
+          }
+          case "coinbase_fetchPermission": {
+            const fetchPermissionRequest = request2;
+            const response = await fetchRPCRequest(fetchPermissionRequest, CB_WALLET_RPC_URL);
+            if (response.permission && response.permission.chainId) {
+              this.storeHelpers.spendPermissions.set([response.permission]);
+            }
+            return response;
+          }
+          default:
+            if (!this.chain.rpcUrl) {
+              throw standardErrors.rpc.internal("No RPC URL set for chain");
+            }
+            return fetchRPCRequest(request2, this.chain.rpcUrl);
+        }
+      });
       async sendRequestToPopup(request2) {
         await this.communicator.waitForPopupLoaded?.();
         const response = await this.sendEncryptedRequest(request2);
@@ -128391,81 +128393,10 @@ var init_BaseAccountProvider = __esm({
     init_provider();
     init_withMeasurement();
     BaseAccountProvider = class extends ProviderEventEmitter {
+      communicator;
+      signer;
       constructor({ metadata, preference: { walletUrl, ...preference } }) {
         super();
-        __publicField(this, "communicator");
-        __publicField(this, "signer");
-        __publicField(this, "request", withMeasurement({ isEphemeral: false }, async (args) => {
-          try {
-            checkErrorForInvalidRequestArgs(args);
-            if (!this.signer.isConnected) {
-              switch (args.method) {
-                case "eth_requestAccounts": {
-                  await this.signer.handshake({ method: "handshake" });
-                  await initSubAccountConfig();
-                  await this.signer.request({
-                    method: "wallet_connect",
-                    params: [
-                      {
-                        version: "1",
-                        capabilities: {
-                          ...store.subAccountsConfig.get()?.capabilities ?? {}
-                        }
-                      }
-                    ]
-                  });
-                  break;
-                }
-                case "wallet_connect": {
-                  await this.signer.handshake({ method: "handshake" });
-                  const result2 = await this.signer.request(args);
-                  return result2;
-                }
-                case "wallet_switchEthereumChain": {
-                  const result2 = await this.signer.request(args);
-                  return result2;
-                }
-                case "wallet_sendCalls":
-                case "wallet_sign": {
-                  try {
-                    await this.signer.handshake({ method: "handshake" });
-                    const result2 = await this.signer.request(args);
-                    return result2;
-                  } finally {
-                    await this.signer.cleanup();
-                  }
-                }
-                case "wallet_getCallsStatus": {
-                  const result2 = await fetchRPCRequest(args, CB_WALLET_RPC_URL);
-                  return result2;
-                }
-                case "eth_accounts": {
-                  return [];
-                }
-                case "net_version": {
-                  const result2 = 1;
-                  return result2;
-                }
-                case "eth_chainId": {
-                  const result2 = hexStringFromNumber(1);
-                  return result2;
-                }
-                default: {
-                  throw standardErrors.provider.unauthorized("Must call 'eth_requestAccounts' before other methods");
-                }
-              }
-            }
-            const result = await this.signer.request(args);
-            return result;
-          } catch (error2) {
-            const { code: code2 } = error2;
-            if (code2 === standardErrorCodes.provider.unauthorized) {
-              await this.disconnect();
-            }
-            return Promise.reject(serializeError(error2));
-          }
-        }));
-        __publicField(this, "isBaseAccount", true);
         this.communicator = new Communicator({
           url: walletUrl,
           metadata,
@@ -128478,11 +128409,82 @@ var init_BaseAccountProvider = __esm({
           storeInstance: store
         });
       }
+      request = withMeasurement({ isEphemeral: false }, async (args) => {
+        try {
+          checkErrorForInvalidRequestArgs(args);
+          if (!this.signer.isConnected) {
+            switch (args.method) {
+              case "eth_requestAccounts": {
+                await this.signer.handshake({ method: "handshake" });
+                await initSubAccountConfig();
+                await this.signer.request({
+                  method: "wallet_connect",
+                  params: [
+                    {
+                      version: "1",
+                      capabilities: {
+                        ...store.subAccountsConfig.get()?.capabilities ?? {}
+                      }
+                    }
+                  ]
+                });
+                break;
+              }
+              case "wallet_connect": {
+                await this.signer.handshake({ method: "handshake" });
+                const result2 = await this.signer.request(args);
+                return result2;
+              }
+              case "wallet_switchEthereumChain": {
+                const result2 = await this.signer.request(args);
+                return result2;
+              }
+              case "wallet_sendCalls":
+              case "wallet_sign": {
+                try {
+                  await this.signer.handshake({ method: "handshake" });
+                  const result2 = await this.signer.request(args);
+                  return result2;
+                } finally {
+                  await this.signer.cleanup();
+                }
+              }
+              case "wallet_getCallsStatus": {
+                const result2 = await fetchRPCRequest(args, CB_WALLET_RPC_URL);
+                return result2;
+              }
+              case "eth_accounts": {
+                return [];
+              }
+              case "net_version": {
+                const result2 = 1;
+                return result2;
+              }
+              case "eth_chainId": {
+                const result2 = hexStringFromNumber(1);
+                return result2;
+              }
+              default: {
+                throw standardErrors.provider.unauthorized("Must call 'eth_requestAccounts' before other methods");
+              }
+            }
+          }
+          const result = await this.signer.request(args);
+          return result;
+        } catch (error2) {
+          const { code: code2 } = error2;
+          if (code2 === standardErrorCodes.provider.unauthorized) {
+            await this.disconnect();
+          }
+          return Promise.reject(serializeError(error2));
+        }
+      });
       async disconnect() {
         await this.signer.cleanup();
         correlationIds.clear();
         this.emit("disconnect", standardErrors.provider.disconnected("User initiated disconnection"));
       }
+      isBaseAccount = true;
     };
   }
 });
@@ -129682,25 +129684,22 @@ var init_EphemeralSigner = __esm({
     init_Signer();
     init_withSignerMeasurement();
     EphemeralSigner = class extends Signer {
-      constructor() {
-        super(...arguments);
-        // Override request with limited method support
-        __publicField(this, "request", withSignerRequestMeasurement(() => ({ isEphemeral: this.isEphemeral }), async (request2) => {
-          switch (request2.method) {
-            case "wallet_sendCalls":
-            case "wallet_sign":
-              return this.sendRequestToPopup(request2);
-            default:
-              throw standardErrors.provider.unauthorized(`Method '${request2.method}' is not supported by ephemeral signer`);
-          }
-        }));
-      }
       // Ephemeral signer uses isEphemeral: true for telemetry
       get isEphemeral() {
         return true;
       }
+      // Override request with limited method support
+      request = withSignerRequestMeasurement(() => ({ isEphemeral: this.isEphemeral }), async (request2) => {
+        switch (request2.method) {
+          case "wallet_sendCalls":
+          case "wallet_sign":
+            return this.sendRequestToPopup(request2);
+          default:
+            throw standardErrors.provider.unauthorized(`Method '${request2.method}' is not supported by ephemeral signer`);
+        }
+      });
       // No-op handleResponse - ephemeral signer doesn't update state
-      async handleResponse(_request3, decrypted) {
+      async handleResponse(_request, decrypted) {
         const result = decrypted.result;
         if ("error" in result)
           throw result.error;
@@ -129735,52 +129734,11 @@ var init_EphemeralBaseAccountProvider = __esm({
     init_provider();
     init_withMeasurement();
     EphemeralBaseAccountProvider = class extends ProviderEventEmitter {
+      communicator;
+      signer;
+      ephemeralStore;
       constructor({ metadata, preference: { walletUrl, ...preference } }) {
         super();
-        __publicField(this, "communicator");
-        __publicField(this, "signer");
-        __publicField(this, "ephemeralStore");
-        __publicField(this, "request", withMeasurement({ isEphemeral: true }, async (args) => {
-          try {
-            switch (args.method) {
-              case "wallet_sendCalls":
-              case "wallet_sign": {
-                try {
-                  await this.signer.handshake({ method: "handshake" });
-                  const result = await this.signer.request(args);
-                  return result;
-                } finally {
-                  await this.signer.cleanup();
-                }
-              }
-              case "wallet_getCallsStatus": {
-                const result = await fetchRPCRequest(args, CB_WALLET_RPC_URL);
-                return result;
-              }
-              case "eth_accounts": {
-                return [];
-              }
-              case "net_version": {
-                const result = 1;
-                return result;
-              }
-              case "eth_chainId": {
-                const result = hexStringFromNumber(1);
-                return result;
-              }
-              default: {
-                throw standardErrors.provider.unauthorized(`Method '${args.method}' is not supported by ephemeral provider. Ephemeral providers only support: wallet_sendCalls, wallet_sign, wallet_getCallsStatus`);
-              }
-            }
-          } catch (error2) {
-            const { code: code2 } = error2;
-            if (code2 === standardErrorCodes.provider.unauthorized) {
-              await this.disconnect();
-            }
-            return Promise.reject(serializeError(error2));
-          }
-        }));
-        __publicField(this, "isBaseAccount", true);
         this.communicator = new Communicator({
           url: walletUrl,
           metadata,
@@ -129794,10 +129752,51 @@ var init_EphemeralBaseAccountProvider = __esm({
           storeInstance: this.ephemeralStore
         });
       }
+      request = withMeasurement({ isEphemeral: true }, async (args) => {
+        try {
+          switch (args.method) {
+            case "wallet_sendCalls":
+            case "wallet_sign": {
+              try {
+                await this.signer.handshake({ method: "handshake" });
+                const result = await this.signer.request(args);
+                return result;
+              } finally {
+                await this.signer.cleanup();
+              }
+            }
+            case "wallet_getCallsStatus": {
+              const result = await fetchRPCRequest(args, CB_WALLET_RPC_URL);
+              return result;
+            }
+            case "eth_accounts": {
+              return [];
+            }
+            case "net_version": {
+              const result = 1;
+              return result;
+            }
+            case "eth_chainId": {
+              const result = hexStringFromNumber(1);
+              return result;
+            }
+            default: {
+              throw standardErrors.provider.unauthorized(`Method '${args.method}' is not supported by ephemeral provider. Ephemeral providers only support: wallet_sendCalls, wallet_sign, wallet_getCallsStatus`);
+            }
+          }
+        } catch (error2) {
+          const { code: code2 } = error2;
+          if (code2 === standardErrorCodes.provider.unauthorized) {
+            await this.disconnect();
+          }
+          return Promise.reject(serializeError(error2));
+        }
+      });
       async disconnect() {
         await this.signer.cleanup();
         this.emit("disconnect", standardErrors.provider.disconnected("User initiated disconnection"));
       }
+      isBaseAccount = true;
     };
   }
 });
@@ -129985,7 +129984,7 @@ function normalizeAddress(address) {
   }
   try {
     return getAddress2(address);
-  } catch (_error2) {
+  } catch (_error) {
     throw new Error("Invalid address: must be a valid Ethereum address");
   }
 }
@@ -132171,7 +132170,7 @@ function baseAccount(parameters = {}) {
       const chainId = Number(chain2);
       config2.emitter.emit("change", { chainId });
     },
-    async onDisconnect(_error2) {
+    async onDisconnect(_error) {
       config2.emitter.emit("disconnect");
       const provider = await this.getProvider();
       if (accountsChanged) {
@@ -132360,7 +132359,7 @@ function coinbaseWallet(parameters = {}) {
       const chainId = Number(chain2);
       config2.emitter.emit("change", { chainId });
     },
-    async onDisconnect(_error2) {
+    async onDisconnect(_error) {
       config2.emitter.emit("disconnect");
       const provider = await this.getProvider();
       if (accountsChanged) {
@@ -132887,7 +132886,7 @@ function porto(parameters = {}) {
         return Number(hexChainId);
       },
       async getPortoInstance() {
-        porto_promise ?? (porto_promise = (async () => {
+        porto_promise ??= (async () => {
           const { Porto } = await (() => {
             try {
               return import("porto");
@@ -132903,7 +132902,7 @@ function porto(parameters = {}) {
             // @ts-ignore
             transports
           });
-        })());
+        })();
         return await porto_promise;
       },
       async getProvider() {
@@ -132955,7 +132954,7 @@ function porto(parameters = {}) {
           }
         }
       },
-      async onDisconnect(_error2) {
+      async onDisconnect(_error) {
         const provider = await this.getProvider();
         wagmiConfig.emitter.emit("disconnect");
         if (provider) {
@@ -133234,15 +133233,15 @@ var require_utils = __commonJS({
     }
     function parseResponse(resp) {
       return __awaiter3(this, void 0, void 0, function* () {
-        var _a16;
+        var _a2;
         let json;
         try {
           json = yield resp.json();
-        } catch (_b3) {
+        } catch (_b) {
           json = {};
         }
         if (!resp.ok) {
-          const errTxt = isErrorResponse2(json) ? `CGW error - ${(_a16 = json.code) !== null && _a16 !== void 0 ? _a16 : json.statusCode}: ${json.message}` : `CGW error - status ${resp.statusText}`;
+          const errTxt = isErrorResponse2(json) ? `CGW error - ${(_a2 = json.code) !== null && _a2 !== void 0 ? _a2 : json.statusCode}: ${json.message}` : `CGW error - status ${resp.statusText}`;
           throw new Error(errTxt);
         }
         return json;
@@ -136892,7 +136891,7 @@ var require_toHex = __commonJS({
     var encoding_js_1 = require_encoding();
     var pad_js_1 = require_pad();
     var fromHex_js_1 = require_fromHex();
-    var hexes13 = Array.from({ length: 256 }, (_v3, i17) => i17.toString(16).padStart(2, "0"));
+    var hexes13 = Array.from({ length: 256 }, (_v, i17) => i17.toString(16).padStart(2, "0"));
     function toHex15(value, opts = {}) {
       if (typeof value === "number" || typeof value === "bigint")
         return numberToHex3(value, opts);
@@ -137074,7 +137073,7 @@ var require_u64 = __commonJS({
     }
     var toBig2 = (h20, l22) => BigInt(h20 >>> 0) << _32n9 | BigInt(l22 >>> 0);
     exports.toBig = toBig2;
-    var shrSH5 = (h20, _l2, s27) => h20 >>> s27;
+    var shrSH5 = (h20, _l, s27) => h20 >>> s27;
     exports.shrSH = shrSH5;
     var shrSL5 = (h20, l22, s27) => h20 << 32 - s27 | l22 >>> s27;
     exports.shrSL = shrSL5;
@@ -137086,9 +137085,9 @@ var require_u64 = __commonJS({
     exports.rotrBH = rotrBH5;
     var rotrBL5 = (h20, l22, s27) => h20 >>> s27 - 32 | l22 << 64 - s27;
     exports.rotrBL = rotrBL5;
-    var rotr32H3 = (_h2, l22) => l22;
+    var rotr32H3 = (_h, l22) => l22;
     exports.rotr32H = rotr32H3;
-    var rotr32L3 = (h20, _l2) => h20;
+    var rotr32L3 = (h20, _l) => h20;
     exports.rotr32L = rotr32L3;
     var rotlSH8 = (h20, l22, s27) => h20 << s27 | l22 >>> 32 - s27;
     exports.rotlSH = rotlSH8;
@@ -137250,7 +137249,7 @@ var require_utils4 = __commonJS({
       }
       return arr;
     }
-    exports.swap32IfBE = exports.isLE ? (u35) => u35 : byteSwap327;
+    exports.swap32IfBE = exports.isLE ? (u37) => u37 : byteSwap327;
     var hasHexBuiltin7 = /* @__PURE__ */ (() => (
       // @ts-ignore
       typeof Uint8Array.from([]).toHex === "function" && typeof Uint8Array.fromHex === "function"
@@ -141490,13 +141489,13 @@ var require_modular = __commonJS({
         throw new Error("invert: expected positive modulus, got " + modulo);
       let a25 = mod8(number2, modulo);
       let b16 = modulo;
-      let x15 = _0n44, y18 = _1n44, u35 = _1n44, v20 = _0n44;
+      let x15 = _0n44, y18 = _1n44, u37 = _1n44, v20 = _0n44;
       while (a25 !== _0n44) {
         const q8 = b16 / a25;
         const r19 = b16 % a25;
-        const m12 = x15 - u35 * q8;
+        const m12 = x15 - u37 * q8;
         const n25 = y18 - v20 * q8;
-        b16 = a25, a25 = r19, x15 = u35, y18 = v20, u35 = m12, v20 = n25;
+        b16 = a25, a25 = r19, x15 = u37, y18 = v20, u37 = m12, v20 = n25;
       }
       const gcd2 = b16;
       if (gcd2 !== _1n44)
@@ -142213,7 +142212,7 @@ var require_weierstrass = __commonJS({
       const CURVE = validatePointOpts6(opts);
       const { Fp: Fp3 } = CURVE;
       const Fn6 = (0, modular_ts_1.Field)(CURVE.n, CURVE.nBitLength);
-      const toBytes21 = CURVE.toBytes || ((_c4, point, _isCompressed) => {
+      const toBytes21 = CURVE.toBytes || ((_c2, point, _isCompressed) => {
         const a25 = point.toAffine();
         return (0, utils_ts_1.concatBytes)(Uint8Array.from([4]), Fp3.toBytes(a25.x), Fp3.toBytes(a25.y));
       });
@@ -142638,7 +142637,7 @@ var require_weierstrass = __commonJS({
       }
       const { ProjectivePoint: Point3, normPrivateKeyToScalar, weierstrassEquation, isWithinCurveOrder } = weierstrassPoints6({
         ...CURVE,
-        toBytes(_c4, point, isCompressed) {
+        toBytes(_c2, point, isCompressed) {
           const a25 = point.toAffine();
           const x15 = Fp3.toBytes(a25.x);
           const cat = utils_ts_1.concatBytes;
@@ -142901,33 +142900,33 @@ var require_weierstrass = __commonJS({
         const isObj = !isHex2 && !format2 && typeof sg === "object" && sg !== null && typeof sg.r === "bigint" && typeof sg.s === "bigint";
         if (!isHex2 && !isObj)
           throw new Error("invalid signature, expected Uint8Array, hex string or Signature instance");
-        let _sig2 = void 0;
+        let _sig = void 0;
         let P15;
         try {
           if (isObj)
-            _sig2 = new Signature2(sg.r, sg.s);
+            _sig = new Signature2(sg.r, sg.s);
           if (isHex2) {
             try {
               if (format2 !== "compact")
-                _sig2 = Signature2.fromDER(sg);
+                _sig = Signature2.fromDER(sg);
             } catch (derError) {
               if (!(derError instanceof exports.DER.Err))
                 throw derError;
             }
-            if (!_sig2 && format2 !== "der")
-              _sig2 = Signature2.fromCompact(sg);
+            if (!_sig && format2 !== "der")
+              _sig = Signature2.fromCompact(sg);
           }
           P15 = Point3.fromHex(publicKey);
         } catch (error2) {
           return false;
         }
-        if (!_sig2)
+        if (!_sig)
           return false;
-        if (lowS && _sig2.hasHighS())
+        if (lowS && _sig.hasHighS())
           return false;
         if (prehash)
           msgHash = CURVE.hash(msgHash);
-        const { r: r19, s: s27 } = _sig2;
+        const { r: r19, s: s27 } = _sig;
         const h20 = bits2int_modN(msgHash);
         const is3 = invN(s27);
         const u1 = modN2(h20 * is3);
@@ -142963,16 +142962,16 @@ var require_weierstrass = __commonJS({
       const c52 = _2n_pow_c1_1;
       const c62 = Fp3.pow(Z11, c210);
       const c72 = Fp3.pow(Z11, (c210 + _1n44) / _2n32);
-      let sqrtRatio = (u35, v20) => {
+      let sqrtRatio = (u37, v20) => {
         let tv1 = c62;
         let tv2 = Fp3.pow(v20, c42);
         let tv3 = Fp3.sqr(tv2);
         tv3 = Fp3.mul(tv3, v20);
-        let tv5 = Fp3.mul(u35, tv3);
+        let tv5 = Fp3.mul(u37, tv3);
         tv5 = Fp3.pow(tv5, c32);
         tv5 = Fp3.mul(tv5, tv2);
         tv2 = Fp3.mul(tv5, v20);
-        tv3 = Fp3.mul(tv5, u35);
+        tv3 = Fp3.mul(tv5, u37);
         let tv4 = Fp3.mul(tv3, tv2);
         tv5 = Fp3.pow(tv4, c52);
         let isQR = Fp3.eql(tv5, Fp3.ONE);
@@ -142996,15 +142995,15 @@ var require_weierstrass = __commonJS({
       if (Fp3.ORDER % _4n15 === _3n16) {
         const c110 = (Fp3.ORDER - _3n16) / _4n15;
         const c211 = Fp3.sqrt(Fp3.neg(Z11));
-        sqrtRatio = (u35, v20) => {
+        sqrtRatio = (u37, v20) => {
           let tv1 = Fp3.sqr(v20);
-          const tv2 = Fp3.mul(u35, v20);
+          const tv2 = Fp3.mul(u37, v20);
           tv1 = Fp3.mul(tv1, tv2);
           let y1 = Fp3.pow(tv1, c110);
           y1 = Fp3.mul(y1, tv2);
           const y22 = Fp3.mul(y1, c211);
           const tv3 = Fp3.mul(Fp3.sqr(y1), v20);
-          const isQR = Fp3.eql(tv3, u35);
+          const isQR = Fp3.eql(tv3, u37);
           let y18 = Fp3.cmov(y22, y1, isQR);
           return { isValid: isQR, value: y18 };
         };
@@ -143018,9 +143017,9 @@ var require_weierstrass = __commonJS({
       const sqrtRatio = SWUFpSqrtRatio2(Fp3, opts.Z);
       if (!Fp3.isOdd)
         throw new Error("Fp.isOdd is not implemented!");
-      return (u35) => {
+      return (u37) => {
         let tv1, tv2, tv3, tv4, tv5, tv6, x15, y18;
-        tv1 = Fp3.sqr(u35);
+        tv1 = Fp3.sqr(u37);
         tv1 = Fp3.mul(tv1, opts.Z);
         tv2 = Fp3.sqr(tv1);
         tv2 = Fp3.add(tv2, tv1);
@@ -143038,11 +143037,11 @@ var require_weierstrass = __commonJS({
         tv2 = Fp3.add(tv2, tv5);
         x15 = Fp3.mul(tv1, tv3);
         const { isValid: isValid3, value } = sqrtRatio(tv2, tv6);
-        y18 = Fp3.mul(tv1, u35);
+        y18 = Fp3.mul(tv1, u37);
         y18 = Fp3.mul(y18, value);
         x15 = Fp3.cmov(x15, tv3, isValid3);
         y18 = Fp3.cmov(y18, value, isValid3);
-        const e1 = Fp3.isOdd(u35) === Fp3.isOdd(y18);
+        const e1 = Fp3.isOdd(u37) === Fp3.isOdd(y18);
         y18 = Fp3.cmov(Fp3.neg(y18), y18, e1);
         const tv4_inv = (0, modular_ts_1.FpInvertBatch)(Fp3, [tv4], true)[0];
         x15 = Fp3.mul(x15, tv4_inv);
@@ -143172,7 +143171,7 @@ var require_hash_to_curve = __commonJS({
       } else {
         throw new Error('expand must be "xmd" or "xof"');
       }
-      const u35 = new Array(count);
+      const u37 = new Array(count);
       for (let i17 = 0; i17 < count; i17++) {
         const e15 = new Array(m12);
         for (let j15 = 0; j15 < m12; j15++) {
@@ -143180,9 +143179,9 @@ var require_hash_to_curve = __commonJS({
           const tv2 = prb.subarray(elm_offset, elm_offset + L8);
           e15[j15] = (0, modular_ts_1.mod)(os2ip2(tv2), p17);
         }
-        u35[i17] = e15;
+        u37[i17] = e15;
       }
-      return u35;
+      return u37;
     }
     function isogenyMap2(field, map) {
       const coeff = map.map((i17) => Array.from(i17).reverse());
@@ -143212,16 +143211,16 @@ var require_hash_to_curve = __commonJS({
         // Encodes byte string to elliptic curve.
         // hash_to_curve from https://www.rfc-editor.org/rfc/rfc9380#section-3
         hashToCurve(msg, options) {
-          const u35 = hash_to_field2(msg, 2, { ...defaults, DST: defaults.DST, ...options });
-          const u0 = map(u35[0]);
-          const u1 = map(u35[1]);
+          const u37 = hash_to_field2(msg, 2, { ...defaults, DST: defaults.DST, ...options });
+          const u0 = map(u37[0]);
+          const u1 = map(u37[1]);
           return clear2(u0.add(u1));
         },
         // Encodes byte string to elliptic curve.
         // encode_to_curve from https://www.rfc-editor.org/rfc/rfc9380#section-3
         encodeToCurve(msg, options) {
-          const u35 = hash_to_field2(msg, 1, { ...defaults, DST: defaults.encodeDST, ...options });
-          return clear2(map(u35[0]));
+          const u37 = hash_to_field2(msg, 1, { ...defaults, DST: defaults.encodeDST, ...options });
+          return clear2(map(u37[0]));
         },
         // Same as encodeToCurve, but without hash
         mapToCurve(scalars) {
@@ -145205,8 +145204,8 @@ var require_prepareTransactionRequest = __commonJS({
     exports.supportsFillTransaction = new lru_js_1.LruMap(128);
     async function prepareTransactionRequest3(client, args) {
       let request2 = args;
-      request2.account ?? (request2.account = client.account);
-      request2.parameters ?? (request2.parameters = exports.defaultParameters);
+      request2.account ??= client.account;
+      request2.parameters ??= exports.defaultParameters;
       const { account: account_, chain: chain2 = client.chain, nonceManager: nonceManager2, parameters } = request2;
       const prepareTransactionRequest4 = (() => {
         if (typeof chain2?.prepareTransactionRequest === "function")
@@ -145248,7 +145247,7 @@ var require_prepareTransactionRequest = __commonJS({
           client,
           phase: "beforeFillTransaction"
         });
-        nonce2 ?? (nonce2 = request2.nonce);
+        nonce2 ??= request2.nonce;
       }
       const attemptFill = (() => {
         if ((parameters.includes("blobVersionedHashes") || parameters.includes("sidecars")) && request2.kzg && request2.blobs)
@@ -145306,7 +145305,7 @@ var require_prepareTransactionRequest = __commonJS({
           exports.supportsFillTransaction.set(client.uid, false);
         return request2;
       }) : request2;
-      nonce2 ?? (nonce2 = fillResult.nonce);
+      nonce2 ??= fillResult.nonce;
       request2 = {
         ...fillResult,
         ...account3 ? { from: account3?.address } : {},
@@ -146870,7 +146869,7 @@ var require_Hex = __commonJS({
     var internal3 = require_hex();
     var Json = require_Json();
     var encoder13 = new TextEncoder();
-    var hexes13 = Array.from({ length: 256 }, (_v3, i17) => i17.toString(16).padStart(2, "0"));
+    var hexes13 = Array.from({ length: 256 }, (_v, i17) => i17.toString(16).padStart(2, "0"));
     function assert27(value, options = {}) {
       const { strict = false } = options;
       if (!value)
@@ -152792,7 +152791,7 @@ var require_encodePacked = __commonJS({
         return (0, pad_js_1.pad)((0, toHex_js_1.boolToHex)(value), { size: isArray ? 32 : 1 });
       const intMatch = type2.match(regex_js_1.integerRegex);
       if (intMatch) {
-        const [_type2, baseType, bits = "256"] = intMatch;
+        const [_type, baseType, bits = "256"] = intMatch;
         const size12 = Number.parseInt(bits, 10) / 8;
         return (0, toHex_js_1.numberToHex)(value, {
           size: isArray ? 32 : size12,
@@ -152801,7 +152800,7 @@ var require_encodePacked = __commonJS({
       }
       const bytesMatch = type2.match(regex_js_1.bytesRegex);
       if (bytesMatch) {
-        const [_type2, size12] = bytesMatch;
+        const [_type, size12] = bytesMatch;
         if (Number.parseInt(size12, 10) !== (value.length - 2) / 2)
           throw new abi_js_1.BytesSizeMismatchError({
             expectedSize: Number.parseInt(size12, 10),
@@ -152811,7 +152810,7 @@ var require_encodePacked = __commonJS({
       }
       const arrayMatch = type2.match(regex_js_1.arrayRegex);
       if (arrayMatch && Array.isArray(value)) {
-        const [_type2, childType] = arrayMatch;
+        const [_type, childType] = arrayMatch;
         const data = [];
         for (let i17 = 0; i17 < value.length; i17++) {
           data.push(encode10(childType, value[i17], true));
@@ -154523,8 +154522,8 @@ var require_webSocket = __commonJS({
             if (typeof data === "string" && data.trim().length === 0)
               return;
             try {
-              const _data5 = JSON.parse(data);
-              onResponse(_data5);
+              const _data = JSON.parse(data);
+              onResponse(_data);
             } catch (error2) {
               onError(error2);
             }
@@ -154760,7 +154759,7 @@ var require_typedData2 = __commonJS({
           const value = data[name2];
           const integerMatch = type2.match(regex_js_1.integerRegex);
           if (integerMatch && (typeof value === "number" || typeof value === "bigint")) {
-            const [_type2, base5, size_] = integerMatch;
+            const [_type, base5, size_] = integerMatch;
             (0, toHex_js_1.numberToHex)(value, {
               signed: base5 === "int",
               size: Number.parseInt(size_, 10) / 8
@@ -154770,7 +154769,7 @@ var require_typedData2 = __commonJS({
             throw new address_js_1.InvalidAddressError({ address: value });
           const bytesMatch = type2.match(regex_js_1.bytesRegex);
           if (bytesMatch) {
-            const [_type2, size_] = bytesMatch;
+            const [_type, size_] = bytesMatch;
             if (size_ && (0, size_js_1.size)(value) !== Number.parseInt(size_, 10))
               throw new abi_js_1.BytesSizeMismatchError({
                 expectedSize: Number.parseInt(size_, 10),
@@ -155142,7 +155141,7 @@ var require_utils9 = __commonJS({
       }
       return arr;
     }
-    exports.swap32IfBE = exports.isLE ? (u35) => u35 : byteSwap327;
+    exports.swap32IfBE = exports.isLE ? (u37) => u37 : byteSwap327;
     var hasHexBuiltin7 = /* @__PURE__ */ (() => (
       // @ts-ignore
       typeof Uint8Array.from([]).toHex === "function" && typeof Uint8Array.fromHex === "function"
@@ -155850,7 +155849,7 @@ var require_u642 = __commonJS({
     }
     var toBig2 = (h20, l22) => BigInt(h20 >>> 0) << _32n9 | BigInt(l22 >>> 0);
     exports.toBig = toBig2;
-    var shrSH5 = (h20, _l2, s27) => h20 >>> s27;
+    var shrSH5 = (h20, _l, s27) => h20 >>> s27;
     exports.shrSH = shrSH5;
     var shrSL5 = (h20, l22, s27) => h20 << 32 - s27 | l22 >>> s27;
     exports.shrSL = shrSL5;
@@ -155862,9 +155861,9 @@ var require_u642 = __commonJS({
     exports.rotrBH = rotrBH5;
     var rotrBL5 = (h20, l22, s27) => h20 >>> s27 - 32 | l22 << 64 - s27;
     exports.rotrBL = rotrBL5;
-    var rotr32H3 = (_h2, l22) => l22;
+    var rotr32H3 = (_h, l22) => l22;
     exports.rotr32H = rotr32H3;
-    var rotr32L3 = (h20, _l2) => h20;
+    var rotr32L3 = (h20, _l) => h20;
     exports.rotr32L = rotr32L3;
     var rotlSH8 = (h20, l22, s27) => h20 << s27 | l22 >>> 32 - s27;
     exports.rotlSH = rotlSH8;
@@ -156760,7 +156759,7 @@ var require_PublicKey = __commonJS({
       try {
         assert27(publicKey, options);
         return true;
-      } catch (_error2) {
+      } catch (_error) {
         return false;
       }
     }
@@ -157795,7 +157794,7 @@ var require_AbiParameters = __commonJS({
           return Hex.padLeft(Hex.fromBoolean(value), isArray ? 32 : 1);
         const intMatch = type2.match(Solidity.integerRegex);
         if (intMatch) {
-          const [_type2, baseType, bits = "256"] = intMatch;
+          const [_type, baseType, bits = "256"] = intMatch;
           const size12 = Number.parseInt(bits, 10) / 8;
           return Hex.fromNumber(value, {
             size: isArray ? 32 : size12,
@@ -157804,7 +157803,7 @@ var require_AbiParameters = __commonJS({
         }
         const bytesMatch = type2.match(Solidity.bytesRegex);
         if (bytesMatch) {
-          const [_type2, size12] = bytesMatch;
+          const [_type, size12] = bytesMatch;
           if (Number.parseInt(size12, 10) !== (value.length - 2) / 2)
             throw new BytesSizeMismatchError6({
               expectedSize: Number.parseInt(size12, 10),
@@ -157814,7 +157813,7 @@ var require_AbiParameters = __commonJS({
         }
         const arrayMatch = type2.match(Solidity.arrayRegex);
         if (arrayMatch && Array.isArray(value)) {
-          const [_type2, childType] = arrayMatch;
+          const [_type, childType] = arrayMatch;
           const data = [];
           for (let i17 = 0; i17 < value.length; i17++) {
             data.push(encode11(childType, value[i17], true));
@@ -158165,13 +158164,13 @@ var require_modular2 = __commonJS({
         throw new Error("invert: expected positive modulus, got " + modulo);
       let a25 = mod8(number2, modulo);
       let b16 = modulo;
-      let x15 = _0n44, y18 = _1n44, u35 = _1n44, v20 = _0n44;
+      let x15 = _0n44, y18 = _1n44, u37 = _1n44, v20 = _0n44;
       while (a25 !== _0n44) {
         const q8 = b16 / a25;
         const r19 = b16 % a25;
-        const m12 = x15 - u35 * q8;
+        const m12 = x15 - u37 * q8;
         const n25 = y18 - v20 * q8;
-        b16 = a25, a25 = r19, x15 = u35, y18 = v20, u35 = m12, v20 = n25;
+        b16 = a25, a25 = r19, x15 = u37, y18 = v20, u37 = m12, v20 = n25;
       }
       const gcd2 = b16;
       if (gcd2 !== _1n44)
@@ -158888,7 +158887,7 @@ var require_weierstrass2 = __commonJS({
       const CURVE = validatePointOpts6(opts);
       const { Fp: Fp3 } = CURVE;
       const Fn6 = (0, modular_ts_1.Field)(CURVE.n, CURVE.nBitLength);
-      const toBytes21 = CURVE.toBytes || ((_c4, point, _isCompressed) => {
+      const toBytes21 = CURVE.toBytes || ((_c2, point, _isCompressed) => {
         const a25 = point.toAffine();
         return (0, utils_ts_1.concatBytes)(Uint8Array.from([4]), Fp3.toBytes(a25.x), Fp3.toBytes(a25.y));
       });
@@ -159313,7 +159312,7 @@ var require_weierstrass2 = __commonJS({
       }
       const { ProjectivePoint: Point3, normPrivateKeyToScalar, weierstrassEquation, isWithinCurveOrder } = weierstrassPoints6({
         ...CURVE,
-        toBytes(_c4, point, isCompressed) {
+        toBytes(_c2, point, isCompressed) {
           const a25 = point.toAffine();
           const x15 = Fp3.toBytes(a25.x);
           const cat = utils_ts_1.concatBytes;
@@ -159576,33 +159575,33 @@ var require_weierstrass2 = __commonJS({
         const isObj = !isHex2 && !format2 && typeof sg === "object" && sg !== null && typeof sg.r === "bigint" && typeof sg.s === "bigint";
         if (!isHex2 && !isObj)
           throw new Error("invalid signature, expected Uint8Array, hex string or Signature instance");
-        let _sig2 = void 0;
+        let _sig = void 0;
         let P15;
         try {
           if (isObj)
-            _sig2 = new Signature2(sg.r, sg.s);
+            _sig = new Signature2(sg.r, sg.s);
           if (isHex2) {
             try {
               if (format2 !== "compact")
-                _sig2 = Signature2.fromDER(sg);
+                _sig = Signature2.fromDER(sg);
             } catch (derError) {
               if (!(derError instanceof exports.DER.Err))
                 throw derError;
             }
-            if (!_sig2 && format2 !== "der")
-              _sig2 = Signature2.fromCompact(sg);
+            if (!_sig && format2 !== "der")
+              _sig = Signature2.fromCompact(sg);
           }
           P15 = Point3.fromHex(publicKey);
         } catch (error2) {
           return false;
         }
-        if (!_sig2)
+        if (!_sig)
           return false;
-        if (lowS && _sig2.hasHighS())
+        if (lowS && _sig.hasHighS())
           return false;
         if (prehash)
           msgHash = CURVE.hash(msgHash);
-        const { r: r19, s: s27 } = _sig2;
+        const { r: r19, s: s27 } = _sig;
         const h20 = bits2int_modN(msgHash);
         const is3 = invN(s27);
         const u1 = modN2(h20 * is3);
@@ -159638,16 +159637,16 @@ var require_weierstrass2 = __commonJS({
       const c52 = _2n_pow_c1_1;
       const c62 = Fp3.pow(Z11, c210);
       const c72 = Fp3.pow(Z11, (c210 + _1n44) / _2n32);
-      let sqrtRatio = (u35, v20) => {
+      let sqrtRatio = (u37, v20) => {
         let tv1 = c62;
         let tv2 = Fp3.pow(v20, c42);
         let tv3 = Fp3.sqr(tv2);
         tv3 = Fp3.mul(tv3, v20);
-        let tv5 = Fp3.mul(u35, tv3);
+        let tv5 = Fp3.mul(u37, tv3);
         tv5 = Fp3.pow(tv5, c32);
         tv5 = Fp3.mul(tv5, tv2);
         tv2 = Fp3.mul(tv5, v20);
-        tv3 = Fp3.mul(tv5, u35);
+        tv3 = Fp3.mul(tv5, u37);
         let tv4 = Fp3.mul(tv3, tv2);
         tv5 = Fp3.pow(tv4, c52);
         let isQR = Fp3.eql(tv5, Fp3.ONE);
@@ -159671,15 +159670,15 @@ var require_weierstrass2 = __commonJS({
       if (Fp3.ORDER % _4n15 === _3n16) {
         const c110 = (Fp3.ORDER - _3n16) / _4n15;
         const c211 = Fp3.sqrt(Fp3.neg(Z11));
-        sqrtRatio = (u35, v20) => {
+        sqrtRatio = (u37, v20) => {
           let tv1 = Fp3.sqr(v20);
-          const tv2 = Fp3.mul(u35, v20);
+          const tv2 = Fp3.mul(u37, v20);
           tv1 = Fp3.mul(tv1, tv2);
           let y1 = Fp3.pow(tv1, c110);
           y1 = Fp3.mul(y1, tv2);
           const y22 = Fp3.mul(y1, c211);
           const tv3 = Fp3.mul(Fp3.sqr(y1), v20);
-          const isQR = Fp3.eql(tv3, u35);
+          const isQR = Fp3.eql(tv3, u37);
           let y18 = Fp3.cmov(y22, y1, isQR);
           return { isValid: isQR, value: y18 };
         };
@@ -159693,9 +159692,9 @@ var require_weierstrass2 = __commonJS({
       const sqrtRatio = SWUFpSqrtRatio2(Fp3, opts.Z);
       if (!Fp3.isOdd)
         throw new Error("Fp.isOdd is not implemented!");
-      return (u35) => {
+      return (u37) => {
         let tv1, tv2, tv3, tv4, tv5, tv6, x15, y18;
-        tv1 = Fp3.sqr(u35);
+        tv1 = Fp3.sqr(u37);
         tv1 = Fp3.mul(tv1, opts.Z);
         tv2 = Fp3.sqr(tv1);
         tv2 = Fp3.add(tv2, tv1);
@@ -159713,11 +159712,11 @@ var require_weierstrass2 = __commonJS({
         tv2 = Fp3.add(tv2, tv5);
         x15 = Fp3.mul(tv1, tv3);
         const { isValid: isValid3, value } = sqrtRatio(tv2, tv6);
-        y18 = Fp3.mul(tv1, u35);
+        y18 = Fp3.mul(tv1, u37);
         y18 = Fp3.mul(y18, value);
         x15 = Fp3.cmov(x15, tv3, isValid3);
         y18 = Fp3.cmov(y18, value, isValid3);
-        const e1 = Fp3.isOdd(u35) === Fp3.isOdd(y18);
+        const e1 = Fp3.isOdd(u37) === Fp3.isOdd(y18);
         y18 = Fp3.cmov(Fp3.neg(y18), y18, e1);
         const tv4_inv = (0, modular_ts_1.FpInvertBatch)(Fp3, [tv4], true)[0];
         x15 = Fp3.mul(x15, tv4_inv);
@@ -159847,7 +159846,7 @@ var require_hash_to_curve2 = __commonJS({
       } else {
         throw new Error('expand must be "xmd" or "xof"');
       }
-      const u35 = new Array(count);
+      const u37 = new Array(count);
       for (let i17 = 0; i17 < count; i17++) {
         const e15 = new Array(m12);
         for (let j15 = 0; j15 < m12; j15++) {
@@ -159855,9 +159854,9 @@ var require_hash_to_curve2 = __commonJS({
           const tv2 = prb.subarray(elm_offset, elm_offset + L8);
           e15[j15] = (0, modular_ts_1.mod)(os2ip2(tv2), p17);
         }
-        u35[i17] = e15;
+        u37[i17] = e15;
       }
-      return u35;
+      return u37;
     }
     function isogenyMap2(field, map) {
       const coeff = map.map((i17) => Array.from(i17).reverse());
@@ -159887,16 +159886,16 @@ var require_hash_to_curve2 = __commonJS({
         // Encodes byte string to elliptic curve.
         // hash_to_curve from https://www.rfc-editor.org/rfc/rfc9380#section-3
         hashToCurve(msg, options) {
-          const u35 = hash_to_field2(msg, 2, { ...defaults, DST: defaults.DST, ...options });
-          const u0 = map(u35[0]);
-          const u1 = map(u35[1]);
+          const u37 = hash_to_field2(msg, 2, { ...defaults, DST: defaults.DST, ...options });
+          const u0 = map(u37[0]);
+          const u1 = map(u37[1]);
           return clear2(u0.add(u1));
         },
         // Encodes byte string to elliptic curve.
         // encode_to_curve from https://www.rfc-editor.org/rfc/rfc9380#section-3
         encodeToCurve(msg, options) {
-          const u35 = hash_to_field2(msg, 1, { ...defaults, DST: defaults.encodeDST, ...options });
-          return clear2(map(u35[0]));
+          const u37 = hash_to_field2(msg, 1, { ...defaults, DST: defaults.encodeDST, ...options });
+          return clear2(map(u37[0]));
         },
         // Same as encodeToCurve, but without hash
         mapToCurve(scalars) {
@@ -166344,14 +166343,14 @@ var require_fallback = __commonJS({
                   throw err;
                 if (i17 === transports.length - 1)
                   throw err;
-                includes ?? (includes = transports.slice(i17 + 1).some((transport3) => {
+                includes ??= transports.slice(i17 + 1).some((transport3) => {
                   const { include, exclude } = transport3({ chain: chain2 }).config.methods || {};
                   if (include)
                     return include.includes(method);
                   if (exclude)
                     return !exclude.includes(method);
                   return true;
-                }));
+                });
                 if (!includes)
                   throw err;
                 return fetch2(i17 + 1);
@@ -169081,7 +169080,7 @@ var require_events = __commonJS({
       }
       return this;
     };
-    function _listeners2(target, type2, unwrap3) {
+    function _listeners(target, type2, unwrap3) {
       var events = target._events;
       if (events === void 0)
         return [];
@@ -169093,10 +169092,10 @@ var require_events = __commonJS({
       return unwrap3 ? unwrapListeners(evlistener) : arrayClone(evlistener, evlistener.length);
     }
     EventEmitter6.prototype.listeners = function listeners(type2) {
-      return _listeners2(this, type2, true);
+      return _listeners(this, type2, true);
     };
     EventEmitter6.prototype.rawListeners = function rawListeners(type2) {
-      return _listeners2(this, type2, false);
+      return _listeners(this, type2, false);
     };
     EventEmitter6.listenerCount = function(emitter, type2) {
       if (typeof emitter.listenerCount === "function") {
@@ -169595,8 +169594,8 @@ function detect2(userAgent) {
   return getNodeVersion();
 }
 function matchUserAgent(ua2) {
-  return ua2 !== "" && userAgentRules.reduce(function(matched, _a16) {
-    var browser = _a16[0], regex = _a16[1];
+  return ua2 !== "" && userAgentRules.reduce(function(matched, _a2) {
+    var browser = _a2[0], regex = _a2[1];
     if (matched) {
       return matched;
     }
@@ -169631,7 +169630,7 @@ function parseUserAgent(ua2) {
 }
 function detectOS(ua2) {
   for (var ii3 = 0, count = operatingSystemRules.length; ii3 < count; ii3++) {
-    var _a16 = operatingSystemRules[ii3], os3 = _a16[0], regex = _a16[1];
+    var _a2 = operatingSystemRules[ii3], os3 = _a2[0], regex = _a2[1];
     var match = regex.exec(ua2);
     if (match) {
       return os3;
@@ -169817,10 +169816,10 @@ __export(tslib_es6_exports, {
 });
 function __extends(d20, b16) {
   extendStatics(d20, b16);
-  function __2() {
+  function __() {
     this.constructor = d20;
   }
-  d20.prototype = b16 === null ? Object.create(b16) : (__2.prototype = b16.prototype, new __2());
+  d20.prototype = b16 === null ? Object.create(b16) : (__.prototype = b16.prototype, new __());
 }
 function __rest(s27, e15) {
   var t48 = {};
@@ -170479,14 +170478,14 @@ var init_u645 = __esm({
   "../node_modules/@walletconnect/utils/node_modules/@noble/hashes/esm/_u64.js"() {
     U32_MASK647 = /* @__PURE__ */ BigInt(2 ** 32 - 1);
     _32n7 = /* @__PURE__ */ BigInt(32);
-    shrSH4 = (h20, _l2, s27) => h20 >>> s27;
+    shrSH4 = (h20, _l, s27) => h20 >>> s27;
     shrSL4 = (h20, l22, s27) => h20 << 32 - s27 | l22 >>> s27;
     rotrSH4 = (h20, l22, s27) => h20 >>> s27 | l22 << 32 - s27;
     rotrSL4 = (h20, l22, s27) => h20 << 32 - s27 | l22 >>> s27;
     rotrBH4 = (h20, l22, s27) => h20 << 64 - s27 | l22 >>> s27 - 32;
     rotrBL4 = (h20, l22, s27) => h20 >>> s27 - 32 | l22 << 64 - s27;
-    rotr32H2 = (_h2, l22) => l22;
-    rotr32L2 = (h20, _l2) => h20;
+    rotr32H2 = (_h, l22) => l22;
+    rotr32L2 = (h20, _l) => h20;
     rotlSH6 = (h20, l22, s27) => h20 << s27 | l22 >>> 32 - s27;
     rotlSL6 = (h20, l22, s27) => l22 << s27 | h20 >>> 32 - s27;
     rotlBH6 = (h20, l22, s27) => l22 << s27 - 32 | h20 >>> 64 - s27;
@@ -170661,7 +170660,7 @@ var init_utils25 = __esm({
     init_crypto4();
     isLE6 = /* @__PURE__ */ (() => new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68)();
     swap8IfBE = isLE6 ? (n25) => n25 : (n25) => byteSwap5(n25);
-    swap32IfBE5 = isLE6 ? (u35) => u35 : byteSwap325;
+    swap32IfBE5 = isLE6 ? (u37) => u37 : byteSwap325;
     hasHexBuiltin4 = /* @__PURE__ */ (() => (
       // @ts-ignore
       typeof Uint8Array.from([]).toHex === "function" && typeof Uint8Array.fromHex === "function"
@@ -172025,7 +172024,7 @@ var init_Hex3 = __esm({
     init_hex3();
     init_Json3();
     encoder9 = /* @__PURE__ */ new TextEncoder();
-    hexes10 = /* @__PURE__ */ Array.from({ length: 256 }, (_v3, i17) => i17.toString(16).padStart(2, "0"));
+    hexes10 = /* @__PURE__ */ Array.from({ length: 256 }, (_v, i17) => i17.toString(16).padStart(2, "0"));
     IntegerOutOfRangeError4 = class extends BaseError7 {
       constructor({ max, min, signed: signed2, size: size12, value }) {
         super(`Number \`${value}\` is not in safe${size12 ? ` ${size12 * 8}-bit` : ""}${signed2 ? " signed" : " unsigned"} integer range ${max ? `(\`${min}\` to \`${max}\`)` : `(above \`${min}\`)`}`);
@@ -172690,7 +172689,7 @@ var init_AbiParameters3 = __esm({
           return padLeft4(fromBoolean4(value), isArray ? 32 : 1);
         const intMatch = type2.match(integerRegex5);
         if (intMatch) {
-          const [_type2, baseType, bits = "256"] = intMatch;
+          const [_type, baseType, bits = "256"] = intMatch;
           const size12 = Number.parseInt(bits, 10) / 8;
           return fromNumber4(value, {
             size: isArray ? 32 : size12,
@@ -172699,7 +172698,7 @@ var init_AbiParameters3 = __esm({
         }
         const bytesMatch = type2.match(bytesRegex5);
         if (bytesMatch) {
-          const [_type2, size12] = bytesMatch;
+          const [_type, size12] = bytesMatch;
           if (Number.parseInt(size12, 10) !== (value.length - 2) / 2)
             throw new BytesSizeMismatchError4({
               expectedSize: Number.parseInt(size12, 10),
@@ -172709,7 +172708,7 @@ var init_AbiParameters3 = __esm({
         }
         const arrayMatch = type2.match(arrayRegex4);
         if (arrayMatch && Array.isArray(value)) {
-          const [_type2, childType] = arrayMatch;
+          const [_type, childType] = arrayMatch;
           const data = [];
           for (let i17 = 0; i17 < value.length; i17++) {
             data.push(encode10(childType, value[i17], true));
@@ -172904,13 +172903,13 @@ function invert5(number2, modulo) {
     throw new Error("invert: expected positive modulus, got " + modulo);
   let a25 = mod5(number2, modulo);
   let b16 = modulo;
-  let x15 = _0n27, y18 = _1n27, u35 = _1n27, v20 = _0n27;
+  let x15 = _0n27, y18 = _1n27, u37 = _1n27, v20 = _0n27;
   while (a25 !== _0n27) {
     const q8 = b16 / a25;
     const r19 = b16 % a25;
-    const m12 = x15 - u35 * q8;
+    const m12 = x15 - u37 * q8;
     const n25 = y18 - v20 * q8;
-    b16 = a25, a25 = r19, x15 = u35, y18 = v20, u35 = m12, v20 = n25;
+    b16 = a25, a25 = r19, x15 = u37, y18 = v20, u37 = m12, v20 = n25;
   }
   const gcd2 = b16;
   if (gcd2 !== _1n27)
@@ -173445,7 +173444,7 @@ function weierstrassPoints4(opts) {
   const CURVE = validatePointOpts4(opts);
   const { Fp: Fp3 } = CURVE;
   const Fn6 = Field5(CURVE.n, CURVE.nBitLength);
-  const toBytes21 = CURVE.toBytes || ((_c4, point, _isCompressed) => {
+  const toBytes21 = CURVE.toBytes || ((_c2, point, _isCompressed) => {
     const a25 = point.toAffine();
     return concatBytes10(Uint8Array.from([4]), Fp3.toBytes(a25.x), Fp3.toBytes(a25.y));
   });
@@ -173870,7 +173869,7 @@ function weierstrass5(curveDef) {
   }
   const { ProjectivePoint: Point3, normPrivateKeyToScalar, weierstrassEquation, isWithinCurveOrder } = weierstrassPoints4({
     ...CURVE,
-    toBytes(_c4, point, isCompressed) {
+    toBytes(_c2, point, isCompressed) {
       const a25 = point.toAffine();
       const x15 = Fp3.toBytes(a25.x);
       const cat = concatBytes10;
@@ -174133,33 +174132,33 @@ function weierstrass5(curveDef) {
     const isObj = !isHex2 && !format2 && typeof sg === "object" && sg !== null && typeof sg.r === "bigint" && typeof sg.s === "bigint";
     if (!isHex2 && !isObj)
       throw new Error("invalid signature, expected Uint8Array, hex string or Signature instance");
-    let _sig2 = void 0;
+    let _sig = void 0;
     let P15;
     try {
       if (isObj)
-        _sig2 = new Signature2(sg.r, sg.s);
+        _sig = new Signature2(sg.r, sg.s);
       if (isHex2) {
         try {
           if (format2 !== "compact")
-            _sig2 = Signature2.fromDER(sg);
+            _sig = Signature2.fromDER(sg);
         } catch (derError) {
           if (!(derError instanceof DER5.Err))
             throw derError;
         }
-        if (!_sig2 && format2 !== "der")
-          _sig2 = Signature2.fromCompact(sg);
+        if (!_sig && format2 !== "der")
+          _sig = Signature2.fromCompact(sg);
       }
       P15 = Point3.fromHex(publicKey);
     } catch (error2) {
       return false;
     }
-    if (!_sig2)
+    if (!_sig)
       return false;
-    if (lowS && _sig2.hasHighS())
+    if (lowS && _sig.hasHighS())
       return false;
     if (prehash)
       msgHash = CURVE.hash(msgHash);
-    const { r: r19, s: s27 } = _sig2;
+    const { r: r19, s: s27 } = _sig;
     const h20 = bits2int_modN(msgHash);
     const is3 = invN(s27);
     const u1 = modN2(h20 * is3);
@@ -176882,9 +176881,9 @@ var ExtData;
 var init_ExtData = __esm({
   "../node_modules/@msgpack/msgpack/dist.esm/ExtData.mjs"() {
     ExtData = class {
+      type;
+      data;
       constructor(type2, data) {
-        __publicField(this, "type");
-        __publicField(this, "data");
         this.type = type2;
         this.data = data;
       }
@@ -177029,23 +177028,24 @@ var init_timestamp = __esm({
 });
 
 // ../node_modules/@msgpack/msgpack/dist.esm/ExtensionCodec.mjs
-var _ExtensionCodec, ExtensionCodec;
+var ExtensionCodec;
 var init_ExtensionCodec = __esm({
   "../node_modules/@msgpack/msgpack/dist.esm/ExtensionCodec.mjs"() {
     init_ExtData();
     init_timestamp();
-    _ExtensionCodec = class _ExtensionCodec {
+    ExtensionCodec = class _ExtensionCodec {
+      static defaultCodec = new _ExtensionCodec();
+      // ensures ExtensionCodecType<X> matches ExtensionCodec<X>
+      // this will make type errors a lot more clear
+      // eslint-disable-next-line @typescript-eslint/naming-convention
+      __brand;
+      // built-in extensions
+      builtInEncoders = [];
+      builtInDecoders = [];
+      // custom extensions
+      encoders = [];
+      decoders = [];
       constructor() {
-        // ensures ExtensionCodecType<X> matches ExtensionCodec<X>
-        // this will make type errors a lot more clear
-        // eslint-disable-next-line @typescript-eslint/naming-convention
-        __publicField(this, "__brand");
-        // built-in extensions
-        __publicField(this, "builtInEncoders", []);
-        __publicField(this, "builtInDecoders", []);
-        // custom extensions
-        __publicField(this, "encoders", []);
-        __publicField(this, "decoders", []);
         this.register(timestampExtension);
       }
       register({ type: type2, encode: encode10, decode: decode10 }) {
@@ -177093,8 +177093,6 @@ var init_ExtensionCodec = __esm({
         }
       }
     };
-    __publicField(_ExtensionCodec, "defaultCodec", new _ExtensionCodec());
-    ExtensionCodec = _ExtensionCodec;
   }
 });
 
@@ -177129,20 +177127,20 @@ var init_Encoder = __esm({
     DEFAULT_MAX_DEPTH = 100;
     DEFAULT_INITIAL_BUFFER_SIZE = 2048;
     Encoder = class _Encoder {
+      extensionCodec;
+      context;
+      useBigInt64;
+      maxDepth;
+      initialBufferSize;
+      sortKeys;
+      forceFloat32;
+      ignoreUndefined;
+      forceIntegerToFloat;
+      pos;
+      view;
+      bytes;
+      entered = false;
       constructor(options) {
-        __publicField(this, "extensionCodec");
-        __publicField(this, "context");
-        __publicField(this, "useBigInt64");
-        __publicField(this, "maxDepth");
-        __publicField(this, "initialBufferSize");
-        __publicField(this, "sortKeys");
-        __publicField(this, "forceFloat32");
-        __publicField(this, "ignoreUndefined");
-        __publicField(this, "forceIntegerToFloat");
-        __publicField(this, "pos");
-        __publicField(this, "view");
-        __publicField(this, "bytes");
-        __publicField(this, "entered", false);
         this.extensionCodec = options?.extensionCodec ?? ExtensionCodec.defaultCodec;
         this.context = options?.context;
         this.useBigInt64 = options?.useBigInt64 ?? false;
@@ -177558,12 +177556,12 @@ var init_CachedKeyDecoder = __esm({
     DEFAULT_MAX_KEY_LENGTH = 16;
     DEFAULT_MAX_LENGTH_PER_KEY = 16;
     CachedKeyDecoder = class {
+      hit = 0;
+      miss = 0;
+      caches;
+      maxKeyLength;
+      maxLengthPerKey;
       constructor(maxKeyLength = DEFAULT_MAX_KEY_LENGTH, maxLengthPerKey = DEFAULT_MAX_LENGTH_PER_KEY) {
-        __publicField(this, "hit", 0);
-        __publicField(this, "miss", 0);
-        __publicField(this, "caches");
-        __publicField(this, "maxKeyLength");
-        __publicField(this, "maxLengthPerKey");
         this.maxKeyLength = maxKeyLength;
         this.maxLengthPerKey = maxLengthPerKey;
         this.caches = [];
@@ -177633,10 +177631,8 @@ var init_Decoder = __esm({
       throw new DecodeError("The type of key must be string or number but " + typeof key);
     };
     StackPool = class {
-      constructor() {
-        __publicField(this, "stack", []);
-        __publicField(this, "stackHeadPosition", -1);
-      }
+      stack = [];
+      stackHeadPosition = -1;
       get length() {
         return this.stackHeadPosition + 1;
       }
@@ -177712,25 +177708,25 @@ var init_Decoder = __esm({
     MORE_DATA = new RangeError("Insufficient data");
     sharedCachedKeyDecoder = new CachedKeyDecoder();
     Decoder = class _Decoder {
+      extensionCodec;
+      context;
+      useBigInt64;
+      rawStrings;
+      maxStrLength;
+      maxBinLength;
+      maxArrayLength;
+      maxMapLength;
+      maxExtLength;
+      keyDecoder;
+      mapKeyConverter;
+      totalPos = 0;
+      pos = 0;
+      view = EMPTY_VIEW;
+      bytes = EMPTY_BYTES;
+      headByte = HEAD_BYTE_REQUIRED;
+      stack = new StackPool();
+      entered = false;
       constructor(options) {
-        __publicField(this, "extensionCodec");
-        __publicField(this, "context");
-        __publicField(this, "useBigInt64");
-        __publicField(this, "rawStrings");
-        __publicField(this, "maxStrLength");
-        __publicField(this, "maxBinLength");
-        __publicField(this, "maxArrayLength");
-        __publicField(this, "maxMapLength");
-        __publicField(this, "maxExtLength");
-        __publicField(this, "keyDecoder");
-        __publicField(this, "mapKeyConverter");
-        __publicField(this, "totalPos", 0);
-        __publicField(this, "pos", 0);
-        __publicField(this, "view", EMPTY_VIEW);
-        __publicField(this, "bytes", EMPTY_BYTES);
-        __publicField(this, "headByte", HEAD_BYTE_REQUIRED);
-        __publicField(this, "stack", new StackPool());
-        __publicField(this, "entered", false);
         this.extensionCodec = options?.extensionCodec ?? ExtensionCodec.defaultCodec;
         this.context = options?.context;
         this.useBigInt64 = options?.useBigInt64 ?? false;
@@ -180498,13 +180494,13 @@ function invert6(number2, modulo) {
     throw new Error("invert: expected positive modulus, got " + modulo);
   let a25 = mod6(number2, modulo);
   let b16 = modulo;
-  let x15 = _0n32, y18 = _1n32, u35 = _1n32, v20 = _0n32;
+  let x15 = _0n32, y18 = _1n32, u37 = _1n32, v20 = _0n32;
   while (a25 !== _0n32) {
     const q8 = b16 / a25;
     const r19 = b16 % a25;
-    const m12 = x15 - u35 * q8;
+    const m12 = x15 - u37 * q8;
     const n25 = y18 - v20 * q8;
-    b16 = a25, a25 = r19, x15 = u35, y18 = v20, u35 = m12, v20 = n25;
+    b16 = a25, a25 = r19, x15 = u37, y18 = v20, u37 = m12, v20 = n25;
   }
   const gcd2 = b16;
   if (gcd2 !== _1n32)
@@ -180967,8 +180963,8 @@ function _createCurveFields2(type2, CURVE, curveOpts = {}, FpFnLE) {
   }
   const Fp3 = createField2(CURVE.p, curveOpts.Fp, FpFnLE);
   const Fn6 = createField2(CURVE.n, curveOpts.Fn, FpFnLE);
-  const _b3 = type2 === "weierstrass" ? "b" : "d";
-  const params = ["Gx", "Gy", "a", _b3];
+  const _b = type2 === "weierstrass" ? "b" : "d";
+  const params = ["Gx", "Gy", "a", _b];
   for (const p17 of params) {
     if (!Fp3.isValid(CURVE[p17]))
       throw new Error(`CURVE.${p17} must be valid field element of CURVE.Fp`);
@@ -181131,9 +181127,9 @@ function edwards(params, extraOpts = {}) {
   _validateObject2(extraOpts, {}, { uvRatio: "function" });
   const MASK = _2n24 << BigInt(Fn6.BYTES * 8) - _1n34;
   const modP2 = (n25) => Fp3.create(n25);
-  const uvRatio2 = extraOpts.uvRatio || ((u35, v20) => {
+  const uvRatio2 = extraOpts.uvRatio || ((u37, v20) => {
     try {
-      return { isValid: true, value: Fp3.sqrt(Fp3.div(u35, v20)) };
+      return { isValid: true, value: Fp3.sqrt(Fp3.div(u37, v20)) };
     } catch (e15) {
       return { isValid: false, value: _0n34 };
     }
@@ -181215,9 +181211,9 @@ function edwards(params, extraOpts = {}) {
       const max = zip215 ? MASK : Fp3.ORDER;
       aInRange5("point.y", y18, _0n34, max);
       const y22 = modP2(y18 * y18);
-      const u35 = modP2(y22 - _1n34);
+      const u37 = modP2(y22 - _1n34);
       const v20 = modP2(d20 * y22 - a25);
-      let { isValid: isValid3, value: x15 } = uvRatio2(u35, v20);
+      let { isValid: isValid3, value: x15 } = uvRatio2(u37, v20);
       if (!isValid3)
         throw new Error("bad point: invalid y coordinate");
       const isXOdd = (x15 & _1n34) === _1n34;
@@ -181530,8 +181526,8 @@ function eddsa(Point3, cHash, eddsaOpts = {}) {
       const is25519 = size12 === 32;
       if (!is25519 && size12 !== 57)
         throw new Error("only defined for 25519 and 448");
-      const u35 = is25519 ? Fp3.div(_1n34 + y18, _1n34 - y18) : Fp3.div(y18 - _1n34, y18 + _1n34);
-      return Fp3.toBytes(u35);
+      const u37 = is25519 ? Fp3.div(_1n34 + y18, _1n34 - y18) : Fp3.div(y18 - _1n34, y18 + _1n34);
+      return Fp3.toBytes(u37);
     },
     toMontgomerySecret(secretKey) {
       const size12 = lengths.secretKey;
@@ -181698,20 +181694,20 @@ function montgomery(curveDef) {
   const maxScalar = minScalar + maxAdded + _1n35;
   const modP2 = (n25) => mod6(n25, P15);
   const GuBytes = encodeU(Gu);
-  function encodeU(u35) {
-    return numberToBytesLE6(modP2(u35), fieldLen);
+  function encodeU(u37) {
+    return numberToBytesLE6(modP2(u37), fieldLen);
   }
-  function decodeU(u35) {
-    const _u2 = ensureBytes6("u coordinate", u35, fieldLen);
+  function decodeU(u37) {
+    const _u = ensureBytes6("u coordinate", u37, fieldLen);
     if (is25519)
-      _u2[31] &= 127;
-    return modP2(bytesToNumberLE6(_u2));
+      _u[31] &= 127;
+    return modP2(bytesToNumberLE6(_u));
   }
   function decodeScalar(scalar) {
     return bytesToNumberLE6(adjustScalarBytes2(ensureBytes6("scalar", scalar, fieldLen)));
   }
-  function scalarMult(scalar, u35) {
-    const pu2 = montgomeryLadder(decodeU(u35), decodeScalar(scalar));
+  function scalarMult(scalar, u37) {
+    const pu2 = montgomeryLadder(decodeU(u37), decodeScalar(scalar));
     if (pu2 === _0n35)
       throw new Error("invalid private or public key received");
     return encodeU(pu2);
@@ -181725,14 +181721,14 @@ function montgomery(curveDef) {
     x_3 = modP2(x_3 + dummy);
     return { x_2, x_3 };
   }
-  function montgomeryLadder(u35, scalar) {
-    aInRange5("u", u35, _0n35, P15);
+  function montgomeryLadder(u37, scalar) {
+    aInRange5("u", u37, _0n35, P15);
     aInRange5("scalar", scalar, minScalar, maxScalar);
     const k13 = scalar;
-    const x_1 = u35;
+    const x_1 = u37;
     let x_2 = _1n35;
     let z_2 = _0n35;
-    let x_3 = u35;
+    let x_3 = u37;
     let z_3 = _1n35;
     let swap = _0n35;
     for (let t48 = BigInt(montgomeryBits - 1); t48 >= _0n35; t48--) {
@@ -181825,18 +181821,18 @@ function adjustScalarBytes(bytes2) {
   bytes2[31] |= 64;
   return bytes2;
 }
-function uvRatio(u35, v20) {
+function uvRatio(u37, v20) {
   const P15 = ed25519_CURVE_p;
   const v32 = mod6(v20 * v20 * v20, P15);
   const v72 = mod6(v32 * v32 * v20, P15);
-  const pow3 = ed25519_pow_2_252_3(u35 * v72).pow_p_5_8;
-  let x15 = mod6(u35 * v32 * pow3, P15);
+  const pow3 = ed25519_pow_2_252_3(u37 * v72).pow_p_5_8;
+  let x15 = mod6(u37 * v32 * pow3, P15);
   const vx2 = mod6(v20 * x15 * x15, P15);
   const root1 = x15;
   const root2 = mod6(x15 * ED25519_SQRT_M1, P15);
-  const useRoot1 = vx2 === u35;
-  const useRoot2 = vx2 === mod6(-u35, P15);
-  const noRoot = vx2 === mod6(-u35 * ED25519_SQRT_M1, P15);
+  const useRoot1 = vx2 === u37;
+  const useRoot2 = vx2 === mod6(-u37, P15);
+  const noRoot = vx2 === mod6(-u37 * ED25519_SQRT_M1, P15);
   if (useRoot1)
     x15 = root1;
   if (useRoot2 || noRoot)
@@ -182009,10 +182005,10 @@ var init_ed25519 = __esm({
         const zInv = mod8(D1 * D22 * T22);
         let D10;
         if (isNegativeLE(T22 * zInv, P15)) {
-          let _x2 = mod8(Y7 * SQRT_M1);
-          let _y2 = mod8(X7 * SQRT_M1);
-          X7 = _x2;
-          Y7 = _y2;
+          let _x = mod8(Y7 * SQRT_M1);
+          let _y = mod8(X7 * SQRT_M1);
+          X7 = _x;
+          Y7 = _y;
           D10 = mod8(D1 * INVSQRT_A_MINUS_D);
         } else {
           D10 = D22;
@@ -182125,7 +182121,7 @@ function weierstrassN2(params, extraOpts = {}) {
     if (!Fp3.isOdd)
       throw new Error("compression is not supported: Field does not have .isOdd()");
   }
-  function pointToBytes2(_c4, point, isCompressed) {
+  function pointToBytes2(_c2, point, isCompressed) {
     const { x: x15, y: y18 } = point.toAffine();
     const bx = Fp3.toBytes(x15);
     _abool22(isCompressed, "isCompressed");
@@ -183142,7 +183138,7 @@ function safeJsonParse(value) {
   }
   try {
     return JSONParse(value);
-  } catch (_a16) {
+  } catch (_a2) {
     return value;
   }
 }
@@ -183201,8 +183197,8 @@ function he(t48 = 32) {
 }
 function Cn(t48, e15, n25, r19) {
   if (typeof t48.setBigUint64 == "function") return t48.setBigUint64(e15, n25, r19);
-  const o41 = BigInt(32), s27 = BigInt(4294967295), a25 = Number(n25 >> o41 & s27), u35 = Number(n25 & s27), i17 = r19 ? 4 : 0, D10 = r19 ? 0 : 4;
-  t48.setUint32(e15 + i17, a25, r19), t48.setUint32(e15 + D10, u35, r19);
+  const o41 = BigInt(32), s27 = BigInt(4294967295), a25 = Number(n25 >> o41 & s27), u37 = Number(n25 & s27), i17 = r19 ? 4 : 0, D10 = r19 ? 0 : 4;
+  t48.setUint32(e15 + i17, a25, r19), t48.setUint32(e15 + D10, u37, r19);
 }
 function le(t48, e15 = false) {
   return e15 ? { h: Number(t48 & wt), l: Number(t48 >> St & wt) } : { h: Number(t48 >> St & wt) | 0, l: Number(t48 & wt) | 0 };
@@ -183249,12 +183245,12 @@ function Ee(t48) {
   if (e15 % 2) throw new Error("hex string expected, got unpadded hex of length " + e15);
   const r19 = new Uint8Array(n25);
   for (let o41 = 0, s27 = 0; o41 < n25; o41++, s27 += 2) {
-    const a25 = we(t48.charCodeAt(s27)), u35 = we(t48.charCodeAt(s27 + 1));
-    if (a25 === void 0 || u35 === void 0) {
+    const a25 = we(t48.charCodeAt(s27)), u37 = we(t48.charCodeAt(s27 + 1));
+    if (a25 === void 0 || u37 === void 0) {
       const i17 = t48[s27] + t48[s27 + 1];
       throw new Error('hex string expected, got non-hex character "' + i17 + '" at index ' + s27);
     }
-    r19[o41] = a25 * 16 + u35;
+    r19[o41] = a25 * 16 + u37;
   }
   return r19;
 }
@@ -183309,10 +183305,10 @@ function tr(t48) {
 }
 function Ot(t48, e15, n25 = {}) {
   const r19 = (o41, s27, a25) => {
-    const u35 = nr[s27];
-    if (typeof u35 != "function") throw new Error("invalid validator function");
+    const u37 = nr[s27];
+    if (typeof u37 != "function") throw new Error("invalid validator function");
     const i17 = t48[o41];
-    if (!(a25 && i17 === void 0) && !u35(i17, t48)) throw new Error("param " + String(o41) + " is invalid. Expected " + s27 + ", got " + i17);
+    if (!(a25 && i17 === void 0) && !u37(i17, t48)) throw new Error("param " + String(o41) + " is invalid. Expected " + s27 + ", got " + i17);
   };
   for (const [o41, s27] of Object.entries(e15)) r19(o41, s27, false);
   for (const [o41, s27] of Object.entries(n25)) r19(o41, s27, true);
@@ -183349,7 +183345,7 @@ function Ae(t48, e15) {
   if (e15 <= M3) throw new Error("invert: expected positive modulus, got " + e15);
   let n25 = H2(t48, e15), r19 = e15, o41 = M3, s27 = N10;
   for (; n25 !== M3; ) {
-    const u35 = r19 / n25, i17 = r19 % n25, D10 = o41 - s27 * u35;
+    const u37 = r19 / n25, i17 = r19 % n25, D10 = o41 - s27 * u37;
     r19 = n25, n25 = i17, o41 = s27, s27 = D10;
   }
   if (r19 !== N10) throw new Error("invert: does not exist");
@@ -183369,15 +183365,15 @@ function sr(t48) {
     };
   }
   const s27 = (n25 + N10) / nt;
-  return function(u35, i17) {
-    if (u35.pow(i17, e15) === u35.neg(u35.ONE)) throw new Error("Cannot find square root");
-    let D10 = r19, c32 = u35.pow(u35.mul(u35.ONE, o41), n25), l22 = u35.pow(i17, s27), p17 = u35.pow(i17, n25);
-    for (; !u35.eql(p17, u35.ONE); ) {
-      if (u35.eql(p17, u35.ZERO)) return u35.ZERO;
+  return function(u37, i17) {
+    if (u37.pow(i17, e15) === u37.neg(u37.ONE)) throw new Error("Cannot find square root");
+    let D10 = r19, c32 = u37.pow(u37.mul(u37.ONE, o41), n25), l22 = u37.pow(i17, s27), p17 = u37.pow(i17, n25);
+    for (; !u37.eql(p17, u37.ONE); ) {
+      if (u37.eql(p17, u37.ZERO)) return u37.ZERO;
       let w23 = 1;
-      for (let g26 = u35.sqr(p17); w23 < D10 && !u35.eql(g26, u35.ONE); w23++) g26 = u35.sqr(g26);
-      const h20 = u35.pow(c32, N10 << BigInt(D10 - w23 - 1));
-      c32 = u35.sqr(h20), l22 = u35.mul(l22, h20), p17 = u35.mul(p17, c32), D10 = w23;
+      for (let g26 = u37.sqr(p17); w23 < D10 && !u37.eql(g26, u37.ONE); w23++) g26 = u37.sqr(g26);
+      const h20 = u37.pow(c32, N10 << BigInt(D10 - w23 - 1));
+      c32 = u37.sqr(h20), l22 = u37.mul(l22, h20), p17 = u37.mul(p17, c32), D10 = w23;
     }
     return l22;
   };
@@ -183394,7 +183390,7 @@ function ir(t48) {
   if (t48 % Ce === Be) {
     const e15 = (t48 - Be) / Ce;
     return function(r19, o41) {
-      const s27 = r19.mul(o41, nt), a25 = r19.pow(s27, e15), u35 = r19.mul(o41, a25), i17 = r19.mul(r19.mul(u35, nt), a25), D10 = r19.mul(u35, r19.sub(i17, r19.ONE));
+      const s27 = r19.mul(o41, nt), a25 = r19.pow(s27, e15), u37 = r19.mul(o41, a25), i17 = r19.mul(r19.mul(u37, nt), a25), D10 = r19.mul(u37, r19.sub(i17, r19.ONE));
       if (!r19.eql(r19.sqr(D10), o41)) throw new Error("Cannot find square root");
       return D10;
     };
@@ -183414,8 +183410,8 @@ function fr(t48, e15, n25) {
   return r19;
 }
 function Dr(t48, e15) {
-  const n25 = new Array(e15.length), r19 = e15.reduce((s27, a25, u35) => t48.is0(a25) ? s27 : (n25[u35] = s27, t48.mul(s27, a25)), t48.ONE), o41 = t48.inv(r19);
-  return e15.reduceRight((s27, a25, u35) => t48.is0(a25) ? s27 : (n25[u35] = t48.mul(s27, n25[u35]), t48.mul(s27, a25)), o41), n25;
+  const n25 = new Array(e15.length), r19 = e15.reduce((s27, a25, u37) => t48.is0(a25) ? s27 : (n25[u37] = s27, t48.mul(s27, a25)), t48.ONE), o41 = t48.inv(r19);
+  return e15.reduceRight((s27, a25, u37) => t48.is0(a25) ? s27 : (n25[u37] = t48.mul(s27, n25[u37]), t48.mul(s27, a25)), o41), n25;
 }
 function me(t48, e15) {
   const n25 = e15 !== void 0 ? e15 : t48.toString(2).length, r19 = Math.ceil(n25 / 8);
@@ -183426,14 +183422,14 @@ function _e(t48, e15, n25 = false, r19 = {}) {
   const { nBitLength: o41, nByteLength: s27 } = me(t48, e15);
   if (s27 > 2048) throw new Error("invalid field: expected ORDER of <= 2048 bytes");
   let a25;
-  const u35 = Object.freeze({ ORDER: t48, isLE: n25, BITS: o41, BYTES: s27, MASK: er(o41), ZERO: M3, ONE: N10, create: (i17) => H2(i17, t48), isValid: (i17) => {
+  const u37 = Object.freeze({ ORDER: t48, isLE: n25, BITS: o41, BYTES: s27, MASK: er(o41), ZERO: M3, ONE: N10, create: (i17) => H2(i17, t48), isValid: (i17) => {
     if (typeof i17 != "bigint") throw new Error("invalid field element: expected bigint, got " + typeof i17);
     return M3 <= i17 && i17 < t48;
-  }, is0: (i17) => i17 === M3, isOdd: (i17) => (i17 & N10) === N10, neg: (i17) => H2(-i17, t48), eql: (i17, D10) => i17 === D10, sqr: (i17) => H2(i17 * i17, t48), add: (i17, D10) => H2(i17 + D10, t48), sub: (i17, D10) => H2(i17 - D10, t48), mul: (i17, D10) => H2(i17 * D10, t48), pow: (i17, D10) => fr(u35, i17, D10), div: (i17, D10) => H2(i17 * Ae(D10, t48), t48), sqrN: (i17) => i17 * i17, addN: (i17, D10) => i17 + D10, subN: (i17, D10) => i17 - D10, mulN: (i17, D10) => i17 * D10, inv: (i17) => Ae(i17, t48), sqrt: r19.sqrt || ((i17) => (a25 || (a25 = ir(t48)), a25(u35, i17))), invertBatch: (i17) => Dr(u35, i17), cmov: (i17, D10, c32) => c32 ? D10 : i17, toBytes: (i17) => n25 ? Nt(i17, s27) : ge(i17, s27), fromBytes: (i17) => {
+  }, is0: (i17) => i17 === M3, isOdd: (i17) => (i17 & N10) === N10, neg: (i17) => H2(-i17, t48), eql: (i17, D10) => i17 === D10, sqr: (i17) => H2(i17 * i17, t48), add: (i17, D10) => H2(i17 + D10, t48), sub: (i17, D10) => H2(i17 - D10, t48), mul: (i17, D10) => H2(i17 * D10, t48), pow: (i17, D10) => fr(u37, i17, D10), div: (i17, D10) => H2(i17 * Ae(D10, t48), t48), sqrN: (i17) => i17 * i17, addN: (i17, D10) => i17 + D10, subN: (i17, D10) => i17 - D10, mulN: (i17, D10) => i17 * D10, inv: (i17) => Ae(i17, t48), sqrt: r19.sqrt || ((i17) => (a25 || (a25 = ir(t48)), a25(u37, i17))), invertBatch: (i17) => Dr(u37, i17), cmov: (i17, D10, c32) => c32 ? D10 : i17, toBytes: (i17) => n25 ? Nt(i17, s27) : ge(i17, s27), fromBytes: (i17) => {
     if (i17.length !== s27) throw new Error("Field.fromBytes: expected " + s27 + " bytes, got " + i17.length);
     return n25 ? Et(i17) : Pn(i17);
   } });
-  return Object.freeze(u35);
+  return Object.freeze(u37);
 }
 function zt(t48, e15) {
   const n25 = e15.negate();
@@ -183471,32 +183467,32 @@ function lr(t48, e15) {
     return o41;
   }, precomputeWindow(n25, r19) {
     const { windows: o41, windowSize: s27 } = Mt(r19, e15), a25 = [];
-    let u35 = n25, i17 = u35;
+    let u37 = n25, i17 = u37;
     for (let D10 = 0; D10 < o41; D10++) {
-      i17 = u35, a25.push(i17);
-      for (let c32 = 1; c32 < s27; c32++) i17 = i17.add(u35), a25.push(i17);
-      u35 = i17.double();
+      i17 = u37, a25.push(i17);
+      for (let c32 = 1; c32 < s27; c32++) i17 = i17.add(u37), a25.push(i17);
+      u37 = i17.double();
     }
     return a25;
   }, wNAF(n25, r19, o41) {
     const { windows: s27, windowSize: a25 } = Mt(n25, e15);
-    let u35 = t48.ZERO, i17 = t48.BASE;
+    let u37 = t48.ZERO, i17 = t48.BASE;
     const D10 = BigInt(2 ** n25 - 1), c32 = 2 ** n25, l22 = BigInt(n25);
     for (let p17 = 0; p17 < s27; p17++) {
       const w23 = p17 * a25;
       let h20 = Number(o41 & D10);
       o41 >>= l22, h20 > a25 && (h20 -= c32, o41 += gt);
       const g26 = w23, S17 = w23 + Math.abs(h20) - 1, v20 = p17 % 2 !== 0, L8 = h20 < 0;
-      h20 === 0 ? i17 = i17.add(zt(v20, r19[g26])) : u35 = u35.add(zt(L8, r19[S17]));
+      h20 === 0 ? i17 = i17.add(zt(v20, r19[g26])) : u37 = u37.add(zt(L8, r19[S17]));
     }
-    return { p: u35, f: i17 };
+    return { p: u37, f: i17 };
   }, wNAFUnsafe(n25, r19, o41, s27 = t48.ZERO) {
-    const { windows: a25, windowSize: u35 } = Mt(n25, e15), i17 = BigInt(2 ** n25 - 1), D10 = 2 ** n25, c32 = BigInt(n25);
+    const { windows: a25, windowSize: u37 } = Mt(n25, e15), i17 = BigInt(2 ** n25 - 1), D10 = 2 ** n25, c32 = BigInt(n25);
     for (let l22 = 0; l22 < a25; l22++) {
-      const p17 = l22 * u35;
+      const p17 = l22 * u37;
       if (o41 === Se) break;
       let w23 = Number(o41 & i17);
-      if (o41 >>= c32, w23 > u35 && (w23 -= D10, o41 += gt), w23 === 0) continue;
+      if (o41 >>= c32, w23 > u37 && (w23 -= D10, o41 += gt), w23 === 0) continue;
       let h20 = r19[p17 + Math.abs(w23) - 1];
       w23 < 0 && (h20 = h20.negate()), s27 = s27.add(h20);
     }
@@ -183516,12 +183512,12 @@ function lr(t48, e15) {
 }
 function br(t48, e15, n25, r19) {
   if (dr(n25, t48), hr(r19, e15), n25.length !== r19.length) throw new Error("arrays of points and scalars must have equal length");
-  const o41 = t48.ZERO, s27 = tr(BigInt(n25.length)), a25 = s27 > 12 ? s27 - 3 : s27 > 4 ? s27 - 2 : s27 ? 2 : 1, u35 = (1 << a25) - 1, i17 = new Array(u35 + 1).fill(o41), D10 = Math.floor((e15.BITS - 1) / a25) * a25;
+  const o41 = t48.ZERO, s27 = tr(BigInt(n25.length)), a25 = s27 > 12 ? s27 - 3 : s27 > 4 ? s27 - 2 : s27 ? 2 : 1, u37 = (1 << a25) - 1, i17 = new Array(u37 + 1).fill(o41), D10 = Math.floor((e15.BITS - 1) / a25) * a25;
   let c32 = o41;
   for (let l22 = D10; l22 >= 0; l22 -= a25) {
     i17.fill(o41);
     for (let w23 = 0; w23 < r19.length; w23++) {
-      const h20 = r19[w23], g26 = Number(h20 >> BigInt(l22) & BigInt(u35));
+      const h20 = r19[w23], g26 = Number(h20 >> BigInt(l22) & BigInt(u37));
       i17[g26] = i17[g26].add(n25[w23]);
     }
     let p17 = o41;
@@ -183538,7 +183534,7 @@ function gr(t48) {
   return Ot(t48, { hash: "function", a: "bigint", d: "bigint", randomBytes: "function" }, { adjustScalarBytes: "function", domain: "function", uvRatio: "function", mapToCurve: "function" }), Object.freeze({ ...e15 });
 }
 function yr(t48) {
-  const e15 = gr(t48), { Fp: n25, n: r19, prehash: o41, hash: s27, randomBytes: a25, nByteLength: u35, h: i17 } = e15, D10 = yt << BigInt(u35 * 8) - j5, c32 = n25.create, l22 = _e(e15.n, e15.nBitLength), p17 = e15.uvRatio || ((y18, f34) => {
+  const e15 = gr(t48), { Fp: n25, n: r19, prehash: o41, hash: s27, randomBytes: a25, nByteLength: u37, h: i17 } = e15, D10 = yt << BigInt(u37 * 8) - j5, c32 = n25.create, l22 = _e(e15.n, e15.nBitLength), p17 = e15.uvRatio || ((y18, f34) => {
     try {
       return { isValid: true, value: n25.sqrt(y18 * n25.inv(f34)) };
     } catch {
@@ -183680,7 +183676,7 @@ function yr(t48) {
     }
   }
   d20.BASE = new d20(e15.Gx, e15.Gy, j5, c32(e15.Gx * e15.Gy)), d20.ZERO = new d20(G, j5, j5, G);
-  const { BASE: m12, ZERO: F8 } = d20, q8 = lr(d20, u35 * 8);
+  const { BASE: m12, ZERO: F8 } = d20, q8 = lr(d20, u37 * 8);
   function z12(y18) {
     return H2(y18, r19);
   }
@@ -183727,16 +183723,16 @@ function yr(t48) {
   } } };
 }
 function Ar(t48) {
-  const e15 = BigInt(10), n25 = BigInt(20), r19 = BigInt(40), o41 = BigInt(80), s27 = kt, u35 = t48 * t48 % s27 * t48 % s27, i17 = J(u35, Te, s27) * u35 % s27, D10 = J(i17, xr, s27) * t48 % s27, c32 = J(D10, Br, s27) * D10 % s27, l22 = J(c32, e15, s27) * c32 % s27, p17 = J(l22, n25, s27) * l22 % s27, w23 = J(p17, r19, s27) * p17 % s27, h20 = J(w23, o41, s27) * w23 % s27, g26 = J(h20, o41, s27) * w23 % s27, S17 = J(g26, e15, s27) * c32 % s27;
-  return { pow_p_5_8: J(S17, Te, s27) * t48 % s27, b2: u35 };
+  const e15 = BigInt(10), n25 = BigInt(20), r19 = BigInt(40), o41 = BigInt(80), s27 = kt, u37 = t48 * t48 % s27 * t48 % s27, i17 = J(u37, Te, s27) * u37 % s27, D10 = J(i17, xr, s27) * t48 % s27, c32 = J(D10, Br, s27) * D10 % s27, l22 = J(c32, e15, s27) * c32 % s27, p17 = J(l22, n25, s27) * l22 % s27, w23 = J(p17, r19, s27) * p17 % s27, h20 = J(w23, o41, s27) * w23 % s27, g26 = J(h20, o41, s27) * w23 % s27, S17 = J(g26, e15, s27) * c32 % s27;
+  return { pow_p_5_8: J(S17, Te, s27) * t48 % s27, b2: u37 };
 }
 function mr(t48) {
   return t48[0] &= 248, t48[31] &= 127, t48[31] |= 64, t48;
 }
-function _r2(t48, e15) {
+function _r(t48, e15) {
   const n25 = kt, r19 = H2(e15 * e15 * e15, n25), o41 = H2(r19 * r19 * e15, n25), s27 = Ar(t48 * o41).pow_p_5_8;
   let a25 = H2(t48 * r19 * s27, n25);
-  const u35 = H2(e15 * a25 * a25, n25), i17 = a25, D10 = H2(a25 * Ue, n25), c32 = u35 === t48, l22 = u35 === H2(-t48, n25), p17 = u35 === H2(-t48 * Ue, n25);
+  const u37 = H2(e15 * a25 * a25, n25), i17 = a25, D10 = H2(a25 * Ue, n25), c32 = u37 === t48, l22 = u37 === H2(-t48, n25), p17 = u37 === H2(-t48 * Ue, n25);
   return c32 && (a25 = i17), (l22 || p17) && (a25 = D10), ur(a25, n25) && (a25 = H2(-a25, n25)), { isValid: c32 || l22, value: a25 };
 }
 function Xt(t48) {
@@ -183760,13 +183756,13 @@ function Ir(t48, e15) {
     if (n25[a25] !== 255) throw new TypeError(s27 + " is ambiguous");
     n25[a25] = o41;
   }
-  var u35 = t48.length, i17 = t48.charAt(0), D10 = Math.log(u35) / Math.log(256), c32 = Math.log(256) / Math.log(u35);
+  var u37 = t48.length, i17 = t48.charAt(0), D10 = Math.log(u37) / Math.log(256), c32 = Math.log(256) / Math.log(u37);
   function l22(h20) {
     if (h20 instanceof Uint8Array || (ArrayBuffer.isView(h20) ? h20 = new Uint8Array(h20.buffer, h20.byteOffset, h20.byteLength) : Array.isArray(h20) && (h20 = Uint8Array.from(h20))), !(h20 instanceof Uint8Array)) throw new TypeError("Expected Uint8Array");
     if (h20.length === 0) return "";
     for (var g26 = 0, S17 = 0, v20 = 0, L8 = h20.length; v20 !== L8 && h20[v20] === 0; ) v20++, g26++;
     for (var d20 = (L8 - v20) * c32 + 1 >>> 0, m12 = new Uint8Array(d20); v20 !== L8; ) {
-      for (var F8 = h20[v20], q8 = 0, z12 = d20 - 1; (F8 !== 0 || q8 < S17) && z12 !== -1; z12--, q8++) F8 += 256 * m12[z12] >>> 0, m12[z12] = F8 % u35 >>> 0, F8 = F8 / u35 >>> 0;
+      for (var F8 = h20[v20], q8 = 0, z12 = d20 - 1; (F8 !== 0 || q8 < S17) && z12 !== -1; z12--, q8++) F8 += 256 * m12[z12] >>> 0, m12[z12] = F8 % u37 >>> 0, F8 = F8 / u37 >>> 0;
       if (F8 !== 0) throw new Error("Non-zero carry");
       S17 = q8, v20++;
     }
@@ -183783,7 +183779,7 @@ function Ir(t48, e15) {
       for (var L8 = (h20.length - g26) * D10 + 1 >>> 0, d20 = new Uint8Array(L8); h20[g26]; ) {
         var m12 = n25[h20.charCodeAt(g26)];
         if (m12 === 255) return;
-        for (var F8 = 0, q8 = L8 - 1; (m12 !== 0 || F8 < v20) && q8 !== -1; q8--, F8++) m12 += u35 * d20[q8] >>> 0, d20[q8] = m12 % 256 >>> 0, m12 = m12 / 256 >>> 0;
+        for (var F8 = 0, q8 = L8 - 1; (m12 !== 0 || F8 < v20) && q8 !== -1; q8--, F8++) m12 += u37 * d20[q8] >>> 0, d20[q8] = m12 % 256 >>> 0, m12 = m12 / 256 >>> 0;
         if (m12 !== 0) throw new Error("Non-zero carry");
         v20 = F8, g26++;
       }
@@ -183820,9 +183816,9 @@ function $e(t48, e15, n25) {
   return e15[n25] = t48 | 0, $e.bytes = n25 - r19 + 1, e15;
 }
 function Pt(t48, r19) {
-  var n25 = 0, r19 = r19 || 0, o41 = 0, s27 = r19, a25, u35 = t48.length;
+  var n25 = 0, r19 = r19 || 0, o41 = 0, s27 = r19, a25, u37 = t48.length;
   do {
-    if (s27 >= u35) throw Pt.bytes = 0, new RangeError("Could not decode varint");
+    if (s27 >= u37) throw Pt.bytes = 0, new RangeError("Could not decode varint");
     a25 = t48[s27++], n25 += o41 < 28 ? (a25 & ke) << o41 : (a25 & ke) * Math.pow(2, o41), o41 += 7;
   } while (a25 >= Uo);
   return Pt.bytes = s27 - r19, n25;
@@ -183871,7 +183867,7 @@ function Po(t48 = he(Ne)) {
   return { secretKey: Oe([t48, e15]), publicKey: e15 };
 }
 async function Qo(t48, e15, n25, r19, o41 = (0, import_time.fromMiliseconds)(Date.now())) {
-  const s27 = { alg: jt, typ: Zt }, a25 = Qe(r19.publicKey), u35 = o41 + n25, i17 = { iss: a25, sub: t48, aud: e15, iat: o41, exp: u35 }, D10 = rn({ header: s27, payload: i17 }), c32 = Rt.sign(D10, r19.secretKey.slice(0, 32));
+  const s27 = { alg: jt, typ: Zt }, a25 = Qe(r19.publicKey), u37 = o41 + n25, i17 = { iss: a25, sub: t48, aud: e15, iat: o41, exp: u37 }, D10 = rn({ header: s27, payload: i17 }), c32 = Rt.sign(D10, r19.secretKey.slice(0, 32));
   return on({ header: s27, payload: i17, signature: c32 });
 }
 var import_time, it, _t, xn, An, wt, St, _n, Sn, vn, In, Un, Tn, Fn2, Nn, Ln, On, Hn, zn, Mn, $n, kn, Rn, jn, Zn, Gn, x4, Vn, Yn, P3, Q, Jn, Kn, vt, be, Wn, Xn, K, Lt, er, nr, M3, N10, nt, rr, Ht, Be, Ce, ur, cr, Se, gt, qt, Ie, G, j5, yt, wr, Er, kt, Ue, xr, Te, Br, Cr, Sr, vr, Rt, jt, Zt, ut, Dt, Gt, xt, Vt, Yt, Jt, dt, Kt, Wt, Ne, Ur, Tr, He, Fr, Nr, Lr, Or, Hr, ze, zr, Bt, ht, Mr, qr, k4, $r, kr, Rr, jr, Zr, Gr, Vr, Yr, Jr, Kr2, Wr, Xr, Pr, Qr, to2, eo, no, ro, oo, so, io, uo, co, ao, fo, Do, ho, lo, bo, po, wo, Eo, Me, go, yo, Co, Ao, mo, qe, _o, So, vo, Io, Uo, ke, To, Fo, No, Lo, Oo, Ho, zo, Mo, qo, $o, ko, Re, je, Ze, Qt, Ro, Ge, jo, Ve, Zo, Go, Vo, Ye, Yo, Je, Jo, Ko, Wo, Ke, Xe, te, Pe;
@@ -183896,13 +183892,13 @@ var init_index_es = __esm({
         e15 = de(e15);
         const s27 = e15.length;
         for (let a25 = 0; a25 < s27; ) {
-          const u35 = Math.min(o41 - this.pos, s27 - a25);
-          if (u35 === o41) {
+          const u37 = Math.min(o41 - this.pos, s27 - a25);
+          if (u37 === o41) {
             const i17 = _t(e15);
             for (; o41 <= s27 - a25; a25 += o41) this.process(i17, a25);
             continue;
           }
-          r19.set(e15.subarray(a25, a25 + u35), this.pos), this.pos += u35, a25 += u35, this.pos === o41 && (this.process(n25, 0), this.pos = 0);
+          r19.set(e15.subarray(a25, a25 + u37), this.pos), this.pos += u37, a25 += u37, this.pos === o41 && (this.process(n25, 0), this.pos = 0);
         }
         return this.length += e15.length, this.roundClean(), this;
       }
@@ -183913,11 +183909,11 @@ var init_index_es = __esm({
         n25[a25++] = 128, this.buffer.subarray(a25).fill(0), this.padOffset > o41 - a25 && (this.process(r19, 0), a25 = 0);
         for (let l22 = a25; l22 < o41; l22++) n25[l22] = 0;
         Cn(r19, o41 - 8, BigInt(this.length * 8), s27), this.process(r19, 0);
-        const u35 = _t(e15), i17 = this.outputLen;
+        const u37 = _t(e15), i17 = this.outputLen;
         if (i17 % 4) throw new Error("_sha2: outputLen should be aligned to 32bit");
         const D10 = i17 / 4, c32 = this.get();
         if (D10 > c32.length) throw new Error("_sha2: outputLen bigger than state");
-        for (let l22 = 0; l22 < D10; l22++) u35.setUint32(4 * l22, c32[l22], s27);
+        for (let l22 = 0; l22 < D10; l22++) u37.setUint32(4 * l22, c32[l22], s27);
       }
       digest() {
         const { buffer: e15, outputLen: n25 } = this;
@@ -183927,8 +183923,8 @@ var init_index_es = __esm({
       }
       _cloneInto(e15) {
         e15 || (e15 = new this.constructor()), e15.set(...this.get());
-        const { blockLen: n25, buffer: r19, length: o41, finished: s27, destroyed: a25, pos: u35 } = this;
-        return e15.length = o41, e15.pos = u35, e15.finished = s27, e15.destroyed = a25, o41 % n25 && e15.buffer.set(r19), e15;
+        const { blockLen: n25, buffer: r19, length: o41, finished: s27, destroyed: a25, pos: u37 } = this;
+        return e15.length = o41, e15.pos = u37, e15.finished = s27, e15.destroyed = a25, o41 % n25 && e15.buffer.set(r19), e15;
       }
     };
     wt = BigInt(2 ** 32 - 1);
@@ -183961,11 +183957,11 @@ var init_index_es = __esm({
         super(128, 64, 16, false), this.Ah = 1779033703, this.Al = -205731576, this.Bh = -1150833019, this.Bl = -2067093701, this.Ch = 1013904242, this.Cl = -23791573, this.Dh = -1521486534, this.Dl = 1595750129, this.Eh = 1359893119, this.El = -1377402159, this.Fh = -1694144372, this.Fl = 725511199, this.Gh = 528734635, this.Gl = -79577749, this.Hh = 1541459225, this.Hl = 327033209;
       }
       get() {
-        const { Ah: e15, Al: n25, Bh: r19, Bl: o41, Ch: s27, Cl: a25, Dh: u35, Dl: i17, Eh: D10, El: c32, Fh: l22, Fl: p17, Gh: w23, Gl: h20, Hh: g26, Hl: S17 } = this;
-        return [e15, n25, r19, o41, s27, a25, u35, i17, D10, c32, l22, p17, w23, h20, g26, S17];
+        const { Ah: e15, Al: n25, Bh: r19, Bl: o41, Ch: s27, Cl: a25, Dh: u37, Dl: i17, Eh: D10, El: c32, Fh: l22, Fl: p17, Gh: w23, Gl: h20, Hh: g26, Hl: S17 } = this;
+        return [e15, n25, r19, o41, s27, a25, u37, i17, D10, c32, l22, p17, w23, h20, g26, S17];
       }
-      set(e15, n25, r19, o41, s27, a25, u35, i17, D10, c32, l22, p17, w23, h20, g26, S17) {
-        this.Ah = e15 | 0, this.Al = n25 | 0, this.Bh = r19 | 0, this.Bl = o41 | 0, this.Ch = s27 | 0, this.Cl = a25 | 0, this.Dh = u35 | 0, this.Dl = i17 | 0, this.Eh = D10 | 0, this.El = c32 | 0, this.Fh = l22 | 0, this.Fl = p17 | 0, this.Gh = w23 | 0, this.Gl = h20 | 0, this.Hh = g26 | 0, this.Hl = S17 | 0;
+      set(e15, n25, r19, o41, s27, a25, u37, i17, D10, c32, l22, p17, w23, h20, g26, S17) {
+        this.Ah = e15 | 0, this.Al = n25 | 0, this.Bh = r19 | 0, this.Bl = o41 | 0, this.Ch = s27 | 0, this.Cl = a25 | 0, this.Dh = u37 | 0, this.Dl = i17 | 0, this.Eh = D10 | 0, this.El = c32 | 0, this.Fh = l22 | 0, this.Fl = p17 | 0, this.Gh = w23 | 0, this.Gl = h20 | 0, this.Hh = g26 | 0, this.Hl = S17 | 0;
       }
       process(e15, n25) {
         for (let d20 = 0; d20 < 16; d20++, n25 += 4) P3[d20] = e15.getUint32(n25), Q[d20] = e15.getUint32(n25 += 4);
@@ -183973,14 +183969,14 @@ var init_index_es = __esm({
           const m12 = P3[d20 - 15] | 0, F8 = Q[d20 - 15] | 0, q8 = x4.rotrSH(m12, F8, 1) ^ x4.rotrSH(m12, F8, 8) ^ x4.shrSH(m12, F8, 7), z12 = x4.rotrSL(m12, F8, 1) ^ x4.rotrSL(m12, F8, 8) ^ x4.shrSL(m12, F8, 7), I8 = P3[d20 - 2] | 0, O14 = Q[d20 - 2] | 0, ot5 = x4.rotrSH(I8, O14, 19) ^ x4.rotrBH(I8, O14, 61) ^ x4.shrSH(I8, O14, 6), tt6 = x4.rotrSL(I8, O14, 19) ^ x4.rotrBL(I8, O14, 61) ^ x4.shrSL(I8, O14, 6), st6 = x4.add4L(z12, tt6, Q[d20 - 7], Q[d20 - 16]), at4 = x4.add4H(st6, q8, ot5, P3[d20 - 7], P3[d20 - 16]);
           P3[d20] = at4 | 0, Q[d20] = st6 | 0;
         }
-        let { Ah: r19, Al: o41, Bh: s27, Bl: a25, Ch: u35, Cl: i17, Dh: D10, Dl: c32, Eh: l22, El: p17, Fh: w23, Fl: h20, Gh: g26, Gl: S17, Hh: v20, Hl: L8 } = this;
+        let { Ah: r19, Al: o41, Bh: s27, Bl: a25, Ch: u37, Cl: i17, Dh: D10, Dl: c32, Eh: l22, El: p17, Fh: w23, Fl: h20, Gh: g26, Gl: S17, Hh: v20, Hl: L8 } = this;
         for (let d20 = 0; d20 < 80; d20++) {
-          const m12 = x4.rotrSH(l22, p17, 14) ^ x4.rotrSH(l22, p17, 18) ^ x4.rotrBH(l22, p17, 41), F8 = x4.rotrSL(l22, p17, 14) ^ x4.rotrSL(l22, p17, 18) ^ x4.rotrBL(l22, p17, 41), q8 = l22 & w23 ^ ~l22 & g26, z12 = p17 & h20 ^ ~p17 & S17, I8 = x4.add5L(L8, F8, z12, Yn[d20], Q[d20]), O14 = x4.add5H(I8, v20, m12, q8, Vn[d20], P3[d20]), ot5 = I8 | 0, tt6 = x4.rotrSH(r19, o41, 28) ^ x4.rotrBH(r19, o41, 34) ^ x4.rotrBH(r19, o41, 39), st6 = x4.rotrSL(r19, o41, 28) ^ x4.rotrBL(r19, o41, 34) ^ x4.rotrBL(r19, o41, 39), at4 = r19 & s27 ^ r19 & u35 ^ s27 & u35, Ct5 = o41 & a25 ^ o41 & i17 ^ a25 & i17;
-          v20 = g26 | 0, L8 = S17 | 0, g26 = w23 | 0, S17 = h20 | 0, w23 = l22 | 0, h20 = p17 | 0, { h: l22, l: p17 } = x4.add(D10 | 0, c32 | 0, O14 | 0, ot5 | 0), D10 = u35 | 0, c32 = i17 | 0, u35 = s27 | 0, i17 = a25 | 0, s27 = r19 | 0, a25 = o41 | 0;
+          const m12 = x4.rotrSH(l22, p17, 14) ^ x4.rotrSH(l22, p17, 18) ^ x4.rotrBH(l22, p17, 41), F8 = x4.rotrSL(l22, p17, 14) ^ x4.rotrSL(l22, p17, 18) ^ x4.rotrBL(l22, p17, 41), q8 = l22 & w23 ^ ~l22 & g26, z12 = p17 & h20 ^ ~p17 & S17, I8 = x4.add5L(L8, F8, z12, Yn[d20], Q[d20]), O14 = x4.add5H(I8, v20, m12, q8, Vn[d20], P3[d20]), ot5 = I8 | 0, tt6 = x4.rotrSH(r19, o41, 28) ^ x4.rotrBH(r19, o41, 34) ^ x4.rotrBH(r19, o41, 39), st6 = x4.rotrSL(r19, o41, 28) ^ x4.rotrBL(r19, o41, 34) ^ x4.rotrBL(r19, o41, 39), at4 = r19 & s27 ^ r19 & u37 ^ s27 & u37, Ct5 = o41 & a25 ^ o41 & i17 ^ a25 & i17;
+          v20 = g26 | 0, L8 = S17 | 0, g26 = w23 | 0, S17 = h20 | 0, w23 = l22 | 0, h20 = p17 | 0, { h: l22, l: p17 } = x4.add(D10 | 0, c32 | 0, O14 | 0, ot5 | 0), D10 = u37 | 0, c32 = i17 | 0, u37 = s27 | 0, i17 = a25 | 0, s27 = r19 | 0, a25 = o41 | 0;
           const At5 = x4.add3L(ot5, st6, Ct5);
           r19 = x4.add3H(At5, O14, tt6, at4), o41 = At5 | 0;
         }
-        ({ h: r19, l: o41 } = x4.add(this.Ah | 0, this.Al | 0, r19 | 0, o41 | 0)), { h: s27, l: a25 } = x4.add(this.Bh | 0, this.Bl | 0, s27 | 0, a25 | 0), { h: u35, l: i17 } = x4.add(this.Ch | 0, this.Cl | 0, u35 | 0, i17 | 0), { h: D10, l: c32 } = x4.add(this.Dh | 0, this.Dl | 0, D10 | 0, c32 | 0), { h: l22, l: p17 } = x4.add(this.Eh | 0, this.El | 0, l22 | 0, p17 | 0), { h: w23, l: h20 } = x4.add(this.Fh | 0, this.Fl | 0, w23 | 0, h20 | 0), { h: g26, l: S17 } = x4.add(this.Gh | 0, this.Gl | 0, g26 | 0, S17 | 0), { h: v20, l: L8 } = x4.add(this.Hh | 0, this.Hl | 0, v20 | 0, L8 | 0), this.set(r19, o41, s27, a25, u35, i17, D10, c32, l22, p17, w23, h20, g26, S17, v20, L8);
+        ({ h: r19, l: o41 } = x4.add(this.Ah | 0, this.Al | 0, r19 | 0, o41 | 0)), { h: s27, l: a25 } = x4.add(this.Bh | 0, this.Bl | 0, s27 | 0, a25 | 0), { h: u37, l: i17 } = x4.add(this.Ch | 0, this.Cl | 0, u37 | 0, i17 | 0), { h: D10, l: c32 } = x4.add(this.Dh | 0, this.Dl | 0, D10 | 0, c32 | 0), { h: l22, l: p17 } = x4.add(this.Eh | 0, this.El | 0, l22 | 0, p17 | 0), { h: w23, l: h20 } = x4.add(this.Fh | 0, this.Fl | 0, w23 | 0, h20 | 0), { h: g26, l: S17 } = x4.add(this.Gh | 0, this.Gl | 0, g26 | 0, S17 | 0), { h: v20, l: L8 } = x4.add(this.Hh | 0, this.Hl | 0, v20 | 0, L8 | 0), this.set(r19, o41, s27, a25, u37, i17, D10, c32, l22, p17, w23, h20, g26, S17, v20, L8);
       }
       roundClean() {
         P3.fill(0), Q.fill(0);
@@ -184026,7 +184022,7 @@ var init_index_es = __esm({
     Br = BigInt(5);
     Cr = BigInt(8);
     Sr = (() => _e(kt, void 0, true))();
-    vr = (() => ({ a: BigInt(-1), d: BigInt("37095705934669439343138083508754565189542113879843219016388785533085940283555"), Fp: Sr, n: BigInt("7237005577332262213973186563042994240857116359379907606001950938285454250989"), h: Cr, Gx: BigInt("15112221349535400772501151409588531511454012693041857206046113283949847762202"), Gy: BigInt("46316835694926478169428394003475163141307993866256225615783033603165251855960"), hash: Kn, randomBytes: he, adjustScalarBytes: mr, uvRatio: _r2 }))();
+    vr = (() => ({ a: BigInt(-1), d: BigInt("37095705934669439343138083508754565189542113879843219016388785533085940283555"), Fp: Sr, n: BigInt("7237005577332262213973186563042994240857116359379907606001950938285454250989"), h: Cr, Gx: BigInt("15112221349535400772501151409588531511454012693041857206046113283949847762202"), Gy: BigInt("46316835694926478169428394003475163141307993866256225615783033603165251855960"), hash: Kn, randomBytes: he, adjustScalarBytes: mr, uvRatio: _r }))();
     Rt = (() => yr(vr))();
     jt = "EdDSA";
     Zt = "JWT";
@@ -184111,20 +184107,20 @@ var init_index_es = __esm({
       let s27 = t48.length;
       for (; t48[s27 - 1] === "="; ) --s27;
       const a25 = new Uint8Array(s27 * n25 / 8 | 0);
-      let u35 = 0, i17 = 0, D10 = 0;
+      let u37 = 0, i17 = 0, D10 = 0;
       for (let c32 = 0; c32 < s27; ++c32) {
         const l22 = o41[t48[c32]];
         if (l22 === void 0) throw new SyntaxError(`Non-${r19} character`);
-        i17 = i17 << n25 | l22, u35 += n25, u35 >= 8 && (u35 -= 8, a25[D10++] = 255 & i17 >> u35);
+        i17 = i17 << n25 | l22, u37 += n25, u37 >= 8 && (u37 -= 8, a25[D10++] = 255 & i17 >> u37);
       }
-      if (u35 >= n25 || 255 & i17 << 8 - u35) throw new SyntaxError("Unexpected end of data");
+      if (u37 >= n25 || 255 & i17 << 8 - u37) throw new SyntaxError("Unexpected end of data");
       return a25;
     };
     qr = (t48, e15, n25) => {
       const r19 = e15[e15.length - 1] === "=", o41 = (1 << n25) - 1;
-      let s27 = "", a25 = 0, u35 = 0;
-      for (let i17 = 0; i17 < t48.length; ++i17) for (u35 = u35 << 8 | t48[i17], a25 += 8; a25 > n25; ) a25 -= n25, s27 += e15[o41 & u35 >> a25];
-      if (a25 && (s27 += e15[o41 & u35 << n25 - a25]), r19) for (; s27.length * n25 & 7; ) s27 += "=";
+      let s27 = "", a25 = 0, u37 = 0;
+      for (let i17 = 0; i17 < t48.length; ++i17) for (u37 = u37 << 8 | t48[i17], a25 += 8; a25 > n25; ) a25 -= n25, s27 += e15[o41 & u37 >> a25];
+      if (a25 && (s27 += e15[o41 & u37 << n25 - a25]), r19) for (; s27.length * n25 & 7; ) s27 += "=";
       return s27;
     };
     k4 = ({ name: t48, prefix: e15, bitsPerChar: n25, alphabet: r19 }) => Bt({ prefix: e15, name: t48, encode(o41) {
@@ -185123,7 +185119,7 @@ function oe(e15, t48, r19) {
     if (f34 === 1) return e15;
     var h20 = new Array(f34);
     h20[0] = s27(e15);
-    for (var u35 = 1; u35 < f34; u35++) h20[u35] = s27(t48[u35]);
+    for (var u37 = 1; u37 < f34; u37++) h20[u37] = s27(t48[u37]);
     return h20.join(" ");
   }
   if (typeof e15 != "string") return e15;
@@ -185198,13 +185194,13 @@ function v5(e15) {
   const s27 = e15.serializers || {}, i17 = ce(e15.browser.serialize, s27);
   let f34 = e15.browser.serialize;
   Array.isArray(e15.browser.serialize) && e15.browser.serialize.indexOf("!stdSerializers.err") > -1 && (f34 = false);
-  const h20 = Object.keys(e15.customLevels || {}), u35 = ["error", "fatal", "warn", "info", "debug", "trace"].concat(h20);
-  typeof r19 == "function" && u35.forEach(function(g26) {
+  const h20 = Object.keys(e15.customLevels || {}), u37 = ["error", "fatal", "warn", "info", "debug", "trace"].concat(h20);
+  typeof r19 == "function" && u37.forEach(function(g26) {
     r19[g26] = r19;
   }), (e15.enabled === false || e15.browser.disabled) && (e15.level = "silent");
   const c32 = e15.level || "info", n25 = Object.create(r19);
-  n25.log || (n25.log = z4), ue(n25, u35, r19), R2({}, n25), Object.defineProperty(n25, "levelVal", { get: l22 }), Object.defineProperty(n25, "level", { get: L8, set: a25 });
-  const o41 = { transmit: t48, serialize: i17, asObject: e15.browser.asObject, asObjectBindingsOnly: e15.browser.asObjectBindingsOnly, formatters: e15.browser.formatters, levels: u35, timestamp: ye2(e15), messageKey: e15.messageKey || "msg", onChild: e15.onChild || z4 };
+  n25.log || (n25.log = z4), ue(n25, u37, r19), R2({}, n25), Object.defineProperty(n25, "levelVal", { get: l22 }), Object.defineProperty(n25, "level", { get: L8, set: a25 });
+  const o41 = { transmit: t48, serialize: i17, asObject: e15.browser.asObject, asObjectBindingsOnly: e15.browser.asObjectBindingsOnly, formatters: e15.browser.formatters, levels: u37, timestamp: ye2(e15), messageKey: e15.messageKey || "msg", onChild: e15.onChild || z4 };
   n25.levels = fe2(e15), n25.level = c32, n25.isLevelEnabled = function(g26) {
     return this.levels.values[g26] ? this.levels.values[g26] >= this.levels.values[this.level] : false;
   }, n25.setMaxListeners = n25.getMaxListeners = n25.emit = n25.addListener = n25.on = n25.prependListener = n25.once = n25.prependOnceListener = n25.removeListener = n25.removeAllListeners = n25.listeners = n25.listenerCount = n25.eventNames = n25.write = n25.flush = z4, n25.serializers = s27, n25._serialize = i17, n25._stdErrSerialize = f34, n25.child = function(...g26) {
@@ -185276,20 +185272,20 @@ function be2(e15, t48) {
 function de2(e15, t48, r19, s27) {
   return /* @__PURE__ */ (function(i17) {
     return function() {
-      const h20 = t48.timestamp(), u35 = new Array(arguments.length), c32 = Object.getPrototypeOf && Object.getPrototypeOf(this) === E3 ? E3 : this;
-      for (var n25 = 0; n25 < u35.length; n25++) u35[n25] = arguments[n25];
+      const h20 = t48.timestamp(), u37 = new Array(arguments.length), c32 = Object.getPrototypeOf && Object.getPrototypeOf(this) === E3 ? E3 : this;
+      for (var n25 = 0; n25 < u37.length; n25++) u37[n25] = arguments[n25];
       var o41 = false;
-      if (t48.serialize && (V3(u35, this._serialize, this.serializers, this._stdErrSerialize), o41 = true), t48.asObject || t48.formatters ? i17.call(c32, ...ve2(this, s27, u35, h20, t48)) : i17.apply(c32, u35), t48.transmit) {
+      if (t48.serialize && (V3(u37, this._serialize, this.serializers, this._stdErrSerialize), o41 = true), t48.asObject || t48.formatters ? i17.call(c32, ...ve2(this, s27, u37, h20, t48)) : i17.apply(c32, u37), t48.transmit) {
         const l22 = t48.transmit.level || e15._level, L8 = m5(l22, r19), a25 = m5(s27, r19);
         if (a25 < L8) return;
-        me2(this, { ts: h20, methodLevel: s27, methodValue: a25, transmitLevel: l22, transmitValue: r19.levels.values[t48.transmit.level || e15._level], send: t48.transmit.send, val: m5(e15._level, r19) }, u35, o41);
+        me2(this, { ts: h20, methodLevel: s27, methodValue: a25, transmitLevel: l22, transmitValue: r19.levels.values[t48.transmit.level || e15._level], send: t48.transmit.send, val: m5(e15._level, r19) }, u37, o41);
       }
     };
   })(e15[A3][s27]);
 }
 function ve2(e15, t48, r19, s27, i17) {
-  const { level: f34, log: h20 = (l22) => l22 } = i17.formatters || {}, u35 = r19.slice();
-  let c32 = u35[0];
+  const { level: f34, log: h20 = (l22) => l22 } = i17.formatters || {}, u37 = r19.slice();
+  let c32 = u37[0];
   const n25 = {};
   let o41 = (e15._childLevel | 0) + 1;
   if (o41 < 1 && (o41 = 1), s27 && (n25.time = s27), f34) {
@@ -185297,13 +185293,13 @@ function ve2(e15, t48, r19, s27, i17) {
     Object.assign(n25, l22);
   } else n25.level = e15.levels.values[t48];
   if (i17.asObjectBindingsOnly) {
-    if (c32 !== null && typeof c32 == "object") for (; o41-- && typeof u35[0] == "object"; ) Object.assign(n25, u35.shift());
-    return [h20(n25), ...u35];
+    if (c32 !== null && typeof c32 == "object") for (; o41-- && typeof u37[0] == "object"; ) Object.assign(n25, u37.shift());
+    return [h20(n25), ...u37];
   } else {
     if (c32 !== null && typeof c32 == "object") {
-      for (; o41-- && typeof u35[0] == "object"; ) Object.assign(n25, u35.shift());
-      c32 = u35.length ? G2(u35.shift(), u35) : void 0;
-    } else typeof c32 == "string" && (c32 = G2(u35.shift(), u35));
+      for (; o41-- && typeof u37[0] == "object"; ) Object.assign(n25, u37.shift());
+      c32 = u37.length ? G2(u37.shift(), u37) : void 0;
+    } else typeof c32 == "string" && (c32 = G2(u37.shift(), u37));
     return c32 !== void 0 && (n25[i17.messageKey] = c32), [h20(n25)];
   }
 }
@@ -185312,10 +185308,10 @@ function V3(e15, t48, r19, s27) {
   else if (typeof e15[i17] == "object" && !Array.isArray(e15[i17]) && t48) for (const f34 in e15[i17]) t48.indexOf(f34) > -1 && f34 in r19 && (e15[i17][f34] = r19[f34](e15[i17][f34]));
 }
 function me2(e15, t48, r19, s27 = false) {
-  const i17 = t48.send, f34 = t48.ts, h20 = t48.methodLevel, u35 = t48.methodValue, c32 = t48.val, n25 = e15._logEvent.bindings;
+  const i17 = t48.send, f34 = t48.ts, h20 = t48.methodLevel, u37 = t48.methodValue, c32 = t48.val, n25 = e15._logEvent.bindings;
   s27 || V3(r19, e15._serialize || Object.keys(e15.serializers), e15.serializers, e15._stdErrSerialize === void 0 ? true : e15._stdErrSerialize), e15._logEvent.ts = f34, e15._logEvent.messages = r19.filter(function(o41) {
     return n25.indexOf(o41) === -1;
-  }), e15._logEvent.level.label = h20, e15._logEvent.level.value = u35, i17(h20, e15._logEvent, c32), e15._logEvent = N11(n25);
+  }), e15._logEvent.level.label = h20, e15._logEvent.level.value = u37, i17(h20, e15._logEvent, c32), e15._logEvent = N11(n25);
 }
 function N11(e15) {
   return { ts: 0, messages: [], bindings: e15 || [], level: { label: "", value: 0 } };
@@ -185648,7 +185644,7 @@ function Ye2(e15, t48, n25) {
   return [[e15, t48].join("-"), [Be3, n25].join("-"), r19, o41].join("/");
 }
 function jn2({ protocol: e15, version: t48, relayUrl: n25, sdkVersion: r19, auth: o41, projectId: s27, useOnCloseEvent: i17, bundleId: a25, packageName: l22 }) {
-  const c32 = n25.split("?"), d20 = Ye2(e15, t48, r19), u35 = { auth: o41, ua: d20, projectId: s27, useOnCloseEvent: i17 || void 0, packageName: l22 || void 0, bundleId: a25 || void 0 }, p17 = We2(c32[1] || "", u35);
+  const c32 = n25.split("?"), d20 = Ye2(e15, t48, r19), u37 = { auth: o41, ua: d20, projectId: s27, useOnCloseEvent: i17 || void 0, packageName: l22 || void 0, bundleId: a25 || void 0 }, p17 = We2(c32[1] || "", u37);
   return c32[0] + "?" + p17;
 }
 function I3(e15, t48) {
@@ -185830,7 +185826,7 @@ async function ct2(e15, t48, n25, r19, o41, s27) {
   const i17 = ae2(r19);
   if (!i17.namespace || !i17.reference) throw new Error(`isValidEip1271Signature failed: chainId must be in CAIP-2 format, received: ${r19}`);
   try {
-    const a25 = "0x1626ba7e", l22 = "0000000000000000000000000000000000000000000000000000000000000040", c32 = n25.substring(2), d20 = (c32.length / 2).toString(16).padStart(64, "0"), u35 = (t48.startsWith("0x") ? t48 : ge3(t48)).substring(2), p17 = a25 + u35 + l22 + d20 + c32, b16 = await fetch(`${s27 || tr2}/?chainId=${r19}&projectId=${o41}`, { headers: { "Content-Type": "application/json" }, method: "POST", body: JSON.stringify({ id: nr2(), jsonrpc: "2.0", method: "eth_call", params: [{ to: e15, data: p17 }, "latest"] }) }), { result: f34 } = await b16.json();
+    const a25 = "0x1626ba7e", l22 = "0000000000000000000000000000000000000000000000000000000000000040", c32 = n25.substring(2), d20 = (c32.length / 2).toString(16).padStart(64, "0"), u37 = (t48.startsWith("0x") ? t48 : ge3(t48)).substring(2), p17 = a25 + u37 + l22 + d20 + c32, b16 = await fetch(`${s27 || tr2}/?chainId=${r19}&projectId=${o41}`, { headers: { "Content-Type": "application/json" }, method: "POST", body: JSON.stringify({ id: nr2(), jsonrpc: "2.0", method: "eth_call", params: [{ to: e15, data: p17 }, "latest"] }) }), { result: f34 } = await b16.json();
     return f34 ? f34.slice(0, a25.length).toLowerCase() === a25.toLowerCase() : false;
   } catch (a25) {
     return console.error("isValidEip1271Signature: ", a25), false;
@@ -185979,13 +185975,13 @@ function Ne3(e15 = "", t48) {
   const r19 = [];
   let o41 = 0;
   Object.keys(t48.att).forEach((a25) => {
-    const l22 = Object.keys(t48.att[a25]).map((u35) => ({ ability: u35.split("/")[0], action: u35.split("/")[1] }));
-    l22.sort((u35, p17) => u35.action.localeCompare(p17.action));
+    const l22 = Object.keys(t48.att[a25]).map((u37) => ({ ability: u37.split("/")[0], action: u37.split("/")[1] }));
+    l22.sort((u37, p17) => u37.action.localeCompare(p17.action));
     const c32 = {};
-    l22.forEach((u35) => {
-      c32[u35.ability] || (c32[u35.ability] = []), c32[u35.ability].push(u35.action);
+    l22.forEach((u37) => {
+      c32[u37.ability] || (c32[u37.ability] = []), c32[u37.ability].push(u37.action);
     });
-    const d20 = Object.keys(c32).map((u35) => (o41++, `(${o41}) '${u35}': '${c32[u35].join("', '")}' for '${a25}'.`));
+    const d20 = Object.keys(c32).map((u37) => (o41++, `(${o41}) '${u37}': '${c32[u37].join("', '")}' for '${a25}'.`));
     r19.push(d20.join(", ").replace(".,", "."));
   });
   const s27 = r19.join(" "), i17 = `${n25}${s27}`;
@@ -186075,8 +186071,8 @@ function Ie3(e15) {
 function ne2(e15) {
   const t48 = (e15.encoding || S6) === ee2 ? te3(e15.encoded) : e15.encoded, n25 = fromString8(t48, S6), r19 = n25.slice(wr2, St2), o41 = St2;
   if (C5(r19) === D3) {
-    const l22 = o41 + Oe3, c32 = l22 + q3, d20 = n25.slice(o41, l22), u35 = n25.slice(l22, c32), p17 = n25.slice(c32);
-    return { type: r19, sealed: p17, iv: u35, senderPublicKey: d20 };
+    const l22 = o41 + Oe3, c32 = l22 + q3, d20 = n25.slice(o41, l22), u37 = n25.slice(l22, c32), p17 = n25.slice(c32);
+    return { type: r19, sealed: p17, iv: u37, senderPublicKey: d20 };
   }
   if (C5(r19) === F2) {
     const l22 = n25.slice(o41), c32 = randomBytes7(q3);
@@ -186117,7 +186113,7 @@ function Pr2(e15, t48) {
 function xr2(e15) {
   return e15?.relay || { protocol: Tt2 };
 }
-function _r3(e15) {
+function _r2(e15) {
   const t48 = C4[e15];
   if (typeof t48 > "u") throw new Error(`Relay Protocol not supported: ${e15}`);
   return t48;
@@ -186248,8 +186244,8 @@ function Br2(e15, t48) {
   const { requiredNamespaces: n25 } = t48, r19 = Object.keys(e15.namespaces), o41 = Object.keys(n25);
   let s27 = true;
   return I3(o41, r19) ? (r19.forEach((i17) => {
-    const { accounts: a25, methods: l22, events: c32 } = e15.namespaces[i17], d20 = P5(a25), u35 = n25[i17];
-    (!I3(Y2(i17, u35), d20) || !I3(u35.methods, l22) || !I3(u35.events, c32)) && (s27 = false);
+    const { accounts: a25, methods: l22, events: c32 } = e15.namespaces[i17], d20 = P5(a25), u37 = n25[i17];
+    (!I3(Y2(i17, u37), d20) || !I3(u37.methods, l22) || !I3(u37.events, c32)) && (s27 = false);
   }), s27) : false;
 }
 function W3(e15) {
@@ -186395,19 +186391,19 @@ function io2(e15, t48, n25) {
 }
 function Ht2(e15, t48, n25) {
   let r19 = null;
-  const o41 = co2(e15), s27 = ao2(t48), i17 = Object.keys(o41), a25 = Object.keys(s27), l22 = Bt2(Object.keys(e15)), c32 = Bt2(Object.keys(t48)), d20 = l22.filter((u35) => !c32.includes(u35));
+  const o41 = co2(e15), s27 = ao2(t48), i17 = Object.keys(o41), a25 = Object.keys(s27), l22 = Bt2(Object.keys(e15)), c32 = Bt2(Object.keys(t48)), d20 = l22.filter((u37) => !c32.includes(u37));
   return d20.length && (r19 = N12("NON_CONFORMING_NAMESPACES", `${n25} namespaces keys don't satisfy requiredNamespaces.
       Required: ${d20.toString()}
       Received: ${Object.keys(t48).toString()}`)), I3(i17, a25) || (r19 = N12("NON_CONFORMING_NAMESPACES", `${n25} namespaces chains don't satisfy required namespaces.
       Required: ${i17.toString()}
-      Approved: ${a25.toString()}`)), Object.keys(t48).forEach((u35) => {
-    if (!u35.includes(":") || r19) return;
-    const p17 = P5(t48[u35].accounts);
-    p17.includes(u35) || (r19 = N12("NON_CONFORMING_NAMESPACES", `${n25} namespaces accounts don't satisfy namespace accounts for ${u35}
-        Required: ${u35}
+      Approved: ${a25.toString()}`)), Object.keys(t48).forEach((u37) => {
+    if (!u37.includes(":") || r19) return;
+    const p17 = P5(t48[u37].accounts);
+    p17.includes(u37) || (r19 = N12("NON_CONFORMING_NAMESPACES", `${n25} namespaces accounts don't satisfy namespace accounts for ${u37}
+        Required: ${u37}
         Approved: ${p17.toString()}`));
-  }), i17.forEach((u35) => {
-    r19 || (I3(o41[u35].methods, s27[u35].methods) ? I3(o41[u35].events, s27[u35].events) || (r19 = N12("NON_CONFORMING_NAMESPACES", `${n25} namespaces events don't satisfy namespace events for ${u35}`)) : r19 = N12("NON_CONFORMING_NAMESPACES", `${n25} namespaces methods don't satisfy namespace methods for ${u35}`));
+  }), i17.forEach((u37) => {
+    r19 || (I3(o41[u37].methods, s27[u37].methods) ? I3(o41[u37].events, s27[u37].events) || (r19 = N12("NON_CONFORMING_NAMESPACES", `${n25} namespaces events don't satisfy namespace events for ${u37}`)) : r19 = N12("NON_CONFORMING_NAMESPACES", `${n25} namespaces methods don't satisfy namespace methods for ${u37}`));
   }), r19;
 }
 function co2(e15) {
@@ -186488,8 +186484,8 @@ function Qt2(e15) {
 function Xt2({ publicKey: e15, signature: t48, payload: n25 }) {
   const r19 = se2(n25.method), o41 = 128 | parseInt(n25.version?.toString() || "4"), s27 = go2(n25.address), i17 = n25.era === "00" ? new Uint8Array([0]) : se2(n25.era);
   if (i17.length !== 1 && i17.length !== 2) throw new Error("Invalid era length");
-  const a25 = parseInt(n25.nonce, 16), l22 = new Uint8Array([a25 & 255, a25 >> 8 & 255]), c32 = BigInt(`0x${ho2(n25.tip)}`), d20 = Eo2(c32), u35 = new Uint8Array([0, ...e15, s27, ...t48, ...i17, ...l22, ...d20, ...r19]), p17 = yo2(u35.length + 1);
-  return new Uint8Array([...p17, o41, ...u35]);
+  const a25 = parseInt(n25.nonce, 16), l22 = new Uint8Array([a25 & 255, a25 >> 8 & 255]), c32 = BigInt(`0x${ho2(n25.tip)}`), d20 = Eo2(c32), u37 = new Uint8Array([0, ...e15, s27, ...t48, ...i17, ...l22, ...d20, ...r19]), p17 = yo2(u37.length + 1);
+  return new Uint8Array([...p17, o41, ...u37]);
 }
 function Zt2(e15) {
   const t48 = se2(e15), n25 = (0, import_blakejs.blake2b)(t48, void 0, 32);
@@ -186625,14 +186621,14 @@ var init_dist11 = __esm({
       const r19 = `${e15.domain} wants you to sign in with your ${lr2(n25)} account:`, o41 = Ee3(t48);
       if (!e15.aud && !e15.uri) throw new Error("Either `aud` or `uri` is required to construct the message");
       let s27 = e15.statement || void 0;
-      const i17 = `URI: ${e15.aud || e15.uri}`, a25 = `Version: ${e15.version}`, l22 = `Chain ID: ${lt3(t48)}`, c32 = `Nonce: ${e15.nonce}`, d20 = `Issued At: ${e15.iat}`, u35 = e15.exp ? `Expiration Time: ${e15.exp}` : void 0, p17 = e15.nbf ? `Not Before: ${e15.nbf}` : void 0, b16 = e15.requestId ? `Request ID: ${e15.requestId}` : void 0, f34 = e15.resources ? `Resources:${e15.resources.map((V11) => `
+      const i17 = `URI: ${e15.aud || e15.uri}`, a25 = `Version: ${e15.version}`, l22 = `Chain ID: ${lt3(t48)}`, c32 = `Nonce: ${e15.nonce}`, d20 = `Issued At: ${e15.iat}`, u37 = e15.exp ? `Expiration Time: ${e15.exp}` : void 0, p17 = e15.nbf ? `Not Before: ${e15.nbf}` : void 0, b16 = e15.requestId ? `Request ID: ${e15.requestId}` : void 0, f34 = e15.resources ? `Resources:${e15.resources.map((V11) => `
 - ${V11}`).join("")}` : void 0, O14 = Z3(e15.resources);
       if (O14) {
         const V11 = T13(O14);
         s27 = Ne3(s27, V11);
       }
       if (s27 && /\r|\n/.test(s27)) throw new Error("Statement must not contain line breaks (`\\r` or `\\n`)");
-      return [r19, o41, "", s27, "", i17, a25, l22, c32, d20, u35, p17, b16, f34].filter((V11) => V11 != null).join(`
+      return [r19, o41, "", s27, "", i17, a25, l22, c32, d20, u37, p17, b16, f34].filter((V11) => V11 != null).join(`
 `);
     };
     ve3 = "base10";
@@ -186694,12 +186690,12 @@ var init_index_es4 = __esm({
     };
     s8 = import_time3.FIVE_SECONDS;
     r14 = { pulse: "heartbeat_pulse" };
-    i12 = class _i4 extends n9 {
+    i12 = class _i3 extends n9 {
       constructor(e15) {
         super(e15), this.events = new import_events2.EventEmitter(), this.interval = s8, this.interval = e15?.interval || s8;
       }
       static async init(e15) {
-        const t48 = new _i4(e15);
+        const t48 = new _i3(e15);
         return await t48.init(), t48;
       }
       async init() {
@@ -186748,9 +186744,9 @@ function destr(value, options = {}) {
   if (value[0] === '"' && value[value.length - 1] === '"' && value.indexOf("\\") === -1) {
     return value.slice(1, -1);
   }
-  const _value2 = value.trim();
-  if (_value2.length <= 9) {
-    switch (_value2.toLowerCase()) {
+  const _value = value.trim();
+  if (_value.length <= 9) {
+    switch (_value.toLowerCase()) {
       case "true": {
         return true;
       }
@@ -187702,10 +187698,10 @@ __export(tslib_es6_exports2, {
 });
 function __extends2(d20, b16) {
   extendStatics2(d20, b16);
-  function __2() {
+  function __() {
     this.constructor = d20;
   }
-  d20.prototype = b16 === null ? Object.create(b16) : (__2.prototype = b16.prototype, new __2());
+  d20.prototype = b16 === null ? Object.create(b16) : (__.prototype = b16.prototype, new __());
 }
 function __rest2(s27, e15) {
   var t48 = {};
@@ -189605,21 +189601,21 @@ var init_dist15 = __esm({
       constructor(t48, s27) {
         super(t48, s27), this.relayer = t48, this.logger = s27, this.events = new import_events8.EventEmitter(), this.name = Ft3, this.queue = /* @__PURE__ */ new Map(), this.publishTimeout = (0, import_time4.toMiliseconds)(import_time4.ONE_MINUTE), this.initialPublishTimeout = (0, import_time4.toMiliseconds)(import_time4.ONE_SECOND * 15), this.needsTransportRestart = false, this.publish = async (i17, e15, r19) => {
           this.logger.debug("Publishing Payload"), this.logger.trace({ type: "method", method: "publish", params: { topic: i17, message: e15, opts: r19 } });
-          const o41 = r19?.ttl || Bt3, n25 = r19?.prompt || false, a25 = r19?.tag || 0, h20 = r19?.id || getBigIntRpcId().toString(), d20 = _r3(xr2().protocol), l22 = { id: h20, method: r19?.publishMethod || d20.publish, params: { topic: i17, message: e15, ttl: o41, prompt: n25, tag: a25, attestation: r19?.attestation, ...r19?.tvf } }, g26 = `Failed to publish payload, please try again. id:${h20} tag:${a25}`;
+          const o41 = r19?.ttl || Bt3, n25 = r19?.prompt || false, a25 = r19?.tag || 0, h20 = r19?.id || getBigIntRpcId().toString(), d20 = _r2(xr2().protocol), l22 = { id: h20, method: r19?.publishMethod || d20.publish, params: { topic: i17, message: e15, ttl: o41, prompt: n25, tag: a25, attestation: r19?.attestation, ...r19?.tvf } }, g26 = `Failed to publish payload, please try again. id:${h20} tag:${a25}`;
           try {
             R3(l22.params?.prompt) && delete l22.params?.prompt, R3(l22.params?.tag) && delete l22.params?.tag;
             const _10 = new Promise(async (E13) => {
-              const u35 = ({ id: m12 }) => {
-                l22.id?.toString() === m12.toString() && (this.removeRequestFromQueue(m12), this.relayer.events.removeListener(p9.publish, u35), E13());
+              const u37 = ({ id: m12 }) => {
+                l22.id?.toString() === m12.toString() && (this.removeRequestFromQueue(m12), this.relayer.events.removeListener(p9.publish, u37), E13());
               };
-              this.relayer.events.on(p9.publish, u35);
+              this.relayer.events.on(p9.publish, u37);
               const N19 = Kn2(new Promise((m12, C10) => {
                 this.rpcPublish(l22, r19).then(m12).catch((k13) => {
                   this.logger.warn(k13, k13?.message), C10(k13);
                 });
               }), this.initialPublishTimeout, `Failed initial publish, retrying.... id:${h20} tag:${a25}`);
               try {
-                await N19, this.events.removeListener(p9.publish, u35);
+                await N19, this.events.removeListener(p9.publish, u37);
               } catch (m12) {
                 this.queue.set(h20, { request: l22, opts: r19, attempt: 1 }), this.logger.warn(m12, m12?.message);
               }
@@ -189632,23 +189628,23 @@ var init_dist15 = __esm({
           }
         }, this.publishCustom = async (i17) => {
           this.logger.debug("Publishing custom payload"), this.logger.trace({ type: "method", method: "publishCustom", params: i17 });
-          const { payload: e15, opts: r19 = {} } = i17, { attestation: o41, tvf: n25, publishMethod: a25, prompt: h20, tag: d20, ttl: l22 = import_time4.FIVE_MINUTES } = r19, g26 = r19.id || getBigIntRpcId().toString(), _10 = _r3(xr2().protocol), E13 = a25 || _10.publish, u35 = { id: g26, method: E13, params: { ...e15, ttl: l22, prompt: h20, tag: d20, attestation: o41, ...n25 } }, N19 = `Failed to publish custom payload, please try again. id:${g26} tag:${d20}`;
+          const { payload: e15, opts: r19 = {} } = i17, { attestation: o41, tvf: n25, publishMethod: a25, prompt: h20, tag: d20, ttl: l22 = import_time4.FIVE_MINUTES } = r19, g26 = r19.id || getBigIntRpcId().toString(), _10 = _r2(xr2().protocol), E13 = a25 || _10.publish, u37 = { id: g26, method: E13, params: { ...e15, ttl: l22, prompt: h20, tag: d20, attestation: o41, ...n25 } }, N19 = `Failed to publish custom payload, please try again. id:${g26} tag:${d20}`;
           try {
-            R3(u35.params?.prompt) && delete u35.params?.prompt, R3(u35.params?.tag) && delete u35.params?.tag;
+            R3(u37.params?.prompt) && delete u37.params?.prompt, R3(u37.params?.tag) && delete u37.params?.tag;
             const m12 = new Promise(async (C10) => {
               const k13 = ({ id: L8 }) => {
-                u35.id?.toString() === L8.toString() && (this.removeRequestFromQueue(L8), this.relayer.events.removeListener(p9.publish, k13), C10());
+                u37.id?.toString() === L8.toString() && (this.removeRequestFromQueue(L8), this.relayer.events.removeListener(p9.publish, k13), C10());
               };
               this.relayer.events.on(p9.publish, k13);
               const Oe6 = Kn2(new Promise((L8, Ae8) => {
-                this.rpcPublish(u35, r19).then(L8).catch((tt6) => {
+                this.rpcPublish(u37, r19).then(L8).catch((tt6) => {
                   this.logger.warn(tt6, tt6?.message), Ae8(tt6);
                 });
               }), this.initialPublishTimeout, `Failed initial custom payload publish, retrying.... method:${E13} id:${g26} tag:${d20}`);
               try {
                 await Oe6, this.events.removeListener(p9.publish, k13);
               } catch (L8) {
-                this.queue.set(g26, { request: u35, opts: r19, attempt: 1 }), this.logger.warn(L8, L8?.message);
+                this.queue.set(g26, { request: u37, opts: r19, attempt: 1 }), this.logger.warn(L8, L8?.message);
               }
             });
             this.logger.trace({ type: "method", method: "publish", params: { id: g26, payload: e15, opts: r19 } }), await Kn2(m12, this.publishTimeout, N19);
@@ -189829,7 +189825,7 @@ var init_dist15 = __esm({
         const e15 = await this.getSubscriptionId(t48);
         if (i17?.internal?.skipSubscribe) return e15;
         (!i17 || i17?.transportType === D5.relay) && await this.restartToComplete({ topic: t48, id: t48, relay: s27 });
-        const r19 = { method: _r3(s27.protocol).subscribe, params: { topic: t48 } };
+        const r19 = { method: _r2(s27.protocol).subscribe, params: { topic: t48 } };
         this.logger.debug("Outgoing Relay Payload"), this.logger.trace({ type: "payload", direction: "outgoing", request: r19 });
         const o41 = i17?.internal?.throwOnFailedPublish;
         try {
@@ -189860,7 +189856,7 @@ var init_dist15 = __esm({
       }
       async rpcBatchSubscribe(t48) {
         if (!t48.length) return true;
-        const s27 = t48[0].relay, i17 = { method: _r3(s27.protocol).batchSubscribe, params: { topics: t48.map((e15) => e15.topic) } };
+        const s27 = t48[0].relay, i17 = { method: _r2(s27.protocol).batchSubscribe, params: { topics: t48.map((e15) => e15.topic) } };
         this.logger.debug("Outgoing Relay Payload"), this.logger.trace({ type: "payload", direction: "outgoing", request: i17 });
         try {
           return await Kn2(new Promise((e15, r19) => {
@@ -189874,7 +189870,7 @@ var init_dist15 = __esm({
       }
       async rpcBatchFetchMessages(t48) {
         if (!t48.length) return;
-        const s27 = t48[0].relay, i17 = { method: _r3(s27.protocol).batchFetchMessages, params: { topics: t48.map((r19) => r19.topic) } };
+        const s27 = t48[0].relay, i17 = { method: _r2(s27.protocol).batchFetchMessages, params: { topics: t48.map((r19) => r19.topic) } };
         this.logger.debug("Outgoing Relay Payload"), this.logger.trace({ type: "payload", direction: "outgoing", request: i17 });
         let e15;
         try {
@@ -189889,7 +189885,7 @@ var init_dist15 = __esm({
         return e15;
       }
       rpcUnsubscribe(t48, s27, i17) {
-        const e15 = { method: _r3(i17.protocol).unsubscribe, params: { topic: t48, id: s27 } };
+        const e15 = { method: _r2(i17.protocol).unsubscribe, params: { topic: t48, id: s27 } };
         return this.logger.debug("Outgoing Relay Payload"), this.logger.trace({ type: "payload", direction: "outgoing", request: e15 }), this.relayer.request(e15);
       }
       onSubscribe(t48, s27) {
@@ -190793,23 +190789,23 @@ var init_dist15 = __esm({
           try {
             const h20 = (0, import_window_getters2.getDocument)(), d20 = this.startAbortTimer(import_time4.ONE_SECOND * 5), l22 = await new Promise((g26, _10) => {
               const E13 = () => {
-                window.removeEventListener("message", N19), h20.body.removeChild(u35), _10("attestation aborted");
+                window.removeEventListener("message", N19), h20.body.removeChild(u37), _10("attestation aborted");
               };
               this.abortController.signal.addEventListener("abort", E13);
-              const u35 = h20.createElement("iframe");
-              u35.src = a25, u35.style.display = "none", u35.addEventListener("error", E13, { signal: this.abortController.signal });
+              const u37 = h20.createElement("iframe");
+              u37.src = a25, u37.style.display = "none", u37.addEventListener("error", E13, { signal: this.abortController.signal });
               const N19 = (m12) => {
                 if (m12.data && typeof m12.data == "string") try {
                   const C10 = JSON.parse(m12.data);
                   if (C10.type === "verify_attestation") {
                     if (sn(C10.attestation).payload.id !== o41) return;
-                    clearInterval(d20), h20.body.removeChild(u35), this.abortController.signal.removeEventListener("abort", E13), window.removeEventListener("message", N19), g26(C10.attestation === null ? "" : C10.attestation);
+                    clearInterval(d20), h20.body.removeChild(u37), this.abortController.signal.removeEventListener("abort", E13), window.removeEventListener("message", N19), g26(C10.attestation === null ? "" : C10.attestation);
                   }
                 } catch (C10) {
                   this.logger.warn(C10);
                 }
               };
-              h20.body.appendChild(u35), window.addEventListener("message", N19, { signal: this.abortController.signal });
+              h20.body.appendChild(u37), window.addEventListener("message", N19, { signal: this.abortController.signal });
             });
             return this.logger.debug(l22, "jwt attestation"), l22;
           } catch (h20) {
@@ -194929,11 +194925,11 @@ function proxy(baseObject = {}) {
     }
   };
   const removePropListener = (prop) => {
-    var _a16;
+    var _a2;
     const entry = propProxyStates.get(prop);
     if (entry) {
       propProxyStates.delete(prop);
-      (_a16 = entry[1]) == null ? void 0 : _a16.call(entry);
+      (_a2 = entry[1]) == null ? void 0 : _a2.call(entry);
     }
   };
   const addListener = (listener) => {
@@ -197236,7 +197232,7 @@ var init_OptionsController = __esm({
       setSIWX(siwx) {
         if (siwx) {
           for (const [key, isVal] of Object.entries(ConstantsUtil2.SIWX_DEFAULTS)) {
-            siwx[key] ?? (siwx[key] = isVal);
+            siwx[key] ??= isVal;
           }
         }
         state2.siwx = siwx;
@@ -197987,9 +197983,9 @@ function errorHandler(err, defaultCategory) {
     } else {
       errMessage = String(err);
     }
-  } catch (_error2) {
+  } catch (_error) {
     errMessage = "Unknown error";
-    console.error("Error parsing error message", _error2);
+    console.error("Error parsing error message", _error);
   }
   const error2 = err instanceof AppKitError ? err : new AppKitError(errMessage, defaultCategory, err);
   TelemetryController.sendError(error2, error2.category);
@@ -203430,7 +203426,7 @@ var init_ChainAdapterBlueprint = __esm({
        * Connects to WalletConnect.
        * @param {number | string} [_chainId] - Optional chain ID to connect to
        */
-      async connectWalletConnect(_chainId3) {
+      async connectWalletConnect(_chainId) {
         try {
           const connector = this.getWalletConnectConnector();
           const result = await connector.connectWalletConnect();
@@ -205363,7 +205359,7 @@ var init_utils31 = __esm({
   "../node_modules/@reown/appkit/node_modules/@noble/hashes/esm/utils.js"() {
     init_crypto5();
     isLE8 = /* @__PURE__ */ (() => new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68)();
-    swap32IfBE6 = isLE8 ? (u35) => u35 : byteSwap326;
+    swap32IfBE6 = isLE8 ? (u37) => u37 : byteSwap326;
     Hash9 = class {
     };
   }
@@ -206320,7 +206316,7 @@ var init_Hex4 = __esm({
     init_hex4();
     init_Json4();
     encoder11 = /* @__PURE__ */ new TextEncoder();
-    hexes12 = /* @__PURE__ */ Array.from({ length: 256 }, (_v3, i17) => i17.toString(16).padStart(2, "0"));
+    hexes12 = /* @__PURE__ */ Array.from({ length: 256 }, (_v, i17) => i17.toString(16).padStart(2, "0"));
     IntegerOutOfRangeError5 = class extends BaseError9 {
       constructor({ max, min, signed: signed2, size: size12, value }) {
         super(`Number \`${value}\` is not in safe${size12 ? ` ${size12 * 8}-bit` : ""}${signed2 ? " signed" : " unsigned"} integer range ${max ? `(\`${min}\` to \`${max}\`)` : `(above \`${min}\`)`}`);
@@ -206985,7 +206981,7 @@ var init_AbiParameters4 = __esm({
           return padLeft5(fromBoolean5(value), isArray ? 32 : 1);
         const intMatch = type2.match(integerRegex6);
         if (intMatch) {
-          const [_type2, baseType, bits = "256"] = intMatch;
+          const [_type, baseType, bits = "256"] = intMatch;
           const size12 = Number.parseInt(bits, 10) / 8;
           return fromNumber5(value, {
             size: isArray ? 32 : size12,
@@ -206994,7 +206990,7 @@ var init_AbiParameters4 = __esm({
         }
         const bytesMatch = type2.match(bytesRegex6);
         if (bytesMatch) {
-          const [_type2, size12] = bytesMatch;
+          const [_type, size12] = bytesMatch;
           if (Number.parseInt(size12, 10) !== (value.length - 2) / 2)
             throw new BytesSizeMismatchError5({
               expectedSize: Number.parseInt(size12, 10),
@@ -207004,7 +207000,7 @@ var init_AbiParameters4 = __esm({
         }
         const arrayMatch = type2.match(arrayRegex5);
         if (arrayMatch && Array.isArray(value)) {
-          const [_type2, childType] = arrayMatch;
+          const [_type, childType] = arrayMatch;
           const data = [];
           for (let i17 = 0; i17 < value.length; i17++) {
             data.push(encode10(childType, value[i17], true));
@@ -207199,13 +207195,13 @@ function invert7(number2, modulo) {
     throw new Error("invert: expected positive modulus, got " + modulo);
   let a25 = mod7(number2, modulo);
   let b16 = modulo;
-  let x15 = _0n40, y18 = _1n40, u35 = _1n40, v20 = _0n40;
+  let x15 = _0n40, y18 = _1n40, u37 = _1n40, v20 = _0n40;
   while (a25 !== _0n40) {
     const q8 = b16 / a25;
     const r19 = b16 % a25;
-    const m12 = x15 - u35 * q8;
+    const m12 = x15 - u37 * q8;
     const n25 = y18 - v20 * q8;
-    b16 = a25, a25 = r19, x15 = u35, y18 = v20, u35 = m12, v20 = n25;
+    b16 = a25, a25 = r19, x15 = u37, y18 = v20, u37 = m12, v20 = n25;
   }
   const gcd2 = b16;
   if (gcd2 !== _1n40)
@@ -207740,7 +207736,7 @@ function weierstrassPoints5(opts) {
   const CURVE = validatePointOpts5(opts);
   const { Fp: Fp3 } = CURVE;
   const Fn6 = Field7(CURVE.n, CURVE.nBitLength);
-  const toBytes21 = CURVE.toBytes || ((_c4, point, _isCompressed) => {
+  const toBytes21 = CURVE.toBytes || ((_c2, point, _isCompressed) => {
     const a25 = point.toAffine();
     return concatBytes12(Uint8Array.from([4]), Fp3.toBytes(a25.x), Fp3.toBytes(a25.y));
   });
@@ -208165,7 +208161,7 @@ function weierstrass7(curveDef) {
   }
   const { ProjectivePoint: Point3, normPrivateKeyToScalar, weierstrassEquation, isWithinCurveOrder } = weierstrassPoints5({
     ...CURVE,
-    toBytes(_c4, point, isCompressed) {
+    toBytes(_c2, point, isCompressed) {
       const a25 = point.toAffine();
       const x15 = Fp3.toBytes(a25.x);
       const cat = concatBytes12;
@@ -208428,33 +208424,33 @@ function weierstrass7(curveDef) {
     const isObj = !isHex2 && !format2 && typeof sg === "object" && sg !== null && typeof sg.r === "bigint" && typeof sg.s === "bigint";
     if (!isHex2 && !isObj)
       throw new Error("invalid signature, expected Uint8Array, hex string or Signature instance");
-    let _sig2 = void 0;
+    let _sig = void 0;
     let P15;
     try {
       if (isObj)
-        _sig2 = new Signature2(sg.r, sg.s);
+        _sig = new Signature2(sg.r, sg.s);
       if (isHex2) {
         try {
           if (format2 !== "compact")
-            _sig2 = Signature2.fromDER(sg);
+            _sig = Signature2.fromDER(sg);
         } catch (derError) {
           if (!(derError instanceof DER7.Err))
             throw derError;
         }
-        if (!_sig2 && format2 !== "der")
-          _sig2 = Signature2.fromCompact(sg);
+        if (!_sig && format2 !== "der")
+          _sig = Signature2.fromCompact(sg);
       }
       P15 = Point3.fromHex(publicKey);
     } catch (error2) {
       return false;
     }
-    if (!_sig2)
+    if (!_sig)
       return false;
-    if (lowS && _sig2.hasHighS())
+    if (lowS && _sig.hasHighS())
       return false;
     if (prehash)
       msgHash = CURVE.hash(msgHash);
-    const { r: r19, s: s27 } = _sig2;
+    const { r: r19, s: s27 } = _sig;
     const h20 = bits2int_modN(msgHash);
     const is3 = invN(s27);
     const u1 = modN2(h20 * is3);
@@ -210398,8 +210394,8 @@ function xr3(t48, e15, n25) {
   return [[t48, e15].join("-"), [br3, n25].join("-"), r19, o41].join("/");
 }
 function bi({ protocol: t48, version: e15, relayUrl: n25, sdkVersion: r19, auth: o41, projectId: s27, useOnCloseEvent: i17, bundleId: c32, packageName: f34 }) {
-  const u35 = n25.split("?"), a25 = xr3(t48, e15, r19), l22 = { auth: o41, ua: a25, projectId: s27, useOnCloseEvent: i17 || void 0, packageName: f34 || void 0, bundleId: c32 || void 0 }, d20 = yr3(u35[1] || "", l22);
-  return u35[0] + "?" + d20;
+  const u37 = n25.split("?"), a25 = xr3(t48, e15, r19), l22 = { auth: o41, ua: a25, projectId: s27, useOnCloseEvent: i17 || void 0, packageName: f34 || void 0, bundleId: c32 || void 0 }, d20 = yr3(u37[1] || "", l22);
+  return u37[0] + "?" + d20;
 }
 function At2(t48, e15) {
   return t48.filter((n25) => e15.includes(n25)).length === t48.length;
@@ -210420,8 +210416,8 @@ function Ai(t48 = import_time6.FIVE_MINUTES, e15) {
   }, done: () => new Promise((c32, f34) => {
     if (i17) return c32(i17);
     s27 = setTimeout(() => {
-      const u35 = bt3("EXPIRED"), a25 = new Error(e15 || u35.message);
-      a25.code = u35.code, f34(a25);
+      const u37 = bt3("EXPIRED"), a25 = new Error(e15 || u37.message);
+      a25.code = u37.code, f34(a25);
     }, n25), r19 = c32, o41 = f34;
   }) };
 }
@@ -210550,7 +210546,7 @@ function Pi2(t48) {
   return new Promise((e15) => setTimeout(e15, t48));
 }
 function Rr3(t48, e15 = false) {
-  return e15 ? { h: Number(t48 & Ne5), l: Number(t48 >> _r4 & Ne5) } : { h: Number(t48 >> _r4 & Ne5) | 0, l: Number(t48 & Ne5) | 0 };
+  return e15 ? { h: Number(t48 & Ne5), l: Number(t48 >> _r3 & Ne5) } : { h: Number(t48 >> _r3 & Ne5) | 0, l: Number(t48 & Ne5) | 0 };
 }
 function $r3(t48, e15 = false) {
   const n25 = t48.length;
@@ -210672,13 +210668,13 @@ function ic(t48, e15 = 24) {
   for (let r19 = 24 - e15; r19 < 24; r19++) {
     for (let i17 = 0; i17 < 10; i17++) n25[i17] = t48[i17] ^ t48[i17 + 10] ^ t48[i17 + 20] ^ t48[i17 + 30] ^ t48[i17 + 40];
     for (let i17 = 0; i17 < 10; i17 += 2) {
-      const c32 = (i17 + 8) % 10, f34 = (i17 + 2) % 10, u35 = n25[f34], a25 = n25[f34 + 1], l22 = qr3(u35, a25, 1) ^ n25[c32], d20 = Fr2(u35, a25, 1) ^ n25[c32 + 1];
+      const c32 = (i17 + 8) % 10, f34 = (i17 + 2) % 10, u37 = n25[f34], a25 = n25[f34 + 1], l22 = qr3(u37, a25, 1) ^ n25[c32], d20 = Fr2(u37, a25, 1) ^ n25[c32 + 1];
       for (let h20 = 0; h20 < 50; h20 += 10) t48[i17 + h20] ^= l22, t48[i17 + h20 + 1] ^= d20;
     }
     let o41 = t48[2], s27 = t48[3];
     for (let i17 = 0; i17 < 24; i17++) {
-      const c32 = Vr3[i17], f34 = qr3(o41, s27, c32), u35 = Fr2(o41, s27, c32), a25 = Dr3[i17];
-      o41 = t48[a25], s27 = t48[a25 + 1], t48[a25] = f34, t48[a25 + 1] = u35;
+      const c32 = Vr3[i17], f34 = qr3(o41, s27, c32), u37 = Fr2(o41, s27, c32), a25 = Dr3[i17];
+      o41 = t48[a25], s27 = t48[a25 + 1], t48[a25] = f34, t48[a25 + 1] = u37;
     }
     for (let i17 = 0; i17 < 50; i17 += 10) {
       for (let c32 = 0; c32 < 10; c32++) n25[c32] = t48[i17 + c32];
@@ -210690,8 +210686,8 @@ function ic(t48, e15 = 24) {
 }
 function ac(t48, e15, n25, r19) {
   if (typeof t48.setBigUint64 == "function") return t48.setBigUint64(e15, n25, r19);
-  const o41 = BigInt(32), s27 = BigInt(4294967295), i17 = Number(n25 >> o41 & s27), c32 = Number(n25 & s27), f34 = r19 ? 4 : 0, u35 = r19 ? 0 : 4;
-  t48.setUint32(e15 + f34, i17, r19), t48.setUint32(e15 + u35, c32, r19);
+  const o41 = BigInt(32), s27 = BigInt(4294967295), i17 = Number(n25 >> o41 & s27), c32 = Number(n25 & s27), f34 = r19 ? 4 : 0, u37 = r19 ? 0 : 4;
+  t48.setUint32(e15 + f34, i17, r19), t48.setUint32(e15 + u37, c32, r19);
 }
 function uc(t48, e15, n25) {
   return t48 & e15 ^ ~t48 & n25;
@@ -210701,13 +210697,13 @@ function lc(t48, e15, n25) {
 }
 function jt4(t48, e15, n25, r19, o41, s27) {
   const i17 = o41[s27], c32 = o41[s27 + 1];
-  let f34 = S11[2 * t48], u35 = S11[2 * t48 + 1], a25 = S11[2 * e15], l22 = S11[2 * e15 + 1], d20 = S11[2 * n25], h20 = S11[2 * n25 + 1], y18 = S11[2 * r19], m12 = S11[2 * r19 + 1], w23 = fn(f34, a25, i17);
-  u35 = an(w23, u35, l22, c32), f34 = w23 | 0, { Dh: m12, Dl: y18 } = { Dh: m12 ^ u35, Dl: y18 ^ f34 }, { Dh: m12, Dl: y18 } = { Dh: Di(m12, y18), Dl: Vi(m12) }, { h: h20, l: d20 } = dt5(h20, d20, m12, y18), { Bh: l22, Bl: a25 } = { Bh: l22 ^ h20, Bl: a25 ^ d20 }, { Bh: l22, Bl: a25 } = { Bh: St3(l22, a25, 24), Bl: Ot3(l22, a25, 24) }, S11[2 * t48] = f34, S11[2 * t48 + 1] = u35, S11[2 * e15] = a25, S11[2 * e15 + 1] = l22, S11[2 * n25] = d20, S11[2 * n25 + 1] = h20, S11[2 * r19] = y18, S11[2 * r19 + 1] = m12;
+  let f34 = S11[2 * t48], u37 = S11[2 * t48 + 1], a25 = S11[2 * e15], l22 = S11[2 * e15 + 1], d20 = S11[2 * n25], h20 = S11[2 * n25 + 1], y18 = S11[2 * r19], m12 = S11[2 * r19 + 1], w23 = fn(f34, a25, i17);
+  u37 = an(w23, u37, l22, c32), f34 = w23 | 0, { Dh: m12, Dl: y18 } = { Dh: m12 ^ u37, Dl: y18 ^ f34 }, { Dh: m12, Dl: y18 } = { Dh: Di(m12, y18), Dl: Vi(m12) }, { h: h20, l: d20 } = dt5(h20, d20, m12, y18), { Bh: l22, Bl: a25 } = { Bh: l22 ^ h20, Bl: a25 ^ d20 }, { Bh: l22, Bl: a25 } = { Bh: St3(l22, a25, 24), Bl: Ot3(l22, a25, 24) }, S11[2 * t48] = f34, S11[2 * t48 + 1] = u37, S11[2 * e15] = a25, S11[2 * e15 + 1] = l22, S11[2 * n25] = d20, S11[2 * n25 + 1] = h20, S11[2 * r19] = y18, S11[2 * r19 + 1] = m12;
 }
 function Lt3(t48, e15, n25, r19, o41, s27) {
   const i17 = o41[s27], c32 = o41[s27 + 1];
-  let f34 = S11[2 * t48], u35 = S11[2 * t48 + 1], a25 = S11[2 * e15], l22 = S11[2 * e15 + 1], d20 = S11[2 * n25], h20 = S11[2 * n25 + 1], y18 = S11[2 * r19], m12 = S11[2 * r19 + 1], w23 = fn(f34, a25, i17);
-  u35 = an(w23, u35, l22, c32), f34 = w23 | 0, { Dh: m12, Dl: y18 } = { Dh: m12 ^ u35, Dl: y18 ^ f34 }, { Dh: m12, Dl: y18 } = { Dh: St3(m12, y18, 16), Dl: Ot3(m12, y18, 16) }, { h: h20, l: d20 } = dt5(h20, d20, m12, y18), { Bh: l22, Bl: a25 } = { Bh: l22 ^ h20, Bl: a25 ^ d20 }, { Bh: l22, Bl: a25 } = { Bh: de6(l22, a25, 63), Bl: he6(l22, a25, 63) }, S11[2 * t48] = f34, S11[2 * t48 + 1] = u35, S11[2 * e15] = a25, S11[2 * e15 + 1] = l22, S11[2 * n25] = d20, S11[2 * n25 + 1] = h20, S11[2 * r19] = y18, S11[2 * r19 + 1] = m12;
+  let f34 = S11[2 * t48], u37 = S11[2 * t48 + 1], a25 = S11[2 * e15], l22 = S11[2 * e15 + 1], d20 = S11[2 * n25], h20 = S11[2 * n25 + 1], y18 = S11[2 * r19], m12 = S11[2 * r19 + 1], w23 = fn(f34, a25, i17);
+  u37 = an(w23, u37, l22, c32), f34 = w23 | 0, { Dh: m12, Dl: y18 } = { Dh: m12 ^ u37, Dl: y18 ^ f34 }, { Dh: m12, Dl: y18 } = { Dh: St3(m12, y18, 16), Dl: Ot3(m12, y18, 16) }, { h: h20, l: d20 } = dt5(h20, d20, m12, y18), { Bh: l22, Bl: a25 } = { Bh: l22 ^ h20, Bl: a25 ^ d20 }, { Bh: l22, Bl: a25 } = { Bh: de6(l22, a25, 63), Bl: he6(l22, a25, 63) }, S11[2 * t48] = f34, S11[2 * t48 + 1] = u37, S11[2 * e15] = a25, S11[2 * e15 + 1] = l22, S11[2 * n25] = d20, S11[2 * n25 + 1] = h20, S11[2 * r19] = y18, S11[2 * r19 + 1] = m12;
 }
 function Ec(t48, e15 = {}, n25, r19, o41) {
   if (wt2(n25), t48 < 0 || t48 > n25) throw new Error("outputLen bigger than keyLen");
@@ -210739,7 +210735,7 @@ async function Xr3(t48, e15, n25, r19, o41, s27) {
   const i17 = Je3(r19);
   if (!i17.namespace || !i17.reference) throw new Error(`isValidEip1271Signature failed: chainId must be in CAIP-2 format, received: ${r19}`);
   try {
-    const c32 = "0x1626ba7e", f34 = "0000000000000000000000000000000000000000000000000000000000000040", u35 = n25.substring(2), a25 = (u35.length / 2).toString(16).padStart(64, "0"), l22 = (e15.startsWith("0x") ? e15 : hn(e15)).substring(2), d20 = c32 + l22 + f34 + a25 + u35, h20 = await fetch(`${s27 || Sc}/?chainId=${r19}&projectId=${o41}`, { headers: { "Content-Type": "application/json" }, method: "POST", body: JSON.stringify({ id: Oc(), jsonrpc: "2.0", method: "eth_call", params: [{ to: t48, data: d20 }, "latest"] }) }), { result: y18 } = await h20.json();
+    const c32 = "0x1626ba7e", f34 = "0000000000000000000000000000000000000000000000000000000000000040", u37 = n25.substring(2), a25 = (u37.length / 2).toString(16).padStart(64, "0"), l22 = (e15.startsWith("0x") ? e15 : hn(e15)).substring(2), d20 = c32 + l22 + f34 + a25 + u37, h20 = await fetch(`${s27 || Sc}/?chainId=${r19}&projectId=${o41}`, { headers: { "Content-Type": "application/json" }, method: "POST", body: JSON.stringify({ id: Oc(), jsonrpc: "2.0", method: "eth_call", params: [{ to: t48, data: d20 }, "latest"] }) }), { result: y18 } = await h20.json();
     return y18 ? y18.slice(0, c32.length).toLowerCase() === c32.toLowerCase() : false;
   } catch (c32) {
     return console.error("isValidEip1271Signature: ", c32), false;
@@ -210870,8 +210866,8 @@ function po3(t48, e15) {
   return n25.forEach((o41) => {
     var s27, i17;
     Object.keys(((s27 = t48.att) == null ? void 0 : s27[o41]) || {}).concat(Object.keys(((i17 = e15.att) == null ? void 0 : i17[o41]) || {})).sort((c32, f34) => c32.localeCompare(f34)).forEach((c32) => {
-      var f34, u35;
-      r19.att[o41] = to4(gn2({}, r19.att[o41]), { [c32]: ((f34 = t48.att[o41]) == null ? void 0 : f34[c32]) || ((u35 = e15.att[o41]) == null ? void 0 : u35[c32]) });
+      var f34, u37;
+      r19.att[o41] = to4(gn2({}, r19.att[o41]), { [c32]: ((f34 = t48.att[o41]) == null ? void 0 : f34[c32]) || ((u37 = e15.att[o41]) == null ? void 0 : u37[c32]) });
     });
   }), r19;
 }
@@ -210884,11 +210880,11 @@ function wn(t48 = "", e15) {
   Object.keys(e15.att).forEach((c32) => {
     const f34 = Object.keys(e15.att[c32]).map((l22) => ({ ability: l22.split("/")[0], action: l22.split("/")[1] }));
     f34.sort((l22, d20) => l22.action.localeCompare(d20.action));
-    const u35 = {};
+    const u37 = {};
     f34.forEach((l22) => {
-      u35[l22.ability] || (u35[l22.ability] = []), u35[l22.ability].push(l22.action);
+      u37[l22.ability] || (u37[l22.ability] = []), u37[l22.ability].push(l22.action);
     });
-    const a25 = Object.keys(u35).map((l22) => (o41++, `(${o41}) '${l22}': '${u35[l22].join("', '")}' for '${c32}'.`));
+    const a25 = Object.keys(u37).map((l22) => (o41++, `(${o41}) '${l22}': '${u37[l22].join("', '")}' for '${c32}'.`));
     r19.push(a25.join(", ").replace(".,", "."));
   });
   const s27 = r19.join(" "), i17 = `${n25}${s27}`;
@@ -210976,8 +210972,8 @@ function mo3(t48, e15, n25 = true) {
 }
 function wo3(t48, e15, n25, r19) {
   if (typeof t48.setBigUint64 == "function") return t48.setBigUint64(e15, n25, r19);
-  const o41 = BigInt(32), s27 = BigInt(4294967295), i17 = Number(n25 >> o41 & s27), c32 = Number(n25 & s27), f34 = r19 ? 4 : 0, u35 = r19 ? 0 : 4;
-  t48.setUint32(e15 + f34, i17, r19), t48.setUint32(e15 + u35, c32, r19);
+  const o41 = BigInt(32), s27 = BigInt(4294967295), i17 = Number(n25 >> o41 & s27), c32 = Number(n25 & s27), f34 = r19 ? 4 : 0, u37 = r19 ? 0 : 4;
+  t48.setUint32(e15 + f34, i17, r19), t48.setUint32(e15 + u37, c32, r19);
 }
 function rf(t48, e15, n25) {
   vn2(n25);
@@ -210997,7 +210993,7 @@ function In3(t48) {
   return t48.byteOffset % 4 === 0;
 }
 function lf(t48, e15, n25, r19, o41, s27, i17, c32) {
-  const f34 = o41.length, u35 = new Uint8Array(Le3), a25 = Pt3(u35), l22 = In3(o41) && In3(s27), d20 = l22 ? Pt3(o41) : Eo3, h20 = l22 ? Pt3(s27) : Eo3;
+  const f34 = o41.length, u37 = new Uint8Array(Le3), a25 = Pt3(u37), l22 = In3(o41) && In3(s27), d20 = l22 ? Pt3(o41) : Eo3, h20 = l22 ? Pt3(s27) : Eo3;
   for (let y18 = 0; y18 < f34; i17++) {
     if (t48(e15, n25, r19, a25, i17, c32), i17 >= xo2) throw new Error("arx: counter overflow");
     const m12 = Math.min(Le3, f34 - y18);
@@ -211008,16 +211004,16 @@ function lf(t48, e15, n25, r19, o41, s27, i17, c32) {
       y18 += Le3;
       continue;
     }
-    for (let w23 = 0, U13; w23 < m12; w23++) U13 = y18 + w23, s27[U13] = o41[U13] ^ u35[w23];
+    for (let w23 = 0, U13; w23 < m12; w23++) U13 = y18 + w23, s27[U13] = o41[U13] ^ u37[w23];
     y18 += m12;
   }
 }
 function df(t48, e15) {
   const { allowShortKeys: n25, extendNonceFn: r19, counterLength: o41, counterRight: s27, rounds: i17 } = tf({ allowShortKeys: false, counterLength: 8, counterRight: false, rounds: 20 }, e15);
   if (typeof t48 != "function") throw new Error("core must be a function");
-  return xn2(o41), xn2(i17), vn2(s27), vn2(n25), (c32, f34, u35, a25, l22 = 0) => {
-    ot3(c32), ot3(f34), ot3(u35);
-    const d20 = u35.length;
+  return xn2(o41), xn2(i17), vn2(s27), vn2(n25), (c32, f34, u37, a25, l22 = 0) => {
+    ot3(c32), ot3(f34), ot3(u37);
+    const d20 = u37.length;
     if (a25 === void 0 && (a25 = new Uint8Array(d20)), ot3(a25), xn2(l22), l22 < 0 || l22 >= xo2) throw new Error("arx: counter overflow");
     if (a25.length < d20) throw new Error(`arx: output (${a25.length}) is shorter than data (${d20})`);
     const h20 = [];
@@ -211038,7 +211034,7 @@ function df(t48, e15) {
       Z11.set(f34, s27 ? 0 : 12 - f34.length), f34 = Z11, h20.push(f34);
     }
     const R9 = Pt3(f34);
-    return lf(t48, w23, U13, R9, u35, a25, l22, i17), Qt4(...h20), a25;
+    return lf(t48, w23, U13, R9, u37, a25, l22, i17), Qt4(...h20), a25;
   };
 }
 function pf(t48) {
@@ -211046,10 +211042,10 @@ function pf(t48) {
   return e15.outputLen = n25.outputLen, e15.blockLen = n25.blockLen, e15.create = (r19) => t48(r19), e15;
 }
 function bf(t48, e15, n25, r19, o41, s27 = 20) {
-  let i17 = t48[0], c32 = t48[1], f34 = t48[2], u35 = t48[3], a25 = e15[0], l22 = e15[1], d20 = e15[2], h20 = e15[3], y18 = e15[4], m12 = e15[5], w23 = e15[6], U13 = e15[7], F8 = o41, R9 = n25[0], Z11 = n25[1], H10 = n25[2], j15 = i17, L8 = c32, k13 = f34, O14 = u35, T22 = a25, C10 = l22, _10 = d20, p17 = h20, b16 = y18, g26 = m12, x15 = w23, E13 = U13, I8 = F8, v20 = R9, B10 = Z11, A14 = H10;
+  let i17 = t48[0], c32 = t48[1], f34 = t48[2], u37 = t48[3], a25 = e15[0], l22 = e15[1], d20 = e15[2], h20 = e15[3], y18 = e15[4], m12 = e15[5], w23 = e15[6], U13 = e15[7], F8 = o41, R9 = n25[0], Z11 = n25[1], H10 = n25[2], j15 = i17, L8 = c32, k13 = f34, O14 = u37, T22 = a25, C10 = l22, _10 = d20, p17 = h20, b16 = y18, g26 = m12, x15 = w23, E13 = U13, I8 = F8, v20 = R9, B10 = Z11, A14 = H10;
   for (let D10 = 0; D10 < s27; D10 += 2) j15 = j15 + T22 | 0, I8 = K5(I8 ^ j15, 16), b16 = b16 + I8 | 0, T22 = K5(T22 ^ b16, 12), j15 = j15 + T22 | 0, I8 = K5(I8 ^ j15, 8), b16 = b16 + I8 | 0, T22 = K5(T22 ^ b16, 7), L8 = L8 + C10 | 0, v20 = K5(v20 ^ L8, 16), g26 = g26 + v20 | 0, C10 = K5(C10 ^ g26, 12), L8 = L8 + C10 | 0, v20 = K5(v20 ^ L8, 8), g26 = g26 + v20 | 0, C10 = K5(C10 ^ g26, 7), k13 = k13 + _10 | 0, B10 = K5(B10 ^ k13, 16), x15 = x15 + B10 | 0, _10 = K5(_10 ^ x15, 12), k13 = k13 + _10 | 0, B10 = K5(B10 ^ k13, 8), x15 = x15 + B10 | 0, _10 = K5(_10 ^ x15, 7), O14 = O14 + p17 | 0, A14 = K5(A14 ^ O14, 16), E13 = E13 + A14 | 0, p17 = K5(p17 ^ E13, 12), O14 = O14 + p17 | 0, A14 = K5(A14 ^ O14, 8), E13 = E13 + A14 | 0, p17 = K5(p17 ^ E13, 7), j15 = j15 + C10 | 0, A14 = K5(A14 ^ j15, 16), x15 = x15 + A14 | 0, C10 = K5(C10 ^ x15, 12), j15 = j15 + C10 | 0, A14 = K5(A14 ^ j15, 8), x15 = x15 + A14 | 0, C10 = K5(C10 ^ x15, 7), L8 = L8 + _10 | 0, I8 = K5(I8 ^ L8, 16), E13 = E13 + I8 | 0, _10 = K5(_10 ^ E13, 12), L8 = L8 + _10 | 0, I8 = K5(I8 ^ L8, 8), E13 = E13 + I8 | 0, _10 = K5(_10 ^ E13, 7), k13 = k13 + p17 | 0, v20 = K5(v20 ^ k13, 16), b16 = b16 + v20 | 0, p17 = K5(p17 ^ b16, 12), k13 = k13 + p17 | 0, v20 = K5(v20 ^ k13, 8), b16 = b16 + v20 | 0, p17 = K5(p17 ^ b16, 7), O14 = O14 + T22 | 0, B10 = K5(B10 ^ O14, 16), g26 = g26 + B10 | 0, T22 = K5(T22 ^ g26, 12), O14 = O14 + T22 | 0, B10 = K5(B10 ^ O14, 8), g26 = g26 + B10 | 0, T22 = K5(T22 ^ g26, 7);
   let N19 = 0;
-  r19[N19++] = i17 + j15 | 0, r19[N19++] = c32 + L8 | 0, r19[N19++] = f34 + k13 | 0, r19[N19++] = u35 + O14 | 0, r19[N19++] = a25 + T22 | 0, r19[N19++] = l22 + C10 | 0, r19[N19++] = d20 + _10 | 0, r19[N19++] = h20 + p17 | 0, r19[N19++] = y18 + b16 | 0, r19[N19++] = m12 + g26 | 0, r19[N19++] = w23 + x15 | 0, r19[N19++] = U13 + E13 | 0, r19[N19++] = F8 + I8 | 0, r19[N19++] = R9 + v20 | 0, r19[N19++] = Z11 + B10 | 0, r19[N19++] = H10 + A14 | 0;
+  r19[N19++] = i17 + j15 | 0, r19[N19++] = c32 + L8 | 0, r19[N19++] = f34 + k13 | 0, r19[N19++] = u37 + O14 | 0, r19[N19++] = a25 + T22 | 0, r19[N19++] = l22 + C10 | 0, r19[N19++] = d20 + _10 | 0, r19[N19++] = h20 + p17 | 0, r19[N19++] = y18 + b16 | 0, r19[N19++] = m12 + g26 | 0, r19[N19++] = w23 + x15 | 0, r19[N19++] = U13 + E13 | 0, r19[N19++] = F8 + I8 | 0, r19[N19++] = R9 + v20 | 0, r19[N19++] = Z11 + B10 | 0, r19[N19++] = H10 + A14 | 0;
 }
 function Io2(t48, e15, n25, r19, o41) {
   const s27 = t48(e15, n25, wf), i17 = gf.create(s27);
@@ -211068,9 +211064,9 @@ function Ef(t48, e15, n25, r19 = 32) {
   if (r19 > 255 * o41) throw new Error("Length should be <= 255*HashLen");
   const s27 = Math.ceil(r19 / o41);
   n25 === void 0 && (n25 = Oo2);
-  const i17 = new Uint8Array(s27 * o41), c32 = ke4.create(t48, e15), f34 = c32._cloneInto(), u35 = new Uint8Array(c32.outputLen);
-  for (let a25 = 0; a25 < s27; a25++) An2[0] = a25 + 1, f34.update(a25 === 0 ? Oo2 : u35).update(n25).update(An2).digestInto(u35), i17.set(u35, o41 * a25), c32._cloneInto(f34);
-  return c32.destroy(), f34.destroy(), lt6(u35, An2), i17.slice(0, r19);
+  const i17 = new Uint8Array(s27 * o41), c32 = ke4.create(t48, e15), f34 = c32._cloneInto(), u37 = new Uint8Array(c32.outputLen);
+  for (let a25 = 0; a25 < s27; a25++) An2[0] = a25 + 1, f34.update(a25 === 0 ? Oo2 : u37).update(n25).update(An2).digestInto(u37), i17.set(u37, o41 * a25), c32._cloneInto(f34);
+  return c32.destroy(), f34.destroy(), lt6(u37, An2), i17.slice(0, r19);
 }
 function He3(t48, e15 = "") {
   if (typeof t48 != "boolean") {
@@ -211139,14 +211135,14 @@ function Af(t48, e15, n25) {
   let s27 = r19(t48), i17 = r19(t48), c32 = 0;
   const f34 = () => {
     s27.fill(1), i17.fill(0), c32 = 0;
-  }, u35 = (...h20) => n25(i17, s27, ...h20), a25 = (h20 = r19(0)) => {
-    i17 = u35(o41(0), h20), s27 = u35(), h20.length !== 0 && (i17 = u35(o41(1), h20), s27 = u35());
+  }, u37 = (...h20) => n25(i17, s27, ...h20), a25 = (h20 = r19(0)) => {
+    i17 = u37(o41(0), h20), s27 = u37(), h20.length !== 0 && (i17 = u37(o41(1), h20), s27 = u37());
   }, l22 = () => {
     if (c32++ >= 1e3) throw new Error("drbg: tried 1000 values");
     let h20 = 0;
     const y18 = [];
     for (; h20 < e15; ) {
-      s27 = u35();
+      s27 = u37();
       const m12 = s27.slice();
       y18.push(m12), h20 += s27.length;
     }
@@ -211192,8 +211188,8 @@ function Lo2(t48, e15) {
   if (e15 <= st3) throw new Error("invert: expected positive modulus, got " + e15);
   let n25 = ct5(t48, e15), r19 = e15, o41 = st3, s27 = nt4;
   for (; n25 !== st3; ) {
-    const c32 = r19 / n25, f34 = r19 % n25, u35 = o41 - s27 * c32;
-    r19 = n25, n25 = f34, o41 = s27, s27 = u35;
+    const c32 = r19 / n25, f34 = r19 % n25, u37 = o41 - s27 * c32;
+    r19 = n25, n25 = f34, o41 = s27, s27 = u37;
   }
   if (r19 !== nt4) throw new Error("invert: does not exist");
   return ct5(o41, e15);
@@ -211212,10 +211208,10 @@ function Nf(t48, e15) {
 function Uf(t48) {
   const e15 = Ht4(t48), n25 = Po2(t48), r19 = n25(e15, e15.neg(e15.ONE)), o41 = n25(e15, r19), s27 = n25(e15, e15.neg(r19)), i17 = (t48 + Sf) / jo2;
   return (c32, f34) => {
-    let u35 = c32.pow(f34, i17), a25 = c32.mul(u35, r19);
-    const l22 = c32.mul(u35, o41), d20 = c32.mul(u35, s27), h20 = c32.eql(c32.sqr(a25), f34), y18 = c32.eql(c32.sqr(l22), f34);
-    u35 = c32.cmov(u35, a25, h20), a25 = c32.cmov(d20, l22, y18);
-    const m12 = c32.eql(c32.sqr(a25), f34), w23 = c32.cmov(u35, a25, m12);
+    let u37 = c32.pow(f34, i17), a25 = c32.mul(u37, r19);
+    const l22 = c32.mul(u37, o41), d20 = c32.mul(u37, s27), h20 = c32.eql(c32.sqr(a25), f34), y18 = c32.eql(c32.sqr(l22), f34);
+    u37 = c32.cmov(u37, a25, h20), a25 = c32.cmov(d20, l22, y18);
+    const m12 = c32.eql(c32.sqr(a25), f34), w23 = c32.cmov(u37, a25, m12);
     return $n2(c32, w23, f34), w23;
   };
 }
@@ -211229,10 +211225,10 @@ function Po2(t48) {
   if (n25 === 1) return ko2;
   let s27 = o41.pow(r19, e15);
   const i17 = (e15 + nt4) / Ft4;
-  return function(f34, u35) {
-    if (f34.is0(u35)) return u35;
-    if (Do2(f34, u35) !== 1) throw new Error("Cannot find square root");
-    let a25 = n25, l22 = f34.mul(f34.ONE, s27), d20 = f34.pow(u35, e15), h20 = f34.pow(u35, i17);
+  return function(f34, u37) {
+    if (f34.is0(u37)) return u37;
+    if (Do2(f34, u37) !== 1) throw new Error("Cannot find square root");
+    let a25 = n25, l22 = f34.mul(f34.ONE, s27), d20 = f34.pow(u37, e15), h20 = f34.pow(u37, i17);
     for (; !f34.eql(d20, f34.ONE); ) {
       if (f34.is0(d20)) return f34.ZERO;
       let y18 = 1, m12 = f34.sqr(d20);
@@ -211280,19 +211276,19 @@ function Ht4(t48, e15, n25 = false, r19 = {}) {
     const d20 = e15;
     d20.BITS && (o41 = d20.BITS), d20.sqrt && (s27 = d20.sqrt), typeof d20.isLE == "boolean" && (n25 = d20.isLE), typeof d20.modFromBytes == "boolean" && (i17 = d20.modFromBytes), c32 = d20.allowedLengths;
   } else typeof e15 == "number" && (o41 = e15), r19.sqrt && (s27 = r19.sqrt);
-  const { nBitLength: f34, nByteLength: u35 } = Vo2(t48, o41);
-  if (u35 > 2048) throw new Error("invalid field: expected ORDER of <= 2048 bytes");
+  const { nBitLength: f34, nByteLength: u37 } = Vo2(t48, o41);
+  if (u37 > 2048) throw new Error("invalid field: expected ORDER of <= 2048 bytes");
   let a25;
-  const l22 = Object.freeze({ ORDER: t48, isLE: n25, BITS: f34, BYTES: u35, MASK: me5(f34), ZERO: st3, ONE: nt4, allowedLengths: c32, create: (d20) => ct5(d20, t48), isValid: (d20) => {
+  const l22 = Object.freeze({ ORDER: t48, isLE: n25, BITS: f34, BYTES: u37, MASK: me5(f34), ZERO: st3, ONE: nt4, allowedLengths: c32, create: (d20) => ct5(d20, t48), isValid: (d20) => {
     if (typeof d20 != "bigint") throw new Error("invalid field element: expected bigint, got " + typeof d20);
     return st3 <= d20 && d20 < t48;
-  }, is0: (d20) => d20 === st3, isValidNot0: (d20) => !l22.is0(d20) && l22.isValid(d20), isOdd: (d20) => (d20 & nt4) === nt4, neg: (d20) => ct5(-d20, t48), eql: (d20, h20) => d20 === h20, sqr: (d20) => ct5(d20 * d20, t48), add: (d20, h20) => ct5(d20 + h20, t48), sub: (d20, h20) => ct5(d20 - h20, t48), mul: (d20, h20) => ct5(d20 * h20, t48), pow: (d20, h20) => Tf(l22, d20, h20), div: (d20, h20) => ct5(d20 * Lo2(h20, t48), t48), sqrN: (d20) => d20 * d20, addN: (d20, h20) => d20 + h20, subN: (d20, h20) => d20 - h20, mulN: (d20, h20) => d20 * h20, inv: (d20) => Lo2(d20, t48), sqrt: s27 || ((d20) => (a25 || (a25 = _f(t48)), a25(l22, d20))), toBytes: (d20) => n25 ? Un3(d20, u35) : Nn3(d20, u35), fromBytes: (d20, h20 = true) => {
+  }, is0: (d20) => d20 === st3, isValidNot0: (d20) => !l22.is0(d20) && l22.isValid(d20), isOdd: (d20) => (d20 & nt4) === nt4, neg: (d20) => ct5(-d20, t48), eql: (d20, h20) => d20 === h20, sqr: (d20) => ct5(d20 * d20, t48), add: (d20, h20) => ct5(d20 + h20, t48), sub: (d20, h20) => ct5(d20 - h20, t48), mul: (d20, h20) => ct5(d20 * h20, t48), pow: (d20, h20) => Tf(l22, d20, h20), div: (d20, h20) => ct5(d20 * Lo2(h20, t48), t48), sqrN: (d20) => d20 * d20, addN: (d20, h20) => d20 + h20, subN: (d20, h20) => d20 - h20, mulN: (d20, h20) => d20 * h20, inv: (d20) => Lo2(d20, t48), sqrt: s27 || ((d20) => (a25 || (a25 = _f(t48)), a25(l22, d20))), toBytes: (d20) => n25 ? Un3(d20, u37) : Nn3(d20, u37), fromBytes: (d20, h20 = true) => {
     if (c32) {
-      if (!c32.includes(d20.length) || d20.length > u35) throw new Error("Field.fromBytes: expected " + c32 + " bytes, got " + d20.length);
-      const m12 = new Uint8Array(u35);
+      if (!c32.includes(d20.length) || d20.length > u37) throw new Error("Field.fromBytes: expected " + c32 + " bytes, got " + d20.length);
+      const m12 = new Uint8Array(u37);
       m12.set(d20, n25 ? 0 : m12.length - d20.length), d20 = m12;
     }
-    if (d20.length !== u35) throw new Error("Field.fromBytes: expected " + u35 + " bytes, got " + d20.length);
+    if (d20.length !== u37) throw new Error("Field.fromBytes: expected " + u37 + " bytes, got " + d20.length);
     let y18 = n25 ? Me3(d20) : Ve3(d20);
     if (i17 && (y18 = ct5(y18, t48)), !h20 && !l22.isValid(y18)) throw new Error("invalid field element: outside of range 0..ORDER");
     return y18;
@@ -211334,8 +211330,8 @@ function Fo2(t48, e15, n25) {
   const { windowSize: r19, mask: o41, maxNumber: s27, shiftBy: i17 } = n25;
   let c32 = Number(t48 & o41), f34 = t48 >> i17;
   c32 > r19 && (c32 -= s27, f34 += Zt4);
-  const u35 = e15 * r19, a25 = u35 + Math.abs(c32) - 1, l22 = c32 === 0, d20 = c32 < 0, h20 = e15 % 2 !== 0;
-  return { nextN: f34, offset: a25, isZero: l22, isNeg: d20, isNegF: h20, offsetF: u35 };
+  const u37 = e15 * r19, a25 = u37 + Math.abs(c32) - 1, l22 = c32 === 0, d20 = c32 < 0, h20 = e15 % 2 !== 0;
+  return { nextN: f34, offset: a25, isZero: l22, isNeg: d20, isNegF: h20, offsetF: u37 };
 }
 function jf(t48, e15) {
   if (!Array.isArray(t48)) throw new Error("array expected");
@@ -211367,12 +211363,12 @@ function Hf(t48, e15, n25, r19) {
   const i17 = t48.ZERO, c32 = Uo2(BigInt(o41));
   let f34 = 1;
   c32 > 12 ? f34 = c32 - 3 : c32 > 4 ? f34 = c32 - 2 : c32 > 0 && (f34 = 2);
-  const u35 = me5(f34), a25 = new Array(Number(u35) + 1).fill(i17), l22 = Math.floor((e15.BITS - 1) / f34) * f34;
+  const u37 = me5(f34), a25 = new Array(Number(u37) + 1).fill(i17), l22 = Math.floor((e15.BITS - 1) / f34) * f34;
   let d20 = i17;
   for (let h20 = l22; h20 >= 0; h20 -= f34) {
     a25.fill(i17);
     for (let m12 = 0; m12 < s27; m12++) {
-      const w23 = r19[m12], U13 = Number(w23 >> BigInt(h20) & u35);
+      const w23 = r19[m12], U13 = Number(w23 >> BigInt(h20) & u37);
       a25[U13] = a25[U13].add(n25[m12]);
     }
     let y18 = i17;
@@ -211390,8 +211386,8 @@ function zo2(t48, e15, n25) {
 function Df(t48, e15, n25 = {}, r19) {
   if (r19 === void 0 && (r19 = t48 === "edwards"), !e15 || typeof e15 != "object") throw new Error(`expected valid ${t48} CURVE object`);
   for (const f34 of ["p", "n", "h"]) {
-    const u35 = e15[f34];
-    if (!(typeof u35 == "bigint" && u35 > te6)) throw new Error(`CURVE.${f34} must be positive bigint`);
+    const u37 = e15[f34];
+    if (!(typeof u37 == "bigint" && u37 > te6)) throw new Error(`CURVE.${f34} must be positive bigint`);
   }
   const o41 = zo2(e15.p, n25.Fp, r19), s27 = zo2(e15.n, n25.Fn, r19), c32 = ["Gx", "Gy", "a", t48 === "weierstrass" ? "b" : "d"];
   for (const f34 of c32) if (!o41.isValid(e15[f34])) throw new Error(`CURVE.${f34} must be valid field element of CURVE.Fp`);
@@ -211403,7 +211399,7 @@ function Vf(t48) {
 function Mf(t48) {
   const e15 = Vf(t48), { P: n25, type: r19, adjustScalarBytes: o41, powPminus2: s27, randomBytes: i17 } = e15, c32 = r19 === "x25519";
   if (!c32 && r19 !== "x448") throw new Error("invalid type");
-  const f34 = i17 || Kt4, u35 = c32 ? 255 : 448, a25 = c32 ? 32 : 56, l22 = BigInt(c32 ? 9 : 5), d20 = BigInt(c32 ? 121665 : 39081), h20 = c32 ? Fe3 ** BigInt(254) : Fe3 ** BigInt(447), y18 = c32 ? BigInt(8) * Fe3 ** BigInt(251) - ee5 : BigInt(4) * Fe3 ** BigInt(445) - ee5, m12 = h20 + y18 + ee5, w23 = (p17) => ct5(p17, n25), U13 = F8(l22);
+  const f34 = i17 || Kt4, u37 = c32 ? 255 : 448, a25 = c32 ? 32 : 56, l22 = BigInt(c32 ? 9 : 5), d20 = BigInt(c32 ? 121665 : 39081), h20 = c32 ? Fe3 ** BigInt(254) : Fe3 ** BigInt(447), y18 = c32 ? BigInt(8) * Fe3 ** BigInt(251) - ee5 : BigInt(4) * Fe3 ** BigInt(445) - ee5, m12 = h20 + y18 + ee5, w23 = (p17) => ct5(p17, n25), U13 = F8(l22);
   function F8(p17) {
     return Un3(w23(p17), a25);
   }
@@ -211430,7 +211426,7 @@ function Mf(t48) {
     Rn3("u", p17, we6, n25), Rn3("scalar", b16, h20, m12);
     const g26 = b16, x15 = p17;
     let E13 = ee5, I8 = we6, v20 = p17, B10 = ee5, A14 = we6;
-    for (let D10 = BigInt(u35 - 1); D10 >= we6; D10--) {
+    for (let D10 = BigInt(u37 - 1); D10 >= we6; D10--) {
       const P15 = g26 >> D10 & ee5;
       A14 ^= P15, { x_2: E13, x_3: v20 } = L8(A14, E13, v20), { x_2: I8, x_3: B10 } = L8(A14, I8, B10), A14 = P15;
       const $13 = E13 + I8, V11 = w23($13 * $13), q8 = E13 - I8, G9 = w23(q8 * q8), M18 = V11 - G9, Y7 = v20 + B10, Yt6 = v20 - B10, ce6 = w23(Yt6 * $13), fe9 = w23(Y7 * q8), Qn4 = ce6 + fe9, tr3 = ce6 - fe9;
@@ -211448,7 +211444,7 @@ function Mf(t48) {
   return { keygen: C10, getSharedSecret: (p17, b16) => H10(p17, b16), getPublicKey: (p17) => j15(p17), scalarMult: H10, scalarMultBase: j15, utils: { randomSecretKey: T22, randomPrivateKey: T22 }, GuBytes: U13.slice(), lengths: O14 };
 }
 function zf(t48) {
-  const e15 = BigInt(10), n25 = BigInt(20), r19 = BigInt(40), o41 = BigInt(80), s27 = Xo, c32 = t48 * t48 % s27 * t48 % s27, f34 = gt5(c32, Yo2, s27) * c32 % s27, u35 = gt5(f34, Kf, s27) * t48 % s27, a25 = gt5(u35, Ff, s27) * u35 % s27, l22 = gt5(a25, e15, s27) * a25 % s27, d20 = gt5(l22, n25, s27) * l22 % s27, h20 = gt5(d20, r19, s27) * d20 % s27, y18 = gt5(h20, o41, s27) * h20 % s27, m12 = gt5(y18, o41, s27) * h20 % s27, w23 = gt5(m12, e15, s27) * a25 % s27;
+  const e15 = BigInt(10), n25 = BigInt(20), r19 = BigInt(40), o41 = BigInt(80), s27 = Xo, c32 = t48 * t48 % s27 * t48 % s27, f34 = gt5(c32, Yo2, s27) * c32 % s27, u37 = gt5(f34, Kf, s27) * t48 % s27, a25 = gt5(u37, Ff, s27) * u37 % s27, l22 = gt5(a25, e15, s27) * a25 % s27, d20 = gt5(l22, n25, s27) * l22 % s27, h20 = gt5(d20, r19, s27) * d20 % s27, y18 = gt5(h20, o41, s27) * h20 % s27, m12 = gt5(y18, o41, s27) * h20 % s27, w23 = gt5(m12, e15, s27) * a25 % s27;
   return { pow_p_5_8: gt5(w23, Yo2, s27) * t48 % s27, b2: c32 };
 }
 function Yf(t48) {
@@ -211456,12 +211452,12 @@ function Yf(t48) {
 }
 function Wf(t48, e15, n25) {
   const [[r19, o41], [s27, i17]] = e15, c32 = Wo2(i17 * t48, n25), f34 = Wo2(-o41 * t48, n25);
-  let u35 = t48 - c32 * r19 - f34 * s27, a25 = -c32 * o41 - f34 * i17;
-  const l22 = u35 < Bt4, d20 = a25 < Bt4;
-  l22 && (u35 = -u35), d20 && (a25 = -a25);
+  let u37 = t48 - c32 * r19 - f34 * s27, a25 = -c32 * o41 - f34 * i17;
+  const l22 = u37 < Bt4, d20 = a25 < Bt4;
+  l22 && (u37 = -u37), d20 && (a25 = -a25);
   const h20 = me5(Math.ceil(Uo2(n25) / 2)) + ne5;
-  if (u35 < Bt4 || u35 >= h20 || a25 < Bt4 || a25 >= h20) throw new Error("splitScalar (endomorphism): failed, k=" + t48);
-  return { k1neg: l22, k1: u35, k2neg: d20, k2: a25 };
+  if (u37 < Bt4 || u37 >= h20 || a25 < Bt4 || a25 >= h20) throw new Error("splitScalar (endomorphism): failed, k=" + t48);
+  return { k1neg: l22, k1: u37, k2neg: d20, k2: a25 };
 }
 function Pn2(t48) {
   if (!["compact", "recovered", "der"].includes(t48)) throw new Error('Signature format must be "compact", "recovered", or "der"');
@@ -211494,7 +211490,7 @@ function ta(t48, e15 = {}) {
   Ke3(e15, {}, { allowInfinityPoint: "boolean", clearCofactor: "function", isTorsionFree: "function", fromBytes: "function", toBytes: "function", endo: "object", wrapPrivateKey: "boolean" });
   const { endo: f34 } = e15;
   if (f34 && (!r19.is0(s27.a) || typeof f34.beta != "bigint" || !Array.isArray(f34.basises))) throw new Error('invalid endo: expected "beta": bigint and "basises": array');
-  const u35 = ts(r19, o41);
+  const u37 = ts(r19, o41);
   function a25() {
     if (!r19.isOdd) throw new Error("compression is not supported: Field does not have .isOdd()");
   }
@@ -211508,7 +211504,7 @@ function ta(t48, e15 = {}) {
   }
   function d20(_10) {
     qt4(_10, void 0, "Point");
-    const { publicKey: p17, publicKeyUncompressed: b16 } = u35, g26 = _10.length, x15 = _10[0], E13 = _10.subarray(1);
+    const { publicKey: p17, publicKeyUncompressed: b16 } = u37, g26 = _10.length, x15 = _10[0], E13 = _10.subarray(1);
     if (g26 === p17 && (x15 === 2 || x15 === 3)) {
       const I8 = r19.fromBytes(E13);
       if (!r19.isValid(I8)) throw new Error("bad point: is not on curve, wrong x");
@@ -211752,7 +211748,7 @@ function ea(t48, e15 = {}) {
   function f34(h20, y18 = true) {
     return t48.BASE.multiply(re5(n25, h20)).toBytes(y18);
   }
-  function u35(h20) {
+  function u37(h20) {
     const y18 = c32(h20);
     return { secretKey: y18, publicKey: f34(y18) };
   }
@@ -211770,13 +211766,13 @@ function ea(t48, e15 = {}) {
     const w23 = re5(n25, h20);
     return t48.fromHex(y18).multiply(w23).toBytes(m12);
   }
-  return Object.freeze({ getPublicKey: f34, getSharedSecret: l22, keygen: u35, Point: t48, utils: { isValidSecretKey: s27, isValidPublicKey: i17, randomSecretKey: c32, isValidPrivateKey: s27, randomPrivateKey: c32, normPrivateKeyToScalar: (h20) => re5(n25, h20), precompute(h20 = 8, y18 = t48.BASE) {
+  return Object.freeze({ getPublicKey: f34, getSharedSecret: l22, keygen: u37, Point: t48, utils: { isValidSecretKey: s27, isValidPublicKey: i17, randomSecretKey: c32, isValidPrivateKey: s27, randomPrivateKey: c32, normPrivateKeyToScalar: (h20) => re5(n25, h20), precompute(h20 = 8, y18 = t48.BASE) {
     return y18.precompute(h20, false);
   } }, lengths: o41 });
 }
 function na(t48, e15, n25 = {}) {
   _e5(e15), Ke3(n25, {}, { hmac: "function", lowS: "boolean", randomBytes: "function", bits2int: "function", bits2int_modN: "function" });
-  const r19 = n25.randomBytes || Kt4, o41 = n25.hmac || ((b16, ...g26) => ke4(e15, b16, _t4(...g26))), { Fp: s27, Fn: i17 } = t48, { ORDER: c32, BITS: f34 } = i17, { keygen: u35, getPublicKey: a25, getSharedSecret: l22, utils: d20, lengths: h20 } = ea(t48, n25), y18 = { prehash: false, lowS: typeof n25.lowS == "boolean" ? n25.lowS : false, format: void 0, extraEntropy: false }, m12 = "compact";
+  const r19 = n25.randomBytes || Kt4, o41 = n25.hmac || ((b16, ...g26) => ke4(e15, b16, _t4(...g26))), { Fp: s27, Fn: i17 } = t48, { ORDER: c32, BITS: f34 } = i17, { keygen: u37, getPublicKey: a25, getSharedSecret: l22, utils: d20, lengths: h20 } = ea(t48, n25), y18 = { prehash: false, lowS: typeof n25.lowS == "boolean" ? n25.lowS : false, format: void 0, extraEntropy: false }, m12 = "compact";
   function w23(b16) {
     const g26 = c32 >> ne5;
     return b16 > g26;
@@ -211937,7 +211933,7 @@ function na(t48, e15, n25 = {}) {
     const { prehash: E13 } = Hn3(x15, y18);
     return g26 = k13(g26, E13), R9.fromBytes(b16, "recovered").recoverPublicKey(g26).toBytes();
   }
-  return Object.freeze({ keygen: u35, getPublicKey: a25, getSharedSecret: l22, utils: d20, lengths: h20, Point: t48, sign: T22, verify: _10, recoverPublicKey: p17, Signature: R9, hash: e15 });
+  return Object.freeze({ keygen: u37, getPublicKey: a25, getSharedSecret: l22, utils: d20, lengths: h20, Point: t48, sign: T22, verify: _10, recoverPublicKey: p17, Signature: R9, hash: e15 });
 }
 function ra(t48) {
   const e15 = { a: t48.a, b: t48.b, p: t48.Fp.ORDER, n: t48.n, h: t48.h, Gx: t48.Gx, Gy: t48.Gy }, n25 = t48.Fp;
@@ -212024,12 +212020,12 @@ function Fn4(t48) {
 function ze4(t48) {
   const e15 = (t48.encoding || oe5) === Ge4 ? is(t48.encoded) : t48.encoded, n25 = fromString8(e15, oe5), r19 = n25.slice(da, os), o41 = os;
   if (Gt4(r19) === ie5) {
-    const f34 = o41 + Kn3, u35 = f34 + xe5, a25 = n25.slice(o41, f34), l22 = n25.slice(f34, u35), d20 = n25.slice(u35);
+    const f34 = o41 + Kn3, u37 = f34 + xe5, a25 = n25.slice(o41, f34), l22 = n25.slice(f34, u37), d20 = n25.slice(u37);
     return { type: r19, sealed: d20, iv: l22, senderPublicKey: a25 };
   }
   if (Gt4(r19) === ve6) {
-    const f34 = n25.slice(o41), u35 = Kt4(xe5);
-    return { type: r19, sealed: f34, iv: u35 };
+    const f34 = n25.slice(o41), u37 = Kt4(xe5);
+    return { type: r19, sealed: f34, iv: u37 };
   }
   const s27 = o41 + xe5, i17 = n25.slice(o41, s27), c32 = n25.slice(s27);
   return { type: r19, sealed: c32, iv: i17 };
@@ -212059,8 +212055,8 @@ function fs(t48) {
 function Aa(t48, e15) {
   const [n25, r19, o41] = t48.split("."), s27 = Buffer.from(is(o41), "base64");
   if (s27.length !== 64) throw new Error("Invalid signature length");
-  const i17 = s27.slice(0, 32), c32 = s27.slice(32, 64), f34 = `${n25}.${r19}`, u35 = Pe5(f34), a25 = fs(e15);
-  if (!la.verify(concat9([i17, c32]), u35, a25)) throw new Error("Invalid signature");
+  const i17 = s27.slice(0, 32), c32 = s27.slice(32, 64), f34 = `${n25}.${r19}`, u37 = Pe5(f34), a25 = fs(e15);
+  if (!la.verify(concat9([i17, c32]), u37, a25)) throw new Error("Invalid signature");
   return sn(t48).payload;
 }
 function Sa(t48) {
@@ -212082,8 +212078,8 @@ function ds(t48, e15 = "-") {
 }
 function Ca(t48) {
   if (!t48.includes("wc:")) {
-    const u35 = cn3(t48);
-    u35 != null && u35.includes("wc:") && (t48 = u35);
+    const u37 = cn3(t48);
+    u37 != null && u37.includes("wc:") && (t48 = u37);
   }
   t48 = t48.includes("wc://") ? t48.replace("wc://", "") : t48, t48 = t48.includes("wc:") ? t48.replace("wc:", "") : t48;
   const e15 = t48.indexOf(":"), n25 = t48.indexOf("?") !== -1 ? t48.indexOf("?") : void 0, r19 = t48.substring(0, e15), o41 = t48.substring(e15 + 1, n25).split("@"), s27 = typeof n25 < "u" ? t48.substring(n25) : "", i17 = new URLSearchParams(s27), c32 = Object.fromEntries(i17.entries()), f34 = typeof c32.methods == "string" ? c32.methods.split(",") : void 0;
@@ -212156,8 +212152,8 @@ function Ee5(t48) {
   const o41 = {};
   if (!Ye3(t48)) return o41;
   for (const [s27, i17] of Object.entries(t48)) {
-    const c32 = Gn3(s27) ? [s27] : i17.chains, f34 = i17.methods || [], u35 = i17.events || [], a25 = vs2(s27);
-    o41[a25] = Ka(Ma({}, o41[a25]), { chains: ut5(c32, (e15 = o41[a25]) == null ? void 0 : e15.chains), methods: ut5(f34, (n25 = o41[a25]) == null ? void 0 : n25.methods), events: ut5(u35, (r19 = o41[a25]) == null ? void 0 : r19.events) });
+    const c32 = Gn3(s27) ? [s27] : i17.chains, f34 = i17.methods || [], u37 = i17.events || [], a25 = vs2(s27);
+    o41[a25] = Ka(Ma({}, o41[a25]), { chains: ut5(c32, (e15 = o41[a25]) == null ? void 0 : e15.chains), methods: ut5(f34, (n25 = o41[a25]) == null ? void 0 : n25.methods), events: ut5(u37, (r19 = o41[a25]) == null ? void 0 : r19.events) });
   }
   return o41;
 }
@@ -212177,8 +212173,8 @@ function za(t48, e15) {
 }
 function Ya(t48, e15) {
   var n25, r19, o41, s27, i17, c32;
-  const f34 = Ee5(t48), u35 = Ee5(e15), a25 = {}, l22 = Object.keys(f34).concat(Object.keys(u35));
-  for (const d20 of l22) a25[d20] = { chains: ut5((n25 = f34[d20]) == null ? void 0 : n25.chains, (r19 = u35[d20]) == null ? void 0 : r19.chains), methods: ut5((o41 = f34[d20]) == null ? void 0 : o41.methods, (s27 = u35[d20]) == null ? void 0 : s27.methods), events: ut5((i17 = f34[d20]) == null ? void 0 : i17.events, (c32 = u35[d20]) == null ? void 0 : c32.events) };
+  const f34 = Ee5(t48), u37 = Ee5(e15), a25 = {}, l22 = Object.keys(f34).concat(Object.keys(u37));
+  for (const d20 of l22) a25[d20] = { chains: ut5((n25 = f34[d20]) == null ? void 0 : n25.chains, (r19 = u37[d20]) == null ? void 0 : r19.chains), methods: ut5((o41 = f34[d20]) == null ? void 0 : o41.methods, (s27 = u37[d20]) == null ? void 0 : s27.methods), events: ut5((i17 = f34[d20]) == null ? void 0 : i17.events, (c32 = u37[d20]) == null ? void 0 : c32.events) };
   return a25;
 }
 function Be6(t48, e15) {
@@ -212200,8 +212196,8 @@ function Xa(t48, e15) {
   const { requiredNamespaces: n25 } = e15, r19 = Object.keys(t48.namespaces), o41 = Object.keys(n25);
   let s27 = true;
   return At2(o41, r19) ? (r19.forEach((i17) => {
-    const { accounts: c32, methods: f34, events: u35 } = t48.namespaces[i17], a25 = zt4(c32), l22 = n25[i17];
-    (!At2(Se6(i17, l22), a25) || !At2(l22.methods, f34) || !At2(l22.events, u35)) && (s27 = false);
+    const { accounts: c32, methods: f34, events: u37 } = t48.namespaces[i17], a25 = zt4(c32), l22 = n25[i17];
+    (!At2(Se6(i17, l22), a25) || !At2(l22.methods, f34) || !At2(l22.events, u37)) && (s27 = false);
   }), s27) : false;
 }
 function Ie5(t48) {
@@ -212346,9 +212342,9 @@ function uu(t48, e15, n25) {
 function lu(t48, e15, n25) {
   return ft4(n25, false) ? ws(t48, e15).includes(n25) : false;
 }
-function _s2(t48, e15, n25) {
+function _s(t48, e15, n25) {
   let r19 = null;
-  const o41 = du(t48), s27 = hu(e15), i17 = Object.keys(o41), c32 = Object.keys(s27), f34 = Rs2(Object.keys(t48)), u35 = Rs2(Object.keys(e15)), a25 = f34.filter((l22) => !u35.includes(l22));
+  const o41 = du(t48), s27 = hu(e15), i17 = Object.keys(o41), c32 = Object.keys(s27), f34 = Rs2(Object.keys(t48)), u37 = Rs2(Object.keys(e15)), a25 = f34.filter((l22) => !u37.includes(l22));
   return a25.length && (r19 = bt3("NON_CONFORMING_NAMESPACES", `${n25} namespaces keys don't satisfy requiredNamespaces.
       Required: ${a25.toString()}
       Received: ${Object.keys(e15).toString()}`)), At2(i17, c32) || (r19 = bt3("NON_CONFORMING_NAMESPACES", `${n25} namespaces chains don't satisfy required namespaces.
@@ -212452,7 +212448,7 @@ function Ps2({ publicKey: t48, signature: e15, payload: n25 }) {
   var r19;
   const o41 = Wn3(n25.method), s27 = 128 | parseInt(((r19 = n25.version) == null ? void 0 : r19.toString()) || "4"), i17 = vu(n25.address), c32 = n25.era === "00" ? new Uint8Array([0]) : Wn3(n25.era);
   if (c32.length !== 1 && c32.length !== 2) throw new Error("Invalid era length");
-  const f34 = parseInt(n25.nonce, 16), u35 = new Uint8Array([f34 & 255, f34 >> 8 & 255]), a25 = BigInt(`0x${wu(n25.tip)}`), l22 = Eu(a25), d20 = new Uint8Array([0, ...t48, i17, ...e15, ...c32, ...u35, ...l22, ...o41]), h20 = xu(d20.length + 1);
+  const f34 = parseInt(n25.nonce, 16), u37 = new Uint8Array([f34 & 255, f34 >> 8 & 255]), a25 = BigInt(`0x${wu(n25.tip)}`), l22 = Eu(a25), d20 = new Uint8Array([0, ...t48, i17, ...e15, ...c32, ...u37, ...l22, ...o41]), h20 = xu(d20.length + 1);
   return new Uint8Array([...h20, s27, ...d20]);
 }
 function Hs(t48) {
@@ -212497,7 +212493,7 @@ function Iu({ logger: t48, name: e15 }) {
   const n25 = typeof t48 == "string" ? Ue2({ opts: { level: t48, name: e15 } }).logger : t48;
   return n25.level = typeof t48 == "string" ? t48 : t48.level, n25;
 }
-var import_time6, import_window_getters3, import_window_metadata2, import_blakejs2, Ae5, ar3, ur3, ri, oi, si, lr3, ii, ci, en3, dr3, fi, hr2, pr2, et4, br3, Hi2, Ne5, _r4, Tr3, Cr3, St3, Ot3, de6, he6, Di, Vi, Mi, Ki, qi, Fi, fn, an, Zi, Gi2, zi2, Yi2, Wt4, jr3, vt2, Ut4, kr3, Wi2, xt3, $e4, Qi, be6, tc, ec, nc, rc, Dr3, Vr3, Mr3, Kr3, oc, sc, qr3, Fr2, Jn3, cc, fc, Zr3, Rt3, W5, J6, dc, $t4, hc, Gr3, pc, gc, Tt3, Ct2, dn, bc, Q4, yc, Te5, mc, wc, vc, xc, z8, S11, Bc, Ic, Ac, Sc, Cc, jc, Lc, Jr3, kc, Pc, Qr3, gn2, to4, eo3, Hc, Dc, ye5, no3, ro3, oo3, bn2, so3, Jc, nf, vo3, sf, cf, ff, af, Le3, uf, xo2, Eo3, X3, hf, gf, yf, mf, Bo2, wf, vf, Ao2, So2, ke4, An2, Oo2, Bf, Pe5, Sn2, On2, _n3, me5, st3, nt4, Ft4, Ro2, $o2, To2, Sf, Co2, Of, jo2, Rf, te6, Zt4, jn3, Zo2, kf, we6, ee5, Fe3, Kf, Yo2, qf, Ff, Zf, Xo, Gf, Xf, kn3, Wo2, Jf, Et3, Bt4, ne5, Jo2, Ze3, Qf, es, ns, rs, ca, fa, aa, ua, la, Vn2, rt4, oe5, Ge4, se5, Mn2, ie5, ve6, da, os, xe5, Kn3, as, Na, Ua, _a6, us, Ra, $a, ls, Zn3, Ta, ka, Pa, Ha, gs, Da, Va, bs2, Ma, Ka, Xn3, mu;
+var import_time6, import_window_getters3, import_window_metadata2, import_blakejs2, Ae5, ar3, ur3, ri, oi, si, lr3, ii, ci, en3, dr3, fi, hr2, pr2, et4, br3, Hi2, Ne5, _r3, Tr3, Cr3, St3, Ot3, de6, he6, Di, Vi, Mi, Ki, qi, Fi, fn, an, Zi, Gi2, zi2, Yi2, Wt4, jr3, vt2, Ut4, kr3, Wi2, xt3, $e4, Qi, be6, tc, ec, nc, rc, Dr3, Vr3, Mr3, Kr3, oc, sc, qr3, Fr2, Jn3, cc, fc, Zr3, Rt3, W5, J6, dc, $t4, hc, Gr3, pc, gc, Tt3, Ct2, dn, bc, Q4, yc, Te5, mc, wc, vc, xc, z8, S11, Bc, Ic, Ac, Sc, Cc, jc, Lc, Jr3, kc, Pc, Qr3, gn2, to4, eo3, Hc, Dc, ye5, no3, ro3, oo3, bn2, so3, Jc, nf, vo3, sf, cf, ff, af, Le3, uf, xo2, Eo3, X3, hf, gf, yf, mf, Bo2, wf, vf, Ao2, So2, ke4, An2, Oo2, Bf, Pe5, Sn2, On2, _n3, me5, st3, nt4, Ft4, Ro2, $o2, To2, Sf, Co2, Of, jo2, Rf, te6, Zt4, jn3, Zo2, kf, we6, ee5, Fe3, Kf, Yo2, qf, Ff, Zf, Xo, Gf, Xf, kn3, Wo2, Jf, Et3, Bt4, ne5, Jo2, Ze3, Qf, es, ns, rs, ca, fa, aa, ua, la, Vn2, rt4, oe5, Ge4, se5, Mn2, ie5, ve6, da, os, xe5, Kn3, as, Na, Ua, _a, us, Ra, $a, ls, Zn3, Ta, ka, Pa, Ha, gs, Da, Va, bs2, Ma, Ka, Xn3, mu;
 var init_dist21 = __esm({
   "../node_modules/@reown/appkit/node_modules/@walletconnect/utils/dist/index.js"() {
     init_es();
@@ -212550,7 +212546,7 @@ var init_dist21 = __esm({
       }
     };
     Ne5 = BigInt(2 ** 32 - 1);
-    _r4 = BigInt(32);
+    _r3 = BigInt(32);
     Tr3 = (t48, e15, n25) => t48 >>> n25;
     Cr3 = (t48, e15, n25) => t48 << 32 - n25 | e15 >>> n25;
     St3 = (t48, e15, n25) => t48 >>> n25 | e15 << 32 - n25;
@@ -212686,9 +212682,9 @@ var init_dist21 = __esm({
         ac(r19, o41 - 8, BigInt(this.length * 8), s27), this.process(r19, 0);
         const c32 = ln(e15), f34 = this.outputLen;
         if (f34 % 4) throw new Error("_sha2: outputLen should be aligned to 32bit");
-        const u35 = f34 / 4, a25 = this.get();
-        if (u35 > a25.length) throw new Error("_sha2: outputLen bigger than state");
-        for (let l22 = 0; l22 < u35; l22++) c32.setUint32(4 * l22, a25[l22], s27);
+        const u37 = f34 / 4, a25 = this.get();
+        if (u37 > a25.length) throw new Error("_sha2: outputLen bigger than state");
+        for (let l22 = 0; l22 < u37; l22++) c32.setUint32(4 * l22, a25[l22], s27);
       }
       digest() {
         const { buffer: e15, outputLen: n25 } = this;
@@ -212727,12 +212723,12 @@ var init_dist21 = __esm({
           const d20 = $t4[l22 - 15], h20 = $t4[l22 - 2], y18 = yt5(d20, 7) ^ yt5(d20, 18) ^ d20 >>> 3, m12 = yt5(h20, 17) ^ yt5(h20, 19) ^ h20 >>> 10;
           $t4[l22] = m12 + $t4[l22 - 7] + y18 + $t4[l22 - 16] | 0;
         }
-        let { A: r19, B: o41, C: s27, D: i17, E: c32, F: f34, G: u35, H: a25 } = this;
+        let { A: r19, B: o41, C: s27, D: i17, E: c32, F: f34, G: u37, H: a25 } = this;
         for (let l22 = 0; l22 < 64; l22++) {
-          const d20 = yt5(c32, 6) ^ yt5(c32, 11) ^ yt5(c32, 25), h20 = a25 + d20 + uc(c32, f34, u35) + dc[l22] + $t4[l22] | 0, m12 = (yt5(r19, 2) ^ yt5(r19, 13) ^ yt5(r19, 22)) + lc(r19, o41, s27) | 0;
-          a25 = u35, u35 = f34, f34 = c32, c32 = i17 + h20 | 0, i17 = s27, s27 = o41, o41 = r19, r19 = h20 + m12 | 0;
+          const d20 = yt5(c32, 6) ^ yt5(c32, 11) ^ yt5(c32, 25), h20 = a25 + d20 + uc(c32, f34, u37) + dc[l22] + $t4[l22] | 0, m12 = (yt5(r19, 2) ^ yt5(r19, 13) ^ yt5(r19, 22)) + lc(r19, o41, s27) | 0;
+          a25 = u37, u37 = f34, f34 = c32, c32 = i17 + h20 | 0, i17 = s27, s27 = o41, o41 = r19, r19 = h20 + m12 | 0;
         }
-        r19 = r19 + this.A | 0, o41 = o41 + this.B | 0, s27 = s27 + this.C | 0, i17 = i17 + this.D | 0, c32 = c32 + this.E | 0, f34 = f34 + this.F | 0, u35 = u35 + this.G | 0, a25 = a25 + this.H | 0, this.set(r19, o41, s27, i17, c32, f34, u35, a25);
+        r19 = r19 + this.A | 0, o41 = o41 + this.B | 0, s27 = s27 + this.C | 0, i17 = i17 + this.D | 0, c32 = c32 + this.E | 0, f34 = f34 + this.F | 0, u37 = u37 + this.G | 0, a25 = a25 + this.H | 0, this.set(r19, o41, s27, i17, c32, f34, u37, a25);
       }
       roundClean() {
         lt6($t4);
@@ -212751,11 +212747,11 @@ var init_dist21 = __esm({
         super(128, e15, 16, false), this.Ah = J6[0] | 0, this.Al = J6[1] | 0, this.Bh = J6[2] | 0, this.Bl = J6[3] | 0, this.Ch = J6[4] | 0, this.Cl = J6[5] | 0, this.Dh = J6[6] | 0, this.Dl = J6[7] | 0, this.Eh = J6[8] | 0, this.El = J6[9] | 0, this.Fh = J6[10] | 0, this.Fl = J6[11] | 0, this.Gh = J6[12] | 0, this.Gl = J6[13] | 0, this.Hh = J6[14] | 0, this.Hl = J6[15] | 0;
       }
       get() {
-        const { Ah: e15, Al: n25, Bh: r19, Bl: o41, Ch: s27, Cl: i17, Dh: c32, Dl: f34, Eh: u35, El: a25, Fh: l22, Fl: d20, Gh: h20, Gl: y18, Hh: m12, Hl: w23 } = this;
-        return [e15, n25, r19, o41, s27, i17, c32, f34, u35, a25, l22, d20, h20, y18, m12, w23];
+        const { Ah: e15, Al: n25, Bh: r19, Bl: o41, Ch: s27, Cl: i17, Dh: c32, Dl: f34, Eh: u37, El: a25, Fh: l22, Fl: d20, Gh: h20, Gl: y18, Hh: m12, Hl: w23 } = this;
+        return [e15, n25, r19, o41, s27, i17, c32, f34, u37, a25, l22, d20, h20, y18, m12, w23];
       }
-      set(e15, n25, r19, o41, s27, i17, c32, f34, u35, a25, l22, d20, h20, y18, m12, w23) {
-        this.Ah = e15 | 0, this.Al = n25 | 0, this.Bh = r19 | 0, this.Bl = o41 | 0, this.Ch = s27 | 0, this.Cl = i17 | 0, this.Dh = c32 | 0, this.Dl = f34 | 0, this.Eh = u35 | 0, this.El = a25 | 0, this.Fh = l22 | 0, this.Fl = d20 | 0, this.Gh = h20 | 0, this.Gl = y18 | 0, this.Hh = m12 | 0, this.Hl = w23 | 0;
+      set(e15, n25, r19, o41, s27, i17, c32, f34, u37, a25, l22, d20, h20, y18, m12, w23) {
+        this.Ah = e15 | 0, this.Al = n25 | 0, this.Bh = r19 | 0, this.Bl = o41 | 0, this.Ch = s27 | 0, this.Cl = i17 | 0, this.Dh = c32 | 0, this.Dl = f34 | 0, this.Eh = u37 | 0, this.El = a25 | 0, this.Fh = l22 | 0, this.Fl = d20 | 0, this.Gh = h20 | 0, this.Gl = y18 | 0, this.Hh = m12 | 0, this.Hl = w23 | 0;
       }
       process(e15, n25) {
         for (let R9 = 0; R9 < 16; R9++, n25 += 4) Tt3[R9] = e15.getUint32(n25), Ct2[R9] = e15.getUint32(n25 += 4);
@@ -212763,14 +212759,14 @@ var init_dist21 = __esm({
           const Z11 = Tt3[R9 - 15] | 0, H10 = Ct2[R9 - 15] | 0, j15 = St3(Z11, H10, 1) ^ St3(Z11, H10, 8) ^ Tr3(Z11, H10, 7), L8 = Ot3(Z11, H10, 1) ^ Ot3(Z11, H10, 8) ^ Cr3(Z11, H10, 7), k13 = Tt3[R9 - 2] | 0, O14 = Ct2[R9 - 2] | 0, T22 = St3(k13, O14, 19) ^ de6(k13, O14, 61) ^ Tr3(k13, O14, 6), C10 = Ot3(k13, O14, 19) ^ he6(k13, O14, 61) ^ Cr3(k13, O14, 6), _10 = Zi(L8, C10, Ct2[R9 - 7], Ct2[R9 - 16]), p17 = Gi2(_10, j15, T22, Tt3[R9 - 7], Tt3[R9 - 16]);
           Tt3[R9] = p17 | 0, Ct2[R9] = _10 | 0;
         }
-        let { Ah: r19, Al: o41, Bh: s27, Bl: i17, Ch: c32, Cl: f34, Dh: u35, Dl: a25, Eh: l22, El: d20, Fh: h20, Fl: y18, Gh: m12, Gl: w23, Hh: U13, Hl: F8 } = this;
+        let { Ah: r19, Al: o41, Bh: s27, Bl: i17, Ch: c32, Cl: f34, Dh: u37, Dl: a25, Eh: l22, El: d20, Fh: h20, Fl: y18, Gh: m12, Gl: w23, Hh: U13, Hl: F8 } = this;
         for (let R9 = 0; R9 < 80; R9++) {
           const Z11 = St3(l22, d20, 14) ^ St3(l22, d20, 18) ^ de6(l22, d20, 41), H10 = Ot3(l22, d20, 14) ^ Ot3(l22, d20, 18) ^ he6(l22, d20, 41), j15 = l22 & h20 ^ ~l22 & m12, L8 = d20 & y18 ^ ~d20 & w23, k13 = zi2(F8, H10, L8, gc[R9], Ct2[R9]), O14 = Yi2(k13, U13, Z11, j15, pc[R9], Tt3[R9]), T22 = k13 | 0, C10 = St3(r19, o41, 28) ^ de6(r19, o41, 34) ^ de6(r19, o41, 39), _10 = Ot3(r19, o41, 28) ^ he6(r19, o41, 34) ^ he6(r19, o41, 39), p17 = r19 & s27 ^ r19 & c32 ^ s27 & c32, b16 = o41 & i17 ^ o41 & f34 ^ i17 & f34;
-          U13 = m12 | 0, F8 = w23 | 0, m12 = h20 | 0, w23 = y18 | 0, h20 = l22 | 0, y18 = d20 | 0, { h: l22, l: d20 } = dt5(u35 | 0, a25 | 0, O14 | 0, T22 | 0), u35 = c32 | 0, a25 = f34 | 0, c32 = s27 | 0, f34 = i17 | 0, s27 = r19 | 0, i17 = o41 | 0;
+          U13 = m12 | 0, F8 = w23 | 0, m12 = h20 | 0, w23 = y18 | 0, h20 = l22 | 0, y18 = d20 | 0, { h: l22, l: d20 } = dt5(u37 | 0, a25 | 0, O14 | 0, T22 | 0), u37 = c32 | 0, a25 = f34 | 0, c32 = s27 | 0, f34 = i17 | 0, s27 = r19 | 0, i17 = o41 | 0;
           const g26 = fn(T22, _10, b16);
           r19 = an(g26, O14, C10, p17), o41 = g26 | 0;
         }
-        ({ h: r19, l: o41 } = dt5(this.Ah | 0, this.Al | 0, r19 | 0, o41 | 0)), { h: s27, l: i17 } = dt5(this.Bh | 0, this.Bl | 0, s27 | 0, i17 | 0), { h: c32, l: f34 } = dt5(this.Ch | 0, this.Cl | 0, c32 | 0, f34 | 0), { h: u35, l: a25 } = dt5(this.Dh | 0, this.Dl | 0, u35 | 0, a25 | 0), { h: l22, l: d20 } = dt5(this.Eh | 0, this.El | 0, l22 | 0, d20 | 0), { h: h20, l: y18 } = dt5(this.Fh | 0, this.Fl | 0, h20 | 0, y18 | 0), { h: m12, l: w23 } = dt5(this.Gh | 0, this.Gl | 0, m12 | 0, w23 | 0), { h: U13, l: F8 } = dt5(this.Hh | 0, this.Hl | 0, U13 | 0, F8 | 0), this.set(r19, o41, s27, i17, c32, f34, u35, a25, l22, d20, h20, y18, m12, w23, U13, F8);
+        ({ h: r19, l: o41 } = dt5(this.Ah | 0, this.Al | 0, r19 | 0, o41 | 0)), { h: s27, l: i17 } = dt5(this.Bh | 0, this.Bl | 0, s27 | 0, i17 | 0), { h: c32, l: f34 } = dt5(this.Ch | 0, this.Cl | 0, c32 | 0, f34 | 0), { h: u37, l: a25 } = dt5(this.Dh | 0, this.Dl | 0, u37 | 0, a25 | 0), { h: l22, l: d20 } = dt5(this.Eh | 0, this.El | 0, l22 | 0, d20 | 0), { h: h20, l: y18 } = dt5(this.Fh | 0, this.Fl | 0, h20 | 0, y18 | 0), { h: m12, l: w23 } = dt5(this.Gh | 0, this.Gl | 0, m12 | 0, w23 | 0), { h: U13, l: F8 } = dt5(this.Hh | 0, this.Hl | 0, U13 | 0, F8 | 0), this.set(r19, o41, s27, i17, c32, f34, u37, a25, l22, d20, h20, y18, m12, w23, U13, F8);
       }
       roundClean() {
         lt6(Tt3, Ct2);
@@ -212806,15 +212802,15 @@ var init_dist21 = __esm({
         const { blockLen: n25, buffer: r19, buffer32: o41 } = this, s27 = e15.length, i17 = e15.byteOffset, c32 = e15.buffer;
         for (let f34 = 0; f34 < s27; ) {
           this.pos === n25 && (Ut4(o41), this.compress(o41, 0, false), Ut4(o41), this.pos = 0);
-          const u35 = Math.min(n25 - this.pos, s27 - f34), a25 = i17 + f34;
-          if (u35 === n25 && !(a25 % 4) && f34 + u35 < s27) {
+          const u37 = Math.min(n25 - this.pos, s27 - f34), a25 = i17 + f34;
+          if (u37 === n25 && !(a25 % 4) && f34 + u37 < s27) {
             const l22 = new Uint32Array(c32, a25, Math.floor((s27 - f34) / 4));
             Ut4(l22);
             for (let d20 = 0; f34 + n25 < s27; d20 += o41.length, f34 += n25) this.length += n25, this.compress(l22, d20, false);
             Ut4(l22);
             continue;
           }
-          r19.set(e15.subarray(f34, f34 + u35), this.pos), this.pos += u35, this.length += u35, f34 += u35;
+          r19.set(e15.subarray(f34, f34 + u37), this.pos), this.pos += u37, this.length += u37, f34 += u37;
         }
         return this;
       }
@@ -212860,14 +212856,14 @@ var init_dist21 = __esm({
         }
       }
       get() {
-        let { v0l: e15, v0h: n25, v1l: r19, v1h: o41, v2l: s27, v2h: i17, v3l: c32, v3h: f34, v4l: u35, v4h: a25, v5l: l22, v5h: d20, v6l: h20, v6h: y18, v7l: m12, v7h: w23 } = this;
-        return [e15, n25, r19, o41, s27, i17, c32, f34, u35, a25, l22, d20, h20, y18, m12, w23];
+        let { v0l: e15, v0h: n25, v1l: r19, v1h: o41, v2l: s27, v2h: i17, v3l: c32, v3h: f34, v4l: u37, v4h: a25, v5l: l22, v5h: d20, v6l: h20, v6h: y18, v7l: m12, v7h: w23 } = this;
+        return [e15, n25, r19, o41, s27, i17, c32, f34, u37, a25, l22, d20, h20, y18, m12, w23];
       }
-      set(e15, n25, r19, o41, s27, i17, c32, f34, u35, a25, l22, d20, h20, y18, m12, w23) {
-        this.v0l = e15 | 0, this.v0h = n25 | 0, this.v1l = r19 | 0, this.v1h = o41 | 0, this.v2l = s27 | 0, this.v2h = i17 | 0, this.v3l = c32 | 0, this.v3h = f34 | 0, this.v4l = u35 | 0, this.v4h = a25 | 0, this.v5l = l22 | 0, this.v5h = d20 | 0, this.v6l = h20 | 0, this.v6h = y18 | 0, this.v7l = m12 | 0, this.v7h = w23 | 0;
+      set(e15, n25, r19, o41, s27, i17, c32, f34, u37, a25, l22, d20, h20, y18, m12, w23) {
+        this.v0l = e15 | 0, this.v0h = n25 | 0, this.v1l = r19 | 0, this.v1h = o41 | 0, this.v2l = s27 | 0, this.v2h = i17 | 0, this.v3l = c32 | 0, this.v3h = f34 | 0, this.v4l = u37 | 0, this.v4h = a25 | 0, this.v5l = l22 | 0, this.v5h = d20 | 0, this.v6l = h20 | 0, this.v6h = y18 | 0, this.v7l = m12 | 0, this.v7h = w23 | 0;
       }
       compress(e15, n25, r19) {
-        this.get().forEach((f34, u35) => S11[u35] = f34), S11.set(z8, 16);
+        this.get().forEach((f34, u37) => S11[u37] = f34), S11.set(z8, 16);
         let { h: o41, l: s27 } = Rr3(BigInt(this.length));
         S11[24] = z8[8] ^ s27, S11[25] = z8[9] ^ o41, r19 && (S11[28] = ~S11[28], S11[29] = ~S11[29]);
         let i17 = 0;
@@ -212920,13 +212916,13 @@ var init_dist21 = __esm({
       const r19 = `${t48.domain} wants you to sign in with your ${Dc(n25)} account:`, o41 = bn2(e15);
       if (!t48.aud && !t48.uri) throw new Error("Either `aud` or `uri` is required to construct the message");
       let s27 = t48.statement || void 0;
-      const i17 = `URI: ${t48.aud || t48.uri}`, c32 = `Version: ${t48.version}`, f34 = `Chain ID: ${no3(e15)}`, u35 = `Nonce: ${t48.nonce}`, a25 = `Issued At: ${t48.iat}`, l22 = t48.exp ? `Expiration Time: ${t48.exp}` : void 0, d20 = t48.nbf ? `Not Before: ${t48.nbf}` : void 0, h20 = t48.requestId ? `Request ID: ${t48.requestId}` : void 0, y18 = t48.resources ? `Resources:${t48.resources.map((w23) => `
+      const i17 = `URI: ${t48.aud || t48.uri}`, c32 = `Version: ${t48.version}`, f34 = `Chain ID: ${no3(e15)}`, u37 = `Nonce: ${t48.nonce}`, a25 = `Issued At: ${t48.iat}`, l22 = t48.exp ? `Expiration Time: ${t48.exp}` : void 0, d20 = t48.nbf ? `Not Before: ${t48.nbf}` : void 0, h20 = t48.requestId ? `Request ID: ${t48.requestId}` : void 0, y18 = t48.resources ? `Resources:${t48.resources.map((w23) => `
 - ${w23}`).join("")}` : void 0, m12 = je4(t48.resources);
       if (m12) {
         const w23 = kt3(m12);
         s27 = wn(s27, w23);
       }
-      return [r19, o41, "", s27, "", i17, c32, f34, u35, a25, l22, d20, h20, y18].filter((w23) => w23 != null).join(`
+      return [r19, o41, "", s27, "", i17, c32, f34, u37, a25, l22, d20, h20, y18].filter((w23) => w23 != null).join(`
 `);
     };
     Jc = new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68;
@@ -212970,32 +212966,32 @@ var init_dist21 = __esm({
     hf = class {
       constructor(e15) {
         this.blockLen = 16, this.outputLen = 16, this.buffer = new Uint8Array(16), this.r = new Uint16Array(10), this.h = new Uint16Array(10), this.pad = new Uint16Array(8), this.pos = 0, this.finished = false, e15 = En2(e15), ot3(e15, 32);
-        const n25 = X3(e15, 0), r19 = X3(e15, 2), o41 = X3(e15, 4), s27 = X3(e15, 6), i17 = X3(e15, 8), c32 = X3(e15, 10), f34 = X3(e15, 12), u35 = X3(e15, 14);
-        this.r[0] = n25 & 8191, this.r[1] = (n25 >>> 13 | r19 << 3) & 8191, this.r[2] = (r19 >>> 10 | o41 << 6) & 7939, this.r[3] = (o41 >>> 7 | s27 << 9) & 8191, this.r[4] = (s27 >>> 4 | i17 << 12) & 255, this.r[5] = i17 >>> 1 & 8190, this.r[6] = (i17 >>> 14 | c32 << 2) & 8191, this.r[7] = (c32 >>> 11 | f34 << 5) & 8065, this.r[8] = (f34 >>> 8 | u35 << 8) & 8191, this.r[9] = u35 >>> 5 & 127;
+        const n25 = X3(e15, 0), r19 = X3(e15, 2), o41 = X3(e15, 4), s27 = X3(e15, 6), i17 = X3(e15, 8), c32 = X3(e15, 10), f34 = X3(e15, 12), u37 = X3(e15, 14);
+        this.r[0] = n25 & 8191, this.r[1] = (n25 >>> 13 | r19 << 3) & 8191, this.r[2] = (r19 >>> 10 | o41 << 6) & 7939, this.r[3] = (o41 >>> 7 | s27 << 9) & 8191, this.r[4] = (s27 >>> 4 | i17 << 12) & 255, this.r[5] = i17 >>> 1 & 8190, this.r[6] = (i17 >>> 14 | c32 << 2) & 8191, this.r[7] = (c32 >>> 11 | f34 << 5) & 8065, this.r[8] = (f34 >>> 8 | u37 << 8) & 8191, this.r[9] = u37 >>> 5 & 127;
         for (let a25 = 0; a25 < 8; a25++) this.pad[a25] = X3(e15, 16 + 2 * a25);
       }
       process(e15, n25, r19 = false) {
-        const o41 = r19 ? 0 : 2048, { h: s27, r: i17 } = this, c32 = i17[0], f34 = i17[1], u35 = i17[2], a25 = i17[3], l22 = i17[4], d20 = i17[5], h20 = i17[6], y18 = i17[7], m12 = i17[8], w23 = i17[9], U13 = X3(e15, n25 + 0), F8 = X3(e15, n25 + 2), R9 = X3(e15, n25 + 4), Z11 = X3(e15, n25 + 6), H10 = X3(e15, n25 + 8), j15 = X3(e15, n25 + 10), L8 = X3(e15, n25 + 12), k13 = X3(e15, n25 + 14);
+        const o41 = r19 ? 0 : 2048, { h: s27, r: i17 } = this, c32 = i17[0], f34 = i17[1], u37 = i17[2], a25 = i17[3], l22 = i17[4], d20 = i17[5], h20 = i17[6], y18 = i17[7], m12 = i17[8], w23 = i17[9], U13 = X3(e15, n25 + 0), F8 = X3(e15, n25 + 2), R9 = X3(e15, n25 + 4), Z11 = X3(e15, n25 + 6), H10 = X3(e15, n25 + 8), j15 = X3(e15, n25 + 10), L8 = X3(e15, n25 + 12), k13 = X3(e15, n25 + 14);
         let O14 = s27[0] + (U13 & 8191), T22 = s27[1] + ((U13 >>> 13 | F8 << 3) & 8191), C10 = s27[2] + ((F8 >>> 10 | R9 << 6) & 8191), _10 = s27[3] + ((R9 >>> 7 | Z11 << 9) & 8191), p17 = s27[4] + ((Z11 >>> 4 | H10 << 12) & 8191), b16 = s27[5] + (H10 >>> 1 & 8191), g26 = s27[6] + ((H10 >>> 14 | j15 << 2) & 8191), x15 = s27[7] + ((j15 >>> 11 | L8 << 5) & 8191), E13 = s27[8] + ((L8 >>> 8 | k13 << 8) & 8191), I8 = s27[9] + (k13 >>> 5 | o41), v20 = 0, B10 = v20 + O14 * c32 + T22 * (5 * w23) + C10 * (5 * m12) + _10 * (5 * y18) + p17 * (5 * h20);
-        v20 = B10 >>> 13, B10 &= 8191, B10 += b16 * (5 * d20) + g26 * (5 * l22) + x15 * (5 * a25) + E13 * (5 * u35) + I8 * (5 * f34), v20 += B10 >>> 13, B10 &= 8191;
+        v20 = B10 >>> 13, B10 &= 8191, B10 += b16 * (5 * d20) + g26 * (5 * l22) + x15 * (5 * a25) + E13 * (5 * u37) + I8 * (5 * f34), v20 += B10 >>> 13, B10 &= 8191;
         let A14 = v20 + O14 * f34 + T22 * c32 + C10 * (5 * w23) + _10 * (5 * m12) + p17 * (5 * y18);
-        v20 = A14 >>> 13, A14 &= 8191, A14 += b16 * (5 * h20) + g26 * (5 * d20) + x15 * (5 * l22) + E13 * (5 * a25) + I8 * (5 * u35), v20 += A14 >>> 13, A14 &= 8191;
-        let N19 = v20 + O14 * u35 + T22 * f34 + C10 * c32 + _10 * (5 * w23) + p17 * (5 * m12);
+        v20 = A14 >>> 13, A14 &= 8191, A14 += b16 * (5 * h20) + g26 * (5 * d20) + x15 * (5 * l22) + E13 * (5 * a25) + I8 * (5 * u37), v20 += A14 >>> 13, A14 &= 8191;
+        let N19 = v20 + O14 * u37 + T22 * f34 + C10 * c32 + _10 * (5 * w23) + p17 * (5 * m12);
         v20 = N19 >>> 13, N19 &= 8191, N19 += b16 * (5 * y18) + g26 * (5 * h20) + x15 * (5 * d20) + E13 * (5 * l22) + I8 * (5 * a25), v20 += N19 >>> 13, N19 &= 8191;
-        let D10 = v20 + O14 * a25 + T22 * u35 + C10 * f34 + _10 * c32 + p17 * (5 * w23);
+        let D10 = v20 + O14 * a25 + T22 * u37 + C10 * f34 + _10 * c32 + p17 * (5 * w23);
         v20 = D10 >>> 13, D10 &= 8191, D10 += b16 * (5 * m12) + g26 * (5 * y18) + x15 * (5 * h20) + E13 * (5 * d20) + I8 * (5 * l22), v20 += D10 >>> 13, D10 &= 8191;
-        let P15 = v20 + O14 * l22 + T22 * a25 + C10 * u35 + _10 * f34 + p17 * c32;
+        let P15 = v20 + O14 * l22 + T22 * a25 + C10 * u37 + _10 * f34 + p17 * c32;
         v20 = P15 >>> 13, P15 &= 8191, P15 += b16 * (5 * w23) + g26 * (5 * m12) + x15 * (5 * y18) + E13 * (5 * h20) + I8 * (5 * d20), v20 += P15 >>> 13, P15 &= 8191;
-        let $13 = v20 + O14 * d20 + T22 * l22 + C10 * a25 + _10 * u35 + p17 * f34;
+        let $13 = v20 + O14 * d20 + T22 * l22 + C10 * a25 + _10 * u37 + p17 * f34;
         v20 = $13 >>> 13, $13 &= 8191, $13 += b16 * c32 + g26 * (5 * w23) + x15 * (5 * m12) + E13 * (5 * y18) + I8 * (5 * h20), v20 += $13 >>> 13, $13 &= 8191;
-        let V11 = v20 + O14 * h20 + T22 * d20 + C10 * l22 + _10 * a25 + p17 * u35;
+        let V11 = v20 + O14 * h20 + T22 * d20 + C10 * l22 + _10 * a25 + p17 * u37;
         v20 = V11 >>> 13, V11 &= 8191, V11 += b16 * f34 + g26 * c32 + x15 * (5 * w23) + E13 * (5 * m12) + I8 * (5 * y18), v20 += V11 >>> 13, V11 &= 8191;
         let q8 = v20 + O14 * y18 + T22 * h20 + C10 * d20 + _10 * l22 + p17 * a25;
-        v20 = q8 >>> 13, q8 &= 8191, q8 += b16 * u35 + g26 * f34 + x15 * c32 + E13 * (5 * w23) + I8 * (5 * m12), v20 += q8 >>> 13, q8 &= 8191;
+        v20 = q8 >>> 13, q8 &= 8191, q8 += b16 * u37 + g26 * f34 + x15 * c32 + E13 * (5 * w23) + I8 * (5 * m12), v20 += q8 >>> 13, q8 &= 8191;
         let G9 = v20 + O14 * m12 + T22 * y18 + C10 * h20 + _10 * d20 + p17 * l22;
-        v20 = G9 >>> 13, G9 &= 8191, G9 += b16 * a25 + g26 * u35 + x15 * f34 + E13 * c32 + I8 * (5 * w23), v20 += G9 >>> 13, G9 &= 8191;
+        v20 = G9 >>> 13, G9 &= 8191, G9 += b16 * a25 + g26 * u37 + x15 * f34 + E13 * c32 + I8 * (5 * w23), v20 += G9 >>> 13, G9 &= 8191;
         let M18 = v20 + O14 * w23 + T22 * m12 + C10 * y18 + _10 * h20 + p17 * d20;
-        v20 = M18 >>> 13, M18 &= 8191, M18 += b16 * l22 + g26 * a25 + x15 * u35 + E13 * f34 + I8 * c32, v20 += M18 >>> 13, M18 &= 8191, v20 = (v20 << 2) + v20 | 0, v20 = v20 + B10 | 0, B10 = v20 & 8191, v20 = v20 >>> 13, A14 += v20, s27[0] = B10, s27[1] = A14, s27[2] = N19, s27[3] = D10, s27[4] = P15, s27[5] = $13, s27[6] = V11, s27[7] = q8, s27[8] = G9, s27[9] = M18;
+        v20 = M18 >>> 13, M18 &= 8191, M18 += b16 * l22 + g26 * a25 + x15 * u37 + E13 * f34 + I8 * c32, v20 += M18 >>> 13, M18 &= 8191, v20 = (v20 << 2) + v20 | 0, v20 = v20 + B10 | 0, B10 = v20 & 8191, v20 = v20 >>> 13, A14 += v20, s27[0] = B10, s27[1] = A14, s27[2] = N19, s27[3] = D10, s27[4] = P15, s27[5] = $13, s27[6] = V11, s27[7] = q8, s27[8] = G9, s27[9] = M18;
       }
       finalize() {
         const { h: e15, pad: n25 } = this, r19 = new Uint16Array(10);
@@ -213065,13 +213061,13 @@ var init_dist21 = __esm({
       i17 = mo3(c32 + 16, i17, false), i17.set(s27);
       const f34 = i17.subarray(0, -16);
       t48(e15, n25, f34, f34, 1);
-      const u35 = Io2(t48, e15, n25, f34, r19);
-      return i17.set(u35, c32), Qt4(u35), i17;
+      const u37 = Io2(t48, e15, n25, f34, r19);
+      return i17.set(u37, c32), Qt4(u37), i17;
     }, decrypt(s27, i17) {
       i17 = mo3(s27.length - 16, i17, false);
-      const c32 = s27.subarray(0, -16), f34 = s27.subarray(-16), u35 = Io2(t48, e15, n25, c32, r19);
-      if (!ef(f34, u35)) throw new Error("invalid tag");
-      return i17.set(s27.subarray(0, -16)), t48(e15, n25, i17, i17, 1), Qt4(u35), i17;
+      const c32 = s27.subarray(0, -16), f34 = s27.subarray(-16), u37 = Io2(t48, e15, n25, c32, r19);
+      if (!ef(f34, u37)) throw new Error("invalid tag");
+      return i17.set(s27.subarray(0, -16)), t48(e15, n25, i17, i17, 1), Qt4(u37), i17;
     } });
     Ao2 = nf({ blockSize: 64, nonceLength: 12, tagLength: 16 }, vf(yf));
     So2 = class extends $e4 {
@@ -213148,7 +213144,7 @@ var init_dist21 = __esm({
         let i17 = e15, c32 = i17;
         for (let f34 = 0; f34 < r19; f34++) {
           c32 = i17, s27.push(c32);
-          for (let u35 = 1; u35 < o41; u35++) c32 = c32.add(i17), s27.push(c32);
+          for (let u37 = 1; u37 < o41; u37++) c32 = c32.add(i17), s27.push(c32);
           i17 = c32.double();
         }
         return s27;
@@ -213158,16 +213154,16 @@ var init_dist21 = __esm({
         let o41 = this.ZERO, s27 = this.BASE;
         const i17 = Cn2(e15, this.bits);
         for (let c32 = 0; c32 < i17.windows; c32++) {
-          const { nextN: f34, offset: u35, isZero: a25, isNeg: l22, isNegF: d20, offsetF: h20 } = Fo2(r19, c32, i17);
-          r19 = f34, a25 ? s27 = s27.add(qe3(d20, n25[h20])) : o41 = o41.add(qe3(l22, n25[u35]));
+          const { nextN: f34, offset: u37, isZero: a25, isNeg: l22, isNegF: d20, offsetF: h20 } = Fo2(r19, c32, i17);
+          r19 = f34, a25 ? s27 = s27.add(qe3(d20, n25[h20])) : o41 = o41.add(qe3(l22, n25[u37]));
         }
         return Go2(r19), { p: o41, f: s27 };
       }
       wNAFUnsafe(e15, n25, r19, o41 = this.ZERO) {
         const s27 = Cn2(e15, this.bits);
         for (let i17 = 0; i17 < s27.windows && r19 !== te6; i17++) {
-          const { nextN: c32, offset: f34, isZero: u35, isNeg: a25 } = Fo2(r19, i17, s27);
-          if (r19 = c32, !u35) {
+          const { nextN: c32, offset: f34, isZero: u37, isNeg: a25 } = Fo2(r19, i17, s27);
+          if (r19 = c32, !u37) {
             const l22 = n25[f34];
             o41 = o41.add(a25 ? l22.negate() : l22);
           }
@@ -213238,10 +213234,10 @@ var init_dist21 = __esm({
         const f34 = o41 & 127;
         if (!f34) throw new n25("tlv.decode(long): indefinite length not supported");
         if (f34 > 4) throw new n25("tlv.decode(long): byte length is too big");
-        const u35 = e15.subarray(r19, r19 + f34);
-        if (u35.length !== f34) throw new n25("tlv.decode: length bytes not complete");
-        if (u35[0] === 0) throw new n25("tlv.decode(long): zero leftmost byte");
-        for (const a25 of u35) i17 = i17 << 8 | a25;
+        const u37 = e15.subarray(r19, r19 + f34);
+        if (u37.length !== f34) throw new n25("tlv.decode: length bytes not complete");
+        if (u37[0] === 0) throw new n25("tlv.decode(long): zero leftmost byte");
+        for (const a25 of u37) i17 = i17 << 8 | a25;
         if (r19 += f34, i17 < 128) throw new n25("tlv.decode(long): not minimal encoding");
       }
       const c32 = e15.subarray(r19, r19 + i17);
@@ -213261,9 +213257,9 @@ var init_dist21 = __esm({
     } }, toSig(t48) {
       const { Err: e15, _int: n25, _tlv: r19 } = Et3, o41 = tt2("signature", t48), { v: s27, l: i17 } = r19.decode(48, o41);
       if (i17.length) throw new e15("invalid signature: left bytes after parsing");
-      const { v: c32, l: f34 } = r19.decode(2, s27), { v: u35, l: a25 } = r19.decode(2, f34);
+      const { v: c32, l: f34 } = r19.decode(2, s27), { v: u37, l: a25 } = r19.decode(2, f34);
       if (a25.length) throw new e15("invalid signature: left bytes after parsing");
-      return { r: n25.decode(c32), s: n25.decode(u35) };
+      return { r: n25.decode(c32), s: n25.decode(u37) };
     }, hexFromSig(t48) {
       const { _tlv: e15, _int: n25 } = Et3, r19 = e15.encode(2, n25.encode(t48.r)), o41 = e15.encode(2, n25.encode(t48.s)), s27 = r19 + o41;
       return e15.encode(48, s27);
@@ -213297,7 +213293,7 @@ var init_dist21 = __esm({
     as = "irn";
     Na = Object.defineProperty;
     Ua = Object.defineProperties;
-    _a6 = Object.getOwnPropertyDescriptors;
+    _a = Object.getOwnPropertyDescriptors;
     us = Object.getOwnPropertySymbols;
     Ra = Object.prototype.hasOwnProperty;
     $a = Object.prototype.propertyIsEnumerable;
@@ -213307,7 +213303,7 @@ var init_dist21 = __esm({
       if (us) for (var n25 of us(e15)) $a.call(e15, n25) && ls(t48, n25, e15[n25]);
       return t48;
     };
-    Ta = (t48, e15) => Ua(t48, _a6(e15));
+    Ta = (t48, e15) => Ua(t48, _a(e15));
     ka = Object.defineProperty;
     Pa = Object.defineProperties;
     Ha = Object.getOwnPropertyDescriptors;
@@ -213346,12 +213342,12 @@ function cr3(r19, e15) {
     t48[o41] = s27;
   }
   var a25 = r19.length, c32 = r19.charAt(0), h20 = Math.log(a25) / Math.log(256), l22 = Math.log(256) / Math.log(a25);
-  function p17(u35) {
-    if (u35 instanceof Uint8Array || (ArrayBuffer.isView(u35) ? u35 = new Uint8Array(u35.buffer, u35.byteOffset, u35.byteLength) : Array.isArray(u35) && (u35 = Uint8Array.from(u35))), !(u35 instanceof Uint8Array)) throw new TypeError("Expected Uint8Array");
-    if (u35.length === 0) return "";
-    for (var m12 = 0, D10 = 0, w23 = 0, E13 = u35.length; w23 !== E13 && u35[w23] === 0; ) w23++, m12++;
+  function p17(u37) {
+    if (u37 instanceof Uint8Array || (ArrayBuffer.isView(u37) ? u37 = new Uint8Array(u37.buffer, u37.byteOffset, u37.byteLength) : Array.isArray(u37) && (u37 = Uint8Array.from(u37))), !(u37 instanceof Uint8Array)) throw new TypeError("Expected Uint8Array");
+    if (u37.length === 0) return "";
+    for (var m12 = 0, D10 = 0, w23 = 0, E13 = u37.length; w23 !== E13 && u37[w23] === 0; ) w23++, m12++;
     for (var L8 = (E13 - w23) * l22 + 1 >>> 0, I8 = new Uint8Array(L8); w23 !== E13; ) {
-      for (var k13 = u35[w23], T22 = 0, S17 = L8 - 1; (k13 !== 0 || T22 < D10) && S17 !== -1; S17--, T22++) k13 += 256 * I8[S17] >>> 0, I8[S17] = k13 % a25 >>> 0, k13 = k13 / a25 >>> 0;
+      for (var k13 = u37[w23], T22 = 0, S17 = L8 - 1; (k13 !== 0 || T22 < D10) && S17 !== -1; S17--, T22++) k13 += 256 * I8[S17] >>> 0, I8[S17] = k13 % a25 >>> 0, k13 = k13 / a25 >>> 0;
       if (k13 !== 0) throw new Error("Non-zero carry");
       D10 = T22, w23++;
     }
@@ -213359,28 +213355,28 @@ function cr3(r19, e15) {
     for (var te7 = c32.repeat(m12); R9 < L8; ++R9) te7 += r19.charAt(I8[R9]);
     return te7;
   }
-  function y18(u35) {
-    if (typeof u35 != "string") throw new TypeError("Expected String");
-    if (u35.length === 0) return new Uint8Array();
+  function y18(u37) {
+    if (typeof u37 != "string") throw new TypeError("Expected String");
+    if (u37.length === 0) return new Uint8Array();
     var m12 = 0;
-    if (u35[m12] !== " ") {
-      for (var D10 = 0, w23 = 0; u35[m12] === c32; ) D10++, m12++;
-      for (var E13 = (u35.length - m12) * h20 + 1 >>> 0, L8 = new Uint8Array(E13); u35[m12]; ) {
-        var I8 = t48[u35.charCodeAt(m12)];
+    if (u37[m12] !== " ") {
+      for (var D10 = 0, w23 = 0; u37[m12] === c32; ) D10++, m12++;
+      for (var E13 = (u37.length - m12) * h20 + 1 >>> 0, L8 = new Uint8Array(E13); u37[m12]; ) {
+        var I8 = t48[u37.charCodeAt(m12)];
         if (I8 === 255) return;
         for (var k13 = 0, T22 = E13 - 1; (I8 !== 0 || k13 < w23) && T22 !== -1; T22--, k13++) I8 += a25 * L8[T22] >>> 0, L8[T22] = I8 % 256 >>> 0, I8 = I8 / 256 >>> 0;
         if (I8 !== 0) throw new Error("Non-zero carry");
         w23 = k13, m12++;
       }
-      if (u35[m12] !== " ") {
+      if (u37[m12] !== " ") {
         for (var S17 = E13 - w23; S17 !== E13 && L8[S17] === 0; ) S17++;
         for (var R9 = new Uint8Array(D10 + (E13 - S17)), te7 = D10; S17 !== E13; ) R9[te7++] = L8[S17++];
         return R9;
       }
     }
   }
-  function _10(u35) {
-    var m12 = y18(u35);
+  function _10(u37) {
+    var m12 = y18(u37);
     if (m12) return m12;
     throw new Error(`Non-${e15} character`);
   }
@@ -213532,8 +213528,8 @@ function ve7(r19, e15, t48, i17) {
         for (let p17 = 0; p17 < h20.length; p17++) {
           const y18 = h20[p17], _10 = r19[y18];
           if (!Object.hasOwn(e15, y18)) return false;
-          const u35 = e15[y18];
-          if (!De4(_10, u35, y18, r19, e15, t48, i17)) return false;
+          const u37 = e15[y18];
+          if (!De4(_10, u37, y18, r19, e15, t48, i17)) return false;
         }
         return true;
       }
@@ -213549,7 +213545,7 @@ function $o3() {
 function zo3(r19, e15) {
   return No4(r19, e15, $o3);
 }
-var import_events15, import_time7, import_window_getters4, Ue5, Me4, pe7, W6, Et4, It4, Tt4, Fe4, Ct3, Pt4, St4, Rt4, Ot4, At3, xt4, Nt4, $t5, Be7, zt5, C8, Lt4, F5, kt4, Se7, ee6, ye6, jt5, Ut5, Ke4, j10, Mt5, Ft5, Qs, Bt5, Kt5, oe6, ae6, V6, Vt5, qt5, Gt5, q5, Wt5, Ht5, ir3, Yt4, be7, Jt5, Xt5, Zt5, Qt5, Y4, X4, rr4, nr4, or4, ar4, ei, ti, ii2, si2, hr3, lr4, ri2, ur4, dr4, gr3, pr3, yr4, ni, br4, Re6, me6, mr3, fr2, N14, Dr4, vr4, _r5, wr4, Er3, Ir3, Tr4, Cr4, Pr4, Sr4, Rr4, Or4, Ar4, xr4, Nr4, $r4, zr4, Lr4, kr4, jr4, Ur4, Mr4, Fr3, Br3, Kr4, Vr4, qr4, Gr4, Wr4, Hr4, Yr4, Jr4, oi2, Xr4, Zr4, tn, sn2, rn4, ai, nn3, on3, an2, cn4, hn2, hi2, ln2, un2, dn2, gn3, pn2, yn4, bn3, mn3, fn2, Dn2, vn3, li2, ui, di2, qe4, _n4, gi, wn2, pi2, En3, In4, Tn4, yi, Cn3, bi2, Pn3, Sn3, Rn4, mi, vi2, Ge5, An3, Nn4, $n3, J7, _i2, zn4, Ln4, A7, wi, kn4, jn4, Un4, Ei, Mn3, Fn5, We4, Bn4, Kn4, B7, Ii, Vn3, qn4, Gn4, Ti2, Wn4, Hn4, He4, ce4, Ci2, G5, Yn4, Jn4, Xn4, he7, Zn4, Qn3, eo4, to5, Pi3, io3, so4, Ye4, fe7, Je4, f11, Si3, ro4, Ri2, no4, oo4, Xe3, Oi2, d11, Ai2, co3, ho3, lo4, uo4, $i2, go3, po4, yo4, bo4, mo4, fo3, Do3, Ze4, vo4, _o3, wo4, Eo4, Io3, To3, Co3, Po3, So3, Ro3, Oo3, Ao3, xo3, Lo3, Li2, ko3, jo3, Qe2, ki2, U7, ji3, Uo3, Mo3, g7, Ui3, Fo3, Bo3, $8, Mi2, Ko3, Vo3, z9, Fi2, qo3, Go3, P10, Bi2, Wo3, Ho3, Ki2, Vi2, Yo3, qi2, Jo3, Xo2, et5, _e6, x11, Gi3, Zo3, Wi3, Qo3, ea2, tt3, Hi3, v14, Oe4, ta2;
+var import_events15, import_time7, import_window_getters4, Ue5, Me4, pe7, W6, Et4, It4, Tt4, Fe4, Ct3, Pt4, St4, Rt4, Ot4, At3, xt4, Nt4, $t5, Be7, zt5, C8, Lt4, F5, kt4, Se7, ee6, ye6, jt5, Ut5, Ke4, j10, Mt5, Ft5, Qs, Bt5, Kt5, oe6, ae6, V6, Vt5, qt5, Gt5, q5, Wt5, Ht5, ir3, Yt4, be7, Jt5, Xt5, Zt5, Qt5, Y4, X4, rr4, nr4, or4, ar4, ei, ti, ii2, si2, hr3, lr4, ri2, ur4, dr4, gr3, pr3, yr4, ni, br4, Re6, me6, mr3, fr2, N14, Dr4, vr4, _r4, wr4, Er3, Ir3, Tr4, Cr4, Pr4, Sr4, Rr4, Or4, Ar4, xr4, Nr4, $r4, zr4, Lr4, kr4, jr4, Ur4, Mr4, Fr3, Br3, Kr4, Vr4, qr4, Gr4, Wr4, Hr4, Yr4, Jr4, oi2, Xr4, Zr4, tn, sn2, rn4, ai, nn3, on3, an2, cn4, hn2, hi2, ln2, un2, dn2, gn3, pn2, yn4, bn3, mn3, fn2, Dn2, vn3, li2, ui, di2, qe4, _n4, gi, wn2, pi2, En3, In4, Tn4, yi, Cn3, bi2, Pn3, Sn3, Rn4, mi, vi2, Ge5, An3, Nn4, $n3, J7, _i2, zn4, Ln4, A7, wi, kn4, jn4, Un4, Ei, Mn3, Fn5, We4, Bn4, Kn4, B7, Ii, Vn3, qn4, Gn4, Ti2, Wn4, Hn4, He4, ce4, Ci2, G5, Yn4, Jn4, Xn4, he7, Zn4, Qn3, eo4, to5, Pi3, io3, so4, Ye4, fe7, Je4, f11, Si3, ro4, Ri2, no4, oo4, Xe3, Oi2, d11, Ai2, co3, ho3, lo4, uo4, $i2, go3, po4, yo4, bo4, mo4, fo3, Do3, Ze4, vo4, _o3, wo4, Eo4, Io3, To3, Co3, Po3, So3, Ro3, Oo3, Ao3, xo3, Lo3, Li2, ko3, jo3, Qe2, ki2, U7, ji3, Uo3, Mo3, g7, Ui3, Fo3, Bo3, $8, Mi2, Ko3, Vo3, z9, Fi2, qo3, Go3, P10, Bi2, Wo3, Ho3, Ki2, Vi2, Yo3, qi2, Jo3, Xo2, et5, _e6, x11, Gi3, Zo3, Wi3, Qo3, ea2, tt3, Hi3, v14, Oe4, ta2;
 var init_dist22 = __esm({
   "../node_modules/@reown/appkit/node_modules/@walletconnect/core/dist/index.js"() {
     import_events15 = __toESM(require_events(), 1);
@@ -213721,8 +213717,8 @@ var init_dist22 = __esm({
     } });
     Dr4 = Re6({ prefix: "\0", name: "identity", encode: (r19) => dr4(r19), decode: (r19) => ur4(r19) });
     vr4 = Object.freeze({ __proto__: null, identity: Dr4 });
-    _r5 = N14({ prefix: "0", name: "base2", alphabet: "01", bitsPerChar: 1 });
-    wr4 = Object.freeze({ __proto__: null, base2: _r5 });
+    _r4 = N14({ prefix: "0", name: "base2", alphabet: "01", bitsPerChar: 1 });
+    wr4 = Object.freeze({ __proto__: null, base2: _r4 });
     Er3 = N14({ prefix: "7", name: "base8", alphabet: "01234567", bitsPerChar: 3 });
     Ir3 = Object.freeze({ __proto__: null, base8: Er3 });
     Tr4 = me6({ prefix: "9", name: "base10", alphabet: "0123456789" });
@@ -214085,7 +214081,7 @@ var init_dist22 = __esm({
         super(e15, t48), this.relayer = e15, this.logger = t48, G5(this, "events", new import_events15.EventEmitter()), G5(this, "name", xt4), G5(this, "queue", /* @__PURE__ */ new Map()), G5(this, "publishTimeout", (0, import_time7.toMiliseconds)(import_time7.ONE_MINUTE)), G5(this, "initialPublishTimeout", (0, import_time7.toMiliseconds)(import_time7.ONE_SECOND * 15)), G5(this, "needsTransportRestart", false), G5(this, "publish", async (i17, s27, n25) => {
           var o41, a25, c32, h20, l22;
           this.logger.debug("Publishing Payload"), this.logger.trace({ type: "method", method: "publish", params: { topic: i17, message: s27, opts: n25 } });
-          const p17 = n25?.ttl || At3, y18 = n25?.prompt || false, _10 = n25?.tag || 0, u35 = n25?.id || getBigIntRpcId().toString(), m12 = Oa(Sa().protocol), D10 = { id: u35, method: n25?.publishMethod || m12.publish, params: ce4({ topic: i17, message: s27, ttl: p17, prompt: y18, tag: _10, attestation: n25?.attestation }, n25?.tvf) }, w23 = `Failed to publish payload, please try again. id:${u35} tag:${_10}`;
+          const p17 = n25?.ttl || At3, y18 = n25?.prompt || false, _10 = n25?.tag || 0, u37 = n25?.id || getBigIntRpcId().toString(), m12 = Oa(Sa().protocol), D10 = { id: u37, method: n25?.publishMethod || m12.publish, params: ce4({ topic: i17, message: s27, ttl: p17, prompt: y18, tag: _10, attestation: n25?.attestation }, n25?.tvf) }, w23 = `Failed to publish payload, please try again. id:${u37} tag:${_10}`;
           try {
             Dt4((o41 = D10.params) == null ? void 0 : o41.prompt) && ((a25 = D10.params) == null || delete a25.prompt), Dt4((c32 = D10.params) == null ? void 0 : c32.tag) && ((h20 = D10.params) == null || delete h20.tag);
             const E13 = new Promise(async (L8) => {
@@ -214098,23 +214094,23 @@ var init_dist22 = __esm({
                 this.rpcPublish(D10, n25).then(T22).catch((R9) => {
                   this.logger.warn(R9, R9?.message), S17(R9);
                 });
-              }), this.initialPublishTimeout, `Failed initial publish, retrying.... id:${u35} tag:${_10}`);
+              }), this.initialPublishTimeout, `Failed initial publish, retrying.... id:${u37} tag:${_10}`);
               try {
                 await k13, this.events.removeListener(C8.publish, I8);
               } catch (T22) {
-                this.queue.set(u35, { request: D10, opts: n25, attempt: 1 }), this.logger.warn(T22, T22?.message);
+                this.queue.set(u37, { request: D10, opts: n25, attempt: 1 }), this.logger.warn(T22, T22?.message);
               }
             });
-            this.logger.trace({ type: "method", method: "publish", params: { id: u35, topic: i17, message: s27, opts: n25 } }), await Si2(E13, this.publishTimeout, w23);
+            this.logger.trace({ type: "method", method: "publish", params: { id: u37, topic: i17, message: s27, opts: n25 } }), await Si2(E13, this.publishTimeout, w23);
           } catch (E13) {
             if (this.logger.debug("Failed to Publish Payload"), this.logger.error(E13), (l22 = n25?.internal) != null && l22.throwOnFailedPublish) throw E13;
           } finally {
-            this.queue.delete(u35);
+            this.queue.delete(u37);
           }
         }), G5(this, "publishCustom", async (i17) => {
           var s27, n25, o41, a25, c32;
           this.logger.debug("Publishing custom payload"), this.logger.trace({ type: "method", method: "publishCustom", params: i17 });
-          const { payload: h20, opts: l22 = {} } = i17, { attestation: p17, tvf: y18, publishMethod: _10, prompt: u35, tag: m12, ttl: D10 = import_time7.FIVE_MINUTES } = l22, w23 = l22.id || getBigIntRpcId().toString(), E13 = Oa(Sa().protocol), L8 = _10 || E13.publish, I8 = { id: w23, method: L8, params: ce4(Ci2(ce4({}, h20), { ttl: D10, prompt: u35, tag: m12, attestation: p17 }), y18) }, k13 = `Failed to publish custom payload, please try again. id:${w23} tag:${m12}`;
+          const { payload: h20, opts: l22 = {} } = i17, { attestation: p17, tvf: y18, publishMethod: _10, prompt: u37, tag: m12, ttl: D10 = import_time7.FIVE_MINUTES } = l22, w23 = l22.id || getBigIntRpcId().toString(), E13 = Oa(Sa().protocol), L8 = _10 || E13.publish, I8 = { id: w23, method: L8, params: ce4(Ci2(ce4({}, h20), { ttl: D10, prompt: u37, tag: m12, attestation: p17 }), y18) }, k13 = `Failed to publish custom payload, please try again. id:${w23} tag:${m12}`;
           try {
             Dt4((s27 = I8.params) == null ? void 0 : s27.prompt) && ((n25 = I8.params) == null || delete n25.prompt), Dt4((o41 = I8.params) == null ? void 0 : o41.tag) && ((a25 = I8.params) == null || delete a25.tag);
             const T22 = new Promise(async (S17) => {
@@ -214345,10 +214341,10 @@ var init_dist22 = __esm({
             };
             this.events.on(j10.created, y18);
             try {
-              const _10 = await Si2(new Promise((u35, m12) => {
+              const _10 = await Si2(new Promise((u37, m12) => {
                 this.relayer.request(a25).catch((D10) => {
                   this.logger.warn(D10, D10?.message), m12(D10);
-                }).then(u35);
+                }).then(u37);
               }), this.initialSubscribeTimeout, `Subscribing to ${e15} failed, please try again`);
               this.events.removeListener(j10.created, y18), p17(_10);
             } catch {
@@ -215342,18 +215338,18 @@ var init_dist22 = __esm({
           const n25 = window.location.origin, { id: o41, decryptedId: a25 } = s27, c32 = `${this.verifyUrlV3}/attestation?projectId=${this.core.projectId}&origin=${n25}&id=${o41}&decryptedId=${a25}`;
           try {
             const h20 = (0, import_window_getters4.getDocument)(), l22 = this.startAbortTimer(import_time7.ONE_SECOND * 5), p17 = await new Promise((y18, _10) => {
-              const u35 = () => {
+              const u37 = () => {
                 window.removeEventListener("message", D10), h20.body.removeChild(m12), _10("attestation aborted");
               };
-              this.abortController.signal.addEventListener("abort", u35);
+              this.abortController.signal.addEventListener("abort", u37);
               const m12 = h20.createElement("iframe");
-              m12.src = c32, m12.style.display = "none", m12.addEventListener("error", u35, { signal: this.abortController.signal });
+              m12.src = c32, m12.style.display = "none", m12.addEventListener("error", u37, { signal: this.abortController.signal });
               const D10 = (w23) => {
                 if (w23.data && typeof w23.data == "string") try {
                   const E13 = JSON.parse(w23.data);
                   if (E13.type === "verify_attestation") {
                     if (sn(E13.attestation).payload.id !== o41) return;
-                    clearInterval(l22), h20.body.removeChild(m12), this.abortController.signal.removeEventListener("abort", u35), window.removeEventListener("message", D10), y18(E13.attestation === null ? "" : E13.attestation);
+                    clearInterval(l22), h20.body.removeChild(m12), this.abortController.signal.removeEventListener("abort", u37), window.removeEventListener("message", D10), y18(E13.attestation === null ? "" : E13.attestation);
                   }
                 } catch (E13) {
                   this.logger.warn(E13);
@@ -215682,24 +215678,24 @@ var init_dist23 = __esm({
           await this.isValidConnect(s27), s27.optionalNamespaces = Ya(s27.requiredNamespaces, s27.optionalNamespaces), s27.requiredNamespaces = {};
           const { pairingTopic: i17, requiredNamespaces: r19, optionalNamespaces: n25, sessionProperties: a25, scopedProperties: l22, relays: h20, authentication: p17, walletPay: y18 } = s27, d20 = ((t48 = p17?.[0]) == null ? void 0 : t48.ttl) || N15.wc_sessionPropose.req.ttl || import_time8.FIVE_MINUTES;
           this.validateRequestExpiry(d20);
-          let u35 = i17, w23, g26 = false;
+          let u37 = i17, w23, g26 = false;
           try {
-            if (u35) {
-              const R9 = this.client.core.pairing.pairings.get(u35);
+            if (u37) {
+              const R9 = this.client.core.pairing.pairings.get(u37);
               this.client.logger.warn("connect() with existing pairing topic is deprecated and will be removed in the next major release."), g26 = R9.active;
             }
           } catch (R9) {
-            throw this.client.logger.error(`connect() -> pairing.get(${u35}) failed`), R9;
+            throw this.client.logger.error(`connect() -> pairing.get(${u37}) failed`), R9;
           }
-          if (!u35 || !g26) {
+          if (!u37 || !g26) {
             const { topic: R9, uri: q8 } = await this.client.core.pairing.create({ internal: { skipSubscribe: true } });
-            u35 = R9, w23 = q8;
+            u37 = R9, w23 = q8;
           }
-          if (!u35) {
-            const { message: R9 } = bt3("NO_MATCHING_KEY", `connect() pairing topic: ${u35}`);
+          if (!u37) {
+            const { message: R9 } = bt3("NO_MATCHING_KEY", `connect() pairing topic: ${u37}`);
             throw new Error(R9);
           }
-          const f34 = await this.client.core.crypto.generateKeyPair(), v20 = _i(d20), T22 = E8(b11(E8(E8({ requiredNamespaces: r19, optionalNamespaces: n25, relays: h20 ?? [{ protocol: Nt4 }], proposer: { publicKey: f34, metadata: this.client.metadata }, expiryTimestamp: v20, pairingTopic: u35 }, a25 && { sessionProperties: a25 }), l22 && { scopedProperties: l22 }), { id: payloadId() }), (p17 || y18) && { requests: { authentication: p17?.map((R9) => {
+          const f34 = await this.client.core.crypto.generateKeyPair(), v20 = _i(d20), T22 = E8(b11(E8(E8({ requiredNamespaces: r19, optionalNamespaces: n25, relays: h20 ?? [{ protocol: Nt4 }], proposer: { publicKey: f34, metadata: this.client.metadata }, expiryTimestamp: v20, pairingTopic: u37 }, a25 && { sessionProperties: a25 }), l22 && { scopedProperties: l22 }), { id: payloadId() }), (p17 || y18) && { requests: { authentication: p17?.map((R9) => {
             const { domain: q8, chains: ve9, nonce: ce6, uri: Y7, exp: ie8, nbf: le7, type: J10, statement: pe9, requestId: he9, resources: C10, signatureTypes: D10 } = R9;
             return { domain: q8, chains: ve9, nonce: ce6, type: J10 ?? "caip122", aud: Y7, version: "1", iat: (/* @__PURE__ */ new Date()).toISOString(), exp: ie8, nbf: le7, statement: pe9, requestId: he9, resources: C10, signatureTypes: D10 };
           }), walletPay: y18 } }), A14 = $i("session_connect", T22.id), { reject: V11, resolve: x15, done: U13 } = Ai(d20, Ke5), z12 = ({ id: R9 }) => {
@@ -215735,9 +215731,9 @@ var init_dist23 = __esm({
           } catch (q8) {
             throw this.client.logger.error("approve() -> isValidApprove() failed"), r19.setError(nr4.session_approve_namespace_validation_failure), q8;
           }
-          const { id: n25, relayProtocol: a25, namespaces: l22, sessionProperties: h20, scopedProperties: p17, sessionConfig: y18, proposalRequestsResponses: d20 } = e15, u35 = this.client.proposal.get(n25);
+          const { id: n25, relayProtocol: a25, namespaces: l22, sessionProperties: h20, scopedProperties: p17, sessionConfig: y18, proposalRequestsResponses: d20 } = e15, u37 = this.client.proposal.get(n25);
           this.client.core.eventClient.deleteEvent({ eventId: r19.eventId });
-          const { pairingTopic: w23, proposer: g26, requiredNamespaces: f34, optionalNamespaces: v20 } = u35;
+          const { pairingTopic: w23, proposer: g26, requiredNamespaces: f34, optionalNamespaces: v20 } = u37;
           let T22 = (s27 = this.client.core.eventClient) == null ? void 0 : s27.getEvent({ topic: w23 });
           T22 || (T22 = (i17 = this.client.core.eventClient) == null ? void 0 : i17.createEvent({ type: rr4.session_approve_started, properties: { topic: w23, trace: [rr4.session_approve_started, rr4.session_namespaces_validation_success] } }));
           const A14 = await this.client.core.crypto.generateKeyPair(), V11 = g26.publicKey, x15 = await this.client.core.crypto.generateSharedKey(A14, V11), U13 = b11(E8(E8(E8({ relay: { protocol: a25 ?? "irn" }, namespaces: l22, controller: { publicKey: A14, metadata: this.client.metadata }, expiry: _i(se6) }, h20 && { sessionProperties: h20 }), p17 && { scopedProperties: p17 }), y18 && { sessionConfig: y18 }), { proposalRequestsResponses: d20 }), z12 = ee6.relay;
@@ -215751,7 +215747,7 @@ var init_dist23 = __esm({
           const R9 = b11(E8({}, U13), { topic: x15, requiredNamespaces: f34, optionalNamespaces: v20, pairingTopic: w23, acknowledged: false, self: U13.controller, peer: { publicKey: g26.publicKey, metadata: g26.metadata }, controller: A14, transportType: ee6.relay, authentication: d20?.authentication, walletPayResult: d20?.walletPay });
           await this.client.session.set(x15, R9), T22.addTrace(rr4.store_session);
           try {
-            await this.sendApproveSession({ sessionTopic: x15, proposal: u35, pairingProposalResponse: { relay: { protocol: a25 ?? "irn" }, responderPublicKey: A14 }, sessionSettleRequest: U13, publishOpts: { internal: { throwOnFailedPublish: true }, tvf: E8({ correlationId: n25 }, this.getTVFApproveParams(R9)) } }), T22.addTrace(rr4.session_approve_publish_success);
+            await this.sendApproveSession({ sessionTopic: x15, proposal: u37, pairingProposalResponse: { relay: { protocol: a25 ?? "irn" }, responderPublicKey: A14 }, sessionSettleRequest: U13, publishOpts: { internal: { throwOnFailedPublish: true }, tvf: E8({ correlationId: n25 }, this.getTVFApproveParams(R9)) } }), T22.addTrace(rr4.session_approve_publish_success);
           } catch (q8) {
             throw this.client.logger.error(q8), this.client.session.delete(x15, Vt4("USER_DISCONNECTED")), await this.client.core.relayer.unsubscribe(x15), q8;
           }
@@ -215810,8 +215806,8 @@ var init_dist23 = __esm({
           this.events.once($i("session_request", a25), ({ error: g26, result: f34 }) => {
             g26 ? y18(g26) : p17(f34);
           });
-          const d20 = "wc_sessionRequest", u35 = this.getAppLinkIfEnabled(n25.peer.metadata, n25.transportType);
-          if (u35) return await this.sendRequest({ clientRpcId: a25, relayRpcId: l22, topic: i17, method: d20, params: { request: b11(E8({}, s27), { expiryTimestamp: _i(r19) }), chainId: t48 }, expiry: r19, throwOnFailedPublish: true, appLink: u35 }).catch((g26) => y18(g26)), this.client.events.emit("session_request_sent", { topic: i17, request: s27, chainId: t48, id: a25 }), await h20();
+          const d20 = "wc_sessionRequest", u37 = this.getAppLinkIfEnabled(n25.peer.metadata, n25.transportType);
+          if (u37) return await this.sendRequest({ clientRpcId: a25, relayRpcId: l22, topic: i17, method: d20, params: { request: b11(E8({}, s27), { expiryTimestamp: _i(r19) }), chainId: t48 }, expiry: r19, throwOnFailedPublish: true, appLink: u37 }).catch((g26) => y18(g26)), this.client.events.emit("session_request_sent", { topic: i17, request: s27, chainId: t48, id: a25 }), await h20();
           const w23 = { request: b11(E8({}, s27), { expiryTimestamp: _i(r19) }), chainId: t48 };
           return await Promise.all([new Promise(async (g26) => {
             await this.sendRequest({ clientRpcId: a25, relayRpcId: l22, topic: i17, method: d20, params: w23, expiry: r19, throwOnFailedPublish: true, tvf: this.getTVFParams(a25, w23) }).catch((f34) => y18(f34)), this.client.events.emit("session_request_sent", { topic: i17, request: s27, chainId: t48, id: a25 }), g26();
@@ -215873,7 +215869,7 @@ var init_dist23 = __esm({
           this.isInitialized(), this.isValidAuthenticate(e15);
           const i17 = t48 && this.client.core.linkModeSupportedApps.includes(t48) && ((s27 = this.client.metadata.redirect) == null ? void 0 : s27.linkMode), r19 = i17 ? ee6.link_mode : ee6.relay;
           r19 === ee6.relay && await this.confirmOnlineStateOrThrow();
-          const { chains: n25, statement: a25 = "", uri: l22, domain: h20, nonce: p17, type: y18, exp: d20, nbf: u35, methods: w23 = [], expiry: g26 } = e15, f34 = [...e15.resources || []], { topic: v20, uri: T22 } = await this.client.core.pairing.create({ methods: ["wc_sessionAuthenticate"], transportType: r19 });
+          const { chains: n25, statement: a25 = "", uri: l22, domain: h20, nonce: p17, type: y18, exp: d20, nbf: u37, methods: w23 = [], expiry: g26 } = e15, f34 = [...e15.resources || []], { topic: v20, uri: T22 } = await this.client.core.pairing.create({ methods: ["wc_sessionAuthenticate"], transportType: r19 });
           this.client.logger.info({ message: "Generated new pairing", pairing: { topic: v20, uri: T22 } });
           const A14 = await this.client.core.crypto.generateKeyPair(), V11 = ba(A14);
           if (await Promise.all([this.client.auth.authKeys.set(_e7, { responseTopic: V11, publicKey: A14 }), this.client.auth.pairingTopics.set(V11, { topic: V11, pairingTopic: v20 })]), await this.client.core.relayer.subscribe(V11, { transportType: r19 }), this.client.logger.info(`sending request to new pairing topic: ${v20}`), w23.length > 0) {
@@ -215881,7 +215877,7 @@ var init_dist23 = __esm({
             let D10 = Zc(C10, "request", w23);
             je4(f34) && (D10 = Gc(D10, f34.pop())), f34.push(D10);
           }
-          const x15 = g26 && g26 > N15.wc_sessionAuthenticate.req.ttl ? g26 : N15.wc_sessionAuthenticate.req.ttl, U13 = { authPayload: { type: y18 ?? "caip122", chains: n25, statement: a25, aud: l22, domain: h20, version: "1", nonce: p17, iat: (/* @__PURE__ */ new Date()).toISOString(), exp: d20, nbf: u35, resources: f34 }, requester: { publicKey: A14, metadata: this.client.metadata }, expiryTimestamp: _i(x15) }, z12 = { eip155: { chains: n25, methods: [.../* @__PURE__ */ new Set(["personal_sign", ...w23])], events: ["chainChanged", "accountsChanged"] } }, R9 = { requiredNamespaces: {}, optionalNamespaces: z12, relays: [{ protocol: "irn" }], pairingTopic: v20, proposer: { publicKey: A14, metadata: this.client.metadata }, expiryTimestamp: _i(N15.wc_sessionPropose.req.ttl), id: payloadId() }, { done: q8, resolve: ve9, reject: ce6 } = Ai(x15, "Request expired"), Y7 = payloadId(), ie8 = $i("session_connect", R9.id), le7 = $i("session_request", Y7), J10 = async ({ error: C10, session: D10 }) => {
+          const x15 = g26 && g26 > N15.wc_sessionAuthenticate.req.ttl ? g26 : N15.wc_sessionAuthenticate.req.ttl, U13 = { authPayload: { type: y18 ?? "caip122", chains: n25, statement: a25, aud: l22, domain: h20, version: "1", nonce: p17, iat: (/* @__PURE__ */ new Date()).toISOString(), exp: d20, nbf: u37, resources: f34 }, requester: { publicKey: A14, metadata: this.client.metadata }, expiryTimestamp: _i(x15) }, z12 = { eip155: { chains: n25, methods: [.../* @__PURE__ */ new Set(["personal_sign", ...w23])], events: ["chainChanged", "accountsChanged"] } }, R9 = { requiredNamespaces: {}, optionalNamespaces: z12, relays: [{ protocol: "irn" }], pairingTopic: v20, proposer: { publicKey: A14, metadata: this.client.metadata }, expiryTimestamp: _i(N15.wc_sessionPropose.req.ttl), id: payloadId() }, { done: q8, resolve: ve9, reject: ce6 } = Ai(x15, "Request expired"), Y7 = payloadId(), ie8 = $i("session_connect", R9.id), le7 = $i("session_request", Y7), J10 = async ({ error: C10, session: D10 }) => {
             this.events.off(le7, pe9), C10 ? ce6(C10) : D10 && ve9({ session: D10 });
           }, pe9 = async (C10) => {
             var D10, je6, Fe5;
@@ -215943,17 +215939,17 @@ var init_dist23 = __esm({
             }
             for (const V11 of T22) d20.push(`${V11}:${A14}`);
           }
-          const u35 = await this.client.core.crypto.generateSharedKey(l22, a25);
+          const u37 = await this.client.core.crypto.generateSharedKey(l22, a25);
           i17.addTrace(or4.create_authenticated_session_topic);
           let w23;
           if (y18?.length > 0) {
-            w23 = { topic: u35, acknowledged: true, self: { publicKey: l22, metadata: this.client.metadata }, peer: { publicKey: a25, metadata: r19.requester.metadata }, controller: a25, expiry: _i(se6), authentication: s27, requiredNamespaces: {}, optionalNamespaces: {}, relay: { protocol: "irn" }, pairingTopic: r19.pairingTopic, namespaces: za([...new Set(y18)], [...new Set(d20)]), transportType: n25 }, i17.addTrace(or4.subscribing_authenticated_session_topic);
+            w23 = { topic: u37, acknowledged: true, self: { publicKey: l22, metadata: this.client.metadata }, peer: { publicKey: a25, metadata: r19.requester.metadata }, controller: a25, expiry: _i(se6), authentication: s27, requiredNamespaces: {}, optionalNamespaces: {}, relay: { protocol: "irn" }, pairingTopic: r19.pairingTopic, namespaces: za([...new Set(y18)], [...new Set(d20)]), transportType: n25 }, i17.addTrace(or4.subscribing_authenticated_session_topic);
             try {
-              await this.client.core.relayer.subscribe(u35, { transportType: n25 });
+              await this.client.core.relayer.subscribe(u37, { transportType: n25 });
             } catch (g26) {
               throw i17.setError(ar4.subscribe_authenticated_session_topic_failure), g26;
             }
-            i17.addTrace(or4.subscribe_authenticated_session_topic_success), await this.client.session.set(u35, w23), i17.addTrace(or4.store_authenticated_session), await this.client.core.pairing.updateMetadata({ topic: r19.pairingTopic, metadata: r19.requester.metadata });
+            i17.addTrace(or4.subscribe_authenticated_session_topic_success), await this.client.session.set(u37, w23), i17.addTrace(or4.store_authenticated_session), await this.client.core.pairing.updateMetadata({ topic: r19.pairingTopic, metadata: r19.requester.metadata });
           }
           i17.addTrace(or4.publishing_authenticated_session_approve);
           try {
@@ -216020,24 +216016,24 @@ var init_dist23 = __esm({
           this.client.core.expirer.set(t48, n25), await this.client.pendingRequest.set(t48, { id: t48, topic: s27, params: i17, verifyContext: r19 });
         }), c12(this, "sendRequest", async (e15) => {
           const { topic: t48, method: s27, params: i17, expiry: r19, relayRpcId: n25, clientRpcId: a25, throwOnFailedPublish: l22, appLink: h20, tvf: p17, publishOpts: y18 = {} } = e15, d20 = formatJsonRpcRequest(s27, i17, a25);
-          let u35;
+          let u37;
           const w23 = !!h20;
           try {
             const v20 = w23 ? Ge4 : oe5;
-            u35 = await this.client.core.crypto.encode(t48, d20, { encoding: v20 });
+            u37 = await this.client.core.crypto.encode(t48, d20, { encoding: v20 });
           } catch (v20) {
             throw await this.cleanup(), this.client.logger.error(`sendRequest() -> core.crypto.encode() for topic ${t48} failed`), v20;
           }
           let g26;
           if (wt3.includes(s27)) {
-            const v20 = ya(JSON.stringify(d20)), T22 = ya(u35);
+            const v20 = ya(JSON.stringify(d20)), T22 = ya(u37);
             g26 = await this.client.core.verify.register({ id: T22, decryptedId: v20 });
           }
           const f34 = E8(E8({}, N15[s27].req), y18);
           if (f34.attestation = g26, r19 && (f34.ttl = r19), n25 && (f34.id = n25), this.client.core.history.set(t48, d20), w23) {
-            const v20 = La(h20, t48, u35);
+            const v20 = La(h20, t48, u37);
             await global.Linking.openURL(v20, this.client.name);
-          } else f34.tvf = b11(E8({}, p17), { correlationId: d20.id }), l22 ? (f34.internal = b11(E8({}, f34.internal), { throwOnFailedPublish: true }), await this.client.core.relayer.publish(t48, u35, f34)) : this.client.core.relayer.publish(t48, u35, f34).catch((v20) => this.client.logger.error(v20));
+          } else f34.tvf = b11(E8({}, p17), { correlationId: d20.id }), l22 ? (f34.internal = b11(E8({}, f34.internal), { throwOnFailedPublish: true }), await this.client.core.relayer.publish(t48, u37, f34)) : this.client.core.relayer.publish(t48, u37, f34).catch((v20) => this.client.logger.error(v20));
           return d20.id;
         }), c12(this, "sendProposeSession", async (e15) => {
           const { proposal: t48, publishOpts: s27 } = e15, i17 = formatJsonRpcRequest("wc_sessionPropose", t48, t48.id);
@@ -216052,28 +216048,28 @@ var init_dist23 = __esm({
           let h20;
           const p17 = a25 && typeof (global == null ? void 0 : global.Linking) < "u";
           try {
-            const u35 = p17 ? Ge4 : oe5;
-            h20 = await this.client.core.crypto.encode(s27, l22, b11(E8({}, n25 || {}), { encoding: u35 }));
-          } catch (u35) {
-            throw await this.cleanup(), this.client.logger.error(`sendResult() -> core.crypto.encode() for topic ${s27} failed`), u35;
+            const u37 = p17 ? Ge4 : oe5;
+            h20 = await this.client.core.crypto.encode(s27, l22, b11(E8({}, n25 || {}), { encoding: u37 }));
+          } catch (u37) {
+            throw await this.cleanup(), this.client.logger.error(`sendResult() -> core.crypto.encode() for topic ${s27} failed`), u37;
           }
           let y18, d20;
           try {
             y18 = await this.client.core.history.get(s27, t48);
-            const u35 = y18.request;
+            const u37 = y18.request;
             try {
-              d20 = this.getTVFParams(t48, u35.params, i17);
+              d20 = this.getTVFParams(t48, u37.params, i17);
             } catch (w23) {
               this.client.logger.warn(`sendResult() -> getTVFParams() failed: ${w23?.message}`);
             }
-          } catch (u35) {
-            throw this.client.logger.error(`sendResult() -> history.get(${s27}, ${t48}) failed`), u35;
+          } catch (u37) {
+            throw this.client.logger.error(`sendResult() -> history.get(${s27}, ${t48}) failed`), u37;
           }
           if (p17) {
-            const u35 = La(a25, s27, h20);
-            await global.Linking.openURL(u35, this.client.name);
+            const u37 = La(a25, s27, h20);
+            await global.Linking.openURL(u37, this.client.name);
           } else {
-            const u35 = y18.request.method, w23 = N15[u35].res;
+            const u37 = y18.request.method, w23 = N15[u37].res;
             w23.tvf = b11(E8({}, d20), { correlationId: t48 }), r19 ? (w23.internal = b11(E8({}, w23.internal), { throwOnFailedPublish: true }), await this.client.core.relayer.publish(s27, h20, w23)) : this.client.core.relayer.publish(s27, h20, w23).catch((g26) => this.client.logger.error(g26));
           }
           await this.client.core.history.resolve(l22);
@@ -216097,8 +216093,8 @@ var init_dist23 = __esm({
             const d20 = La(a25, s27, h20);
             await global.Linking.openURL(d20, this.client.name);
           } else {
-            const d20 = y18.request.method, u35 = n25 || N15[d20].res;
-            this.client.core.relayer.publish(s27, h20, u35);
+            const d20 = y18.request.method, u37 = n25 || N15[d20].res;
+            this.client.core.relayer.publish(s27, h20, u37);
           }
           await this.client.core.history.resolve(l22);
         }), c12(this, "cleanup", async () => {
@@ -216215,10 +216211,10 @@ var init_dist23 = __esm({
           const { id: s27, params: i17 } = t48;
           try {
             this.isValidSessionSettleRequest(i17);
-            const { relay: r19, controller: n25, expiry: a25, namespaces: l22, sessionProperties: h20, scopedProperties: p17, sessionConfig: y18, proposalRequestsResponses: d20 } = t48.params, u35 = [...this.pendingSessions.values()].find((f34) => f34.sessionTopic === e15);
-            if (!u35) return this.client.logger.error(`Pending session not found for topic ${e15}`);
-            const w23 = this.client.proposal.get(u35.proposalId), g26 = b11(E8(E8(E8({ topic: e15, relay: r19, expiry: a25, namespaces: l22, acknowledged: true, pairingTopic: u35.pairingTopic, requiredNamespaces: w23.requiredNamespaces, optionalNamespaces: w23.optionalNamespaces, controller: n25.publicKey, self: { publicKey: u35.publicKey, metadata: this.client.metadata }, peer: { publicKey: n25.publicKey, metadata: n25.metadata } }, h20 && { sessionProperties: h20 }), p17 && { scopedProperties: p17 }), y18 && { sessionConfig: y18 }), { transportType: ee6.relay, authentication: d20?.authentication, walletPayResult: d20?.walletPay });
-            await this.client.session.set(g26.topic, g26), await this.setExpiry(g26.topic, g26.expiry), await this.client.core.pairing.updateMetadata({ topic: u35.pairingTopic, metadata: g26.peer.metadata }), this.pendingSessions.delete(u35.proposalId), this.deleteProposal(u35.proposalId, false), this.cleanupDuplicatePairings(g26), await this.sendResult({ id: t48.id, topic: e15, throwOnFailedPublish: true, result: true }), this.client.events.emit("session_connect", { session: g26 }), this.events.emit($i("session_connect", u35.proposalId), { session: g26 });
+            const { relay: r19, controller: n25, expiry: a25, namespaces: l22, sessionProperties: h20, scopedProperties: p17, sessionConfig: y18, proposalRequestsResponses: d20 } = t48.params, u37 = [...this.pendingSessions.values()].find((f34) => f34.sessionTopic === e15);
+            if (!u37) return this.client.logger.error(`Pending session not found for topic ${e15}`);
+            const w23 = this.client.proposal.get(u37.proposalId), g26 = b11(E8(E8(E8({ topic: e15, relay: r19, expiry: a25, namespaces: l22, acknowledged: true, pairingTopic: u37.pairingTopic, requiredNamespaces: w23.requiredNamespaces, optionalNamespaces: w23.optionalNamespaces, controller: n25.publicKey, self: { publicKey: u37.publicKey, metadata: this.client.metadata }, peer: { publicKey: n25.publicKey, metadata: n25.metadata } }, h20 && { sessionProperties: h20 }), p17 && { scopedProperties: p17 }), y18 && { sessionConfig: y18 }), { transportType: ee6.relay, authentication: d20?.authentication, walletPayResult: d20?.walletPay });
+            await this.client.session.set(g26.topic, g26), await this.setExpiry(g26.topic, g26.expiry), await this.client.core.pairing.updateMetadata({ topic: u37.pairingTopic, metadata: g26.peer.metadata }), this.pendingSessions.delete(u37.proposalId), this.deleteProposal(u37.proposalId, false), this.cleanupDuplicatePairings(g26), await this.sendResult({ id: t48.id, topic: e15, throwOnFailedPublish: true, result: true }), this.client.events.emit("session_connect", { session: g26 }), this.events.emit($i("session_connect", u37.proposalId), { session: g26 });
           } catch (r19) {
             await this.sendError({ id: s27, topic: e15, error: r19 }), this.client.logger.error(r19);
           }
@@ -216283,7 +216279,7 @@ var init_dist23 = __esm({
           const { topic: r19, payload: n25, attestation: a25, encryptedId: l22, transportType: h20 } = e15, { id: p17, params: y18 } = n25;
           try {
             await this.isValidRequest(E8({ topic: r19 }, y18));
-            const d20 = this.client.session.get(r19), u35 = await this.getVerifyContext({ attestationId: a25, hash: ya(JSON.stringify(formatJsonRpcRequest("wc_sessionRequest", y18, p17))), encryptedId: l22, metadata: d20.peer.metadata, transportType: h20 }), w23 = { id: p17, topic: r19, params: y18, verifyContext: u35 };
+            const d20 = this.client.session.get(r19), u37 = await this.getVerifyContext({ attestationId: a25, hash: ya(JSON.stringify(formatJsonRpcRequest("wc_sessionRequest", y18, p17))), encryptedId: l22, metadata: d20.peer.metadata, transportType: h20 }), w23 = { id: p17, topic: r19, params: y18, verifyContext: u37 };
             await this.setPendingSessionRequest(w23), h20 === ee6.link_mode && (t48 = d20.peer.metadata.redirect) != null && t48.universal && this.client.core.addLinkModeSupportedApp((s27 = d20.peer.metadata.redirect) == null ? void 0 : s27.universal), (i17 = this.client.signConfig) != null && i17.disableRequestQueue ? this.emitSessionRequest(w23) : (this.addSessionRequestToSessionRequestQueue(w23), this.processSessionRequestQueue());
           } catch (d20) {
             await this.sendError({ id: p17, topic: r19, error: d20 }), this.client.logger.error(d20);
@@ -216382,7 +216378,7 @@ var init_dist23 = __esm({
           this.checkRecentlyDeleted(t48), await this.isValidProposalId(t48);
           const a25 = this.client.proposal.get(t48), l22 = Ns2(s27, "approve()");
           if (l22) throw new Error(l22.message);
-          const h20 = _s2(a25.requiredNamespaces, s27, "approve()");
+          const h20 = _s(a25.requiredNamespaces, s27, "approve()");
           if (h20) throw new Error(h20.message);
           if (!ft4(i17, true)) {
             const { message: p17 } = bt3("MISSING_OR_INVALID", `approve() relayProtocol: ${i17}`);
@@ -216430,7 +216426,7 @@ var init_dist23 = __esm({
           this.checkRecentlyDeleted(t48), await this.isValidSessionTopic(t48);
           const i17 = this.client.session.get(t48), r19 = Ns2(s27, "update()");
           if (r19) throw new Error(r19.message);
-          const n25 = _s2(i17.requiredNamespaces, s27, "update()");
+          const n25 = _s(i17.requiredNamespaces, s27, "update()");
           if (n25) throw new Error(n25.message);
         }), c12(this, "isValidExtend", async (e15) => {
           if (!ou(e15)) {
@@ -217157,8 +217153,8 @@ function $9(t48, e15, s27, i17) {
     if (pe8(c32) && (c32 = { ...c32 }), pe8(o41) && (o41 = { ...o41 }), typeof Buffer < "u" && Buffer.isBuffer(c32) && (c32 = he8(c32)), Array.isArray(c32)) if (Array.isArray(o41)) {
       const l22 = [], h20 = Reflect.ownKeys(o41);
       for (let m12 = 0; m12 < h20.length; m12++) {
-        const u35 = h20[m12];
-        l22[u35] = o41[u35];
+        const u37 = h20[m12];
+        l22[u37] = o41[u37];
       }
       o41 = l22;
     } else if (ht4(o41)) {
@@ -217209,8 +217205,8 @@ function Pe6(t48) {
   const n25 = {};
   if (!Ye3(t48)) return n25;
   for (const [c32, o41] of Object.entries(t48)) {
-    const p17 = Gn3(c32) ? [c32] : o41.chains, l22 = o41.methods || [], h20 = o41.events || [], m12 = o41.rpcMap || {}, u35 = vs2(c32);
-    n25[u35] = It6(E9(E9({}, n25[u35]), o41), { chains: ut5(p17, (e15 = n25[u35]) == null ? void 0 : e15.chains), methods: ut5(l22, (s27 = n25[u35]) == null ? void 0 : s27.methods), events: ut5(h20, (i17 = n25[u35]) == null ? void 0 : i17.events) }), (Ye3(m12) || Ye3(((r19 = n25[u35]) == null ? void 0 : r19.rpcMap) || {})) && (n25[u35].rpcMap = E9(E9({}, m12), (a25 = n25[u35]) == null ? void 0 : a25.rpcMap));
+    const p17 = Gn3(c32) ? [c32] : o41.chains, l22 = o41.methods || [], h20 = o41.events || [], m12 = o41.rpcMap || {}, u37 = vs2(c32);
+    n25[u37] = It6(E9(E9({}, n25[u37]), o41), { chains: ut5(p17, (e15 = n25[u37]) == null ? void 0 : e15.chains), methods: ut5(l22, (s27 = n25[u37]) == null ? void 0 : s27.methods), events: ut5(h20, (i17 = n25[u37]) == null ? void 0 : i17.events) }), (Ye3(m12) || Ye3(((r19 = n25[u37]) == null ? void 0 : r19.rpcMap) || {})) && (n25[u37].rpcMap = E9(E9({}, m12), (a25 = n25[u37]) == null ? void 0 : a25.rpcMap));
   }
   return n25;
 }
@@ -217486,8 +217482,8 @@ var init_dist24 = __esm({
         var s27, i17, r19, a25, n25;
         const c32 = (i17 = (s27 = e15.request) == null ? void 0 : s27.params) == null ? void 0 : i17[0], o41 = ((a25 = (r19 = e15.request) == null ? void 0 : r19.params) == null ? void 0 : a25[1]) || [];
         if (!c32) throw new Error("Missing address parameter in `wallet_getCapabilities` request");
-        const p17 = this.client.session.get(e15.topic), l22 = ((n25 = p17?.sessionProperties) == null ? void 0 : n25.capabilities) || {}, h20 = o41.length > 0 ? o41.join(",") : `0x${this.chainId.toString(16)}`, m12 = `${c32}${h20}`, u35 = l22?.[m12];
-        if (u35) return u35;
+        const p17 = this.client.session.get(e15.topic), l22 = ((n25 = p17?.sessionProperties) == null ? void 0 : n25.capabilities) || {}, h20 = o41.length > 0 ? o41.join(",") : `0x${this.chainId.toString(16)}`, m12 = `${c32}${h20}`, u37 = l22?.[m12];
+        if (u37) return u37;
         let _10;
         try {
           _10 = qt6(p17, c32, o41);
@@ -220456,7 +220452,7 @@ var init_ReownAuthentication = __esm({
           return [];
         }
       }
-      async revokeSession(_chainId3, _address) {
+      async revokeSession(_chainId, _address) {
         return Promise.resolve(this.clearStorageTokens());
       }
       async setSessions(sessions) {
@@ -221979,7 +221975,7 @@ var init_appkit_base_client = __esm({
             const connector = connectors.find((c32) => {
               const isConnectorId = c32.id === connectorId;
               const isRdns = c32.info?.rdns === connectorId;
-              const hasMultiChainConnector = c32.connectors?.some((_c4) => _c4.id === connectorId || _c4.info?.rdns === connectorId);
+              const hasMultiChainConnector = c32.connectors?.some((_c2) => _c2.id === connectorId || _c2.info?.rdns === connectorId);
               return isConnectorId || isRdns || Boolean(hasMultiChainConnector);
             });
             if (connector) {
@@ -222673,15 +222669,15 @@ var init_static = __esm({
     n13 = (t48) => (r19, ...e15) => {
       const a25 = e15.length;
       let s27, i17;
-      const n25 = [], u35 = [];
+      const n25 = [], u37 = [];
       let c32, $13 = 0, f34 = false;
       for (; $13 < a25; ) {
         for (c32 = r19[$13]; $13 < a25 && void 0 !== (i17 = e15[$13], s27 = o16(i17)); ) c32 += s27 + r19[++$13], f34 = true;
-        $13 !== a25 && u35.push(i17), n25.push(c32), $13++;
+        $13 !== a25 && u37.push(i17), n25.push(c32), $13++;
       }
       if ($13 === a25 && n25.push(r19[a25]), f34) {
         const t49 = n25.join("$$lit$$");
-        void 0 === (r19 = l11.get(t49)) && (n25.raw = n25, l11.set(t49, r19 = n25)), e15 = u35;
+        void 0 === (r19 = l11.get(t49)) && (n25.raw = n25, l11.set(t49, r19 = n25)), e15 = u37;
       }
       return t48(r19, ...e15);
     };
@@ -223269,11 +223265,11 @@ var init_css_tag2 = __esm({
     };
     h11 = (e15) => new l12(typeof e15 == "string" ? e15 : e15 + "", void 0, a10);
     p12 = (e15, ...s27) => {
-      const t48 = e15.length === 1 ? e15[0] : s27.reduce((o41, S17, u35) => o41 + ((n25) => {
+      const t48 = e15.length === 1 ? e15[0] : s27.reduce((o41, S17, u37) => o41 + ((n25) => {
         if (n25._$cssResult$ === true) return n25.cssText;
         if (typeof n25 == "number") return n25;
         throw Error("Value passed to 'css' function must be a 'css' function result: " + n25 + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-      })(S17) + e15[u35 + 1], e15[0]);
+      })(S17) + e15[u37 + 1], e15[0]);
       return new l12(t48, e15, a10);
     };
     d13 = (e15, s27) => {
@@ -223599,13 +223595,13 @@ var init_lit_html2 = __esm({
       }
       return [z11(h20, o41 + (h20[e15] || "<?>") + (t48 === 2 ? "</svg>" : "")), s27];
     };
-    T19 = class _T2 {
+    T19 = class _T {
       constructor({ strings: t48, _$litType$: e15 }, s27) {
         let i17;
         this.parts = [];
         let o41 = 0, n25 = 0;
         const A14 = t48.length - 1, r19 = this.parts, [a25, $13] = q6(t48, e15);
-        if (this.el = _T2.createElement(a25, s27), g9.currentNode = this.el.content, e15 === 2) {
+        if (this.el = _T.createElement(a25, s27), g9.currentNode = this.el.content, e15 === 2) {
           const l22 = this.el.content.firstChild;
           l22.replaceWith(...l22.childNodes);
         }
@@ -223665,7 +223661,7 @@ var init_lit_html2 = __esm({
         for (const s27 of this._$AV) s27 !== void 0 && (s27.strings !== void 0 ? (s27._$AI(t48, s27, e15), e15 += s27.strings.length - 2) : s27._$AI(t48[e15])), e15++;
       }
     };
-    b13 = class _b3 {
+    b13 = class _b {
       get _$AU() {
         var t48, e15;
         return (e15 = (t48 = this._$AM) == null ? void 0 : t48._$AU) != null ? e15 : this._$Cv;
@@ -223714,7 +223710,7 @@ var init_lit_html2 = __esm({
         D8(this._$AH) || (this._$AH = [], this._$AR());
         const e15 = this._$AH;
         let s27, i17 = 0;
-        for (const o41 of t48) i17 === e15.length ? e15.push(s27 = new _b3(this.S(x13()), this.S(x13()), this, this.options)) : s27 = e15[i17], s27._$AI(o41), i17++;
+        for (const o41 of t48) i17 === e15.length ? e15.push(s27 = new _b(this.S(x13()), this.S(x13()), this, this.options)) : s27 = e15[i17], s27._$AI(o41), i17++;
         i17 < e15.length && (this._$AR(s27 && s27._$AB.nextSibling, i17), e15.length = i17);
       }
       _$AR(t48 = this._$AA.nextSibling, e15) {
@@ -233409,12 +233405,12 @@ var require_dijkstra = __commonJS({
         costs[s27] = 0;
         var open = dijkstra.PriorityQueue.make();
         open.push(s27, 0);
-        var closest, u35, v20, cost_of_s_to_u, adjacent_nodes, cost_of_e, cost_of_s_to_u_plus_cost_of_e, cost_of_s_to_v, first_visit;
+        var closest, u37, v20, cost_of_s_to_u, adjacent_nodes, cost_of_e, cost_of_s_to_u_plus_cost_of_e, cost_of_s_to_v, first_visit;
         while (!open.empty()) {
           closest = open.pop();
-          u35 = closest.value;
+          u37 = closest.value;
           cost_of_s_to_u = closest.cost;
-          adjacent_nodes = graph[u35] || {};
+          adjacent_nodes = graph[u37] || {};
           for (v20 in adjacent_nodes) {
             if (adjacent_nodes.hasOwnProperty(v20)) {
               cost_of_e = adjacent_nodes[v20];
@@ -233424,7 +233420,7 @@ var require_dijkstra = __commonJS({
               if (first_visit || cost_of_s_to_v > cost_of_s_to_u_plus_cost_of_e) {
                 costs[v20] = cost_of_s_to_u_plus_cost_of_e;
                 open.push(v20, cost_of_s_to_u_plus_cost_of_e);
-                predecessors[v20] = u35;
+                predecessors[v20] = u37;
               }
             }
           }
@@ -233437,12 +233433,12 @@ var require_dijkstra = __commonJS({
       },
       extract_shortest_path_from_predecessor_list: function(predecessors, d20) {
         var nodes = [];
-        var u35 = d20;
+        var u37 = d20;
         var predecessor;
-        while (u35) {
-          nodes.push(u35);
-          predecessor = predecessors[u35];
-          u35 = predecessors[u35];
+        while (u37) {
+          nodes.push(u37);
+          predecessor = predecessors[u37];
+          u37 = predecessors[u37];
         }
         nodes.reverse();
         return nodes;
@@ -235297,7 +235293,7 @@ var init_async_directive = __esm({
       }
     };
     c31 = (i17) => {
-      i17.type == t4.CHILD && (i17._$AP ?? (i17._$AP = n23), i17._$AQ ?? (i17._$AQ = h18));
+      i17.type == t4.CHILD && (i17._$AP ??= n23, i17._$AQ ??= h18);
     };
     f31 = class extends i7 {
       constructor() {
@@ -244779,7 +244775,7 @@ var init_appkit_core = __esm({
           ConnectionController.finalizeWcConnection(address);
         }
       }
-      async syncIdentity(_request3) {
+      async syncIdentity(_request) {
         return Promise.resolve();
       }
       async syncBalance(_params) {
@@ -245364,7 +245360,7 @@ function walletConnect(parameters) {
       const accounts = await this.getAccounts();
       config2.emitter.emit("connect", { accounts, chainId });
     },
-    async onDisconnect(_error2) {
+    async onDisconnect(_error) {
       this.setRequestedChainsIds([]);
       config2.emitter.emit("disconnect");
       const provider = await this.getProvider();
@@ -245655,10 +245651,10 @@ var require_models = __commonJS({
         if (typeof b16 !== "function" && b16 !== null)
           throw new TypeError("Class extends value " + String(b16) + " is not a constructor or null");
         extendStatics3(d20, b16);
-        function __2() {
+        function __() {
           this.constructor = d20;
         }
-        d20.prototype = b16 === null ? Object.create(b16) : (__2.prototype = b16.prototype, new __2());
+        d20.prototype = b16 === null ? Object.create(b16) : (__.prototype = b16.prototype, new __());
       };
     })();
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -245934,13 +245930,13 @@ var require_client = __commonJS({
         JSONRPCClient3.prototype.requestWithID = function(method, params, clientParams, id2) {
           return __awaiter3(this, void 0, void 0, function() {
             var request2, response;
-            return __generator3(this, function(_a16) {
-              switch (_a16.label) {
+            return __generator3(this, function(_a2) {
+              switch (_a2.label) {
                 case 0:
                   request2 = (0, models_1.createJSONRPCRequest)(id2, method, params);
                   return [4, this.requestAdvanced(request2, clientParams)];
                 case 1:
-                  response = _a16.sent();
+                  response = _a2.sent();
                   if (response.result !== void 0 && !response.error) {
                     return [2, response.result];
                   } else if (response.result === void 0 && response.error) {
@@ -245994,7 +245990,7 @@ var require_client = __commonJS({
         };
         JSONRPCClient3.prototype.send = function(payload, clientParams) {
           return __awaiter3(this, void 0, void 0, function() {
-            return __generator3(this, function(_a16) {
+            return __generator3(this, function(_a2) {
               return [2, this._send(payload, clientParams)];
             });
           });
@@ -246176,11 +246172,11 @@ var require_server = __commonJS({
           if (options === void 0) {
             options = {};
           }
-          var _a16;
+          var _a2;
           this.mapErrorToJSONRPCErrorResponse = defaultMapErrorToJSONRPCErrorResponse;
           this.nameToMethodDictionary = {};
           this.middleware = null;
-          this.errorListener = (_a16 = options.errorListener) !== null && _a16 !== void 0 ? _a16 : console.warn;
+          this.errorListener = (_a2 = options.errorListener) !== null && _a2 !== void 0 ? _a2 : console.warn;
         }
         JSONRPCServer3.prototype.hasMethod = function(name2) {
           return !!this.nameToMethodDictionary[name2];
@@ -246200,8 +246196,8 @@ var require_server = __commonJS({
           };
         };
         JSONRPCServer3.prototype.addMethodAdvanced = function(name2, method) {
-          var _a16;
-          this.nameToMethodDictionary = __assign3(__assign3({}, this.nameToMethodDictionary), (_a16 = {}, _a16[name2] = method, _a16));
+          var _a2;
+          this.nameToMethodDictionary = __assign3(__assign3({}, this.nameToMethodDictionary), (_a2 = {}, _a2[name2] = method, _a2));
         };
         JSONRPCServer3.prototype.receiveJSON = function(json, serverParams) {
           var request2 = this.tryParseRequestJSON(json);
@@ -246214,7 +246210,7 @@ var require_server = __commonJS({
         JSONRPCServer3.prototype.tryParseRequestJSON = function(json) {
           try {
             return JSON.parse(json);
-          } catch (_a16) {
+          } catch (_a2) {
             return null;
           }
         };
@@ -246229,14 +246225,14 @@ var require_server = __commonJS({
           return __awaiter3(this, void 0, void 0, function() {
             var responses;
             var _this = this;
-            return __generator3(this, function(_a16) {
-              switch (_a16.label) {
+            return __generator3(this, function(_a2) {
+              switch (_a2.label) {
                 case 0:
                   return [4, Promise.all(requests.map(function(request2) {
                     return _this.receiveSingle(request2, serverParams);
                   }))];
                 case 1:
-                  responses = _a16.sent().filter(isNonNull);
+                  responses = _a2.sent().filter(isNonNull);
                   if (responses.length === 1) {
                     return [2, responses[0]];
                   } else if (responses.length) {
@@ -246255,8 +246251,8 @@ var require_server = __commonJS({
         JSONRPCServer3.prototype.receiveSingle = function(request2, serverParams) {
           return __awaiter3(this, void 0, void 0, function() {
             var method, response;
-            return __generator3(this, function(_a16) {
-              switch (_a16.label) {
+            return __generator3(this, function(_a2) {
+              switch (_a2.label) {
                 case 0:
                   method = this.nameToMethodDictionary[request2.method];
                   if (!!(0, models_1.isJSONRPCRequest)(request2)) return [3, 1];
@@ -246264,7 +246260,7 @@ var require_server = __commonJS({
                 case 1:
                   return [4, this.callMethod(method, request2, serverParams)];
                 case 2:
-                  response = _a16.sent();
+                  response = _a2.sent();
                   return [2, mapResponse(request2, response)];
               }
             });
@@ -246272,8 +246268,8 @@ var require_server = __commonJS({
         };
         JSONRPCServer3.prototype.applyMiddleware = function() {
           var middlewares = [];
-          for (var _i4 = 0; _i4 < arguments.length; _i4++) {
-            middlewares[_i4] = arguments[_i4];
+          for (var _i3 = 0; _i3 < arguments.length; _i3++) {
+            middlewares[_i3] = arguments[_i3];
           }
           if (this.middleware) {
             this.middleware = this.combineMiddlewares(__spreadArray2([
@@ -246343,8 +246339,8 @@ var require_server = __commonJS({
       }
     };
     var defaultMapErrorToJSONRPCErrorResponse = function(id2, error2) {
-      var _a16;
-      var message = (_a16 = error2 === null || error2 === void 0 ? void 0 : error2.message) !== null && _a16 !== void 0 ? _a16 : "An unexpected error occurred";
+      var _a2;
+      var message = (_a2 = error2 === null || error2 === void 0 ? void 0 : error2.message) !== null && _a2 !== void 0 ? _a2 : "An unexpected error occurred";
       var code2 = internal_1.DefaultErrorCode;
       var data;
       if (error2 instanceof models_1.JSONRPCErrorException) {
@@ -246475,18 +246471,18 @@ var require_server_and_client = __commonJS({
           if (options === void 0) {
             options = {};
           }
-          var _a16;
+          var _a2;
           this.server = server;
           this.client = client;
-          this.errorListener = (_a16 = options.errorListener) !== null && _a16 !== void 0 ? _a16 : console.warn;
+          this.errorListener = (_a2 = options.errorListener) !== null && _a2 !== void 0 ? _a2 : console.warn;
         }
         JSONRPCServerAndClient2.prototype.applyServerMiddleware = function() {
-          var _a16;
+          var _a2;
           var middlewares = [];
-          for (var _i4 = 0; _i4 < arguments.length; _i4++) {
-            middlewares[_i4] = arguments[_i4];
+          for (var _i3 = 0; _i3 < arguments.length; _i3++) {
+            middlewares[_i3] = arguments[_i3];
           }
-          (_a16 = this.server).applyMiddleware.apply(_a16, middlewares);
+          (_a2 = this.server).applyMiddleware.apply(_a2, middlewares);
         };
         JSONRPCServerAndClient2.prototype.hasMethod = function(name2) {
           return this.server.hasMethod(name2);
@@ -246518,8 +246514,8 @@ var require_server_and_client = __commonJS({
         JSONRPCServerAndClient2.prototype.receiveAndSend = function(payload, serverParams, clientParams) {
           return __awaiter3(this, void 0, void 0, function() {
             var response, message;
-            return __generator3(this, function(_a16) {
-              switch (_a16.label) {
+            return __generator3(this, function(_a2) {
+              switch (_a2.label) {
                 case 0:
                   if (!((0, models_1.isJSONRPCResponse)(payload) || (0, models_1.isJSONRPCResponses)(payload))) return [3, 1];
                   this.client.receive(payload);
@@ -246528,7 +246524,7 @@ var require_server_and_client = __commonJS({
                   if (!((0, models_1.isJSONRPCRequest)(payload) || (0, models_1.isJSONRPCRequests)(payload))) return [3, 3];
                   return [4, this.server.receive(payload, serverParams)];
                 case 2:
-                  response = _a16.sent();
+                  response = _a2.sent();
                   if (response) {
                     return [2, this.client.send(response, clientParams)];
                   }
@@ -246847,18 +246843,18 @@ __export(dist_exports3, {
   createWalletPopup: () => createWalletPopup,
   getUPProviderChannel: () => getUPProviderChannel
 });
-async function createWalletPopup(_url3) {
+async function createWalletPopup(_url) {
   if (typeof window === "undefined" || typeof document === "undefined") {
     throw new Error("This function can only be called in a browser environment.");
   }
-  const url = new URL(_url3);
+  const url = new URL(_url);
   const key = `up-wallet-popup-${url.hostname.replace(/\./g, "-")}${url.pathname.split("/").join("-")}`;
   const existingElement = document.getElementById(key);
   if (existingElement && existingElement._popup) {
     return { isNew: false, popup: existingElement._popup };
   }
   popupLog("Instantiating new popup");
-  const popup = new VanillaModalPopup(_url3, key);
+  const popup = new VanillaModalPopup(_url, key);
   const element = document.getElementById(key);
   if (element) {
     ;
@@ -246935,10 +246931,10 @@ function createUPClientProvider(options) {
     get isMiniApp() {
       return options?.startupPromise.catch(() => false).then(() => true);
     },
-    request: async (_method2, _params, _clientParams) => {
+    request: async (_method, _params, _clientParams) => {
       await options?.preStartupPromise;
-      const method = typeof _method2 === "string" ? _method2 : _method2.method;
-      const params = typeof _method2 === "string" ? _params : _method2.params;
+      const method = typeof _method === "string" ? _method : _method.method;
+      const params = typeof _method === "string" ? _params : _method.params;
       if (!options?.client) {
         if ((options?.isPopup || options.isIframe) && (method === "wallet_requestPermissions" || method === "eth_sendTransaction" || method === "eth_requestAccounts" || method === "eth_accounts" && provider.accounts?.length === 0)) {
           await options?.allocateConnection();
@@ -247010,7 +247006,7 @@ function createUPClientProvider(options) {
       if (method === "eth_accounts") {
         return provider.accounts;
       }
-      const clientParams = typeof _method2 === "string" ? _clientParams : _params;
+      const clientParams = typeof _method === "string" ? _clientParams : _params;
       if (method === "up_contextAccounts") {
         return options.contextAccounts();
       }
@@ -247307,9 +247303,9 @@ function createClientUPProvider(authURL, search2 = true) {
           }
           break;
         case "wallet_switchEthereumChain": {
-          const { chainId: _chainId3 } = params?.[0];
-          if (_chainId3) {
-            chainId = Number(_chainId3);
+          const { chainId: _chainId } = params?.[0];
+          if (_chainId) {
+            chainId = Number(_chainId);
             persist3();
             remote.emit("chainChanged", chainId);
           }
@@ -247388,15 +247384,15 @@ function createClientUPProvider(authURL, search2 = true) {
       if (typeof method === "string") {
         return await wrapper(method, params);
       }
-      const { method: _method2, params: _params } = method;
-      return await wrapper(_method2, _params);
+      const { method: _method, params: _params } = method;
+      return await wrapper(_method, _params);
     };
     await doSearch(client);
   };
   const options = {
     chainId: () => chainId,
-    switchChainId: (_chainId3) => {
-      chainId = _chainId3;
+    switchChainId: (_chainId) => {
+      chainId = _chainId;
       persist3();
       remote.emit("chainChanged", chainId);
     },
@@ -247579,11 +247575,11 @@ function createClientUPProvider(authURL, search2 = true) {
                 client.receive({ ...response, id: item.id });
                 resolve2();
               } else if (response.error) {
-                const { error: _error2, jsonrpc } = response;
+                const { error: _error, jsonrpc } = response;
                 const { method, params, id: id2 } = item;
                 const error2 = {
-                  ..._error2,
-                  message: `${_error2.message} ${JSON.stringify(method)}(${JSON.stringify(params)})`
+                  ..._error,
+                  message: `${_error.message} ${JSON.stringify(method)}(${JSON.stringify(params)})`
                 };
                 console.error("error", { error: error2, method, params, id: id2, jsonrpc });
                 client.receive({ ...response, id: item.id });
@@ -247670,11 +247666,11 @@ function createClientUPProvider(authURL, search2 = true) {
                   client.receive({ ...response, id: item.id });
                   resolve2();
                 } else if (response.error) {
-                  const { error: _error2, jsonrpc } = response;
+                  const { error: _error, jsonrpc } = response;
                   const { method, params, id: id2 } = item;
                   const error2 = {
-                    ..._error2,
-                    message: `${_error2.message} ${JSON.stringify(method)}(${JSON.stringify(params)})`
+                    ..._error,
+                    message: `${_error.message} ${JSON.stringify(method)}(${JSON.stringify(params)})`
                   };
                   console.error("error", { error: error2, method, params, id: id2, jsonrpc });
                   client.receive({ ...response, id: item.id });
@@ -248080,14 +248076,14 @@ function _createUPProviderConnector(channels, options) {
                 await item.setRpcUrls(options.rpcUrls);
               }
             }
-            const _chainId3 = Number(
+            const _chainId = Number(
               await options.provider?.request({
                 method: "eth_chainId",
                 params: []
               }) || options.chainId
             );
-            if (_chainId3 !== options.chainId) {
-              options.chainId = _chainId3;
+            if (_chainId !== options.chainId) {
+              options.chainId = _chainId;
               for (const item of connector.channels.values()) {
                 await item.setChainId(options.chainId);
               }
@@ -248215,9 +248211,9 @@ function createUPProviderConnector(provider, rpcUrls) {
       );
       server.applyMiddleware(async (_10, request2) => {
         await options.promise;
-        const { method: _method2, params: _params, id: id2, jsonrpc } = request2;
-        const method = typeof _method2 === "string" ? _method2 : _method2.method;
-        const params = typeof _method2 === "string" ? _params : _method2.params;
+        const { method: _method, params: _params, id: id2, jsonrpc } = request2;
+        const method = typeof _method === "string" ? _method : _method.method;
+        const params = typeof _method === "string" ? _params : _method.params;
         switch (method) {
           case "chainChanged":
             serverLog("short circuit response", request2, [options.chainId]);
@@ -249921,9 +249917,9 @@ function guessKeyTypeFromKeyName(keyName) {
   }
   return "Singleton";
 }
-function decodeKeyValue(valueContent, valueType, _value2, name2) {
+function decodeKeyValue(valueContent, valueType, _value, name2) {
   const valueContentEncodingMethods = valueContentEncodingMap(valueContent);
-  let value = _value2;
+  let value = _value;
   if (!valueContentEncodingMethods && valueContent.slice(0, 2) !== "0x") {
     throw new Error(
       `The valueContent "${valueContent}" for "${typeof name2 === "object" ? name2.name : name2}" is not supported.`
@@ -250878,13 +250874,13 @@ var init_build = __esm({
           return {
             type: "unknown",
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
-            encode: (_value2) => {
+            encode: (_value) => {
               throw new Error(
                 `Could not encode unknown (${valueContent}) valueContent.`
               );
             },
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
-            decode: (_value2) => {
+            decode: (_value) => {
               throw new Error(
                 `Could not decode unknown (${valueContent}) valueContent.`
               );
@@ -251987,7 +251983,7 @@ var init_abi3 = __esm({
 });
 
 // ../node_modules/@lukso/transaction-decoder/node_modules/lru-cache/dist/esm/browser/index.min.js
-var L7, S16, W10, M17, D9, j14, I7, P14, k12, T21, G8, O13, _a7, _o4, R8, _a8, _b, _o5, _c3, _S, _O, _w, _M, _I, _m, _n5, _b2, _s3, _i3, _t7, _l, _u, _a9, _h, _y, _r6, __, _F, _d, _g, _T, _U, _f2, _x, _u_instances, k_fn, _D, _v2, _H, _p, X_fn, _R, _j, _N, A_fn, z_fn, V_fn, W_fn, G_fn, Y_fn, J_fn, P_fn, e_fn, B_fn, K_fn, Q_fn, C_fn, $_fn, L_fn, E_fn, q_fn, _c2, U12;
+var L7, S16, W10, M17, D9, j14, I7, P14, k12, T21, G8, O13, R8, U12;
 var init_index_min = __esm({
   "../node_modules/@lukso/transaction-decoder/node_modules/lru-cache/dist/esm/browser/index.min.js"() {
     L7 = { hasSubscribers: false };
@@ -251997,30 +251993,31 @@ var init_index_min = __esm({
     D9 = () => S16.hasSubscribers || W10.hasSubscribers;
     j14 = /* @__PURE__ */ new Set();
     I7 = typeof process == "object" && process ? process : {};
-    P14 = (u35, e15, t48, i17) => {
-      typeof I7.emitWarning == "function" ? I7.emitWarning(u35, e15, t48, i17) : console.error(`[${t48}] ${e15}: ${u35}`);
+    P14 = (u37, e15, t48, i17) => {
+      typeof I7.emitWarning == "function" ? I7.emitWarning(u37, e15, t48, i17) : console.error(`[${t48}] ${e15}: ${u37}`);
     };
-    k12 = (u35) => !j14.has(u35);
-    T21 = (u35) => !!u35 && u35 === Math.floor(u35) && u35 > 0 && isFinite(u35);
-    G8 = (u35) => T21(u35) ? u35 <= Math.pow(2, 8) ? Uint8Array : u35 <= Math.pow(2, 16) ? Uint16Array : u35 <= Math.pow(2, 32) ? Uint32Array : u35 <= Number.MAX_SAFE_INTEGER ? O13 : null : null;
+    k12 = (u37) => !j14.has(u37);
+    T21 = (u37) => !!u37 && u37 === Math.floor(u37) && u37 > 0 && isFinite(u37);
+    G8 = (u37) => T21(u37) ? u37 <= Math.pow(2, 8) ? Uint8Array : u37 <= Math.pow(2, 16) ? Uint16Array : u37 <= Math.pow(2, 32) ? Uint32Array : u37 <= Number.MAX_SAFE_INTEGER ? O13 : null : null;
     O13 = class extends Array {
       constructor(e15) {
         super(e15), this.fill(0);
       }
     };
-    R8 = (_a7 = class {
-      constructor(e15, t48) {
-        __publicField(this, "heap");
-        __publicField(this, "length");
-        if (!__privateGet(_a7, _o4)) throw new TypeError("instantiate Stack using Stack.create(n)");
-        this.heap = new t48(e15), this.length = 0;
-      }
+    R8 = class u35 {
+      heap;
+      length;
+      static #o = false;
       static create(e15) {
         let t48 = G8(e15);
         if (!t48) return [];
-        __privateSet(_a7, _o4, true);
-        let i17 = new _a7(e15, t48);
-        return __privateSet(_a7, _o4, false), i17;
+        u35.#o = true;
+        let i17 = new u35(e15, t48);
+        return u35.#o = false, i17;
+      }
+      constructor(e15, t48) {
+        if (!u35.#o) throw new TypeError("instantiate Stack using Stack.create(n)");
+        this.heap = new t48(e15), this.length = 0;
       }
       push(e15) {
         this.heap[this.length++] = e15;
@@ -252028,230 +252025,289 @@ var init_index_min = __esm({
       pop() {
         return this.heap[--this.length];
       }
-    }, _o4 = new WeakMap(), __privateAdd(_a7, _o4, false), _a7);
-    U12 = (_c2 = class {
+    };
+    U12 = class u36 {
+      #o;
+      #c;
+      #S;
+      #O;
+      #w;
+      #M;
+      #I;
+      #m;
+      get perf() {
+        return this.#m;
+      }
+      ttl;
+      ttlResolution;
+      ttlAutopurge;
+      updateAgeOnGet;
+      updateAgeOnHas;
+      allowStale;
+      noDisposeOnSet;
+      noUpdateTTL;
+      maxEntrySize;
+      sizeCalculation;
+      noDeleteOnFetchRejection;
+      noDeleteOnStaleGet;
+      allowStaleOnFetchAbort;
+      allowStaleOnFetchRejection;
+      ignoreFetchAbort;
+      backgroundFetchSize;
+      #n;
+      #b;
+      #s;
+      #i;
+      #t;
+      #l;
+      #u;
+      #a;
+      #h;
+      #y;
+      #r;
+      #_;
+      #F;
+      #d;
+      #g;
+      #T;
+      #U;
+      #f;
+      #x;
+      static unsafeExposeInternals(e15) {
+        return { starts: e15.#F, ttls: e15.#d, autopurgeTimers: e15.#g, sizes: e15.#_, keyMap: e15.#s, keyList: e15.#i, valList: e15.#t, next: e15.#l, prev: e15.#u, get head() {
+          return e15.#a;
+        }, get tail() {
+          return e15.#h;
+        }, free: e15.#y, isBackgroundFetch: (t48) => e15.#e(t48), backgroundFetch: (t48, i17, s27, n25) => e15.#P(t48, i17, s27, n25), moveToTail: (t48) => e15.#L(t48), indexes: (t48) => e15.#A(t48), rindexes: (t48) => e15.#z(t48), isStale: (t48) => e15.#p(t48) };
+      }
+      get max() {
+        return this.#o;
+      }
+      get maxSize() {
+        return this.#c;
+      }
+      get calculatedSize() {
+        return this.#b;
+      }
+      get size() {
+        return this.#n;
+      }
+      get fetchMethod() {
+        return this.#M;
+      }
+      get memoMethod() {
+        return this.#I;
+      }
+      get dispose() {
+        return this.#S;
+      }
+      get onInsert() {
+        return this.#O;
+      }
+      get disposeAfter() {
+        return this.#w;
+      }
       constructor(e15) {
-        __privateAdd(this, _u_instances);
-        __privateAdd(this, _o5);
-        __privateAdd(this, _c3);
-        __privateAdd(this, _S);
-        __privateAdd(this, _O);
-        __privateAdd(this, _w);
-        __privateAdd(this, _M);
-        __privateAdd(this, _I);
-        __privateAdd(this, _m);
-        __publicField(this, "ttl");
-        __publicField(this, "ttlResolution");
-        __publicField(this, "ttlAutopurge");
-        __publicField(this, "updateAgeOnGet");
-        __publicField(this, "updateAgeOnHas");
-        __publicField(this, "allowStale");
-        __publicField(this, "noDisposeOnSet");
-        __publicField(this, "noUpdateTTL");
-        __publicField(this, "maxEntrySize");
-        __publicField(this, "sizeCalculation");
-        __publicField(this, "noDeleteOnFetchRejection");
-        __publicField(this, "noDeleteOnStaleGet");
-        __publicField(this, "allowStaleOnFetchAbort");
-        __publicField(this, "allowStaleOnFetchRejection");
-        __publicField(this, "ignoreFetchAbort");
-        __publicField(this, "backgroundFetchSize");
-        __privateAdd(this, _n5);
-        __privateAdd(this, _b2);
-        __privateAdd(this, _s3);
-        __privateAdd(this, _i3);
-        __privateAdd(this, _t7);
-        __privateAdd(this, _l);
-        __privateAdd(this, _u);
-        __privateAdd(this, _a9);
-        __privateAdd(this, _h);
-        __privateAdd(this, _y);
-        __privateAdd(this, _r6);
-        __privateAdd(this, __);
-        __privateAdd(this, _F);
-        __privateAdd(this, _d);
-        __privateAdd(this, _g);
-        __privateAdd(this, _T);
-        __privateAdd(this, _U);
-        __privateAdd(this, _f2);
-        __privateAdd(this, _x);
-        __privateAdd(this, _D, () => {
-        });
-        __privateAdd(this, _v2, () => {
-        });
-        __privateAdd(this, _H, () => {
-        });
-        __privateAdd(this, _p, () => false);
-        __privateAdd(this, _R, (e15) => {
-        });
-        __privateAdd(this, _j, (e15, t48, i17) => {
-        });
-        __privateAdd(this, _N, (e15, t48, i17, s27) => {
-          if (i17 || s27) throw new TypeError("cannot set size without setting maxSize or maxEntrySize on cache");
-          return 0;
-        });
-        __publicField(this, _a8, "LRUCache");
         let { max: t48 = 0, ttl: i17, ttlResolution: s27 = 1, ttlAutopurge: n25, updateAgeOnGet: r19, updateAgeOnHas: h20, allowStale: a25, dispose: o41, onInsert: d20, disposeAfter: y18, noDisposeOnSet: _10, noUpdateTTL: c32, maxSize: g26 = 0, maxEntrySize: f34 = 0, sizeCalculation: b16, fetchMethod: l22, memoMethod: w23, noDeleteOnFetchRejection: F8, noDeleteOnStaleGet: m12, allowStaleOnFetchRejection: p17, allowStaleOnFetchAbort: A14, ignoreFetchAbort: z12, backgroundFetchSize: C10 = 1, perf: E13 } = e15;
         if (this.backgroundFetchSize = C10, E13 !== void 0 && typeof E13?.now != "function") throw new TypeError("perf option must have a now() method if specified");
-        if (__privateSet(this, _m, E13 ?? M17), t48 !== 0 && !T21(t48)) throw new TypeError("max option must be a nonnegative integer");
+        if (this.#m = E13 ?? M17, t48 !== 0 && !T21(t48)) throw new TypeError("max option must be a nonnegative integer");
         let v20 = t48 ? G8(t48) : Array;
         if (!v20) throw new Error("invalid max value: " + t48);
-        if (__privateSet(this, _o5, t48), __privateSet(this, _c3, g26), this.maxEntrySize = f34 || __privateGet(this, _c3), this.sizeCalculation = b16, this.sizeCalculation) {
-          if (!__privateGet(this, _c3) && !this.maxEntrySize) throw new TypeError("cannot set sizeCalculation without setting maxSize or maxEntrySize");
+        if (this.#o = t48, this.#c = g26, this.maxEntrySize = f34 || this.#c, this.sizeCalculation = b16, this.sizeCalculation) {
+          if (!this.#c && !this.maxEntrySize) throw new TypeError("cannot set sizeCalculation without setting maxSize or maxEntrySize");
           if (typeof this.sizeCalculation != "function") throw new TypeError("sizeCalculation set to non-function");
         }
         if (w23 !== void 0 && typeof w23 != "function") throw new TypeError("memoMethod must be a function if defined");
-        if (__privateSet(this, _I, w23), l22 !== void 0 && typeof l22 != "function") throw new TypeError("fetchMethod must be a function if specified");
-        if (__privateSet(this, _M, l22), __privateSet(this, _U, !!l22), __privateSet(this, _s3, /* @__PURE__ */ new Map()), __privateSet(this, _i3, Array.from({ length: t48 }).fill(void 0)), __privateSet(this, _t7, Array.from({ length: t48 }).fill(void 0)), __privateSet(this, _l, new v20(t48)), __privateSet(this, _u, new v20(t48)), __privateSet(this, _a9, 0), __privateSet(this, _h, 0), __privateSet(this, _y, R8.create(t48)), __privateSet(this, _n5, 0), __privateSet(this, _b2, 0), typeof o41 == "function" && __privateSet(this, _S, o41), typeof d20 == "function" && __privateSet(this, _O, d20), typeof y18 == "function" ? (__privateSet(this, _w, y18), __privateSet(this, _r6, [])) : (__privateSet(this, _w, void 0), __privateSet(this, _r6, void 0)), __privateSet(this, _T, !!__privateGet(this, _S)), __privateSet(this, _x, !!__privateGet(this, _O)), __privateSet(this, _f2, !!__privateGet(this, _w)), this.noDisposeOnSet = !!_10, this.noUpdateTTL = !!c32, this.noDeleteOnFetchRejection = !!F8, this.allowStaleOnFetchRejection = !!p17, this.allowStaleOnFetchAbort = !!A14, this.ignoreFetchAbort = !!z12, this.maxEntrySize !== 0) {
-          if (__privateGet(this, _c3) !== 0 && !T21(__privateGet(this, _c3))) throw new TypeError("maxSize must be a positive integer if specified");
+        if (this.#I = w23, l22 !== void 0 && typeof l22 != "function") throw new TypeError("fetchMethod must be a function if specified");
+        if (this.#M = l22, this.#U = !!l22, this.#s = /* @__PURE__ */ new Map(), this.#i = Array.from({ length: t48 }).fill(void 0), this.#t = Array.from({ length: t48 }).fill(void 0), this.#l = new v20(t48), this.#u = new v20(t48), this.#a = 0, this.#h = 0, this.#y = R8.create(t48), this.#n = 0, this.#b = 0, typeof o41 == "function" && (this.#S = o41), typeof d20 == "function" && (this.#O = d20), typeof y18 == "function" ? (this.#w = y18, this.#r = []) : (this.#w = void 0, this.#r = void 0), this.#T = !!this.#S, this.#x = !!this.#O, this.#f = !!this.#w, this.noDisposeOnSet = !!_10, this.noUpdateTTL = !!c32, this.noDeleteOnFetchRejection = !!F8, this.allowStaleOnFetchRejection = !!p17, this.allowStaleOnFetchAbort = !!A14, this.ignoreFetchAbort = !!z12, this.maxEntrySize !== 0) {
+          if (this.#c !== 0 && !T21(this.#c)) throw new TypeError("maxSize must be a positive integer if specified");
           if (!T21(this.maxEntrySize)) throw new TypeError("maxEntrySize must be a positive integer if specified");
-          __privateMethod(this, _u_instances, X_fn).call(this);
+          this.#X();
         }
         if (this.allowStale = !!a25, this.noDeleteOnStaleGet = !!m12, this.updateAgeOnGet = !!r19, this.updateAgeOnHas = !!h20, this.ttlResolution = T21(s27) || s27 === 0 ? s27 : 1, this.ttlAutopurge = !!n25, this.ttl = i17 || 0, this.ttl) {
           if (!T21(this.ttl)) throw new TypeError("ttl must be a positive integer if specified");
-          __privateMethod(this, _u_instances, k_fn).call(this);
+          this.#k();
         }
-        if (__privateGet(this, _o5) === 0 && this.ttl === 0 && __privateGet(this, _c3) === 0) throw new TypeError("At least one of max, maxSize, or ttl is required");
-        if (!this.ttlAutopurge && !__privateGet(this, _o5) && !__privateGet(this, _c3)) {
+        if (this.#o === 0 && this.ttl === 0 && this.#c === 0) throw new TypeError("At least one of max, maxSize, or ttl is required");
+        if (!this.ttlAutopurge && !this.#o && !this.#c) {
           let x15 = "LRU_CACHE_UNBOUNDED";
-          k12(x15) && (j14.add(x15), P14("TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.", "UnboundedCacheWarning", x15, _c2));
+          k12(x15) && (j14.add(x15), P14("TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.", "UnboundedCacheWarning", x15, u36));
         }
-      }
-      get perf() {
-        return __privateGet(this, _m);
-      }
-      static unsafeExposeInternals(e15) {
-        return { starts: __privateGet(e15, _F), ttls: __privateGet(e15, _d), autopurgeTimers: __privateGet(e15, _g), sizes: __privateGet(e15, __), keyMap: __privateGet(e15, _s3), keyList: __privateGet(e15, _i3), valList: __privateGet(e15, _t7), next: __privateGet(e15, _l), prev: __privateGet(e15, _u), get head() {
-          return __privateGet(e15, _a9);
-        }, get tail() {
-          return __privateGet(e15, _h);
-        }, free: __privateGet(e15, _y), isBackgroundFetch: (t48) => {
-          var _a16;
-          return __privateMethod(_a16 = e15, _u_instances, e_fn).call(_a16, t48);
-        }, backgroundFetch: (t48, i17, s27, n25) => {
-          var _a16;
-          return __privateMethod(_a16 = e15, _u_instances, P_fn).call(_a16, t48, i17, s27, n25);
-        }, moveToTail: (t48) => {
-          var _a16;
-          return __privateMethod(_a16 = e15, _u_instances, L_fn).call(_a16, t48);
-        }, indexes: (t48) => {
-          var _a16;
-          return __privateMethod(_a16 = e15, _u_instances, A_fn).call(_a16, t48);
-        }, rindexes: (t48) => {
-          var _a16;
-          return __privateMethod(_a16 = e15, _u_instances, z_fn).call(_a16, t48);
-        }, isStale: (t48) => {
-          var _a16;
-          return __privateGet(_a16 = e15, _p).call(_a16, t48);
-        } };
-      }
-      get max() {
-        return __privateGet(this, _o5);
-      }
-      get maxSize() {
-        return __privateGet(this, _c3);
-      }
-      get calculatedSize() {
-        return __privateGet(this, _b2);
-      }
-      get size() {
-        return __privateGet(this, _n5);
-      }
-      get fetchMethod() {
-        return __privateGet(this, _M);
-      }
-      get memoMethod() {
-        return __privateGet(this, _I);
-      }
-      get dispose() {
-        return __privateGet(this, _S);
-      }
-      get onInsert() {
-        return __privateGet(this, _O);
-      }
-      get disposeAfter() {
-        return __privateGet(this, _w);
       }
       getRemainingTTL(e15) {
-        return __privateGet(this, _s3).has(e15) ? 1 / 0 : 0;
+        return this.#s.has(e15) ? 1 / 0 : 0;
+      }
+      #k() {
+        let e15 = new O13(this.#o), t48 = new O13(this.#o);
+        this.#d = e15, this.#F = t48;
+        let i17 = this.ttlAutopurge ? Array.from({ length: this.#o }) : void 0;
+        this.#g = i17, this.#H = (h20, a25, o41 = this.#m.now()) => {
+          t48[h20] = a25 !== 0 ? o41 : 0, e15[h20] = a25, s27(h20, a25);
+        }, this.#D = (h20) => {
+          t48[h20] = e15[h20] !== 0 ? this.#m.now() : 0, s27(h20, e15[h20]);
+        };
+        let s27 = this.ttlAutopurge ? (h20, a25) => {
+          if (i17?.[h20] && (clearTimeout(i17[h20]), i17[h20] = void 0), a25 && a25 !== 0 && i17) {
+            let o41 = setTimeout(() => {
+              this.#p(h20) && this.#E(this.#i[h20], "expire");
+            }, a25 + 1);
+            o41.unref && o41.unref(), i17[h20] = o41;
+          }
+        } : () => {
+        };
+        this.#v = (h20, a25) => {
+          if (e15[a25]) {
+            let o41 = e15[a25], d20 = t48[a25];
+            if (!o41 || !d20) return;
+            h20.ttl = o41, h20.start = d20, h20.now = n25 || r19();
+            let y18 = h20.now - d20;
+            h20.remainingTTL = o41 - y18;
+          }
+        };
+        let n25 = 0, r19 = () => {
+          let h20 = this.#m.now();
+          if (this.ttlResolution > 0) {
+            n25 = h20;
+            let a25 = setTimeout(() => n25 = 0, this.ttlResolution);
+            a25.unref && a25.unref();
+          }
+          return h20;
+        };
+        this.getRemainingTTL = (h20) => {
+          let a25 = this.#s.get(h20);
+          if (a25 === void 0) return 0;
+          let o41 = e15[a25], d20 = t48[a25];
+          if (!o41 || !d20) return 1 / 0;
+          let y18 = (n25 || r19()) - d20;
+          return o41 - y18;
+        }, this.#p = (h20) => {
+          let a25 = t48[h20], o41 = e15[h20];
+          return !!o41 && !!a25 && (n25 || r19()) - a25 > o41;
+        };
+      }
+      #D = () => {
+      };
+      #v = () => {
+      };
+      #H = () => {
+      };
+      #p = () => false;
+      #X() {
+        let e15 = new O13(this.#o);
+        this.#b = 0, this.#_ = e15, this.#R = (t48) => {
+          this.#b -= e15[t48], e15[t48] = 0;
+        }, this.#N = (t48, i17, s27, n25) => {
+          if (!T21(s27)) {
+            if (this.#e(i17)) return this.backgroundFetchSize;
+            if (n25) {
+              if (typeof n25 != "function") throw new TypeError("sizeCalculation must be a function");
+              if (s27 = n25(i17, t48), !T21(s27)) throw new TypeError("sizeCalculation return invalid (expect positive integer)");
+            } else throw new TypeError("invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.");
+          }
+          return s27;
+        }, this.#j = (t48, i17, s27) => {
+          if (e15[t48] = i17, this.#c) {
+            let n25 = this.#c - e15[t48];
+            for (; this.#b > n25; ) this.#G(true);
+          }
+          this.#b += e15[t48], s27 && (s27.entrySize = i17, s27.totalCalculatedSize = this.#b);
+        };
+      }
+      #R = (e15) => {
+      };
+      #j = (e15, t48, i17) => {
+      };
+      #N = (e15, t48, i17, s27) => {
+        if (i17 || s27) throw new TypeError("cannot set size without setting maxSize or maxEntrySize on cache");
+        return 0;
+      };
+      *#A({ allowStale: e15 = this.allowStale } = {}) {
+        if (this.#n) for (let t48 = this.#h; this.#V(t48) && ((e15 || !this.#p(t48)) && (yield t48), t48 !== this.#a); ) t48 = this.#u[t48];
+      }
+      *#z({ allowStale: e15 = this.allowStale } = {}) {
+        if (this.#n) for (let t48 = this.#a; this.#V(t48) && ((e15 || !this.#p(t48)) && (yield t48), t48 !== this.#h); ) t48 = this.#l[t48];
+      }
+      #V(e15) {
+        return e15 !== void 0 && this.#s.get(this.#i[e15]) === e15;
       }
       *entries() {
-        for (let e15 of __privateMethod(this, _u_instances, A_fn).call(this)) __privateGet(this, _t7)[e15] !== void 0 && __privateGet(this, _i3)[e15] !== void 0 && !__privateMethod(this, _u_instances, e_fn).call(this, __privateGet(this, _t7)[e15]) && (yield [__privateGet(this, _i3)[e15], __privateGet(this, _t7)[e15]]);
+        for (let e15 of this.#A()) this.#t[e15] !== void 0 && this.#i[e15] !== void 0 && !this.#e(this.#t[e15]) && (yield [this.#i[e15], this.#t[e15]]);
       }
       *rentries() {
-        for (let e15 of __privateMethod(this, _u_instances, z_fn).call(this)) __privateGet(this, _t7)[e15] !== void 0 && __privateGet(this, _i3)[e15] !== void 0 && !__privateMethod(this, _u_instances, e_fn).call(this, __privateGet(this, _t7)[e15]) && (yield [__privateGet(this, _i3)[e15], __privateGet(this, _t7)[e15]]);
+        for (let e15 of this.#z()) this.#t[e15] !== void 0 && this.#i[e15] !== void 0 && !this.#e(this.#t[e15]) && (yield [this.#i[e15], this.#t[e15]]);
       }
       *keys() {
-        for (let e15 of __privateMethod(this, _u_instances, A_fn).call(this)) {
-          let t48 = __privateGet(this, _i3)[e15];
-          t48 !== void 0 && !__privateMethod(this, _u_instances, e_fn).call(this, __privateGet(this, _t7)[e15]) && (yield t48);
+        for (let e15 of this.#A()) {
+          let t48 = this.#i[e15];
+          t48 !== void 0 && !this.#e(this.#t[e15]) && (yield t48);
         }
       }
       *rkeys() {
-        for (let e15 of __privateMethod(this, _u_instances, z_fn).call(this)) {
-          let t48 = __privateGet(this, _i3)[e15];
-          t48 !== void 0 && !__privateMethod(this, _u_instances, e_fn).call(this, __privateGet(this, _t7)[e15]) && (yield t48);
+        for (let e15 of this.#z()) {
+          let t48 = this.#i[e15];
+          t48 !== void 0 && !this.#e(this.#t[e15]) && (yield t48);
         }
       }
       *values() {
-        for (let e15 of __privateMethod(this, _u_instances, A_fn).call(this)) __privateGet(this, _t7)[e15] !== void 0 && !__privateMethod(this, _u_instances, e_fn).call(this, __privateGet(this, _t7)[e15]) && (yield __privateGet(this, _t7)[e15]);
+        for (let e15 of this.#A()) this.#t[e15] !== void 0 && !this.#e(this.#t[e15]) && (yield this.#t[e15]);
       }
       *rvalues() {
-        for (let e15 of __privateMethod(this, _u_instances, z_fn).call(this)) __privateGet(this, _t7)[e15] !== void 0 && !__privateMethod(this, _u_instances, e_fn).call(this, __privateGet(this, _t7)[e15]) && (yield __privateGet(this, _t7)[e15]);
+        for (let e15 of this.#z()) this.#t[e15] !== void 0 && !this.#e(this.#t[e15]) && (yield this.#t[e15]);
       }
-      [(_b = Symbol.iterator, _a8 = Symbol.toStringTag, _b)]() {
+      [Symbol.iterator]() {
         return this.entries();
       }
+      [Symbol.toStringTag] = "LRUCache";
       find(e15, t48 = {}) {
-        for (let i17 of __privateMethod(this, _u_instances, A_fn).call(this)) {
-          let s27 = __privateGet(this, _t7)[i17], n25 = __privateMethod(this, _u_instances, e_fn).call(this, s27) ? s27.__staleWhileFetching : s27;
-          if (n25 !== void 0 && e15(n25, __privateGet(this, _i3)[i17], this)) return __privateMethod(this, _u_instances, C_fn).call(this, __privateGet(this, _i3)[i17], t48);
+        for (let i17 of this.#A()) {
+          let s27 = this.#t[i17], n25 = this.#e(s27) ? s27.__staleWhileFetching : s27;
+          if (n25 !== void 0 && e15(n25, this.#i[i17], this)) return this.#C(this.#i[i17], t48);
         }
       }
       forEach(e15, t48 = this) {
-        for (let i17 of __privateMethod(this, _u_instances, A_fn).call(this)) {
-          let s27 = __privateGet(this, _t7)[i17], n25 = __privateMethod(this, _u_instances, e_fn).call(this, s27) ? s27.__staleWhileFetching : s27;
-          n25 !== void 0 && e15.call(t48, n25, __privateGet(this, _i3)[i17], this);
+        for (let i17 of this.#A()) {
+          let s27 = this.#t[i17], n25 = this.#e(s27) ? s27.__staleWhileFetching : s27;
+          n25 !== void 0 && e15.call(t48, n25, this.#i[i17], this);
         }
       }
       rforEach(e15, t48 = this) {
-        for (let i17 of __privateMethod(this, _u_instances, z_fn).call(this)) {
-          let s27 = __privateGet(this, _t7)[i17], n25 = __privateMethod(this, _u_instances, e_fn).call(this, s27) ? s27.__staleWhileFetching : s27;
-          n25 !== void 0 && e15.call(t48, n25, __privateGet(this, _i3)[i17], this);
+        for (let i17 of this.#z()) {
+          let s27 = this.#t[i17], n25 = this.#e(s27) ? s27.__staleWhileFetching : s27;
+          n25 !== void 0 && e15.call(t48, n25, this.#i[i17], this);
         }
       }
       purgeStale() {
         let e15 = false;
-        for (let t48 of __privateMethod(this, _u_instances, z_fn).call(this, { allowStale: true })) __privateGet(this, _p).call(this, t48) && (__privateMethod(this, _u_instances, E_fn).call(this, __privateGet(this, _i3)[t48], "expire"), e15 = true);
+        for (let t48 of this.#z({ allowStale: true })) this.#p(t48) && (this.#E(this.#i[t48], "expire"), e15 = true);
         return e15;
       }
       info(e15) {
-        let t48 = __privateGet(this, _s3).get(e15);
+        let t48 = this.#s.get(e15);
         if (t48 === void 0) return;
-        let i17 = __privateGet(this, _t7)[t48], s27 = __privateMethod(this, _u_instances, e_fn).call(this, i17) ? i17.__staleWhileFetching : i17;
+        let i17 = this.#t[t48], s27 = this.#e(i17) ? i17.__staleWhileFetching : i17;
         if (s27 === void 0) return;
         let n25 = { value: s27 };
-        if (__privateGet(this, _d) && __privateGet(this, _F)) {
-          let r19 = __privateGet(this, _d)[t48], h20 = __privateGet(this, _F)[t48];
+        if (this.#d && this.#F) {
+          let r19 = this.#d[t48], h20 = this.#F[t48];
           if (r19 && h20) {
-            let a25 = r19 - (__privateGet(this, _m).now() - h20);
+            let a25 = r19 - (this.#m.now() - h20);
             n25.ttl = a25, n25.start = Date.now();
           }
         }
-        return __privateGet(this, __) && (n25.size = __privateGet(this, __)[t48]), n25;
+        return this.#_ && (n25.size = this.#_[t48]), n25;
       }
       dump() {
         let e15 = [];
-        for (let t48 of __privateMethod(this, _u_instances, A_fn).call(this, { allowStale: true })) {
-          let i17 = __privateGet(this, _i3)[t48], s27 = __privateGet(this, _t7)[t48], n25 = __privateMethod(this, _u_instances, e_fn).call(this, s27) ? s27.__staleWhileFetching : s27;
+        for (let t48 of this.#A({ allowStale: true })) {
+          let i17 = this.#i[t48], s27 = this.#t[t48], n25 = this.#e(s27) ? s27.__staleWhileFetching : s27;
           if (n25 === void 0 || i17 === void 0) continue;
           let r19 = { value: n25 };
-          if (__privateGet(this, _d) && __privateGet(this, _F)) {
-            r19.ttl = __privateGet(this, _d)[t48];
-            let h20 = __privateGet(this, _m).now() - __privateGet(this, _F)[t48];
+          if (this.#d && this.#F) {
+            r19.ttl = this.#d[t48];
+            let h20 = this.#m.now() - this.#F[t48];
             r19.start = Math.floor(Date.now() - h20);
           }
-          __privateGet(this, __) && (r19.size = __privateGet(this, __)[t48]), e15.unshift([i17, r19]);
+          this.#_ && (r19.size = this.#_[t48]), e15.unshift([i17, r19]);
         }
         return e15;
       }
@@ -252260,321 +252316,256 @@ var init_index_min = __esm({
         for (let [t48, i17] of e15) {
           if (i17.start) {
             let s27 = Date.now() - i17.start;
-            i17.start = __privateGet(this, _m).now() - s27;
+            i17.start = this.#m.now() - s27;
           }
-          __privateMethod(this, _u_instances, W_fn).call(this, t48, i17.value, i17);
+          this.#W(t48, i17.value, i17);
         }
       }
       set(e15, t48, i17 = {}) {
         let { status: s27 = S16.hasSubscribers ? {} : void 0 } = i17;
         i17.status = s27, s27 && (s27.op = "set", s27.key = e15, t48 !== void 0 && (s27.value = t48), s27.cache = this);
-        let n25 = __privateMethod(this, _u_instances, W_fn).call(this, e15, t48, i17);
+        let n25 = this.#W(e15, t48, i17);
         return s27 && S16.hasSubscribers && S16.publish(s27), n25;
       }
+      #W(e15, t48, i17, s27) {
+        let { ttl: n25 = this.ttl, start: r19, noDisposeOnSet: h20 = this.noDisposeOnSet, sizeCalculation: a25 = this.sizeCalculation, status: o41 } = i17, d20 = this.#e(t48);
+        if (t48 === void 0) return o41 && (o41.set = "deleted"), this.delete(e15), this;
+        let { noUpdateTTL: y18 = this.noUpdateTTL } = i17;
+        o41 && !d20 && (o41.value = t48);
+        let _10 = this.#N(e15, t48, i17.size || 0, a25, o41);
+        if (this.maxEntrySize && _10 > this.maxEntrySize) return this.#E(e15, "set"), o41 && (o41.set = "miss", o41.maxEntrySizeExceeded = true), this;
+        let c32 = this.#n === 0 ? void 0 : this.#s.get(e15);
+        if (c32 === void 0) c32 = this.#n === 0 ? this.#h : this.#y.length !== 0 ? this.#y.pop() : this.#n === this.#o ? this.#G(false) : this.#n, this.#i[c32] = e15, this.#t[c32] = t48, this.#s.set(e15, c32), this.#l[this.#h] = c32, this.#u[c32] = this.#h, this.#h = c32, this.#n++, this.#j(c32, _10, o41), o41 && (o41.set = "add"), y18 = false, this.#x && !d20 && this.#O?.(t48, e15, "add");
+        else {
+          this.#L(c32);
+          let g26 = this.#t[c32];
+          if (t48 !== g26) {
+            if (!h20) if (this.#e(g26)) {
+              g26 !== s27 && g26.__abortController.abort(new Error("replaced"));
+              let { __staleWhileFetching: f34 } = g26;
+              f34 !== void 0 && f34 !== t48 && (this.#T && this.#S?.(f34, e15, "set"), this.#f && this.#r?.push([f34, e15, "set"]));
+            } else this.#T && this.#S?.(g26, e15, "set"), this.#f && this.#r?.push([g26, e15, "set"]);
+            if (this.#R(c32), this.#j(c32, _10, o41), this.#t[c32] = t48, !d20) {
+              let f34 = g26 && this.#e(g26) ? g26.__staleWhileFetching : g26, b16 = f34 === void 0 ? "add" : t48 !== f34 ? "replace" : "update";
+              o41 && (o41.set = b16, f34 !== void 0 && (o41.oldValue = f34)), this.#x && this.onInsert?.(t48, e15, b16);
+            }
+          } else d20 || (o41 && (o41.set = "update"), this.#x && this.onInsert?.(t48, e15, "update"));
+        }
+        if (n25 !== 0 && !this.#d && this.#k(), this.#d && (y18 || this.#H(c32, n25, r19), o41 && this.#v(o41, c32)), !h20 && this.#f && this.#r) {
+          let g26 = this.#r, f34;
+          for (; f34 = g26?.shift(); ) this.#w?.(...f34);
+        }
+        return this;
+      }
       pop() {
-        var _a16;
         try {
-          for (; __privateGet(this, _n5); ) {
-            let e15 = __privateGet(this, _t7)[__privateGet(this, _a9)];
-            if (__privateMethod(this, _u_instances, G_fn).call(this, true), __privateMethod(this, _u_instances, e_fn).call(this, e15)) {
+          for (; this.#n; ) {
+            let e15 = this.#t[this.#a];
+            if (this.#G(true), this.#e(e15)) {
               if (e15.__staleWhileFetching) return e15.__staleWhileFetching;
             } else if (e15 !== void 0) return e15;
           }
         } finally {
-          if (__privateGet(this, _f2) && __privateGet(this, _r6)) {
-            let e15 = __privateGet(this, _r6), t48;
-            for (; t48 = e15?.shift(); ) (_a16 = __privateGet(this, _w)) == null ? void 0 : _a16.call(this, ...t48);
+          if (this.#f && this.#r) {
+            let e15 = this.#r, t48;
+            for (; t48 = e15?.shift(); ) this.#w?.(...t48);
           }
         }
+      }
+      #G(e15) {
+        let t48 = this.#a, i17 = this.#i[t48], s27 = this.#t[t48], n25 = this.#e(s27);
+        n25 && s27.__abortController.abort(new Error("evicted"));
+        let r19 = n25 ? s27.__staleWhileFetching : s27;
+        return (this.#T || this.#f) && r19 !== void 0 && (this.#T && this.#S?.(r19, i17, "evict"), this.#f && this.#r?.push([r19, i17, "evict"])), this.#R(t48), this.#g?.[t48] && (clearTimeout(this.#g[t48]), this.#g[t48] = void 0), e15 && (this.#i[t48] = void 0, this.#t[t48] = void 0, this.#y.push(t48)), this.#n === 1 ? (this.#a = this.#h = 0, this.#y.length = 0) : this.#a = this.#l[t48], this.#s.delete(i17), this.#n--, t48;
       }
       has(e15, t48 = {}) {
         let { status: i17 = S16.hasSubscribers ? {} : void 0 } = t48;
         t48.status = i17, i17 && (i17.op = "has", i17.key = e15, i17.cache = this);
-        let s27 = __privateMethod(this, _u_instances, Y_fn).call(this, e15, t48);
+        let s27 = this.#Y(e15, t48);
         return S16.hasSubscribers && S16.publish(i17), s27;
+      }
+      #Y(e15, t48 = {}) {
+        let { updateAgeOnHas: i17 = this.updateAgeOnHas, status: s27 } = t48, n25 = this.#s.get(e15);
+        if (n25 !== void 0) {
+          let r19 = this.#t[n25];
+          if (this.#e(r19) && r19.__staleWhileFetching === void 0) return false;
+          if (this.#p(n25)) s27 && (s27.has = "stale", this.#v(s27, n25));
+          else return i17 && this.#D(n25), s27 && (s27.has = "hit", this.#v(s27, n25)), true;
+        } else s27 && (s27.has = "miss");
+        return false;
       }
       peek(e15, t48 = {}) {
         let { status: i17 = D9() ? {} : void 0 } = t48;
         i17 && (i17.op = "peek", i17.key = e15, i17.cache = this), t48.status = i17;
-        let s27 = __privateMethod(this, _u_instances, J_fn).call(this, e15, t48);
+        let s27 = this.#J(e15, t48);
         return S16.hasSubscribers && S16.publish(i17), s27;
+      }
+      #J(e15, t48) {
+        let { status: i17, allowStale: s27 = this.allowStale } = t48, n25 = this.#s.get(e15);
+        if (n25 === void 0 || !s27 && this.#p(n25)) {
+          i17 && (i17.peek = n25 === void 0 ? "miss" : "stale");
+          return;
+        }
+        let r19 = this.#t[n25], h20 = this.#e(r19) ? r19.__staleWhileFetching : r19;
+        return i17 && (h20 !== void 0 ? (i17.peek = "hit", i17.value = h20) : i17.peek = "miss"), h20;
+      }
+      #P(e15, t48, i17, s27) {
+        let n25 = t48 === void 0 ? void 0 : this.#t[t48];
+        if (this.#e(n25)) return n25;
+        let r19 = new AbortController(), { signal: h20 } = i17;
+        h20?.addEventListener("abort", () => r19.abort(h20.reason), { signal: r19.signal });
+        let a25 = { signal: r19.signal, options: i17, context: s27 }, o41 = (f34, b16 = false) => {
+          let { aborted: l22 } = r19.signal, w23 = i17.ignoreFetchAbort && f34 !== void 0, F8 = i17.ignoreFetchAbort || !!(i17.allowStaleOnFetchAbort && f34 !== void 0);
+          if (i17.status && (l22 && !b16 ? (i17.status.fetchAborted = true, i17.status.fetchError = r19.signal.reason, w23 && (i17.status.fetchAbortIgnored = true)) : i17.status.fetchResolved = true), l22 && !w23 && !b16) return y18(r19.signal.reason, F8);
+          let m12 = c32, p17 = this.#t[t48];
+          return (p17 === c32 || p17 === void 0 && w23 && b16) && (f34 === void 0 ? m12.__staleWhileFetching !== void 0 ? this.#t[t48] = m12.__staleWhileFetching : this.#E(e15, "fetch") : (i17.status && (i17.status.fetchUpdated = true), this.#W(e15, f34, a25.options, m12))), f34;
+        }, d20 = (f34) => (i17.status && (i17.status.fetchRejected = true, i17.status.fetchError = f34), y18(f34, false)), y18 = (f34, b16) => {
+          let { aborted: l22 } = r19.signal, w23 = l22 && i17.allowStaleOnFetchAbort, F8 = w23 || i17.allowStaleOnFetchRejection, m12 = F8 || i17.noDeleteOnFetchRejection, p17 = c32;
+          if (this.#t[t48] === c32 && (!m12 || !b16 && p17.__staleWhileFetching === void 0 ? this.#E(e15, "fetch") : w23 || (this.#t[t48] = p17.__staleWhileFetching)), F8) return i17.status && p17.__staleWhileFetching !== void 0 && (i17.status.returnedStale = true), p17.__staleWhileFetching;
+          if (p17.__returned === p17) throw f34;
+        }, _10 = (f34, b16) => {
+          let l22 = this.#M?.(e15, n25, a25);
+          r19.signal.addEventListener("abort", () => {
+            (!i17.ignoreFetchAbort || i17.allowStaleOnFetchAbort) && (f34(void 0), i17.allowStaleOnFetchAbort && (f34 = (w23) => o41(w23, true)));
+          }), l22 && l22 instanceof Promise ? l22.then((w23) => f34(w23 === void 0 ? void 0 : w23), b16) : l22 !== void 0 && f34(l22);
+        };
+        i17.status && (i17.status.fetchDispatched = true);
+        let c32 = new Promise(_10).then(o41, d20), g26 = Object.assign(c32, { __abortController: r19, __staleWhileFetching: n25, __returned: void 0 });
+        return t48 === void 0 ? (this.#W(e15, g26, { ...a25.options, status: void 0 }), t48 = this.#s.get(e15)) : this.#t[t48] = g26, g26;
+      }
+      #e(e15) {
+        if (!this.#U) return false;
+        let t48 = e15;
+        return !!t48 && t48 instanceof Promise && t48.hasOwnProperty("__staleWhileFetching") && t48.__abortController instanceof AbortController;
       }
       fetch(e15, t48 = {}) {
         let i17 = W10.hasSubscribers, { status: s27 = D9() ? {} : void 0 } = t48;
         t48.status = s27, s27 && t48.context && (s27.context = t48.context);
-        let n25 = __privateMethod(this, _u_instances, B_fn).call(this, e15, t48);
+        let n25 = this.#B(e15, t48);
         return s27 && i17 && (s27.trace = true, W10.tracePromise(() => n25, s27).catch(() => {
         })), n25;
+      }
+      async #B(e15, t48 = {}) {
+        let { allowStale: i17 = this.allowStale, updateAgeOnGet: s27 = this.updateAgeOnGet, noDeleteOnStaleGet: n25 = this.noDeleteOnStaleGet, ttl: r19 = this.ttl, noDisposeOnSet: h20 = this.noDisposeOnSet, size: a25 = 0, sizeCalculation: o41 = this.sizeCalculation, noUpdateTTL: d20 = this.noUpdateTTL, noDeleteOnFetchRejection: y18 = this.noDeleteOnFetchRejection, allowStaleOnFetchRejection: _10 = this.allowStaleOnFetchRejection, ignoreFetchAbort: c32 = this.ignoreFetchAbort, allowStaleOnFetchAbort: g26 = this.allowStaleOnFetchAbort, context: f34, forceRefresh: b16 = false, status: l22, signal: w23 } = t48;
+        if (l22 && (l22.op = "fetch", l22.key = e15, b16 && (l22.forceRefresh = true), l22.cache = this), !this.#U) return l22 && (l22.fetch = "get"), this.#C(e15, { allowStale: i17, updateAgeOnGet: s27, noDeleteOnStaleGet: n25, status: l22 });
+        let F8 = { allowStale: i17, updateAgeOnGet: s27, noDeleteOnStaleGet: n25, ttl: r19, noDisposeOnSet: h20, size: a25, sizeCalculation: o41, noUpdateTTL: d20, noDeleteOnFetchRejection: y18, allowStaleOnFetchRejection: _10, allowStaleOnFetchAbort: g26, ignoreFetchAbort: c32, status: l22, signal: w23 }, m12 = this.#s.get(e15);
+        if (m12 === void 0) {
+          l22 && (l22.fetch = "miss");
+          let p17 = this.#P(e15, m12, F8, f34);
+          return p17.__returned = p17;
+        } else {
+          let p17 = this.#t[m12];
+          if (this.#e(p17)) {
+            let v20 = i17 && p17.__staleWhileFetching !== void 0;
+            return l22 && (l22.fetch = "inflight", v20 && (l22.returnedStale = true)), v20 ? p17.__staleWhileFetching : p17.__returned = p17;
+          }
+          let A14 = this.#p(m12);
+          if (!b16 && !A14) return l22 && (l22.fetch = "hit"), this.#L(m12), s27 && this.#D(m12), l22 && this.#v(l22, m12), p17;
+          let z12 = this.#P(e15, m12, F8, f34), E13 = z12.__staleWhileFetching !== void 0 && i17;
+          return l22 && (l22.fetch = A14 ? "stale" : "refresh", E13 && A14 && (l22.returnedStale = true)), E13 ? z12.__staleWhileFetching : z12.__returned = z12;
+        }
       }
       forceFetch(e15, t48 = {}) {
         let i17 = W10.hasSubscribers, { status: s27 = D9() ? {} : void 0 } = t48;
         t48.status = s27, s27 && t48.context && (s27.context = t48.context);
-        let n25 = __privateMethod(this, _u_instances, K_fn).call(this, e15, t48);
+        let n25 = this.#K(e15, t48);
         return s27 && i17 && (s27.trace = true, W10.tracePromise(() => n25, s27).catch(() => {
         })), n25;
+      }
+      async #K(e15, t48 = {}) {
+        let i17 = await this.#B(e15, t48);
+        if (i17 === void 0) throw new Error("fetch() returned undefined");
+        return i17;
       }
       memo(e15, t48 = {}) {
         let { status: i17 = S16.hasSubscribers ? {} : void 0 } = t48;
         t48.status = i17, i17 && (i17.op = "memo", i17.key = e15, t48.context && (i17.context = t48.context), i17.cache = this);
-        let s27 = __privateMethod(this, _u_instances, Q_fn).call(this, e15, t48);
+        let s27 = this.#Q(e15, t48);
         return i17 && (i17.value = s27), S16.hasSubscribers && S16.publish(i17), s27;
+      }
+      #Q(e15, t48 = {}) {
+        let i17 = this.#I;
+        if (!i17) throw new Error("no memoMethod provided to constructor");
+        let { context: s27, status: n25, forceRefresh: r19, ...h20 } = t48;
+        n25 && r19 && (n25.forceRefresh = true);
+        let a25 = this.#C(e15, h20), o41 = r19 || a25 === void 0;
+        if (n25 && (n25.memo = o41 ? "miss" : "hit", o41 || (n25.value = a25)), !o41) return a25;
+        let d20 = i17(e15, a25, { options: h20, context: s27 });
+        return n25 && (n25.value = d20), this.#W(e15, d20, h20), d20;
       }
       get(e15, t48 = {}) {
         let { status: i17 = S16.hasSubscribers ? {} : void 0 } = t48;
         t48.status = i17, i17 && (i17.op = "get", i17.key = e15, i17.cache = this);
-        let s27 = __privateMethod(this, _u_instances, C_fn).call(this, e15, t48);
+        let s27 = this.#C(e15, t48);
         return i17 && (s27 !== void 0 && (i17.value = s27), S16.hasSubscribers && S16.publish(i17)), s27;
       }
+      #C(e15, t48 = {}) {
+        let { allowStale: i17 = this.allowStale, updateAgeOnGet: s27 = this.updateAgeOnGet, noDeleteOnStaleGet: n25 = this.noDeleteOnStaleGet, status: r19 } = t48, h20 = this.#s.get(e15);
+        if (h20 === void 0) {
+          r19 && (r19.get = "miss");
+          return;
+        }
+        let a25 = this.#t[h20], o41 = this.#e(a25);
+        return r19 && this.#v(r19, h20), this.#p(h20) ? o41 ? (r19 && (r19.get = "stale-fetching"), i17 && a25.__staleWhileFetching !== void 0 ? (r19 && (r19.returnedStale = true), a25.__staleWhileFetching) : void 0) : (n25 || this.#E(e15, "expire"), r19 && (r19.get = "stale"), i17 ? (r19 && (r19.returnedStale = true), a25) : void 0) : (r19 && (r19.get = o41 ? "fetching" : "hit"), this.#L(h20), s27 && this.#D(h20), o41 ? a25.__staleWhileFetching : a25);
+      }
+      #$(e15, t48) {
+        this.#u[t48] = e15, this.#l[e15] = t48;
+      }
+      #L(e15) {
+        e15 !== this.#h && (e15 === this.#a ? this.#a = this.#l[e15] : this.#$(this.#u[e15], this.#l[e15]), this.#$(this.#h, e15), this.#h = e15);
+      }
       delete(e15) {
-        return __privateMethod(this, _u_instances, E_fn).call(this, e15, "delete");
+        return this.#E(e15, "delete");
+      }
+      #E(e15, t48) {
+        S16.hasSubscribers && S16.publish({ op: "delete", delete: t48, key: e15, cache: this });
+        let i17 = false;
+        if (this.#n !== 0) {
+          let s27 = this.#s.get(e15);
+          if (s27 !== void 0) if (this.#g?.[s27] && (clearTimeout(this.#g?.[s27]), this.#g[s27] = void 0), i17 = true, this.#n === 1) this.#q(t48);
+          else {
+            this.#R(s27);
+            let n25 = this.#t[s27];
+            if (this.#e(n25) ? n25.__abortController.abort(new Error("deleted")) : (this.#T || this.#f) && (this.#T && this.#S?.(n25, e15, t48), this.#f && this.#r?.push([n25, e15, t48])), this.#s.delete(e15), this.#i[s27] = void 0, this.#t[s27] = void 0, s27 === this.#h) this.#h = this.#u[s27];
+            else if (s27 === this.#a) this.#a = this.#l[s27];
+            else {
+              let r19 = this.#u[s27];
+              this.#l[r19] = this.#l[s27];
+              let h20 = this.#l[s27];
+              this.#u[h20] = this.#u[s27];
+            }
+            this.#n--, this.#y.push(s27);
+          }
+        }
+        if (this.#f && this.#r?.length) {
+          let s27 = this.#r, n25;
+          for (; n25 = s27?.shift(); ) this.#w?.(...n25);
+        }
+        return i17;
       }
       clear() {
-        return __privateMethod(this, _u_instances, q_fn).call(this, "delete");
+        return this.#q("delete");
       }
-    }, _o5 = new WeakMap(), _c3 = new WeakMap(), _S = new WeakMap(), _O = new WeakMap(), _w = new WeakMap(), _M = new WeakMap(), _I = new WeakMap(), _m = new WeakMap(), _n5 = new WeakMap(), _b2 = new WeakMap(), _s3 = new WeakMap(), _i3 = new WeakMap(), _t7 = new WeakMap(), _l = new WeakMap(), _u = new WeakMap(), _a9 = new WeakMap(), _h = new WeakMap(), _y = new WeakMap(), _r6 = new WeakMap(), __ = new WeakMap(), _F = new WeakMap(), _d = new WeakMap(), _g = new WeakMap(), _T = new WeakMap(), _U = new WeakMap(), _f2 = new WeakMap(), _x = new WeakMap(), _u_instances = new WeakSet(), k_fn = function() {
-      let e15 = new O13(__privateGet(this, _o5)), t48 = new O13(__privateGet(this, _o5));
-      __privateSet(this, _d, e15), __privateSet(this, _F, t48);
-      let i17 = this.ttlAutopurge ? Array.from({ length: __privateGet(this, _o5) }) : void 0;
-      __privateSet(this, _g, i17), __privateSet(this, _H, (h20, a25, o41 = __privateGet(this, _m).now()) => {
-        t48[h20] = a25 !== 0 ? o41 : 0, e15[h20] = a25, s27(h20, a25);
-      }), __privateSet(this, _D, (h20) => {
-        t48[h20] = e15[h20] !== 0 ? __privateGet(this, _m).now() : 0, s27(h20, e15[h20]);
-      });
-      let s27 = this.ttlAutopurge ? (h20, a25) => {
-        if (i17?.[h20] && (clearTimeout(i17[h20]), i17[h20] = void 0), a25 && a25 !== 0 && i17) {
-          let o41 = setTimeout(() => {
-            __privateGet(this, _p).call(this, h20) && __privateMethod(this, _u_instances, E_fn).call(this, __privateGet(this, _i3)[h20], "expire");
-          }, a25 + 1);
-          o41.unref && o41.unref(), i17[h20] = o41;
-        }
-      } : () => {
-      };
-      __privateSet(this, _v2, (h20, a25) => {
-        if (e15[a25]) {
-          let o41 = e15[a25], d20 = t48[a25];
-          if (!o41 || !d20) return;
-          h20.ttl = o41, h20.start = d20, h20.now = n25 || r19();
-          let y18 = h20.now - d20;
-          h20.remainingTTL = o41 - y18;
-        }
-      });
-      let n25 = 0, r19 = () => {
-        let h20 = __privateGet(this, _m).now();
-        if (this.ttlResolution > 0) {
-          n25 = h20;
-          let a25 = setTimeout(() => n25 = 0, this.ttlResolution);
-          a25.unref && a25.unref();
-        }
-        return h20;
-      };
-      this.getRemainingTTL = (h20) => {
-        let a25 = __privateGet(this, _s3).get(h20);
-        if (a25 === void 0) return 0;
-        let o41 = e15[a25], d20 = t48[a25];
-        if (!o41 || !d20) return 1 / 0;
-        let y18 = (n25 || r19()) - d20;
-        return o41 - y18;
-      }, __privateSet(this, _p, (h20) => {
-        let a25 = t48[h20], o41 = e15[h20];
-        return !!o41 && !!a25 && (n25 || r19()) - a25 > o41;
-      });
-    }, _D = new WeakMap(), _v2 = new WeakMap(), _H = new WeakMap(), _p = new WeakMap(), X_fn = function() {
-      let e15 = new O13(__privateGet(this, _o5));
-      __privateSet(this, _b2, 0), __privateSet(this, __, e15), __privateSet(this, _R, (t48) => {
-        __privateSet(this, _b2, __privateGet(this, _b2) - e15[t48]), e15[t48] = 0;
-      }), __privateSet(this, _N, (t48, i17, s27, n25) => {
-        if (!T21(s27)) {
-          if (__privateMethod(this, _u_instances, e_fn).call(this, i17)) return this.backgroundFetchSize;
-          if (n25) {
-            if (typeof n25 != "function") throw new TypeError("sizeCalculation must be a function");
-            if (s27 = n25(i17, t48), !T21(s27)) throw new TypeError("sizeCalculation return invalid (expect positive integer)");
-          } else throw new TypeError("invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.");
-        }
-        return s27;
-      }), __privateSet(this, _j, (t48, i17, s27) => {
-        if (e15[t48] = i17, __privateGet(this, _c3)) {
-          let n25 = __privateGet(this, _c3) - e15[t48];
-          for (; __privateGet(this, _b2) > n25; ) __privateMethod(this, _u_instances, G_fn).call(this, true);
-        }
-        __privateSet(this, _b2, __privateGet(this, _b2) + e15[t48]), s27 && (s27.entrySize = i17, s27.totalCalculatedSize = __privateGet(this, _b2));
-      });
-    }, _R = new WeakMap(), _j = new WeakMap(), _N = new WeakMap(), A_fn = function* ({ allowStale: e15 = this.allowStale } = {}) {
-      if (__privateGet(this, _n5)) for (let t48 = __privateGet(this, _h); __privateMethod(this, _u_instances, V_fn).call(this, t48) && ((e15 || !__privateGet(this, _p).call(this, t48)) && (yield t48), t48 !== __privateGet(this, _a9)); ) t48 = __privateGet(this, _u)[t48];
-    }, z_fn = function* ({ allowStale: e15 = this.allowStale } = {}) {
-      if (__privateGet(this, _n5)) for (let t48 = __privateGet(this, _a9); __privateMethod(this, _u_instances, V_fn).call(this, t48) && ((e15 || !__privateGet(this, _p).call(this, t48)) && (yield t48), t48 !== __privateGet(this, _h)); ) t48 = __privateGet(this, _l)[t48];
-    }, V_fn = function(e15) {
-      return e15 !== void 0 && __privateGet(this, _s3).get(__privateGet(this, _i3)[e15]) === e15;
-    }, W_fn = function(e15, t48, i17, s27) {
-      var _a16, _b3, _c4, _d2;
-      let { ttl: n25 = this.ttl, start: r19, noDisposeOnSet: h20 = this.noDisposeOnSet, sizeCalculation: a25 = this.sizeCalculation, status: o41 } = i17, d20 = __privateMethod(this, _u_instances, e_fn).call(this, t48);
-      if (t48 === void 0) return o41 && (o41.set = "deleted"), this.delete(e15), this;
-      let { noUpdateTTL: y18 = this.noUpdateTTL } = i17;
-      o41 && !d20 && (o41.value = t48);
-      let _10 = __privateGet(this, _N).call(this, e15, t48, i17.size || 0, a25, o41);
-      if (this.maxEntrySize && _10 > this.maxEntrySize) return __privateMethod(this, _u_instances, E_fn).call(this, e15, "set"), o41 && (o41.set = "miss", o41.maxEntrySizeExceeded = true), this;
-      let c32 = __privateGet(this, _n5) === 0 ? void 0 : __privateGet(this, _s3).get(e15);
-      if (c32 === void 0) c32 = __privateGet(this, _n5) === 0 ? __privateGet(this, _h) : __privateGet(this, _y).length !== 0 ? __privateGet(this, _y).pop() : __privateGet(this, _n5) === __privateGet(this, _o5) ? __privateMethod(this, _u_instances, G_fn).call(this, false) : __privateGet(this, _n5), __privateGet(this, _i3)[c32] = e15, __privateGet(this, _t7)[c32] = t48, __privateGet(this, _s3).set(e15, c32), __privateGet(this, _l)[__privateGet(this, _h)] = c32, __privateGet(this, _u)[c32] = __privateGet(this, _h), __privateSet(this, _h, c32), __privateWrapper(this, _n5)._++, __privateGet(this, _j).call(this, c32, _10, o41), o41 && (o41.set = "add"), y18 = false, __privateGet(this, _x) && !d20 && ((_a16 = __privateGet(this, _O)) == null ? void 0 : _a16.call(this, t48, e15, "add"));
-      else {
-        __privateMethod(this, _u_instances, L_fn).call(this, c32);
-        let g26 = __privateGet(this, _t7)[c32];
-        if (t48 !== g26) {
-          if (!h20) if (__privateMethod(this, _u_instances, e_fn).call(this, g26)) {
-            g26 !== s27 && g26.__abortController.abort(new Error("replaced"));
-            let { __staleWhileFetching: f34 } = g26;
-            f34 !== void 0 && f34 !== t48 && (__privateGet(this, _T) && ((_b3 = __privateGet(this, _S)) == null ? void 0 : _b3.call(this, f34, e15, "set")), __privateGet(this, _f2) && __privateGet(this, _r6)?.push([f34, e15, "set"]));
-          } else __privateGet(this, _T) && ((_c4 = __privateGet(this, _S)) == null ? void 0 : _c4.call(this, g26, e15, "set")), __privateGet(this, _f2) && __privateGet(this, _r6)?.push([g26, e15, "set"]);
-          if (__privateGet(this, _R).call(this, c32), __privateGet(this, _j).call(this, c32, _10, o41), __privateGet(this, _t7)[c32] = t48, !d20) {
-            let f34 = g26 && __privateMethod(this, _u_instances, e_fn).call(this, g26) ? g26.__staleWhileFetching : g26, b16 = f34 === void 0 ? "add" : t48 !== f34 ? "replace" : "update";
-            o41 && (o41.set = b16, f34 !== void 0 && (o41.oldValue = f34)), __privateGet(this, _x) && this.onInsert?.(t48, e15, b16);
-          }
-        } else d20 || (o41 && (o41.set = "update"), __privateGet(this, _x) && this.onInsert?.(t48, e15, "update"));
-      }
-      if (n25 !== 0 && !__privateGet(this, _d) && __privateMethod(this, _u_instances, k_fn).call(this), __privateGet(this, _d) && (y18 || __privateGet(this, _H).call(this, c32, n25, r19), o41 && __privateGet(this, _v2).call(this, o41, c32)), !h20 && __privateGet(this, _f2) && __privateGet(this, _r6)) {
-        let g26 = __privateGet(this, _r6), f34;
-        for (; f34 = g26?.shift(); ) (_d2 = __privateGet(this, _w)) == null ? void 0 : _d2.call(this, ...f34);
-      }
-      return this;
-    }, G_fn = function(e15) {
-      var _a16;
-      let t48 = __privateGet(this, _a9), i17 = __privateGet(this, _i3)[t48], s27 = __privateGet(this, _t7)[t48], n25 = __privateMethod(this, _u_instances, e_fn).call(this, s27);
-      n25 && s27.__abortController.abort(new Error("evicted"));
-      let r19 = n25 ? s27.__staleWhileFetching : s27;
-      return (__privateGet(this, _T) || __privateGet(this, _f2)) && r19 !== void 0 && (__privateGet(this, _T) && ((_a16 = __privateGet(this, _S)) == null ? void 0 : _a16.call(this, r19, i17, "evict")), __privateGet(this, _f2) && __privateGet(this, _r6)?.push([r19, i17, "evict"])), __privateGet(this, _R).call(this, t48), __privateGet(this, _g)?.[t48] && (clearTimeout(__privateGet(this, _g)[t48]), __privateGet(this, _g)[t48] = void 0), e15 && (__privateGet(this, _i3)[t48] = void 0, __privateGet(this, _t7)[t48] = void 0, __privateGet(this, _y).push(t48)), __privateGet(this, _n5) === 1 ? (__privateSet(this, _a9, __privateSet(this, _h, 0)), __privateGet(this, _y).length = 0) : __privateSet(this, _a9, __privateGet(this, _l)[t48]), __privateGet(this, _s3).delete(i17), __privateWrapper(this, _n5)._--, t48;
-    }, Y_fn = function(e15, t48 = {}) {
-      let { updateAgeOnHas: i17 = this.updateAgeOnHas, status: s27 } = t48, n25 = __privateGet(this, _s3).get(e15);
-      if (n25 !== void 0) {
-        let r19 = __privateGet(this, _t7)[n25];
-        if (__privateMethod(this, _u_instances, e_fn).call(this, r19) && r19.__staleWhileFetching === void 0) return false;
-        if (__privateGet(this, _p).call(this, n25)) s27 && (s27.has = "stale", __privateGet(this, _v2).call(this, s27, n25));
-        else return i17 && __privateGet(this, _D).call(this, n25), s27 && (s27.has = "hit", __privateGet(this, _v2).call(this, s27, n25)), true;
-      } else s27 && (s27.has = "miss");
-      return false;
-    }, J_fn = function(e15, t48) {
-      let { status: i17, allowStale: s27 = this.allowStale } = t48, n25 = __privateGet(this, _s3).get(e15);
-      if (n25 === void 0 || !s27 && __privateGet(this, _p).call(this, n25)) {
-        i17 && (i17.peek = n25 === void 0 ? "miss" : "stale");
-        return;
-      }
-      let r19 = __privateGet(this, _t7)[n25], h20 = __privateMethod(this, _u_instances, e_fn).call(this, r19) ? r19.__staleWhileFetching : r19;
-      return i17 && (h20 !== void 0 ? (i17.peek = "hit", i17.value = h20) : i17.peek = "miss"), h20;
-    }, P_fn = function(e15, t48, i17, s27) {
-      let n25 = t48 === void 0 ? void 0 : __privateGet(this, _t7)[t48];
-      if (__privateMethod(this, _u_instances, e_fn).call(this, n25)) return n25;
-      let r19 = new AbortController(), { signal: h20 } = i17;
-      h20?.addEventListener("abort", () => r19.abort(h20.reason), { signal: r19.signal });
-      let a25 = { signal: r19.signal, options: i17, context: s27 }, o41 = (f34, b16 = false) => {
-        let { aborted: l22 } = r19.signal, w23 = i17.ignoreFetchAbort && f34 !== void 0, F8 = i17.ignoreFetchAbort || !!(i17.allowStaleOnFetchAbort && f34 !== void 0);
-        if (i17.status && (l22 && !b16 ? (i17.status.fetchAborted = true, i17.status.fetchError = r19.signal.reason, w23 && (i17.status.fetchAbortIgnored = true)) : i17.status.fetchResolved = true), l22 && !w23 && !b16) return y18(r19.signal.reason, F8);
-        let m12 = c32, p17 = __privateGet(this, _t7)[t48];
-        return (p17 === c32 || p17 === void 0 && w23 && b16) && (f34 === void 0 ? m12.__staleWhileFetching !== void 0 ? __privateGet(this, _t7)[t48] = m12.__staleWhileFetching : __privateMethod(this, _u_instances, E_fn).call(this, e15, "fetch") : (i17.status && (i17.status.fetchUpdated = true), __privateMethod(this, _u_instances, W_fn).call(this, e15, f34, a25.options, m12))), f34;
-      }, d20 = (f34) => (i17.status && (i17.status.fetchRejected = true, i17.status.fetchError = f34), y18(f34, false)), y18 = (f34, b16) => {
-        let { aborted: l22 } = r19.signal, w23 = l22 && i17.allowStaleOnFetchAbort, F8 = w23 || i17.allowStaleOnFetchRejection, m12 = F8 || i17.noDeleteOnFetchRejection, p17 = c32;
-        if (__privateGet(this, _t7)[t48] === c32 && (!m12 || !b16 && p17.__staleWhileFetching === void 0 ? __privateMethod(this, _u_instances, E_fn).call(this, e15, "fetch") : w23 || (__privateGet(this, _t7)[t48] = p17.__staleWhileFetching)), F8) return i17.status && p17.__staleWhileFetching !== void 0 && (i17.status.returnedStale = true), p17.__staleWhileFetching;
-        if (p17.__returned === p17) throw f34;
-      }, _10 = (f34, b16) => {
-        var _a16;
-        let l22 = (_a16 = __privateGet(this, _M)) == null ? void 0 : _a16.call(this, e15, n25, a25);
-        r19.signal.addEventListener("abort", () => {
-          (!i17.ignoreFetchAbort || i17.allowStaleOnFetchAbort) && (f34(void 0), i17.allowStaleOnFetchAbort && (f34 = (w23) => o41(w23, true)));
-        }), l22 && l22 instanceof Promise ? l22.then((w23) => f34(w23 === void 0 ? void 0 : w23), b16) : l22 !== void 0 && f34(l22);
-      };
-      i17.status && (i17.status.fetchDispatched = true);
-      let c32 = new Promise(_10).then(o41, d20), g26 = Object.assign(c32, { __abortController: r19, __staleWhileFetching: n25, __returned: void 0 });
-      return t48 === void 0 ? (__privateMethod(this, _u_instances, W_fn).call(this, e15, g26, { ...a25.options, status: void 0 }), t48 = __privateGet(this, _s3).get(e15)) : __privateGet(this, _t7)[t48] = g26, g26;
-    }, e_fn = function(e15) {
-      if (!__privateGet(this, _U)) return false;
-      let t48 = e15;
-      return !!t48 && t48 instanceof Promise && t48.hasOwnProperty("__staleWhileFetching") && t48.__abortController instanceof AbortController;
-    }, B_fn = async function(e15, t48 = {}) {
-      let { allowStale: i17 = this.allowStale, updateAgeOnGet: s27 = this.updateAgeOnGet, noDeleteOnStaleGet: n25 = this.noDeleteOnStaleGet, ttl: r19 = this.ttl, noDisposeOnSet: h20 = this.noDisposeOnSet, size: a25 = 0, sizeCalculation: o41 = this.sizeCalculation, noUpdateTTL: d20 = this.noUpdateTTL, noDeleteOnFetchRejection: y18 = this.noDeleteOnFetchRejection, allowStaleOnFetchRejection: _10 = this.allowStaleOnFetchRejection, ignoreFetchAbort: c32 = this.ignoreFetchAbort, allowStaleOnFetchAbort: g26 = this.allowStaleOnFetchAbort, context: f34, forceRefresh: b16 = false, status: l22, signal: w23 } = t48;
-      if (l22 && (l22.op = "fetch", l22.key = e15, b16 && (l22.forceRefresh = true), l22.cache = this), !__privateGet(this, _U)) return l22 && (l22.fetch = "get"), __privateMethod(this, _u_instances, C_fn).call(this, e15, { allowStale: i17, updateAgeOnGet: s27, noDeleteOnStaleGet: n25, status: l22 });
-      let F8 = { allowStale: i17, updateAgeOnGet: s27, noDeleteOnStaleGet: n25, ttl: r19, noDisposeOnSet: h20, size: a25, sizeCalculation: o41, noUpdateTTL: d20, noDeleteOnFetchRejection: y18, allowStaleOnFetchRejection: _10, allowStaleOnFetchAbort: g26, ignoreFetchAbort: c32, status: l22, signal: w23 }, m12 = __privateGet(this, _s3).get(e15);
-      if (m12 === void 0) {
-        l22 && (l22.fetch = "miss");
-        let p17 = __privateMethod(this, _u_instances, P_fn).call(this, e15, m12, F8, f34);
-        return p17.__returned = p17;
-      } else {
-        let p17 = __privateGet(this, _t7)[m12];
-        if (__privateMethod(this, _u_instances, e_fn).call(this, p17)) {
-          let v20 = i17 && p17.__staleWhileFetching !== void 0;
-          return l22 && (l22.fetch = "inflight", v20 && (l22.returnedStale = true)), v20 ? p17.__staleWhileFetching : p17.__returned = p17;
-        }
-        let A14 = __privateGet(this, _p).call(this, m12);
-        if (!b16 && !A14) return l22 && (l22.fetch = "hit"), __privateMethod(this, _u_instances, L_fn).call(this, m12), s27 && __privateGet(this, _D).call(this, m12), l22 && __privateGet(this, _v2).call(this, l22, m12), p17;
-        let z12 = __privateMethod(this, _u_instances, P_fn).call(this, e15, m12, F8, f34), E13 = z12.__staleWhileFetching !== void 0 && i17;
-        return l22 && (l22.fetch = A14 ? "stale" : "refresh", E13 && A14 && (l22.returnedStale = true)), E13 ? z12.__staleWhileFetching : z12.__returned = z12;
-      }
-    }, K_fn = async function(e15, t48 = {}) {
-      let i17 = await __privateMethod(this, _u_instances, B_fn).call(this, e15, t48);
-      if (i17 === void 0) throw new Error("fetch() returned undefined");
-      return i17;
-    }, Q_fn = function(e15, t48 = {}) {
-      let i17 = __privateGet(this, _I);
-      if (!i17) throw new Error("no memoMethod provided to constructor");
-      let { context: s27, status: n25, forceRefresh: r19, ...h20 } = t48;
-      n25 && r19 && (n25.forceRefresh = true);
-      let a25 = __privateMethod(this, _u_instances, C_fn).call(this, e15, h20), o41 = r19 || a25 === void 0;
-      if (n25 && (n25.memo = o41 ? "miss" : "hit", o41 || (n25.value = a25)), !o41) return a25;
-      let d20 = i17(e15, a25, { options: h20, context: s27 });
-      return n25 && (n25.value = d20), __privateMethod(this, _u_instances, W_fn).call(this, e15, d20, h20), d20;
-    }, C_fn = function(e15, t48 = {}) {
-      let { allowStale: i17 = this.allowStale, updateAgeOnGet: s27 = this.updateAgeOnGet, noDeleteOnStaleGet: n25 = this.noDeleteOnStaleGet, status: r19 } = t48, h20 = __privateGet(this, _s3).get(e15);
-      if (h20 === void 0) {
-        r19 && (r19.get = "miss");
-        return;
-      }
-      let a25 = __privateGet(this, _t7)[h20], o41 = __privateMethod(this, _u_instances, e_fn).call(this, a25);
-      return r19 && __privateGet(this, _v2).call(this, r19, h20), __privateGet(this, _p).call(this, h20) ? o41 ? (r19 && (r19.get = "stale-fetching"), i17 && a25.__staleWhileFetching !== void 0 ? (r19 && (r19.returnedStale = true), a25.__staleWhileFetching) : void 0) : (n25 || __privateMethod(this, _u_instances, E_fn).call(this, e15, "expire"), r19 && (r19.get = "stale"), i17 ? (r19 && (r19.returnedStale = true), a25) : void 0) : (r19 && (r19.get = o41 ? "fetching" : "hit"), __privateMethod(this, _u_instances, L_fn).call(this, h20), s27 && __privateGet(this, _D).call(this, h20), o41 ? a25.__staleWhileFetching : a25);
-    }, $_fn = function(e15, t48) {
-      __privateGet(this, _u)[t48] = e15, __privateGet(this, _l)[e15] = t48;
-    }, L_fn = function(e15) {
-      e15 !== __privateGet(this, _h) && (e15 === __privateGet(this, _a9) ? __privateSet(this, _a9, __privateGet(this, _l)[e15]) : __privateMethod(this, _u_instances, $_fn).call(this, __privateGet(this, _u)[e15], __privateGet(this, _l)[e15]), __privateMethod(this, _u_instances, $_fn).call(this, __privateGet(this, _h), e15), __privateSet(this, _h, e15));
-    }, E_fn = function(e15, t48) {
-      var _a16, _b3;
-      S16.hasSubscribers && S16.publish({ op: "delete", delete: t48, key: e15, cache: this });
-      let i17 = false;
-      if (__privateGet(this, _n5) !== 0) {
-        let s27 = __privateGet(this, _s3).get(e15);
-        if (s27 !== void 0) if (__privateGet(this, _g)?.[s27] && (clearTimeout(__privateGet(this, _g)?.[s27]), __privateGet(this, _g)[s27] = void 0), i17 = true, __privateGet(this, _n5) === 1) __privateMethod(this, _u_instances, q_fn).call(this, t48);
-        else {
-          __privateGet(this, _R).call(this, s27);
-          let n25 = __privateGet(this, _t7)[s27];
-          if (__privateMethod(this, _u_instances, e_fn).call(this, n25) ? n25.__abortController.abort(new Error("deleted")) : (__privateGet(this, _T) || __privateGet(this, _f2)) && (__privateGet(this, _T) && ((_a16 = __privateGet(this, _S)) == null ? void 0 : _a16.call(this, n25, e15, t48)), __privateGet(this, _f2) && __privateGet(this, _r6)?.push([n25, e15, t48])), __privateGet(this, _s3).delete(e15), __privateGet(this, _i3)[s27] = void 0, __privateGet(this, _t7)[s27] = void 0, s27 === __privateGet(this, _h)) __privateSet(this, _h, __privateGet(this, _u)[s27]);
-          else if (s27 === __privateGet(this, _a9)) __privateSet(this, _a9, __privateGet(this, _l)[s27]);
+      #q(e15) {
+        for (let t48 of this.#z({ allowStale: true })) {
+          let i17 = this.#t[t48];
+          if (this.#e(i17)) i17.__abortController.abort(new Error("deleted"));
           else {
-            let r19 = __privateGet(this, _u)[s27];
-            __privateGet(this, _l)[r19] = __privateGet(this, _l)[s27];
-            let h20 = __privateGet(this, _l)[s27];
-            __privateGet(this, _u)[h20] = __privateGet(this, _u)[s27];
+            let s27 = this.#i[t48];
+            this.#T && this.#S?.(i17, s27, e15), this.#f && this.#r?.push([i17, s27, e15]);
           }
-          __privateWrapper(this, _n5)._--, __privateGet(this, _y).push(s27);
+        }
+        if (this.#s.clear(), this.#t.fill(void 0), this.#i.fill(void 0), this.#d && this.#F) {
+          this.#d.fill(0), this.#F.fill(0);
+          for (let t48 of this.#g ?? []) t48 !== void 0 && clearTimeout(t48);
+          this.#g?.fill(void 0);
+        }
+        if (this.#_ && this.#_.fill(0), this.#a = 0, this.#h = 0, this.#y.length = 0, this.#b = 0, this.#n = 0, this.#f && this.#r) {
+          let t48 = this.#r, i17;
+          for (; i17 = t48?.shift(); ) this.#w?.(...i17);
         }
       }
-      if (__privateGet(this, _f2) && __privateGet(this, _r6)?.length) {
-        let s27 = __privateGet(this, _r6), n25;
-        for (; n25 = s27?.shift(); ) (_b3 = __privateGet(this, _w)) == null ? void 0 : _b3.call(this, ...n25);
-      }
-      return i17;
-    }, q_fn = function(e15) {
-      var _a16, _b3;
-      for (let t48 of __privateMethod(this, _u_instances, z_fn).call(this, { allowStale: true })) {
-        let i17 = __privateGet(this, _t7)[t48];
-        if (__privateMethod(this, _u_instances, e_fn).call(this, i17)) i17.__abortController.abort(new Error("deleted"));
-        else {
-          let s27 = __privateGet(this, _i3)[t48];
-          __privateGet(this, _T) && ((_a16 = __privateGet(this, _S)) == null ? void 0 : _a16.call(this, i17, s27, e15)), __privateGet(this, _f2) && __privateGet(this, _r6)?.push([i17, s27, e15]);
-        }
-      }
-      if (__privateGet(this, _s3).clear(), __privateGet(this, _t7).fill(void 0), __privateGet(this, _i3).fill(void 0), __privateGet(this, _d) && __privateGet(this, _F)) {
-        __privateGet(this, _d).fill(0), __privateGet(this, _F).fill(0);
-        for (let t48 of __privateGet(this, _g) ?? []) t48 !== void 0 && clearTimeout(t48);
-        __privateGet(this, _g)?.fill(void 0);
-      }
-      if (__privateGet(this, __) && __privateGet(this, __).fill(0), __privateSet(this, _a9, 0), __privateSet(this, _h, 0), __privateGet(this, _y).length = 0, __privateSet(this, _b2, 0), __privateSet(this, _n5, 0), __privateGet(this, _f2) && __privateGet(this, _r6)) {
-        let t48 = __privateGet(this, _r6), i17;
-        for (; i17 = t48?.shift(); ) (_b3 = __privateGet(this, _w)) == null ? void 0 : _b3.call(this, ...i17);
-      }
-    }, _c2);
+    };
   }
 });
 
@@ -259062,8 +259053,8 @@ function createNamedSchemaPlugin(name2, plugin) {
 function createNamedPlugin(name2, plugin) {
   return { ...plugin, name: name2 };
 }
-async function loadFile(_url3, ipfsGateway) {
-  let url = _url3;
+async function loadFile(_url, ipfsGateway) {
+  let url = _url;
   if (url.startsWith("data:")) {
     const base64Data = url.split(",")[1];
     const binaryString = atob(base64Data);
@@ -259196,8 +259187,8 @@ function decodeKeyValuePlugin(defaultSchema2, process2) {
         ) : [{ value: void 0 }];
         let data = rawData?.[0]?.value;
         if (schema.name === "LSP8TokenMetadataBaseURI") {
-          const { url: _url3 } = data || {};
-          const url2 = _url3?.replace(/\0*$/g, "");
+          const { url: _url } = data || {};
+          const url2 = _url?.replace(/\0*$/g, "");
           if (!url2 && url2?.includes("\0")) {
             return {
               ...schema,
@@ -259210,8 +259201,8 @@ function decodeKeyValuePlugin(defaultSchema2, process2) {
           return { ...schema, type: "Value", name: name2, value: url2 };
         }
         if (data && typeof data === "object" && !Array.isArray(data)) {
-          const { url: _url3 } = data || {};
-          const url2 = _url3?.replace(/\0*$/g, "");
+          const { url: _url } = data || {};
+          const url2 = _url?.replace(/\0*$/g, "");
           if (!url2 || url2?.includes("\0")) {
             const newURL2 = url2?.replace(/\0/g, "\\0");
             const { error: error2, data: data2, method: method2 } = rawData?.[0];
@@ -259257,13 +259248,13 @@ function decodeKeyValuePlugin(defaultSchema2, process2) {
           data = data === schema.valueContent;
         }
         const {
-          data: _data5,
+          data: _data,
           method,
           src: src2,
           url
         } = rawData?.[0];
         if (schema.name === "AddressPermissions:Permissions:<address>") {
-          let _value2 = data;
+          let _value = data;
           try {
             const {
               ERC4337_PERMISSION: _ignore1,
@@ -259273,16 +259264,16 @@ function decodeKeyValuePlugin(defaultSchema2, process2) {
             if (Object.keys("rest").length === 1 && rest.ADDCONTROLLER) {
               rest.ISRECOVERY = true;
             }
-            _value2 = rest;
+            _value = rest;
           } catch {
           }
           return {
             ...schema,
             type: "Value",
             pretty: name2,
-            value: _value2,
+            value: _value,
             dynamic: dynamicKeyParts?.length === 1 ? dynamicKeyParts[0] : dynamicKeyParts,
-            data: _data5,
+            data: _data,
             method,
             src: src2,
             url
@@ -259294,7 +259285,7 @@ function decodeKeyValuePlugin(defaultSchema2, process2) {
           pretty: name2,
           value: data,
           dynamic: dynamicKeyParts?.length === 1 ? dynamicKeyParts[0] : dynamicKeyParts,
-          data: _data5,
+          data: _data,
           method,
           src: src2,
           url
@@ -259341,16 +259332,16 @@ function standardPlugin(abi32, pluginOptions, callbacks) {
       }
       const { preferError } = options;
       const {
-        to: _to2,
+        to: _to,
         from: _from,
-        value: _value2,
+        value: _value,
         input,
-        blockNumber: _blockNumber3
+        blockNumber: _blockNumber
         // logs,
       } = transaction;
-      const to6 = _to2 || void 0;
+      const to6 = _to || void 0;
       const from36 = _from || void 0;
-      const value = _value2 ? BigInt(_value2) : 0n;
+      const value = _value ? BigInt(_value) : 0n;
       const decoded = customDecodeFunctionData(
         {
           abi: abi32,
@@ -259554,19 +259545,19 @@ function customDecodeEventLog(parameters) {
   };
 }
 function decodeEvent(_chain, abi32, log) {
-  const { data: _data5 } = log;
+  const { data: _data } = log;
   let _lastError;
   try {
     const result = customDecodeEventLog({
       abi: abi32,
-      data: _data5,
+      data: _data,
       topics: log.topics || []
     });
     return { ...log, ...result };
   } catch {
   }
 }
-async function enhanceBurntPix(result, pluginOptions, _options4) {
+async function enhanceBurntPix(result, pluginOptions, _options) {
   if ("functionName" in result && result.functionName === "refine") {
     return {
       ...result,
@@ -259577,7 +259568,7 @@ async function enhanceBurntPix(result, pluginOptions, _options4) {
   }
   return void 0;
 }
-async function enhanceGraffiti(result, _pluginOptions, _options4) {
+async function enhanceGraffiti(result, _pluginOptions, _options) {
   const { input } = result;
   if (input && size(input || "0x") >= 4 && slice(input || "0x", 0, 4) === "0x00000000") {
     let graffiti = slice(input, 4);
@@ -259738,7 +259729,7 @@ async function enhanceSetData(result, pluginOptions, options) {
   const { functionName, sig, args, input, blockNumber, to: to6, from: from36, value } = result;
   switch (functionName) {
     case "setData": {
-      const [_key, _value2] = args.map(({ value: value2 }) => value2);
+      const [_key, _value] = args.map(({ value: value2 }) => value2);
       return {
         ...result,
         resultType: "setDataBatch",
@@ -259752,7 +259743,7 @@ async function enhanceSetData(result, pluginOptions, options) {
         children: [
           {
             ...result,
-            info: await decodeKeyValueRaw(_key, _value2, options),
+            info: await decodeKeyValueRaw(_key, _value, options),
             standard: result.standard || pluginOptions.abiName || "LSPContract",
             __decoder: result.__decoder || pluginOptions.decoderName || "@lukso/lsp-smart-contracts",
             phase: "enhanced",
@@ -259761,7 +259752,7 @@ async function enhanceSetData(result, pluginOptions, options) {
             value,
             ...args ? {
               ...createNamedArgs(
-                [_key, _value2],
+                [_key, _value],
                 [
                   { name: "key", type: "bytes32" },
                   { name: "value", type: "bytes" }
@@ -259780,7 +259771,7 @@ async function enhanceSetData(result, pluginOptions, options) {
       const [keys3, values] = args.map(({ value: value2 }) => value2);
       for (let i17 = 0; i17 < keys3.length; i17++) {
         const key = keys3[i17];
-        const _value2 = values[i17];
+        const _value = values[i17];
         children.push({
           ...result,
           resultType: "setData",
@@ -259791,13 +259782,13 @@ async function enhanceSetData(result, pluginOptions, options) {
           from: from36,
           value,
           ...createNamedArgs(
-            [key, _value2],
+            [key, _value],
             [
               { name: "key", type: "bytes32" },
               { name: "value", type: "bytes" }
             ]
           ),
-          info: await decodeKeyValueRaw(key, _value2, options)
+          info: await decodeKeyValueRaw(key, _value, options)
         });
       }
       const setDataBatchResult = {
@@ -259927,11 +259918,11 @@ async function enhanceLSP0ERC725Account(result, pluginOptions, options) {
     args,
     input,
     blockNumber,
-    to: _to2,
+    to: _to,
     from: _from,
     value
   } = result;
-  let to6 = _to2;
+  let to6 = _to;
   let from36 = _from;
   switch (functionName) {
     case "executeBatch": {
@@ -259941,21 +259932,21 @@ async function enhanceLSP0ERC725Account(result, pluginOptions, options) {
       );
       const {
         functionName: _functionName,
-        sig: _sig2,
+        sig: _sig,
         args: _args,
         resultType: _resultType,
         ...plainResult
       } = result;
       for (let i17 = 0; i17 < values.length; i17++) {
-        const _data5 = inputs[i17];
-        const _value2 = BigInt(values[i17]);
-        const _to22 = targets[i17];
+        const _data = inputs[i17];
+        const _value = BigInt(values[i17]);
+        const _to2 = targets[i17];
         const decoded = await decodeTransaction(
           {
-            input: _data5,
-            to: _to22,
+            input: _data,
+            to: _to2,
             from: from36,
-            value: _value2
+            value: _value
           },
           options
         );
@@ -259996,12 +259987,12 @@ async function enhanceLSP0ERC725Account(result, pluginOptions, options) {
       };
     }
     case "execute": {
-      const [executeType, target, value2, _data5] = args.map(
+      const [executeType, target, value2, _data] = args.map(
         ({ value: value3 }) => value3
       );
       const decoded = await decodeTransaction(
         {
-          input: _data5,
+          input: _data,
           to: target,
           from: to6 || from36,
           // This should be decoded to the profile address if it's a controller.
@@ -260023,7 +260014,7 @@ async function enhanceLSP0ERC725Account(result, pluginOptions, options) {
         value: value2,
         standard: pluginOptions.abiName,
         ...createNamedArgs(
-          [executeType, target, value2, _data5],
+          [executeType, target, value2, _data],
           [
             { name: "executeType", type: "uint256" },
             { name: "target", type: "address" },
@@ -260067,11 +260058,11 @@ async function enhanceKeyManager(result, pluginOptions, options) {
     sig,
     args,
     input,
-    to: _to2,
+    to: _to,
     from: _from,
     value
   } = result;
-  let to6 = _to2;
+  let to6 = _to;
   let from36 = _from;
   switch (functionName) {
     case "execute": {
@@ -260110,20 +260101,20 @@ async function enhanceKeyManager(result, pluginOptions, options) {
       const [values, inputs] = args.map(({ value: value2 }) => value2);
       const {
         functionName: _functionName,
-        sig: _sig2,
+        sig: _sig,
         args: _args,
         resultType: _resultType,
         ...plainResult
       } = result;
       for (let i17 = 0; i17 < values.length; i17++) {
-        const _data5 = inputs[i17];
-        const _value2 = BigInt(values[i17]);
+        const _data = inputs[i17];
+        const _value = BigInt(values[i17]);
         const decoded = await decodeTransaction(
           {
-            input: _data5,
+            input: _data,
             to: to6,
             from: from36,
-            value: _value2
+            value: _value
           },
           options
         );
@@ -260154,17 +260145,17 @@ async function enhanceKeyManager(result, pluginOptions, options) {
       const [signatures, nonces, validityTimestamps, values, payloads] = args.map(({ value: value2 }) => value2);
       const children = [];
       for (let i17 = 0; i17 < values.length; i17++) {
-        const _data5 = payloads[i17];
-        const _value2 = BigInt(values[i17]);
+        const _data = payloads[i17];
+        const _value = BigInt(values[i17]);
         const _signature = signatures[i17];
-        const _nonce2 = nonces[i17];
+        const _nonce = nonces[i17];
         const _validityTimestamp = validityTimestamps[i17];
         const decoded = await decodeTransaction(
           {
-            input: _data5,
+            input: _data,
             to: to6,
             from: from36,
-            value: _value2
+            value: _value
           },
           options
         );
@@ -260193,7 +260184,7 @@ async function enhanceKeyManager(result, pluginOptions, options) {
     }
     // -> executeRelayCall
     case "executeRelayCall": {
-      const [_signature, _nonce2, _validityTimestamps, _input] = args.map(
+      const [_signature, _nonce, _validityTimestamps, _input] = args.map(
         ({ value: value2 }) => value2
       );
       const _target = await getKMTarget(options.chain, to6);
@@ -260276,7 +260267,7 @@ async function enhanceLSP7Metadata(result, options) {
     result.custom.isCollection = false;
   }
 }
-async function enhanceLSP26FollowerSystem(result, _pluginOptions, _options4) {
+async function enhanceLSP26FollowerSystem(result, _pluginOptions, _options) {
   const { functionName } = result;
   switch (functionName) {
   }
@@ -260294,7 +260285,7 @@ async function enhanceLSP8IdentifiableDigitalAsset(result, pluginOptions, option
   const { functionName, sig, args, input, blockNumber, to: to6, from: from36, value } = result;
   switch (functionName) {
     case "setDataForTokenId": {
-      const [tokenId2, _key, _value2] = args.map(({ value: value2 }) => value2);
+      const [tokenId2, _key, _value] = args.map(({ value: value2 }) => value2);
       return {
         blockNumber,
         ...result,
@@ -260310,7 +260301,7 @@ async function enhanceLSP8IdentifiableDigitalAsset(result, pluginOptions, option
             to: `${to6}:${tokenId2}`,
             from: from36,
             value,
-            info: await decodeKeyValueRaw(_key, _value2, options)
+            info: await decodeKeyValueRaw(_key, _value, options)
           }
         ]
       };
@@ -260321,14 +260312,14 @@ async function enhanceLSP8IdentifiableDigitalAsset(result, pluginOptions, option
       for (let i17 = 0; i17 < tokenIds.length; i17++) {
         const tokenId2 = tokenIds[i17];
         const key = keys3[i17];
-        const _value2 = values[i17];
+        const _value = values[i17];
         children.push({
           ...result,
           resultType: "setData",
           __decoder: "@lukso/lsp-smart-contracts",
           standard: key,
           ...createNamedArgs(
-            [tokenId2, key, _value2],
+            [tokenId2, key, _value],
             [
               { name: "tokenId", type: "bytes32" },
               { name: "key", type: "bytes32" },
@@ -260340,7 +260331,7 @@ async function enhanceLSP8IdentifiableDigitalAsset(result, pluginOptions, option
           to: `${to6}:${tokenId2}`,
           from: from36,
           value,
-          info: await decodeKeyValueRaw(key, _value2, options)
+          info: await decodeKeyValueRaw(key, _value, options)
         });
       }
       return {
@@ -260361,13 +260352,13 @@ async function enhanceLSP8IdentifiableDigitalAsset(result, pluginOptions, option
   }
   return result;
 }
-async function enhanceLSP9Vault(result, _pluginOptions, _options4) {
+async function enhanceLSP9Vault(result, _pluginOptions, _options) {
   const { functionName } = result;
   switch (functionName) {
   }
   return void 0;
 }
-async function enhanceLSP26FollowerSystem2(result, _pluginOptions, _options4) {
+async function enhanceLSP26FollowerSystem2(result, _pluginOptions, _options) {
   const { functionName, args } = result;
   const { args: _args, ...partialResult } = result;
   switch (functionName) {
@@ -260528,7 +260519,7 @@ async function decodeKeyValueRaw(key, value, options) {
   }
   return void 0;
 }
-var __defProp4, __name, clients, _a10, PluginRegistry, pluginRegistry, LSP1UniversalReceiverDelegate_default2, LSP3ProfileMetadata_default2, LSP4DigitalAsset_default2, LSP4DigitalAssetLegacy_default2, LSP5ReceivedAssets_default2, LSP6KeyManager_default2, LSP8IdentifiableDigitalAsset_default2, LSP9Vault_default2, LSP10ReceivedVaults_default2, LSP12IssuedAssets_default2, LSP17ContractExtension_default2, IPFS_GATEWAY, FUNCTION_DICTIONARY_URL, OPENCHAIN_DICTIONARY_URL, ARRAY_MAX, defaultSchema, getDataFromExternalSources, schemaDefaultPlugin, schemaDefault_default, debugInstances, debug_default, debug7, _a11, PluginAggregationEngine, docsPath9, RegistryAbi_default, refineAggregation, enhanceBurntPixPlugin, enhanceBurntPix_default, enhanceGraffitiPlugin, enhanceGraffiti_default, TYPEID_LSP26_FOLLOW, TYPEID_LSP26_UNFOLLOW, TYPEID_LSP7_TOKENSSENDER, TYPEID_LSP7_TOKENSRECIPIENT, TYPEID_LSP8_TOKENSSENDER, TYPEID_LSP8_TOKENSRECIPIENT, followParams, unfollowParams, lsp7TransferParams, lsp8TransferParams, notificationParams, typeIdUnwrappers, enhanceLSP0ERC725AccountPlugin, enhanceLSP0ERC725Account_default, abi3, TARGETS, INTERFACE_INFO, enhanceLSP6KeyManagerPlugin, enhanceLSP6KeyManager_default, LSP7, enhanceLSP7DigitalAssetPlugin, enhanceLSP7DigitalAsset_default, LSP8, enhanceLSP8IdentifiableDigitalAssetPlugin, enhanceLSP8IdentifiableDigitalAsset_default, enhanceLSP9VaultPlugin, enhanceLSP9Vault_default, enhanceLSP26FollowerSystemPlugin, enhanceLSP26FollowerSystem_default, abi22, _a12, LRUDecoderCache, defaultCache, getFunctionSignature, enhanceRetrieveAbiPlugin, enhanceRetrieveAbi_default, defaultPlugins, defaultSchemaPlugins;
+var __defProp4, __name, clients, PluginRegistry, pluginRegistry, LSP1UniversalReceiverDelegate_default2, LSP3ProfileMetadata_default2, LSP4DigitalAsset_default2, LSP4DigitalAssetLegacy_default2, LSP5ReceivedAssets_default2, LSP6KeyManager_default2, LSP8IdentifiableDigitalAsset_default2, LSP9Vault_default2, LSP10ReceivedVaults_default2, LSP12IssuedAssets_default2, LSP17ContractExtension_default2, IPFS_GATEWAY, FUNCTION_DICTIONARY_URL, OPENCHAIN_DICTIONARY_URL, ARRAY_MAX, defaultSchema, getDataFromExternalSources, schemaDefaultPlugin, schemaDefault_default, debugInstances, debug_default, debug7, PluginAggregationEngine, docsPath9, RegistryAbi_default, refineAggregation, enhanceBurntPixPlugin, enhanceBurntPix_default, enhanceGraffitiPlugin, enhanceGraffiti_default, TYPEID_LSP26_FOLLOW, TYPEID_LSP26_UNFOLLOW, TYPEID_LSP7_TOKENSSENDER, TYPEID_LSP7_TOKENSRECIPIENT, TYPEID_LSP8_TOKENSSENDER, TYPEID_LSP8_TOKENSRECIPIENT, followParams, unfollowParams, lsp7TransferParams, lsp8TransferParams, notificationParams, typeIdUnwrappers, enhanceLSP0ERC725AccountPlugin, enhanceLSP0ERC725Account_default, abi3, TARGETS, INTERFACE_INFO, enhanceLSP6KeyManagerPlugin, enhanceLSP6KeyManager_default, LSP7, enhanceLSP7DigitalAssetPlugin, enhanceLSP7DigitalAsset_default, LSP8, enhanceLSP8IdentifiableDigitalAssetPlugin, enhanceLSP8IdentifiableDigitalAsset_default, enhanceLSP9VaultPlugin, enhanceLSP9Vault_default, enhanceLSP26FollowerSystemPlugin, enhanceLSP26FollowerSystem_default, abi22, LRUDecoderCache, defaultCache, getFunctionSignature, enhanceRetrieveAbiPlugin, enhanceRetrieveAbi_default, defaultPlugins, defaultSchemaPlugins;
 var init_chunk_4QSFVPXX = __esm({
   "../node_modules/@lukso/transaction-decoder/dist/chunk-4QSFVPXX.js"() {
     init_esm();
@@ -260563,11 +260554,12 @@ var init_chunk_4QSFVPXX = __esm({
     __name(needsEnhancementSingle, "needsEnhancementSingle");
     __name(needsEnhancement, "needsEnhancement");
     __name(collectDataKeys, "collectDataKeys");
-    PluginRegistry = (_a10 = class {
-      constructor() {
-        __publicField(this, "plugins", /* @__PURE__ */ new Map());
-        __publicField(this, "schemaPlugins", /* @__PURE__ */ new Map());
+    PluginRegistry = class {
+      static {
+        __name(this, "PluginRegistry");
       }
+      plugins = /* @__PURE__ */ new Map();
+      schemaPlugins = /* @__PURE__ */ new Map();
       /**
        * Register a decoder plugin
        * @param name - Unique plugin name
@@ -260739,7 +260731,7 @@ var init_chunk_4QSFVPXX = __esm({
           schemaPlugins: Array.from(this.schemaPlugins.values())
         };
       }
-    }, __name(_a10, "PluginRegistry"), _a10);
+    };
     Object.freeze(PluginRegistry.prototype);
     Object.freeze(PluginRegistry);
     pluginRegistry = new PluginRegistry();
@@ -261206,11 +261198,12 @@ var init_chunk_4QSFVPXX = __esm({
     debug_default = createDebug;
     __name(standardAggregation, "standardAggregation");
     debug7 = debug_default("decoder:aggregation");
-    PluginAggregationEngine = (_a11 = class {
-      constructor() {
-        __publicField(this, "plugins", /* @__PURE__ */ new Map());
-        __publicField(this, "states", /* @__PURE__ */ new Map());
+    PluginAggregationEngine = class {
+      static {
+        __name(this, "PluginAggregationEngine");
       }
+      plugins = /* @__PURE__ */ new Map();
+      states = /* @__PURE__ */ new Map();
       // plugin -> key -> state
       /**
        * Register a plugin with aggregations
@@ -261361,7 +261354,7 @@ var init_chunk_4QSFVPXX = __esm({
           this.states.set(pluginName, new Map(pluginStates));
         }
       }
-    }, __name(_a11, "PluginAggregationEngine"), _a11);
+    };
     docsPath9 = "/docs/contract/decodeEventLog";
     __name(decodeTopic2, "decodeTopic");
     __name(customDecodeEventLog, "customDecodeEventLog");
@@ -262010,7 +262003,7 @@ var init_chunk_4QSFVPXX = __esm({
         { abiName: "graffiti", decoderName: "graffiti" },
         options
       ), "enhance"),
-      decodeEvent: /* @__PURE__ */ __name(async (_log, _options4) => void 0, "decodeEvent"),
+      decodeEvent: /* @__PURE__ */ __name(async (_log, _options) => void 0, "decodeEvent"),
       required: true,
       priority: 1e3,
       name: "graffiti"
@@ -262107,7 +262100,7 @@ var init_chunk_4QSFVPXX = __esm({
             from36,
             profileAddress
           );
-          const { wrappers: _w2, standard: _s4, ...logBase } = decoded;
+          const { wrappers: _w, standard: _s2, ...logBase } = decoded;
           return {
             ...logBase,
             eventName: unwrapped.eventName,
@@ -263497,13 +263490,16 @@ var init_chunk_4QSFVPXX = __esm({
         type: "receive"
       }
     ];
-    LRUDecoderCache = (_a12 = class {
+    LRUDecoderCache = class {
+      static {
+        __name(this, "LRUDecoderCache");
+      }
+      cache;
+      promises;
+      defaultTTL;
+      defaultErrorTTL;
+      defaultStaleWhileRevalidate;
       constructor(options = {}) {
-        __publicField(this, "cache");
-        __publicField(this, "promises");
-        __publicField(this, "defaultTTL");
-        __publicField(this, "defaultErrorTTL");
-        __publicField(this, "defaultStaleWhileRevalidate");
         this.defaultTTL = options.ttl ?? 5 * 60 * 1e3;
         this.defaultErrorTTL = options.errorTTL ?? 30 * 1e3;
         this.defaultStaleWhileRevalidate = options.staleWhileRevalidate;
@@ -263598,7 +263594,7 @@ var init_chunk_4QSFVPXX = __esm({
         this.promises.set(key, promise);
         return promise;
       }
-    }, __name(_a12, "LRUDecoderCache"), _a12);
+    };
     __name(createLRUCache, "createLRUCache");
     defaultCache = createLRUCache({
       max: 500,
@@ -263693,7 +263689,7 @@ var init_chunk_4QSFVPXX = __esm({
               );
               const args = decodeAbiParameters(params, `0x${data.slice(8)}`);
               const encodeArgs = Array.from({ length: params.length }).map(
-                (_val2, index3) => {
+                (_val, index3) => {
                   if (params[index3].type === "bool") {
                     const val = args[`${index3}`];
                     if (val !== 1 && val !== 0 && val !== true && val !== false) {
@@ -263725,7 +263721,7 @@ var init_chunk_4QSFVPXX = __esm({
                   __decoder: methods.__decoder || FUNCTION_DICTIONARY_URL
                 };
               }
-            } catch (_error2) {
+            } catch (_error) {
             }
           }
         }
@@ -264042,7 +264038,7 @@ async function decodeTransactionAsync(transaction, options) {
   }
   return finalResults[0];
 }
-var _a13, DataModel, dataModelInstance, consumerModel, ERROR_CODES;
+var DataModel, dataModelInstance, consumerModel, ERROR_CODES;
 var init_chunk_3N66NLGD = __esm({
   "../node_modules/@lukso/transaction-decoder/dist/chunk-3N66NLGD.js"() {
     init_chunk_4QSFVPXX();
@@ -264050,17 +264046,20 @@ var init_chunk_3N66NLGD = __esm({
     init_esm();
     init_signals_core_module();
     __name(deepFreeze, "deepFreeze");
-    DataModel = (_a13 = class {
+    DataModel = class {
+      static {
+        __name(this, "DataModel");
+      }
+      // Nested map structure: Address -> (TokenId | null) -> Signal
+      dataSignals = /* @__PURE__ */ new Map();
+      // Transaction signals: Hash -> (DecoderIndex | null) -> Signal
+      transactionSignals = /* @__PURE__ */ new Map();
+      // Keep track of unique transaction hashes in order
+      transactionOrder = [];
+      options;
+      // Track pending resolved data updates
+      pendingResolvedUpdate = false;
       constructor(options = {}) {
-        // Nested map structure: Address -> (TokenId | null) -> Signal
-        __publicField(this, "dataSignals", /* @__PURE__ */ new Map());
-        // Transaction signals: Hash -> (DecoderIndex | null) -> Signal
-        __publicField(this, "transactionSignals", /* @__PURE__ */ new Map());
-        // Keep track of unique transaction hashes in order
-        __publicField(this, "transactionOrder", []);
-        __publicField(this, "options");
-        // Track pending resolved data updates
-        __publicField(this, "pendingResolvedUpdate", false);
         this.options = options;
       }
       /**
@@ -264522,7 +264521,7 @@ var init_chunk_3N66NLGD = __esm({
        * Update resolved transaction data for all transactions where addresses are loaded
        */
       updateResolvedTransactionData() {
-        for (const [_hash2, txMap] of this.transactionSignals) {
+        for (const [_hash, txMap] of this.transactionSignals) {
           for (const [_decoderIndex, signal3] of txMap) {
             const currentState = signal3.value;
             if (currentState.addressesResolved || currentState.addresses.length === 0) {
@@ -264569,7 +264568,7 @@ var init_chunk_3N66NLGD = __esm({
       getError(key) {
         return this.getState(key).error;
       }
-    }, __name(_a13, "DataModel"), _a13);
+    };
     __name(createConsumerProxy, "createConsumerProxy");
     __name(createDataModel, "createDataModel");
     dataModelInstance = new DataModel();
@@ -264597,14 +264596,14 @@ var ClientError;
 var init_ClientError = __esm({
   "../node_modules/graphql-request/build/legacy/classes/ClientError.js"() {
     ClientError = class _ClientError extends Error {
+      response;
+      request;
       constructor(response, request2) {
         const message = `${_ClientError.extractMessage(response)}: ${JSON.stringify({
           response,
           request: request2
         })}`;
         super(message);
-        __publicField(this, "response");
-        __publicField(this, "request");
         Object.setPrototypeOf(this, _ClientError.prototype);
         this.response = response;
         this.request = request2;
@@ -265305,7 +265304,7 @@ function dedentBlockStringLines(lines) {
     if (indent2 === line.length) {
       continue;
     }
-    firstNonEmptyLine ?? (firstNonEmptyLine = i17);
+    firstNonEmptyLine ??= i17;
     lastNonEmptyLine = i17;
     if (i17 !== 0 && indent2 < commonIndent) {
       commonIndent = indent2;
@@ -266428,14 +266427,14 @@ var init_parser = __esm({
     init_tokenKind();
     Parser2 = class {
       constructor(source, options = {}) {
-        const { lexer, ..._options4 } = options;
+        const { lexer, ..._options } = options;
         if (lexer) {
           this._lexer = lexer;
         } else {
           const sourceObj = isSource(source) ? source : new Source(source);
           this._lexer = new Lexer(sourceObj);
         }
-        this._options = _options4;
+        this._options = _options;
         this._tokenCounter = 0;
       }
       get tokenCount() {
@@ -267684,52 +267683,52 @@ var init_GraphQLClient = __esm({
     init_analyzeDocument();
     init_runRequest();
     GraphQLClient = class {
+      url;
+      requestConfig;
       constructor(url, requestConfig = {}) {
-        __publicField(this, "url");
-        __publicField(this, "requestConfig");
-        /**
-         * Send a GraphQL query to the server.
-         */
-        __publicField(this, "rawRequest", async (...args) => {
-          const [queryOrOptions, variables, requestHeaders] = args;
-          const rawRequestOptions = parseRawRequestArgs(queryOrOptions, variables, requestHeaders);
-          const { headers, fetch: fetch2 = globalThis.fetch, method = `POST`, requestMiddleware, responseMiddleware, excludeOperationName, ...fetchOptions } = this.requestConfig;
-          const { url } = this;
-          if (rawRequestOptions.signal !== void 0) {
-            fetchOptions.signal = rawRequestOptions.signal;
-          }
-          const document2 = analyzeDocument(rawRequestOptions.query, excludeOperationName);
-          const response = await runRequest({
-            url,
-            request: {
-              _tag: `Single`,
-              document: document2,
-              variables: rawRequestOptions.variables
-            },
-            headers: {
-              ...HeadersInitToPlainObject(callOrIdentity(headers)),
-              ...HeadersInitToPlainObject(rawRequestOptions.requestHeaders)
-            },
-            fetch: fetch2,
-            method,
-            fetchOptions,
-            middleware: requestMiddleware
-          });
-          if (responseMiddleware) {
-            await responseMiddleware(response, {
-              operationName: document2.operationName,
-              variables,
-              url: this.url
-            });
-          }
-          if (response instanceof Error) {
-            throw response;
-          }
-          return response;
-        });
         this.url = url;
         this.requestConfig = requestConfig;
       }
+      /**
+       * Send a GraphQL query to the server.
+       */
+      rawRequest = async (...args) => {
+        const [queryOrOptions, variables, requestHeaders] = args;
+        const rawRequestOptions = parseRawRequestArgs(queryOrOptions, variables, requestHeaders);
+        const { headers, fetch: fetch2 = globalThis.fetch, method = `POST`, requestMiddleware, responseMiddleware, excludeOperationName, ...fetchOptions } = this.requestConfig;
+        const { url } = this;
+        if (rawRequestOptions.signal !== void 0) {
+          fetchOptions.signal = rawRequestOptions.signal;
+        }
+        const document2 = analyzeDocument(rawRequestOptions.query, excludeOperationName);
+        const response = await runRequest({
+          url,
+          request: {
+            _tag: `Single`,
+            document: document2,
+            variables: rawRequestOptions.variables
+          },
+          headers: {
+            ...HeadersInitToPlainObject(callOrIdentity(headers)),
+            ...HeadersInitToPlainObject(rawRequestOptions.requestHeaders)
+          },
+          fetch: fetch2,
+          method,
+          fetchOptions,
+          middleware: requestMiddleware
+        });
+        if (responseMiddleware) {
+          await responseMiddleware(response, {
+            operationName: document2.operationName,
+            variables,
+            url: this.url
+          });
+        }
+        if (response instanceof Error) {
+          throw response;
+        }
+        return response;
+      };
       async request(documentOrOptions, ...variablesAndRequestHeaders) {
         const [variables, requestHeaders] = variablesAndRequestHeaders;
         const requestOptions = parseRequestArgs(documentOrOptions, variables, requestHeaders);
@@ -268053,7 +268052,7 @@ async function fetchProfilesByControllers(controllerAddresses, chain2) {
 async function getImage(images, options) {
   const {
     width,
-    height: _height2,
+    height: _height,
     index: index3,
     ignoreVerification,
     ignoreHead = true,
@@ -268061,7 +268060,7 @@ async function getImage(images, options) {
     dpr = 1
   } = options;
   const boost = dpr === 1 ? 1.5 : 1;
-  const height = _height2 || width;
+  const height = _height || width;
   const { src: _src, verified } = (images || []).find(
     (i17) => i17.width >= width * boost * dpr && i17.height && i17.height >= height * boost * dpr && (index3 ? i17.index === index3 : i17.index === void 0)
   ) || images?.at(-1) || {};
@@ -268683,7 +268682,7 @@ function parseLSP23DeploymentsFromHypersync(response, chainId, controllerAddress
   }
   return deployments;
 }
-var _a14, AddressResolver, _a15, DecoderIntegration, LSP23_FACTORY_ADDRESS, DEPLOY_ERC1167_PROXIES_SELECTOR, JSONbigString, getTransaction3, getTransactionByKey, getTransactionsByIndex, getTransactionHashByIndex, getTransactionCount3, getDecodedCount, getDecodedTransactions, getTransactionsInOrder, getAddress4, getSignal, subscribe3, getState, hasData, getData, isLoading, getError2, getAllKeys, getAllData, getAllTransactions;
+var AddressResolver, DecoderIntegration, LSP23_FACTORY_ADDRESS, DEPLOY_ERC1167_PROXIES_SELECTOR, JSONbigString, getTransaction3, getTransactionByKey, getTransactionsByIndex, getTransactionHashByIndex, getTransactionCount3, getDecodedCount, getDecodedTransactions, getTransactionsInOrder, getAddress4, getSignal, subscribe3, getState, hasData, getData, isLoading, getError2, getAllKeys, getAllData, getAllTransactions;
 var init_chunk_LOJM65IV = __esm({
   "../node_modules/@lukso/transaction-decoder/dist/chunk-LOJM65IV.js"() {
     init_chunk_3N66NLGD();
@@ -268699,15 +268698,18 @@ var init_chunk_LOJM65IV = __esm({
     __name(createMemoryAddressIdentityCache, "createMemoryAddressIdentityCache");
     __name(resolveAddresses, "resolveAddresses");
     __name(createApiAddressResolver, "createApiAddressResolver");
-    AddressResolver = (_a14 = class {
+    AddressResolver = class {
+      static {
+        __name(this, "AddressResolver");
+      }
+      dataModel;
+      graphqlEndpoint;
+      batchSize;
+      batchDelay;
+      pendingAddresses = /* @__PURE__ */ new Set();
+      batchTimer;
+      cache;
       constructor(config2) {
-        __publicField(this, "dataModel");
-        __publicField(this, "graphqlEndpoint");
-        __publicField(this, "batchSize");
-        __publicField(this, "batchDelay");
-        __publicField(this, "pendingAddresses", /* @__PURE__ */ new Set());
-        __publicField(this, "batchTimer");
-        __publicField(this, "cache");
         this.dataModel = config2.dataModel;
         this.graphqlEndpoint = config2.graphqlEndpoint;
         this.batchSize = config2.batchSize || 50;
@@ -268785,12 +268787,15 @@ var init_chunk_LOJM65IV = __esm({
           clearTimeout(this.batchTimer);
         }
       }
-    }, __name(_a14, "AddressResolver"), _a14);
-    DecoderIntegration = (_a15 = class {
+    };
+    DecoderIntegration = class {
+      static {
+        __name(this, "DecoderIntegration");
+      }
+      dataModel;
+      decoderOptions;
+      addressCache;
       constructor(config2) {
-        __publicField(this, "dataModel");
-        __publicField(this, "decoderOptions");
-        __publicField(this, "addressCache");
         this.dataModel = config2.dataModel;
         this.addressCache = config2.addressCache;
         this.decoderOptions = {
@@ -268972,7 +268977,7 @@ var init_chunk_LOJM65IV = __esm({
       getLoadingAddresses() {
         return this.dataModel.getLoadingKeys();
       }
-    }, __name(_a15, "DecoderIntegration"), _a15);
+    };
     __name(createMemoryAddressCache, "createMemoryAddressCache");
     LSP23_FACTORY_ADDRESS = "0x2300000a84d25df63081feaa37ba6b62c4c89a30";
     DEPLOY_ERC1167_PROXIES_SELECTOR = "0x6a66a753";
@@ -270697,13 +270702,13 @@ function zeroPadBytes(data, length2) {
 var BN_0 = BigInt(0);
 var BN_1 = BigInt(1);
 var maxValue = 9007199254740991;
-function fromTwos(_value2, _width) {
-  const value = getUint(_value2, "value");
+function fromTwos(_value, _width) {
+  const value = getUint(_value, "value");
   const width = BigInt(getNumber(_width, "width"));
   assert(value >> width === BN_0, "overflow", "NUMERIC_FAULT", {
     operation: "fromTwos",
     fault: "overflow",
-    value: _value2
+    value: _value
   });
   if (value >> width - BN_1) {
     const mask2 = (BN_1 << width) - BN_1;
@@ -270711,8 +270716,8 @@ function fromTwos(_value2, _width) {
   }
   return value;
 }
-function toTwos(_value2, _width) {
-  let value = getBigInt(_value2, "value");
+function toTwos(_value, _width) {
+  let value = getBigInt(_value, "value");
   const width = BigInt(getNumber(_width, "width"));
   const limit = BN_1 << width - BN_1;
   if (value < BN_0) {
@@ -270720,7 +270725,7 @@ function toTwos(_value2, _width) {
     assert(value <= limit, "too low", "NUMERIC_FAULT", {
       operation: "toTwos",
       fault: "overflow",
-      value: _value2
+      value: _value
     });
     const mask2 = (BN_1 << width) - BN_1;
     return (~value & mask2) + BN_1;
@@ -270728,13 +270733,13 @@ function toTwos(_value2, _width) {
     assert(value < limit, "too high", "NUMERIC_FAULT", {
       operation: "toTwos",
       fault: "overflow",
-      value: _value2
+      value: _value
     });
   }
   return value;
 }
-function mask(_value2, _bits) {
-  const value = getUint(_value2, "value");
+function mask(_value, _bits) {
+  const value = getUint(_value, "value");
   const bits = BigInt(getNumber(_bits, "bits"));
   return value & (BN_1 << bits) - BN_1;
 }
@@ -270806,8 +270811,8 @@ function getNumber(value, name2) {
 function toNumber(value) {
   return getNumber(toBigInt(value));
 }
-function toBeHex(_value2, _width) {
-  const value = getUint(_value2, "value");
+function toBeHex(_value, _width) {
+  const value = getUint(_value, "value");
   let result = value.toString(16);
   if (_width == null) {
     if (result.length % 2) {
@@ -270821,7 +270826,7 @@ function toBeHex(_value2, _width) {
     assert(width * 2 >= result.length, `value exceeds width (${width} bytes)`, "NUMERIC_FAULT", {
       operation: "toBeHex",
       fault: "overflow",
-      value: _value2
+      value: _value
     });
     while (result.length < width * 2) {
       result = "0" + result;
@@ -270829,8 +270834,8 @@ function toBeHex(_value2, _width) {
   }
   return "0x" + result;
 }
-function toBeArray(_value2, _width) {
-  const value = getUint(_value2, "value");
+function toBeArray(_value, _width) {
+  const value = getUint(_value, "value");
   if (value === BN_0) {
     const width = _width != null ? getNumber(_width, "width") : 0;
     return new Uint8Array(width);
@@ -270847,7 +270852,7 @@ function toBeArray(_value2, _width) {
     assert(width * 2 === hex.length, `value exceeds width (${width} bytes)`, "NUMERIC_FAULT", {
       operation: "toBeArray",
       fault: "overflow",
-      value: _value2
+      value: _value
     });
   }
   const result = new Uint8Array(hex.length / 2);
@@ -270884,8 +270889,8 @@ function getAlpha(letter) {
 }
 var BN_02 = BigInt(0);
 var BN_58 = BigInt(58);
-function encodeBase58(_value2) {
-  const bytes2 = getBytes(_value2);
+function encodeBase58(_value) {
+  const bytes2 = getBytes(_value);
   let value = toBigInt(bytes2);
   let result = "";
   while (value) {
@@ -270918,8 +270923,8 @@ function decodeBase64(textData) {
   }
   return getBytes(data);
 }
-function encodeBase64(_data5) {
-  const data = getBytes(_data5);
+function encodeBase64(_data) {
+  const data = getBytes(_data);
   let textData = "";
   for (let i17 = 0; i17 < data.length; i17++) {
     textData += String.fromCharCode(data[i17]);
@@ -270928,36 +270933,34 @@ function encodeBase64(_data5) {
 }
 
 // ../node_modules/ethers/lib.esm/utils/events.js
-var _listener;
 var EventPayload = class {
+  /**
+   *  The event filter.
+   */
+  filter;
+  /**
+   *  The **EventEmitterable**.
+   */
+  emitter;
+  #listener;
   /**
    *  Create a new **EventPayload** for %%emitter%% with
    *  the %%listener%% and for %%filter%%.
    */
   constructor(emitter, listener, filter2) {
-    /**
-     *  The event filter.
-     */
-    __publicField(this, "filter");
-    /**
-     *  The **EventEmitterable**.
-     */
-    __publicField(this, "emitter");
-    __privateAdd(this, _listener);
-    __privateSet(this, _listener, listener);
+    this.#listener = listener;
     defineProperties(this, { emitter, filter: filter2 });
   }
   /**
    *  Unregister the triggered listener for future events.
    */
   async removeListener() {
-    if (__privateGet(this, _listener) == null) {
+    if (this.#listener == null) {
       return;
     }
-    await this.emitter.off(this.filter, __privateGet(this, _listener));
+    await this.emitter.off(this.filter, this.#listener);
   }
 };
-_listener = new WeakMap();
 
 // ../node_modules/ethers/lib.esm/utils/utf8.js
 function errorFunc(reason, offset, bytes2, output2, badCodepoint) {
@@ -271109,8 +271112,8 @@ function toUtf8CodePoints(str, form2) {
 
 // ../node_modules/ethers/lib.esm/utils/geturl-browser.js
 function createGetUrl(options) {
-  async function getUrl3(req, _signal2) {
-    assert(_signal2 == null || !_signal2.cancelled, "request cancelled before sending", "CANCELLED");
+  async function getUrl3(req, _signal) {
+    assert(_signal == null || !_signal.cancelled, "request cancelled before sending", "CANCELLED");
     const protocol = req.url.split(":")[0].toLowerCase();
     assert(protocol === "http" || protocol === "https", `unsupported protocol ${protocol}`, "UNSUPPORTED_OPERATION", {
       info: { protocol },
@@ -271125,8 +271128,8 @@ function createGetUrl(options) {
       error2 = makeError("request timeout", "TIMEOUT");
       controller17.abort();
     }, req.timeout);
-    if (_signal2) {
-      _signal2.addListener(() => {
+    if (_signal) {
+      _signal.addListener(() => {
         error2 = makeError("request cancelled", "CANCELLED");
         controller17.abort();
       });
@@ -271140,12 +271143,12 @@ function createGetUrl(options) {
     let resp;
     try {
       resp = await fetch(req.url, init3);
-    } catch (_error2) {
+    } catch (_error) {
       clearTimeout(timer);
       if (error2) {
         throw error2;
       }
-      throw _error2;
+      throw _error;
     }
     clearTimeout(timer);
     const headers = {};
@@ -271204,41 +271207,38 @@ var Gateways = {
   "ipfs": getIpfsGatewayFunc("https://gateway.ipfs.io/ipfs/")
 };
 var fetchSignals = /* @__PURE__ */ new WeakMap();
-var _listeners, _cancelled;
 var FetchCancelSignal = class {
+  #listeners;
+  #cancelled;
   constructor(request2) {
-    __privateAdd(this, _listeners);
-    __privateAdd(this, _cancelled);
-    __privateSet(this, _listeners, []);
-    __privateSet(this, _cancelled, false);
+    this.#listeners = [];
+    this.#cancelled = false;
     fetchSignals.set(request2, () => {
-      if (__privateGet(this, _cancelled)) {
+      if (this.#cancelled) {
         return;
       }
-      __privateSet(this, _cancelled, true);
-      for (const listener of __privateGet(this, _listeners)) {
+      this.#cancelled = true;
+      for (const listener of this.#listeners) {
         setTimeout(() => {
           listener();
         }, 0);
       }
-      __privateSet(this, _listeners, []);
+      this.#listeners = [];
     });
   }
   addListener(listener) {
-    assert(!__privateGet(this, _cancelled), "singal already cancelled", "UNSUPPORTED_OPERATION", {
+    assert(!this.#cancelled, "singal already cancelled", "UNSUPPORTED_OPERATION", {
       operation: "fetchCancelSignal.addCancelListener"
     });
-    __privateGet(this, _listeners).push(listener);
+    this.#listeners.push(listener);
   }
   get cancelled() {
-    return __privateGet(this, _cancelled);
+    return this.#cancelled;
   }
   checkSignal() {
     assert(!this.cancelled, "cancelled", "CANCELLED", {});
   }
 };
-_listeners = new WeakMap();
-_cancelled = new WeakMap();
 function checkSignal(signal) {
   if (signal == null) {
     throw new Error("missing signal; should not happen");
@@ -271246,52 +271246,31 @@ function checkSignal(signal) {
   signal.checkSignal();
   return signal;
 }
-var _allowInsecure, _gzip, _headers, _method, _timeout, _url, _body, _bodyType, _creds, _preflight, _process, _retry, _signal, _throttle, _getUrlFunc, _FetchRequest_instances, send_fn;
-var _FetchRequest = class _FetchRequest {
-  /**
-   *  Create a new FetchRequest instance with default values.
-   *
-   *  Once created, each property may be set before issuing a
-   *  ``.send()`` to make the request.
-   */
-  constructor(url) {
-    __privateAdd(this, _FetchRequest_instances);
-    __privateAdd(this, _allowInsecure);
-    __privateAdd(this, _gzip);
-    __privateAdd(this, _headers);
-    __privateAdd(this, _method);
-    __privateAdd(this, _timeout);
-    __privateAdd(this, _url);
-    __privateAdd(this, _body);
-    __privateAdd(this, _bodyType);
-    __privateAdd(this, _creds);
-    // Hooks
-    __privateAdd(this, _preflight);
-    __privateAdd(this, _process);
-    __privateAdd(this, _retry);
-    __privateAdd(this, _signal);
-    __privateAdd(this, _throttle);
-    __privateAdd(this, _getUrlFunc);
-    __privateSet(this, _url, String(url));
-    __privateSet(this, _allowInsecure, false);
-    __privateSet(this, _gzip, true);
-    __privateSet(this, _headers, {});
-    __privateSet(this, _method, "");
-    __privateSet(this, _timeout, 3e5);
-    __privateSet(this, _throttle, {
-      slotInterval: SLOT_INTERVAL,
-      maxAttempts: MAX_ATTEMPTS
-    });
-    __privateSet(this, _getUrlFunc, null);
-  }
+var FetchRequest = class _FetchRequest {
+  #allowInsecure;
+  #gzip;
+  #headers;
+  #method;
+  #timeout;
+  #url;
+  #body;
+  #bodyType;
+  #creds;
+  // Hooks
+  #preflight;
+  #process;
+  #retry;
+  #signal;
+  #throttle;
+  #getUrlFunc;
   /**
    *  The fetch URL to request.
    */
   get url() {
-    return __privateGet(this, _url);
+    return this.#url;
   }
   set url(url) {
-    __privateSet(this, _url, String(url));
+    this.#url = String(url);
   }
   /**
    *  The fetch body, if any, to send as the request body. //(default: null)//
@@ -271313,24 +271292,24 @@ var _FetchRequest = class _FetchRequest {
    *  set to ``application/json``.
    */
   get body() {
-    if (__privateGet(this, _body) == null) {
+    if (this.#body == null) {
       return null;
     }
-    return new Uint8Array(__privateGet(this, _body));
+    return new Uint8Array(this.#body);
   }
   set body(body) {
     if (body == null) {
-      __privateSet(this, _body, void 0);
-      __privateSet(this, _bodyType, void 0);
+      this.#body = void 0;
+      this.#bodyType = void 0;
     } else if (typeof body === "string") {
-      __privateSet(this, _body, toUtf8Bytes(body));
-      __privateSet(this, _bodyType, "text/plain");
+      this.#body = toUtf8Bytes(body);
+      this.#bodyType = "text/plain";
     } else if (body instanceof Uint8Array) {
-      __privateSet(this, _body, body);
-      __privateSet(this, _bodyType, "application/octet-stream");
+      this.#body = body;
+      this.#bodyType = "application/octet-stream";
     } else if (typeof body === "object") {
-      __privateSet(this, _body, toUtf8Bytes(JSON.stringify(body)));
-      __privateSet(this, _bodyType, "application/json");
+      this.#body = toUtf8Bytes(JSON.stringify(body));
+      this.#bodyType = "application/json";
     } else {
       throw new Error("invalid body");
     }
@@ -271339,7 +271318,7 @@ var _FetchRequest = class _FetchRequest {
    *  Returns true if the request has a body.
    */
   hasBody() {
-    return __privateGet(this, _body) != null;
+    return this.#body != null;
   }
   /**
    *  The HTTP method to use when requesting the URI. If no method
@@ -271347,8 +271326,8 @@ var _FetchRequest = class _FetchRequest {
    *  null and ``POST`` otherwise.
    */
   get method() {
-    if (__privateGet(this, _method)) {
-      return __privateGet(this, _method);
+    if (this.#method) {
+      return this.#method;
     }
     if (this.hasBody()) {
       return "POST";
@@ -271359,7 +271338,7 @@ var _FetchRequest = class _FetchRequest {
     if (method == null) {
       method = "";
     }
-    __privateSet(this, _method, String(method).toUpperCase());
+    this.#method = String(method).toUpperCase();
   }
   /**
    *  The headers that will be used when requesting the URI. All
@@ -271371,16 +271350,16 @@ var _FetchRequest = class _FetchRequest {
    *  To set a header entry, use the ``setHeader`` method.
    */
   get headers() {
-    const headers = Object.assign({}, __privateGet(this, _headers));
-    if (__privateGet(this, _creds)) {
-      headers["authorization"] = `Basic ${encodeBase64(toUtf8Bytes(__privateGet(this, _creds)))}`;
+    const headers = Object.assign({}, this.#headers);
+    if (this.#creds) {
+      headers["authorization"] = `Basic ${encodeBase64(toUtf8Bytes(this.#creds))}`;
     }
     ;
     if (this.allowGzip) {
       headers["accept-encoding"] = "gzip";
     }
-    if (headers["content-type"] == null && __privateGet(this, _bodyType)) {
-      headers["content-type"] = __privateGet(this, _bodyType);
+    if (headers["content-type"] == null && this.#bodyType) {
+      headers["content-type"] = this.#bodyType;
     }
     if (this.body) {
       headers["content-length"] = String(this.body.length);
@@ -271398,13 +271377,13 @@ var _FetchRequest = class _FetchRequest {
    *  to a string.
    */
   setHeader(key, value) {
-    __privateGet(this, _headers)[String(key).toLowerCase()] = String(value);
+    this.#headers[String(key).toLowerCase()] = String(value);
   }
   /**
    *  Clear all headers, resetting all intrinsic headers.
    */
   clearHeaders() {
-    __privateSet(this, _headers, {});
+    this.#headers = {};
   }
   [Symbol.iterator]() {
     const headers = this.headers;
@@ -271429,45 +271408,45 @@ var _FetchRequest = class _FetchRequest {
    *  To set the credentials, use the ``setCredentials`` method.
    */
   get credentials() {
-    return __privateGet(this, _creds) || null;
+    return this.#creds || null;
   }
   /**
    *  Sets an ``Authorization`` for %%username%% with %%password%%.
    */
   setCredentials(username, password) {
     assertArgument(!username.match(/:/), "invalid basic authentication username", "username", "[REDACTED]");
-    __privateSet(this, _creds, `${username}:${password}`);
+    this.#creds = `${username}:${password}`;
   }
   /**
    *  Enable and request gzip-encoded responses. The response will
    *  automatically be decompressed. //(default: true)//
    */
   get allowGzip() {
-    return __privateGet(this, _gzip);
+    return this.#gzip;
   }
   set allowGzip(value) {
-    __privateSet(this, _gzip, !!value);
+    this.#gzip = !!value;
   }
   /**
    *  Allow ``Authentication`` credentials to be sent over insecure
    *  channels. //(default: false)//
    */
   get allowInsecureAuthentication() {
-    return !!__privateGet(this, _allowInsecure);
+    return !!this.#allowInsecure;
   }
   set allowInsecureAuthentication(value) {
-    __privateSet(this, _allowInsecure, !!value);
+    this.#allowInsecure = !!value;
   }
   /**
    *  The timeout (in milliseconds) to wait for a complete response.
    *  //(default: 5 minutes)//
    */
   get timeout() {
-    return __privateGet(this, _timeout);
+    return this.#timeout;
   }
   set timeout(timeout) {
     assertArgument(timeout >= 0, "timeout must be non-zero", "timeout", timeout);
-    __privateSet(this, _timeout, timeout);
+    this.#timeout = timeout;
   }
   /**
    *  This function is called prior to each request, for example
@@ -271477,10 +271456,10 @@ var _FetchRequest = class _FetchRequest {
    *  content before sending a request.
    */
   get preflightFunc() {
-    return __privateGet(this, _preflight) || null;
+    return this.#preflight || null;
   }
   set preflightFunc(preflight) {
-    __privateSet(this, _preflight, preflight);
+    this.#preflight = preflight;
   }
   /**
    *  This function is called after each response, offering an
@@ -271493,19 +271472,19 @@ var _FetchRequest = class _FetchRequest {
    *  has not been reached), use [[response.throwThrottleError]].
    */
   get processFunc() {
-    return __privateGet(this, _process) || null;
+    return this.#process || null;
   }
   set processFunc(process2) {
-    __privateSet(this, _process, process2);
+    this.#process = process2;
   }
   /**
    *  This function is called on each retry attempt.
    */
   get retryFunc() {
-    return __privateGet(this, _retry) || null;
+    return this.#retry || null;
   }
   set retryFunc(retry) {
-    __privateSet(this, _retry, retry);
+    this.#retry = retry;
   }
   /**
    *  This function is called to fetch content from HTTP and
@@ -271523,13 +271502,32 @@ var _FetchRequest = class _FetchRequest {
    *  configurege a proxy or other agent.
    */
   get getUrlFunc() {
-    return __privateGet(this, _getUrlFunc) || defaultGetUrlFunc;
+    return this.#getUrlFunc || defaultGetUrlFunc;
   }
   set getUrlFunc(value) {
-    __privateSet(this, _getUrlFunc, value);
+    this.#getUrlFunc = value;
+  }
+  /**
+   *  Create a new FetchRequest instance with default values.
+   *
+   *  Once created, each property may be set before issuing a
+   *  ``.send()`` to make the request.
+   */
+  constructor(url) {
+    this.#url = String(url);
+    this.#allowInsecure = false;
+    this.#gzip = true;
+    this.#headers = {};
+    this.#method = "";
+    this.#timeout = 3e5;
+    this.#throttle = {
+      slotInterval: SLOT_INTERVAL,
+      maxAttempts: MAX_ATTEMPTS
+    };
+    this.#getUrlFunc = null;
   }
   toString() {
-    return `<FetchRequest method=${JSON.stringify(this.method)} url=${JSON.stringify(this.url)} headers=${JSON.stringify(this.headers)} body=${__privateGet(this, _body) ? hexlify(__privateGet(this, _body)) : "null"}>`;
+    return `<FetchRequest method=${JSON.stringify(this.method)} url=${JSON.stringify(this.url)} headers=${JSON.stringify(this.headers)} body=${this.#body ? hexlify(this.#body) : "null"}>`;
   }
   /**
    *  Update the throttle parameters used to determine maximum
@@ -271537,26 +271535,98 @@ var _FetchRequest = class _FetchRequest {
    */
   setThrottleParams(params) {
     if (params.slotInterval != null) {
-      __privateGet(this, _throttle).slotInterval = params.slotInterval;
+      this.#throttle.slotInterval = params.slotInterval;
     }
     if (params.maxAttempts != null) {
-      __privateGet(this, _throttle).maxAttempts = params.maxAttempts;
+      this.#throttle.maxAttempts = params.maxAttempts;
     }
+  }
+  async #send(attempt, expires, delay, _request, _response) {
+    if (attempt >= this.#throttle.maxAttempts) {
+      return _response.makeServerError("exceeded maximum retry limit");
+    }
+    assert(getTime() <= expires, "timeout", "TIMEOUT", {
+      operation: "request.send",
+      reason: "timeout",
+      request: _request
+    });
+    if (delay > 0) {
+      await wait(delay);
+    }
+    let req = this.clone();
+    const scheme = (req.url.split(":")[0] || "").toLowerCase();
+    if (scheme in Gateways) {
+      const result = await Gateways[scheme](req.url, checkSignal(_request.#signal));
+      if (result instanceof FetchResponse) {
+        let response2 = result;
+        if (this.processFunc) {
+          checkSignal(_request.#signal);
+          try {
+            response2 = await this.processFunc(req, response2);
+          } catch (error2) {
+            if (error2.throttle == null || typeof error2.stall !== "number") {
+              response2.makeServerError("error in post-processing function", error2).assertOk();
+            }
+          }
+        }
+        return response2;
+      }
+      req = result;
+    }
+    if (this.preflightFunc) {
+      req = await this.preflightFunc(req);
+    }
+    const resp = await this.getUrlFunc(req, checkSignal(_request.#signal));
+    let response = new FetchResponse(resp.statusCode, resp.statusMessage, resp.headers, resp.body, _request);
+    if ([301, 302, 307, 308].indexOf(response.statusCode) >= 0) {
+      try {
+        const location3 = response.headers.location || "";
+        return req.redirect(location3).#send(attempt + 1, expires, 0, _request, response);
+      } catch (error2) {
+      }
+      return response;
+    } else if (response.statusCode === 429) {
+      if (this.retryFunc == null || await this.retryFunc(req, response, attempt)) {
+        const retryAfter = response.headers["retry-after"];
+        let delay2 = this.#throttle.slotInterval * Math.trunc(Math.random() * Math.pow(2, attempt));
+        if (typeof retryAfter === "string" && retryAfter.match(/^[1-9][0-9]*$/)) {
+          delay2 = parseInt(retryAfter);
+        }
+        return req.clone().#send(attempt + 1, expires, delay2, _request, response);
+      }
+    }
+    if (this.processFunc) {
+      checkSignal(_request.#signal);
+      try {
+        response = await this.processFunc(req, response);
+      } catch (error2) {
+        if (error2.throttle == null || typeof error2.stall !== "number") {
+          response.makeServerError("error in post-processing function", error2).assertOk();
+        }
+        let delay2 = this.#throttle.slotInterval * Math.trunc(Math.random() * Math.pow(2, attempt));
+        ;
+        if (error2.stall >= 0) {
+          delay2 = error2.stall;
+        }
+        return req.clone().#send(attempt + 1, expires, delay2, _request, response);
+      }
+    }
+    return response;
   }
   /**
    *  Resolves to the response by sending the request.
    */
   send() {
-    assert(__privateGet(this, _signal) == null, "request already sent", "UNSUPPORTED_OPERATION", { operation: "fetchRequest.send" });
-    __privateSet(this, _signal, new FetchCancelSignal(this));
-    return __privateMethod(this, _FetchRequest_instances, send_fn).call(this, 0, getTime() + this.timeout, 0, this, new FetchResponse(0, "", {}, null, this));
+    assert(this.#signal == null, "request already sent", "UNSUPPORTED_OPERATION", { operation: "fetchRequest.send" });
+    this.#signal = new FetchCancelSignal(this);
+    return this.#send(0, getTime() + this.timeout, 0, this, new FetchResponse(0, "", {}, null, this));
   }
   /**
    *  Cancels the inflight response, causing a ``CANCELLED``
    *  error to be rejected from the [[send]].
    */
   cancel() {
-    assert(__privateGet(this, _signal) != null, "request has not been sent", "UNSUPPORTED_OPERATION", { operation: "fetchRequest.cancel" });
+    assert(this.#signal != null, "request has not been sent", "UNSUPPORTED_OPERATION", { operation: "fetchRequest.cancel" });
     const signal = fetchSignals.get(this);
     if (!signal) {
       throw new Error("missing signal; should not happen");
@@ -271577,11 +271647,11 @@ var _FetchRequest = class _FetchRequest {
     req.method = this.method;
     req.allowGzip = this.allowGzip;
     req.timeout = this.timeout;
-    __privateSet(req, _headers, Object.assign({}, __privateGet(this, _headers)));
-    if (__privateGet(this, _body)) {
-      __privateSet(req, _body, new Uint8Array(__privateGet(this, _body)));
+    req.#headers = Object.assign({}, this.#headers);
+    if (this.#body) {
+      req.#body = new Uint8Array(this.#body);
     }
-    __privateSet(req, _bodyType, __privateGet(this, _bodyType));
+    req.#bodyType = this.#bodyType;
     return req;
   }
   /**
@@ -271589,13 +271659,13 @@ var _FetchRequest = class _FetchRequest {
    */
   clone() {
     const clone4 = new _FetchRequest(this.url);
-    __privateSet(clone4, _method, __privateGet(this, _method));
-    if (__privateGet(this, _body)) {
-      __privateSet(clone4, _body, __privateGet(this, _body));
+    clone4.#method = this.#method;
+    if (this.#body) {
+      clone4.#body = this.#body;
     }
-    __privateSet(clone4, _bodyType, __privateGet(this, _bodyType));
-    __privateSet(clone4, _headers, Object.assign({}, __privateGet(this, _headers)));
-    __privateSet(clone4, _creds, __privateGet(this, _creds));
+    clone4.#bodyType = this.#bodyType;
+    clone4.#headers = Object.assign({}, this.#headers);
+    clone4.#creds = this.#creds;
     if (this.allowGzip) {
       clone4.allowGzip = true;
     }
@@ -271603,11 +271673,11 @@ var _FetchRequest = class _FetchRequest {
     if (this.allowInsecureAuthentication) {
       clone4.allowInsecureAuthentication = true;
     }
-    __privateSet(clone4, _preflight, __privateGet(this, _preflight));
-    __privateSet(clone4, _process, __privateGet(this, _process));
-    __privateSet(clone4, _retry, __privateGet(this, _retry));
-    __privateSet(clone4, _throttle, Object.assign({}, __privateGet(this, _throttle)));
-    __privateSet(clone4, _getUrlFunc, __privateGet(this, _getUrlFunc));
+    clone4.#preflight = this.#preflight;
+    clone4.#process = this.#process;
+    clone4.#retry = this.#retry;
+    clone4.#throttle = Object.assign({}, this.#throttle);
+    clone4.#getUrlFunc = this.#getUrlFunc;
     return clone4;
   }
   /**
@@ -271692,141 +271762,39 @@ var _FetchRequest = class _FetchRequest {
     return getIpfsGatewayFunc(baseUrl4);
   }
 };
-_allowInsecure = new WeakMap();
-_gzip = new WeakMap();
-_headers = new WeakMap();
-_method = new WeakMap();
-_timeout = new WeakMap();
-_url = new WeakMap();
-_body = new WeakMap();
-_bodyType = new WeakMap();
-_creds = new WeakMap();
-_preflight = new WeakMap();
-_process = new WeakMap();
-_retry = new WeakMap();
-_signal = new WeakMap();
-_throttle = new WeakMap();
-_getUrlFunc = new WeakMap();
-_FetchRequest_instances = new WeakSet();
-send_fn = async function(attempt, expires, delay, _request3, _response) {
-  var _a16, _b3, _c4;
-  if (attempt >= __privateGet(this, _throttle).maxAttempts) {
-    return _response.makeServerError("exceeded maximum retry limit");
-  }
-  assert(getTime() <= expires, "timeout", "TIMEOUT", {
-    operation: "request.send",
-    reason: "timeout",
-    request: _request3
-  });
-  if (delay > 0) {
-    await wait(delay);
-  }
-  let req = this.clone();
-  const scheme = (req.url.split(":")[0] || "").toLowerCase();
-  if (scheme in Gateways) {
-    const result = await Gateways[scheme](req.url, checkSignal(__privateGet(_request3, _signal)));
-    if (result instanceof FetchResponse) {
-      let response2 = result;
-      if (this.processFunc) {
-        checkSignal(__privateGet(_request3, _signal));
-        try {
-          response2 = await this.processFunc(req, response2);
-        } catch (error2) {
-          if (error2.throttle == null || typeof error2.stall !== "number") {
-            response2.makeServerError("error in post-processing function", error2).assertOk();
-          }
-        }
-      }
-      return response2;
-    }
-    req = result;
-  }
-  if (this.preflightFunc) {
-    req = await this.preflightFunc(req);
-  }
-  const resp = await this.getUrlFunc(req, checkSignal(__privateGet(_request3, _signal)));
-  let response = new FetchResponse(resp.statusCode, resp.statusMessage, resp.headers, resp.body, _request3);
-  if ([301, 302, 307, 308].indexOf(response.statusCode) >= 0) {
-    try {
-      const location3 = response.headers.location || "";
-      return __privateMethod(_a16 = req.redirect(location3), _FetchRequest_instances, send_fn).call(_a16, attempt + 1, expires, 0, _request3, response);
-    } catch (error2) {
-    }
-    return response;
-  } else if (response.statusCode === 429) {
-    if (this.retryFunc == null || await this.retryFunc(req, response, attempt)) {
-      const retryAfter = response.headers["retry-after"];
-      let delay2 = __privateGet(this, _throttle).slotInterval * Math.trunc(Math.random() * Math.pow(2, attempt));
-      if (typeof retryAfter === "string" && retryAfter.match(/^[1-9][0-9]*$/)) {
-        delay2 = parseInt(retryAfter);
-      }
-      return __privateMethod(_b3 = req.clone(), _FetchRequest_instances, send_fn).call(_b3, attempt + 1, expires, delay2, _request3, response);
-    }
-  }
-  if (this.processFunc) {
-    checkSignal(__privateGet(_request3, _signal));
-    try {
-      response = await this.processFunc(req, response);
-    } catch (error2) {
-      if (error2.throttle == null || typeof error2.stall !== "number") {
-        response.makeServerError("error in post-processing function", error2).assertOk();
-      }
-      let delay2 = __privateGet(this, _throttle).slotInterval * Math.trunc(Math.random() * Math.pow(2, attempt));
-      ;
-      if (error2.stall >= 0) {
-        delay2 = error2.stall;
-      }
-      return __privateMethod(_c4 = req.clone(), _FetchRequest_instances, send_fn).call(_c4, attempt + 1, expires, delay2, _request3, response);
-    }
-  }
-  return response;
-};
-var FetchRequest = _FetchRequest;
-var _statusCode, _statusMessage, _headers2, _body2, _request, _error;
-var _FetchResponse = class _FetchResponse {
-  constructor(statusCode, statusMessage, headers, body, request2) {
-    __privateAdd(this, _statusCode);
-    __privateAdd(this, _statusMessage);
-    __privateAdd(this, _headers2);
-    __privateAdd(this, _body2);
-    __privateAdd(this, _request);
-    __privateAdd(this, _error);
-    __privateSet(this, _statusCode, statusCode);
-    __privateSet(this, _statusMessage, statusMessage);
-    __privateSet(this, _headers2, Object.keys(headers).reduce((accum, k13) => {
-      accum[k13.toLowerCase()] = String(headers[k13]);
-      return accum;
-    }, {}));
-    __privateSet(this, _body2, body == null ? null : new Uint8Array(body));
-    __privateSet(this, _request, request2 || null);
-    __privateSet(this, _error, { message: "" });
-  }
+var FetchResponse = class _FetchResponse {
+  #statusCode;
+  #statusMessage;
+  #headers;
+  #body;
+  #request;
+  #error;
   toString() {
-    return `<FetchResponse status=${this.statusCode} body=${__privateGet(this, _body2) ? hexlify(__privateGet(this, _body2)) : "null"}>`;
+    return `<FetchResponse status=${this.statusCode} body=${this.#body ? hexlify(this.#body) : "null"}>`;
   }
   /**
    *  The response status code.
    */
   get statusCode() {
-    return __privateGet(this, _statusCode);
+    return this.#statusCode;
   }
   /**
    *  The response status message.
    */
   get statusMessage() {
-    return __privateGet(this, _statusMessage);
+    return this.#statusMessage;
   }
   /**
    *  The response headers. All keys are lower-case.
    */
   get headers() {
-    return Object.assign({}, __privateGet(this, _headers2));
+    return Object.assign({}, this.#headers);
   }
   /**
    *  The response body, or ``null`` if there was no body.
    */
   get body() {
-    return __privateGet(this, _body2) == null ? null : new Uint8Array(__privateGet(this, _body2));
+    return this.#body == null ? null : new Uint8Array(this.#body);
   }
   /**
    *  The response body as a UTF-8 encoded string, or the empty
@@ -271836,7 +271804,7 @@ var _FetchResponse = class _FetchResponse {
    */
   get bodyText() {
     try {
-      return __privateGet(this, _body2) == null ? "" : toUtf8String(__privateGet(this, _body2));
+      return this.#body == null ? "" : toUtf8String(this.#body);
     } catch (error2) {
       assert(false, "response body is not valid UTF-8 data", "UNSUPPORTED_OPERATION", {
         operation: "bodyText",
@@ -271877,6 +271845,17 @@ var _FetchResponse = class _FetchResponse {
       }
     };
   }
+  constructor(statusCode, statusMessage, headers, body, request2) {
+    this.#statusCode = statusCode;
+    this.#statusMessage = statusMessage;
+    this.#headers = Object.keys(headers).reduce((accum, k13) => {
+      accum[k13.toLowerCase()] = String(headers[k13]);
+      return accum;
+    }, {});
+    this.#body = body == null ? null : new Uint8Array(body);
+    this.#request = request2 || null;
+    this.#error = { message: "" };
+  }
   /**
    *  Return a Response with matching headers and body, but with
    *  an error status code (i.e. 599) and %%message%% with an
@@ -271890,8 +271869,8 @@ var _FetchResponse = class _FetchResponse {
     } else {
       statusMessage = `CLIENT ESCALATED SERVER ERROR (${this.statusCode} ${this.statusMessage}; ${message})`;
     }
-    const response = new _FetchResponse(599, statusMessage, this.headers, this.body, __privateGet(this, _request) || void 0);
-    __privateSet(response, _error, { message, error: error2 });
+    const response = new _FetchResponse(599, statusMessage, this.headers, this.body, this.#request || void 0);
+    response.#error = { message, error: error2 };
     return response;
   }
   /**
@@ -271919,19 +271898,19 @@ var _FetchResponse = class _FetchResponse {
    *  Returns true if the response has a body.
    */
   hasBody() {
-    return __privateGet(this, _body2) != null;
+    return this.#body != null;
   }
   /**
    *  The request made for this response.
    */
   get request() {
-    return __privateGet(this, _request);
+    return this.#request;
   }
   /**
    *  Returns true if this response was a success statusCode.
    */
   ok() {
-    return __privateGet(this, _error).message === "" && this.statusCode >= 200 && this.statusCode < 300;
+    return this.#error.message === "" && this.statusCode >= 200 && this.statusCode < 300;
   }
   /**
    *  Throws a ``SERVER_ERROR`` if this response is not ok.
@@ -271940,7 +271919,7 @@ var _FetchResponse = class _FetchResponse {
     if (this.ok()) {
       return;
     }
-    let { message, error: error2 } = __privateGet(this, _error);
+    let { message, error: error2 } = this.#error;
     if (message === "") {
       message = `server response ${this.statusCode} ${this.statusMessage}`;
     }
@@ -271950,8 +271929,8 @@ var _FetchResponse = class _FetchResponse {
     }
     let responseBody = null;
     try {
-      if (__privateGet(this, _body2)) {
-        responseBody = toUtf8String(__privateGet(this, _body2));
+      if (this.#body) {
+        responseBody = toUtf8String(this.#body);
       }
     } catch (e15) {
     }
@@ -271967,13 +271946,6 @@ var _FetchResponse = class _FetchResponse {
     });
   }
 };
-_statusCode = new WeakMap();
-_statusMessage = new WeakMap();
-_headers2 = new WeakMap();
-_body2 = new WeakMap();
-_request = new WeakMap();
-_error = new WeakMap();
-var FetchResponse = _FetchResponse;
 function getTime() {
   return (/* @__PURE__ */ new Date()).getTime();
 }
@@ -272087,8 +272059,22 @@ function toString(val, decimals) {
   }
   return negative + str;
 }
-var _format, _val, _tens, _FixedNumber_instances, checkFormat_fn, checkValue_fn, add_fn, sub_fn, mul_fn, div_fn;
-var _FixedNumber = class _FixedNumber {
+var FixedNumber = class _FixedNumber {
+  /**
+   *  The specific fixed-point arithmetic field for this value.
+   */
+  format;
+  #format;
+  // The actual value (accounting for decimals)
+  #val;
+  // A base-10 value to multiple values by to maintain the magnitude
+  #tens;
+  /**
+   *  This is a property so console.log shows a human-meaningful value.
+   *
+   *  @private
+   */
+  _value;
   // Use this when changing this file to get some typing info,
   // but then switch to any to mask the internal type
   //constructor(guard: any, value: bigint, format: _FixedFormat) {
@@ -272096,61 +272082,56 @@ var _FixedNumber = class _FixedNumber {
    *  @private
    */
   constructor(guard, value, format2) {
-    __privateAdd(this, _FixedNumber_instances);
-    /**
-     *  The specific fixed-point arithmetic field for this value.
-     */
-    __publicField(this, "format");
-    __privateAdd(this, _format);
-    // The actual value (accounting for decimals)
-    __privateAdd(this, _val);
-    // A base-10 value to multiple values by to maintain the magnitude
-    __privateAdd(this, _tens);
-    /**
-     *  This is a property so console.log shows a human-meaningful value.
-     *
-     *  @private
-     */
-    __publicField(this, "_value");
     assertPrivate(guard, _guard, "FixedNumber");
-    __privateSet(this, _val, value);
-    __privateSet(this, _format, format2);
-    const _value2 = toString(value, format2.decimals);
-    defineProperties(this, { format: format2.name, _value: _value2 });
-    __privateSet(this, _tens, getTens(format2.decimals));
+    this.#val = value;
+    this.#format = format2;
+    const _value = toString(value, format2.decimals);
+    defineProperties(this, { format: format2.name, _value });
+    this.#tens = getTens(format2.decimals);
   }
   /**
    *  If true, negative values are permitted, otherwise only
    *  positive values and zero are allowed.
    */
   get signed() {
-    return __privateGet(this, _format).signed;
+    return this.#format.signed;
   }
   /**
    *  The number of bits available to store the value.
    */
   get width() {
-    return __privateGet(this, _format).width;
+    return this.#format.width;
   }
   /**
    *  The number of decimal places in the fixed-point arithment field.
    */
   get decimals() {
-    return __privateGet(this, _format).decimals;
+    return this.#format.decimals;
   }
   /**
    *  The value as an integer, based on the smallest unit the
    *  [[decimals]] allow.
    */
   get value() {
-    return __privateGet(this, _val);
+    return this.#val;
+  }
+  #checkFormat(other) {
+    assertArgument(this.format === other.format, "incompatible format; use fixedNumber.toFormat", "other", other);
+  }
+  #checkValue(val, safeOp) {
+    val = checkValue(val, this.#format, safeOp);
+    return new _FixedNumber(_guard, val, this.#format);
+  }
+  #add(o41, safeOp) {
+    this.#checkFormat(o41);
+    return this.#checkValue(this.#val + o41.#val, safeOp);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% added
    *  to %%other%%, ignoring overflow.
    */
   addUnsafe(other) {
-    return __privateMethod(this, _FixedNumber_instances, add_fn).call(this, other);
+    return this.#add(other);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% added
@@ -272158,14 +272139,18 @@ var _FixedNumber = class _FixedNumber {
    *  occurs.
    */
   add(other) {
-    return __privateMethod(this, _FixedNumber_instances, add_fn).call(this, other, "add");
+    return this.#add(other, "add");
+  }
+  #sub(o41, safeOp) {
+    this.#checkFormat(o41);
+    return this.#checkValue(this.#val - o41.#val, safeOp);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%other%% subtracted
    *  from %%this%%, ignoring overflow.
    */
   subUnsafe(other) {
-    return __privateMethod(this, _FixedNumber_instances, sub_fn).call(this, other);
+    return this.#sub(other);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%other%% subtracted
@@ -272173,14 +272158,18 @@ var _FixedNumber = class _FixedNumber {
    *  occurs.
    */
   sub(other) {
-    return __privateMethod(this, _FixedNumber_instances, sub_fn).call(this, other, "sub");
+    return this.#sub(other, "sub");
+  }
+  #mul(o41, safeOp) {
+    this.#checkFormat(o41);
+    return this.#checkValue(this.#val * o41.#val / this.#tens, safeOp);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% multiplied
    *  by %%other%%, ignoring overflow and underflow (precision loss).
    */
   mulUnsafe(other) {
-    return __privateMethod(this, _FixedNumber_instances, mul_fn).call(this, other);
+    return this.#mul(other);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% multiplied
@@ -272188,7 +272177,7 @@ var _FixedNumber = class _FixedNumber {
    *  occurs.
    */
   mul(other) {
-    return __privateMethod(this, _FixedNumber_instances, mul_fn).call(this, other, "mul");
+    return this.#mul(other, "mul");
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% multiplied
@@ -272196,14 +272185,23 @@ var _FixedNumber = class _FixedNumber {
    *  occurs or if underflow (precision loss) occurs.
    */
   mulSignal(other) {
-    __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, other);
-    const value = __privateGet(this, _val) * __privateGet(other, _val);
-    assert(value % __privateGet(this, _tens) === BN_03, "precision lost during signalling mul", "NUMERIC_FAULT", {
+    this.#checkFormat(other);
+    const value = this.#val * other.#val;
+    assert(value % this.#tens === BN_03, "precision lost during signalling mul", "NUMERIC_FAULT", {
       operation: "mulSignal",
       fault: "underflow",
       value: this
     });
-    return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, value / __privateGet(this, _tens), "mulSignal");
+    return this.#checkValue(value / this.#tens, "mulSignal");
+  }
+  #div(o41, safeOp) {
+    assert(o41.#val !== BN_03, "division by zero", "NUMERIC_FAULT", {
+      operation: "div",
+      fault: "divide-by-zero",
+      value: this
+    });
+    this.#checkFormat(o41);
+    return this.#checkValue(this.#val * this.#tens / o41.#val, safeOp);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% divided
@@ -272211,7 +272209,7 @@ var _FixedNumber = class _FixedNumber {
    *  [[NumericFaultError]] is thrown if overflow occurs.
    */
   divUnsafe(other) {
-    return __privateMethod(this, _FixedNumber_instances, div_fn).call(this, other);
+    return this.#div(other);
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% divided
@@ -272219,7 +272217,7 @@ var _FixedNumber = class _FixedNumber {
    *  [[NumericFaultError]] is thrown if overflow occurs.
    */
   div(other) {
-    return __privateMethod(this, _FixedNumber_instances, div_fn).call(this, other, "div");
+    return this.#div(other, "div");
   }
   /**
    *  Returns a new [[FixedNumber]] with the result of %%this%% divided
@@ -272227,19 +272225,19 @@ var _FixedNumber = class _FixedNumber {
    *  (precision loss) occurs.
    */
   divSignal(other) {
-    assert(__privateGet(other, _val) !== BN_03, "division by zero", "NUMERIC_FAULT", {
+    assert(other.#val !== BN_03, "division by zero", "NUMERIC_FAULT", {
       operation: "div",
       fault: "divide-by-zero",
       value: this
     });
-    __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, other);
-    const value = __privateGet(this, _val) * __privateGet(this, _tens);
-    assert(value % __privateGet(other, _val) === BN_03, "precision lost during signalling div", "NUMERIC_FAULT", {
+    this.#checkFormat(other);
+    const value = this.#val * this.#tens;
+    assert(value % other.#val === BN_03, "precision lost during signalling div", "NUMERIC_FAULT", {
       operation: "divSignal",
       fault: "underflow",
       value: this
     });
-    return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, value / __privateGet(other, _val), "divSignal");
+    return this.#checkValue(value / other.#val, "divSignal");
   }
   /**
    *  Returns a comparison result between %%this%% and %%other%%.
@@ -272301,12 +272299,12 @@ var _FixedNumber = class _FixedNumber {
    *  The decimal component of the result will always be ``0``.
    */
   floor() {
-    let val = __privateGet(this, _val);
-    if (__privateGet(this, _val) < BN_03) {
-      val -= __privateGet(this, _tens) - BN_12;
+    let val = this.#val;
+    if (this.#val < BN_03) {
+      val -= this.#tens - BN_12;
     }
-    val = __privateGet(this, _val) / __privateGet(this, _tens) * __privateGet(this, _tens);
-    return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, val, "floor");
+    val = this.#val / this.#tens * this.#tens;
+    return this.#checkValue(val, "floor");
   }
   /**
    *  Returns a new [[FixedNumber]] which is the smallest **integer**
@@ -272315,12 +272313,12 @@ var _FixedNumber = class _FixedNumber {
    *  The decimal component of the result will always be ``0``.
    */
   ceiling() {
-    let val = __privateGet(this, _val);
-    if (__privateGet(this, _val) > BN_03) {
-      val += __privateGet(this, _tens) - BN_12;
+    let val = this.#val;
+    if (this.#val > BN_03) {
+      val += this.#tens - BN_12;
     }
-    val = __privateGet(this, _val) / __privateGet(this, _tens) * __privateGet(this, _tens);
-    return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, val, "ceiling");
+    val = this.#val / this.#tens * this.#tens;
+    return this.#checkValue(val, "ceiling");
   }
   /**
    *  Returns a new [[FixedNumber]] with the decimal component
@@ -272338,20 +272336,20 @@ var _FixedNumber = class _FixedNumber {
     let value = this.value + bump;
     const tens = getTens(delta);
     value = value / tens * tens;
-    checkValue(value, __privateGet(this, _format), "round");
-    return new _FixedNumber(_guard, value, __privateGet(this, _format));
+    checkValue(value, this.#format, "round");
+    return new _FixedNumber(_guard, value, this.#format);
   }
   /**
    *  Returns true if %%this%% is equal to ``0``.
    */
   isZero() {
-    return __privateGet(this, _val) === BN_03;
+    return this.#val === BN_03;
   }
   /**
    *  Returns true if %%this%% is less than ``0``.
    */
   isNegative() {
-    return __privateGet(this, _val) < BN_03;
+    return this.#val < BN_03;
   }
   /**
    *  Returns the string representation of %%this%%.
@@ -272386,17 +272384,17 @@ var _FixedNumber = class _FixedNumber {
    *  for %%decimals%%) cannot fit in %%format%%, either due to overflow
    *  or underflow (precision loss).
    */
-  static fromValue(_value2, _decimals, _format2) {
+  static fromValue(_value, _decimals, _format) {
     const decimals = _decimals == null ? 0 : getNumber(_decimals);
-    const format2 = getFormat(_format2);
-    let value = getBigInt(_value2, "value");
+    const format2 = getFormat(_format);
+    let value = getBigInt(_value, "value");
     const delta = decimals - format2.decimals;
     if (delta > 0) {
       const tens = getTens(delta);
       assert(value % tens === BN_03, "value loses precision for format", "NUMERIC_FAULT", {
         operation: "fromValue",
         fault: "underflow",
-        value: _value2
+        value: _value
       });
       value /= tens;
     } else if (delta < 0) {
@@ -272411,10 +272409,10 @@ var _FixedNumber = class _FixedNumber {
    *  This will throw a [[NumericFaultError]] if %%value%% cannot fit
    *  in %%format%%, either due to overflow or underflow (precision loss).
    */
-  static fromString(_value2, _format2) {
-    const match = _value2.match(/^(-?)([0-9]*)\.?([0-9]*)$/);
-    assertArgument(match && match[2].length + match[3].length > 0, "invalid FixedNumber string value", "value", _value2);
-    const format2 = getFormat(_format2);
+  static fromString(_value, _format) {
+    const match = _value.match(/^(-?)([0-9]*)\.?([0-9]*)$/);
+    assertArgument(match && match[2].length + match[3].length > 0, "invalid FixedNumber string value", "value", _value);
+    const format2 = getFormat(_format);
     let whole = match[2] || "0", decimal = match[3] || "";
     while (decimal.length < format2.decimals) {
       decimal += Zeros;
@@ -272422,7 +272420,7 @@ var _FixedNumber = class _FixedNumber {
     assert(decimal.substring(format2.decimals).match(/^0*$/), "too many decimals for format", "NUMERIC_FAULT", {
       operation: "fromString",
       fault: "underflow",
-      value: _value2
+      value: _value
     });
     decimal = decimal.substring(0, format2.decimals);
     const value = BigInt(match[1] + whole + decimal);
@@ -272436,9 +272434,9 @@ var _FixedNumber = class _FixedNumber {
    *  This will throw a [[NumericFaultError]] if %%value%% cannot fit
    *  in %%format%% due to overflow.
    */
-  static fromBytes(_value2, _format2) {
-    let value = toBigInt(getBytes(_value2, "value"));
-    const format2 = getFormat(_format2);
+  static fromBytes(_value, _format) {
+    let value = toBigInt(getBytes(_value, "value"));
+    const format2 = getFormat(_format);
     if (format2.signed) {
       value = fromTwos(value, format2.width);
     }
@@ -272446,39 +272444,6 @@ var _FixedNumber = class _FixedNumber {
     return new _FixedNumber(_guard, value, format2);
   }
 };
-_format = new WeakMap();
-_val = new WeakMap();
-_tens = new WeakMap();
-_FixedNumber_instances = new WeakSet();
-checkFormat_fn = function(other) {
-  assertArgument(this.format === other.format, "incompatible format; use fixedNumber.toFormat", "other", other);
-};
-checkValue_fn = function(val, safeOp) {
-  val = checkValue(val, __privateGet(this, _format), safeOp);
-  return new _FixedNumber(_guard, val, __privateGet(this, _format));
-};
-add_fn = function(o41, safeOp) {
-  __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, o41);
-  return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, __privateGet(this, _val) + __privateGet(o41, _val), safeOp);
-};
-sub_fn = function(o41, safeOp) {
-  __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, o41);
-  return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, __privateGet(this, _val) - __privateGet(o41, _val), safeOp);
-};
-mul_fn = function(o41, safeOp) {
-  __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, o41);
-  return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, __privateGet(this, _val) * __privateGet(o41, _val) / __privateGet(this, _tens), safeOp);
-};
-div_fn = function(o41, safeOp) {
-  assert(__privateGet(o41, _val) !== BN_03, "division by zero", "NUMERIC_FAULT", {
-    operation: "div",
-    fault: "divide-by-zero",
-    value: this
-  });
-  __privateMethod(this, _FixedNumber_instances, checkFormat_fn).call(this, o41);
-  return __privateMethod(this, _FixedNumber_instances, checkValue_fn).call(this, __privateGet(this, _val) * __privateGet(this, _tens) / __privateGet(o41, _val), safeOp);
-};
-var FixedNumber = _FixedNumber;
 
 // ../node_modules/ethers/lib.esm/utils/rlp-decode.js
 function hexlifyByte(value) {
@@ -272547,10 +272512,10 @@ function _decode(data, offset) {
   }
   return { consumed: 1, result: hexlifyByte(data[offset]) };
 }
-function decodeRlp(_data5) {
-  const data = getBytes(_data5, "data");
+function decodeRlp(_data) {
+  const data = getBytes(_data, "data");
   const decoded = _decode(data, 0);
-  assertArgument(decoded.consumed === data.length, "unexpected junk after rlp payload", "data", _data5);
+  assertArgument(decoded.consumed === data.length, "unexpected junk after rlp payload", "data", _data);
   return decoded.result;
 }
 
@@ -272690,8 +272655,11 @@ function toObject(names4, items, deep) {
     return accum;
   }, {});
 }
-var _names;
-var _Result = class _Result extends Array {
+var Result = class _Result extends Array {
+  // No longer used; but cannot be removed as it will remove the
+  // #private field from the .d.ts which may break backwards
+  // compatibility
+  #names;
   /**
    *  @private
    */
@@ -272706,10 +272674,6 @@ var _Result = class _Result extends Array {
       wrap4 = false;
     }
     super(items.length);
-    // No longer used; but cannot be removed as it will remove the
-    // #private field from the .d.ts which may break backwards
-    // compatibility
-    __privateAdd(this, _names);
     items.forEach((item, index3) => {
       this[index3] = item;
     });
@@ -272726,9 +272690,9 @@ var _Result = class _Result extends Array {
       }
       return null;
     })));
-    __privateSet(this, _names, []);
-    if (__privateGet(this, _names) == null) {
-      void __privateGet(this, _names);
+    this.#names = [];
+    if (this.#names == null) {
+      void this.#names;
     }
     if (!wrap4) {
       return;
@@ -272828,11 +272792,11 @@ var _Result = class _Result extends Array {
     if (end > this.length) {
       end = this.length;
     }
-    const _names2 = getNames(this);
+    const _names = getNames(this);
     const result = [], names4 = [];
     for (let i17 = start; i17 < end; i17++) {
       result.push(this[i17]);
-      names4.push(_names2[i17]);
+      names4.push(_names[i17]);
     }
     return new _Result(_guard2, result, names4);
   }
@@ -272840,7 +272804,7 @@ var _Result = class _Result extends Array {
    *  @_ignore
    */
   filter(callback, thisArg) {
-    const _names2 = getNames(this);
+    const _names = getNames(this);
     const result = [], names4 = [];
     for (let i17 = 0; i17 < this.length; i17++) {
       const item = this[i17];
@@ -272849,7 +272813,7 @@ var _Result = class _Result extends Array {
       }
       if (callback.call(thisArg, item, i17, this)) {
         result.push(item);
-        names4.push(_names2[i17]);
+        names4.push(_names[i17]);
       }
     }
     return new _Result(_guard2, result, names4);
@@ -272895,8 +272859,6 @@ var _Result = class _Result extends Array {
     return new _Result(_guard2, items, keys3);
   }
 };
-_names = new WeakMap();
-var Result = _Result;
 function checkResultErrors(result) {
   const errors = [];
   const checkErrors = function(path, object2) {
@@ -272925,20 +272887,20 @@ function getValue(value) {
   return bytes2;
 }
 var Coder = class {
+  // The coder name:
+  //   - address, uint256, tuple, array, etc.
+  name;
+  // The fully expanded type, including composite types:
+  //   - address, uint256, tuple(address,bytes), uint256[3][4][],  etc.
+  type;
+  // The localName bound in the signature, in this example it is "baz":
+  //   - tuple(address foo, uint bar) baz
+  localName;
+  // Whether this type is dynamic:
+  //  - Dynamic: bytes, string, address[], tuple(boolean[]), etc.
+  //  - Not Dynamic: address, uint256, boolean[3], tuple(address, uint8)
+  dynamic;
   constructor(name2, type2, localName, dynamic) {
-    // The coder name:
-    //   - address, uint256, tuple, array, etc.
-    __publicField(this, "name");
-    // The fully expanded type, including composite types:
-    //   - address, uint256, tuple(address,bytes), uint256[3][4][],  etc.
-    __publicField(this, "type");
-    // The localName bound in the signature, in this example it is "baz":
-    //   - tuple(address foo, uint bar) baz
-    __publicField(this, "localName");
-    // Whether this type is dynamic:
-    //  - Dynamic: bytes, string, address[], tuple(boolean[]), etc.
-    //  - Not Dynamic: address, uint256, boolean[3], tuple(address, uint8)
-    __publicField(this, "dynamic");
     defineProperties(this, { name: name2, type: type2, localName, dynamic }, {
       name: "string",
       type: "string",
@@ -272950,24 +272912,27 @@ var Coder = class {
     assertArgument(false, message, this.localName, value);
   }
 };
-var _data, _dataLength, _Writer_instances, writeData_fn;
 var Writer = class {
+  // An array of WordSize lengthed objects to concatenation
+  #data;
+  #dataLength;
   constructor() {
-    __privateAdd(this, _Writer_instances);
-    // An array of WordSize lengthed objects to concatenation
-    __privateAdd(this, _data);
-    __privateAdd(this, _dataLength);
-    __privateSet(this, _data, []);
-    __privateSet(this, _dataLength, 0);
+    this.#data = [];
+    this.#dataLength = 0;
   }
   get data() {
-    return concat(__privateGet(this, _data));
+    return concat(this.#data);
   }
   get length() {
-    return __privateGet(this, _dataLength);
+    return this.#dataLength;
+  }
+  #writeData(data) {
+    this.#data.push(data);
+    this.#dataLength += data.length;
+    return data.length;
   }
   appendWriter(writer) {
-    return __privateMethod(this, _Writer_instances, writeData_fn).call(this, getBytesCopy(writer.data));
+    return this.#writeData(getBytesCopy(writer.data));
   }
   // Arrayish item; pad on the right to *nearest* WordSize
   writeBytes(value) {
@@ -272976,75 +272941,95 @@ var Writer = class {
     if (paddingOffset) {
       bytes2 = getBytesCopy(concat([bytes2, Padding.slice(paddingOffset)]));
     }
-    return __privateMethod(this, _Writer_instances, writeData_fn).call(this, bytes2);
+    return this.#writeData(bytes2);
   }
   // Numeric item; pad on the left *to* WordSize
   writeValue(value) {
-    return __privateMethod(this, _Writer_instances, writeData_fn).call(this, getValue(value));
+    return this.#writeData(getValue(value));
   }
   // Inserts a numeric place-holder, returning a callback that can
   // be used to asjust the value later
   writeUpdatableValue() {
-    const offset = __privateGet(this, _data).length;
-    __privateGet(this, _data).push(Padding);
-    __privateSet(this, _dataLength, __privateGet(this, _dataLength) + WordSize);
+    const offset = this.#data.length;
+    this.#data.push(Padding);
+    this.#dataLength += WordSize;
     return (value) => {
-      __privateGet(this, _data)[offset] = getValue(value);
+      this.#data[offset] = getValue(value);
     };
   }
 };
-_data = new WeakMap();
-_dataLength = new WeakMap();
-_Writer_instances = new WeakSet();
-writeData_fn = function(data) {
-  __privateGet(this, _data).push(data);
-  __privateSet(this, _dataLength, __privateGet(this, _dataLength) + data.length);
-  return data.length;
-};
-var _data2, _offset, _bytesRead, _parent, _maxInflation, _Reader_instances, incrementBytesRead_fn, peekBytes_fn;
-var _Reader = class _Reader {
+var Reader = class _Reader {
+  // Allows incomplete unpadded data to be read; otherwise an error
+  // is raised if attempting to overrun the buffer. This is required
+  // to deal with an old Solidity bug, in which event data for
+  // external (not public thoguh) was tightly packed.
+  allowLoose;
+  #data;
+  #offset;
+  #bytesRead;
+  #parent;
+  #maxInflation;
   constructor(data, allowLoose, maxInflation) {
-    __privateAdd(this, _Reader_instances);
-    // Allows incomplete unpadded data to be read; otherwise an error
-    // is raised if attempting to overrun the buffer. This is required
-    // to deal with an old Solidity bug, in which event data for
-    // external (not public thoguh) was tightly packed.
-    __publicField(this, "allowLoose");
-    __privateAdd(this, _data2);
-    __privateAdd(this, _offset);
-    __privateAdd(this, _bytesRead);
-    __privateAdd(this, _parent);
-    __privateAdd(this, _maxInflation);
     defineProperties(this, { allowLoose: !!allowLoose });
-    __privateSet(this, _data2, getBytesCopy(data));
-    __privateSet(this, _bytesRead, 0);
-    __privateSet(this, _parent, null);
-    __privateSet(this, _maxInflation, maxInflation != null ? maxInflation : 1024);
-    __privateSet(this, _offset, 0);
+    this.#data = getBytesCopy(data);
+    this.#bytesRead = 0;
+    this.#parent = null;
+    this.#maxInflation = maxInflation != null ? maxInflation : 1024;
+    this.#offset = 0;
   }
   get data() {
-    return hexlify(__privateGet(this, _data2));
+    return hexlify(this.#data);
   }
   get dataLength() {
-    return __privateGet(this, _data2).length;
+    return this.#data.length;
   }
   get consumed() {
-    return __privateGet(this, _offset);
+    return this.#offset;
   }
   get bytes() {
-    return new Uint8Array(__privateGet(this, _data2));
+    return new Uint8Array(this.#data);
+  }
+  #incrementBytesRead(count) {
+    if (this.#parent) {
+      return this.#parent.#incrementBytesRead(count);
+    }
+    this.#bytesRead += count;
+    assert(this.#maxInflation < 1 || this.#bytesRead <= this.#maxInflation * this.dataLength, `compressed ABI data exceeds inflation ratio of ${this.#maxInflation} ( see: https://github.com/ethers-io/ethers.js/issues/4537 )`, "BUFFER_OVERRUN", {
+      buffer: getBytesCopy(this.#data),
+      offset: this.#offset,
+      length: count,
+      info: {
+        bytesRead: this.#bytesRead,
+        dataLength: this.dataLength
+      }
+    });
+  }
+  #peekBytes(offset, length2, loose) {
+    let alignedLength = Math.ceil(length2 / WordSize) * WordSize;
+    if (this.#offset + alignedLength > this.#data.length) {
+      if (this.allowLoose && loose && this.#offset + length2 <= this.#data.length) {
+        alignedLength = length2;
+      } else {
+        assert(false, "data out-of-bounds", "BUFFER_OVERRUN", {
+          buffer: getBytesCopy(this.#data),
+          length: this.#data.length,
+          offset: this.#offset + alignedLength
+        });
+      }
+    }
+    return this.#data.slice(this.#offset, this.#offset + alignedLength);
   }
   // Create a sub-reader with the same underlying data, but offset
   subReader(offset) {
-    const reader = new _Reader(__privateGet(this, _data2).slice(__privateGet(this, _offset) + offset), this.allowLoose, __privateGet(this, _maxInflation));
-    __privateSet(reader, _parent, this);
+    const reader = new _Reader(this.#data.slice(this.#offset + offset), this.allowLoose, this.#maxInflation);
+    reader.#parent = this;
     return reader;
   }
   // Read bytes
   readBytes(length2, loose) {
-    let bytes2 = __privateMethod(this, _Reader_instances, peekBytes_fn).call(this, 0, length2, !!loose);
-    __privateMethod(this, _Reader_instances, incrementBytesRead_fn).call(this, length2);
-    __privateSet(this, _offset, __privateGet(this, _offset) + bytes2.length);
+    let bytes2 = this.#peekBytes(0, length2, !!loose);
+    this.#incrementBytesRead(length2);
+    this.#offset += bytes2.length;
     return bytes2.slice(0, length2);
   }
   // Read a numeric values
@@ -273055,44 +273040,6 @@ var _Reader = class _Reader {
     return toNumber(this.readBytes(WordSize));
   }
 };
-_data2 = new WeakMap();
-_offset = new WeakMap();
-_bytesRead = new WeakMap();
-_parent = new WeakMap();
-_maxInflation = new WeakMap();
-_Reader_instances = new WeakSet();
-incrementBytesRead_fn = function(count) {
-  var _a16;
-  if (__privateGet(this, _parent)) {
-    return __privateMethod(_a16 = __privateGet(this, _parent), _Reader_instances, incrementBytesRead_fn).call(_a16, count);
-  }
-  __privateSet(this, _bytesRead, __privateGet(this, _bytesRead) + count);
-  assert(__privateGet(this, _maxInflation) < 1 || __privateGet(this, _bytesRead) <= __privateGet(this, _maxInflation) * this.dataLength, `compressed ABI data exceeds inflation ratio of ${__privateGet(this, _maxInflation)} ( see: https://github.com/ethers-io/ethers.js/issues/4537 )`, "BUFFER_OVERRUN", {
-    buffer: getBytesCopy(__privateGet(this, _data2)),
-    offset: __privateGet(this, _offset),
-    length: count,
-    info: {
-      bytesRead: __privateGet(this, _bytesRead),
-      dataLength: this.dataLength
-    }
-  });
-};
-peekBytes_fn = function(offset, length2, loose) {
-  let alignedLength = Math.ceil(length2 / WordSize) * WordSize;
-  if (__privateGet(this, _offset) + alignedLength > __privateGet(this, _data2).length) {
-    if (this.allowLoose && loose && __privateGet(this, _offset) + length2 <= __privateGet(this, _data2).length) {
-      alignedLength = length2;
-    } else {
-      assert(false, "data out-of-bounds", "BUFFER_OVERRUN", {
-        buffer: getBytesCopy(__privateGet(this, _data2)),
-        length: __privateGet(this, _data2).length,
-        offset: __privateGet(this, _offset) + alignedLength
-      });
-    }
-  }
-  return __privateGet(this, _data2).slice(__privateGet(this, _offset), __privateGet(this, _offset) + alignedLength);
-};
-var Reader = _Reader;
 
 // ../node_modules/@noble/hashes/esm/_assert.js
 function number(n25) {
@@ -273290,12 +273237,12 @@ function pbkdf2Init(hash6, _password, _salt, _opts) {
   const PRFSalt = PRF._cloneInto().update(salt);
   return { c: c32, dkLen, asyncTick, DK, PRF, PRFSalt };
 }
-function pbkdf2Output(PRF, PRFSalt, DK, prfW, u35) {
+function pbkdf2Output(PRF, PRFSalt, DK, prfW, u37) {
   PRF.destroy();
   PRFSalt.destroy();
   if (prfW)
     prfW.destroy();
-  u35.fill(0);
+  u37.fill(0);
   return DK;
 }
 function pbkdf2(hash6, password, salt, opts) {
@@ -273303,19 +273250,19 @@ function pbkdf2(hash6, password, salt, opts) {
   let prfW;
   const arr = new Uint8Array(4);
   const view = createView(arr);
-  const u35 = new Uint8Array(PRF.outputLen);
+  const u37 = new Uint8Array(PRF.outputLen);
   for (let ti2 = 1, pos = 0; pos < dkLen; ti2++, pos += PRF.outputLen) {
     const Ti3 = DK.subarray(pos, pos + PRF.outputLen);
     view.setInt32(0, ti2, false);
-    (prfW = PRFSalt._cloneInto(prfW)).update(arr).digestInto(u35);
-    Ti3.set(u35.subarray(0, Ti3.length));
+    (prfW = PRFSalt._cloneInto(prfW)).update(arr).digestInto(u37);
+    Ti3.set(u37.subarray(0, Ti3.length));
     for (let ui2 = 1; ui2 < c32; ui2++) {
-      PRF._cloneInto(prfW).update(u35).digestInto(u35);
+      PRF._cloneInto(prfW).update(u37).digestInto(u37);
       for (let i17 = 0; i17 < Ti3.length; i17++)
-        Ti3[i17] ^= u35[i17];
+        Ti3[i17] ^= u37[i17];
     }
   }
-  return pbkdf2Output(PRF, PRFSalt, DK, prfW, u35);
+  return pbkdf2Output(PRF, PRFSalt, DK, prfW, u37);
 }
 
 // ../node_modules/@noble/hashes/esm/_sha2.js
@@ -273588,14 +273535,14 @@ function split(lst, le7 = false) {
   return [Ah, Al];
 }
 var toBig = (h20, l22) => BigInt(h20 >>> 0) << _32n | BigInt(l22 >>> 0);
-var shrSH = (h20, _l2, s27) => h20 >>> s27;
+var shrSH = (h20, _l, s27) => h20 >>> s27;
 var shrSL = (h20, l22, s27) => h20 << 32 - s27 | l22 >>> s27;
 var rotrSH = (h20, l22, s27) => h20 >>> s27 | l22 << 32 - s27;
 var rotrSL = (h20, l22, s27) => h20 << 32 - s27 | l22 >>> s27;
 var rotrBH = (h20, l22, s27) => h20 << 64 - s27 | l22 >>> s27 - 32;
 var rotrBL = (h20, l22, s27) => h20 >>> s27 - 32 | l22 << 64 - s27;
-var rotr32H = (_h2, l22) => l22;
-var rotr32L = (h20, _l2) => h20;
+var rotr32H = (_h, l22) => l22;
+var rotr32L = (h20, _l) => h20;
 var rotlSH = (h20, l22, s27) => h20 << s27 | l22 >>> 32 - s27;
 var rotlSL = (h20, l22, s27) => l22 << s27 | h20 >>> 32 - s27;
 var rotlBH = (h20, l22, s27) => l22 << s27 - 32 | h20 >>> 64 - s27;
@@ -273885,9 +273832,9 @@ var _computeHmac = function(algorithm, key, data) {
   return createHmac(algorithm, key).update(data).digest();
 };
 var __computeHmac = _computeHmac;
-function computeHmac(algorithm, _key, _data5) {
+function computeHmac(algorithm, _key, _data) {
   const key = getBytes(_key, "key");
-  const data = getBytes(_data5, "data");
+  const data = getBytes(_data, "data");
   return hexlify(__computeHmac(algorithm, key, data));
 }
 computeHmac._ = _computeHmac;
@@ -274088,8 +274035,8 @@ var _keccak256 = function(data) {
   return keccak_256(data);
 };
 var __keccak256 = _keccak256;
-function keccak256(_data5) {
-  const data = getBytes(_data5, "data");
+function keccak256(_data) {
+  const data = getBytes(_data, "data");
   return hexlify(__keccak256(data));
 }
 keccak256._ = _keccak256;
@@ -274207,8 +274154,8 @@ var _ripemd160 = function(data) {
   return ripemd160(data);
 };
 var __ripemd160 = _ripemd160;
-function ripemd1602(_data5) {
-  const data = getBytes(_data5, "data");
+function ripemd1602(_data) {
+  const data = getBytes(_data, "data");
   return hexlify(__ripemd160(data));
 }
 ripemd1602._ = _ripemd160;
@@ -274498,8 +274445,8 @@ var __sha256 = _sha256;
 var __sha512 = _sha512;
 var locked256 = false;
 var locked512 = false;
-function sha2562(_data5) {
-  const data = getBytes(_data5, "data");
+function sha2562(_data) {
+  const data = getBytes(_data, "data");
   return hexlify(__sha256(data));
 }
 sha2562._ = _sha256;
@@ -274513,8 +274460,8 @@ sha2562.register = function(func) {
   __sha256 = func;
 };
 Object.freeze(sha2562);
-function sha5122(_data5) {
-  const data = getBytes(_data5, "data");
+function sha5122(_data) {
+  const data = getBytes(_data, "data");
   return hexlify(__sha512(data));
 }
 sha5122._ = _sha512;
@@ -274786,13 +274733,13 @@ function invert(number2, modulo) {
   }
   let a25 = mod(number2, modulo);
   let b16 = modulo;
-  let x15 = _0n3, y18 = _1n3, u35 = _1n3, v20 = _0n3;
+  let x15 = _0n3, y18 = _1n3, u37 = _1n3, v20 = _0n3;
   while (a25 !== _0n3) {
     const q8 = b16 / a25;
     const r19 = b16 % a25;
-    const m12 = x15 - u35 * q8;
+    const m12 = x15 - u37 * q8;
     const n25 = y18 - v20 * q8;
-    b16 = a25, a25 = r19, x15 = u35, y18 = v20, u35 = m12, v20 = n25;
+    b16 = a25, a25 = r19, x15 = u37, y18 = v20, u37 = m12, v20 = n25;
   }
   const gcd2 = b16;
   if (gcd2 !== _1n3)
@@ -275215,7 +275162,7 @@ var _4n2 = BigInt(4);
 function weierstrassPoints(opts) {
   const CURVE = validatePointOpts(opts);
   const { Fp: Fp3 } = CURVE;
-  const toBytes21 = CURVE.toBytes || ((_c4, point, _isCompressed) => {
+  const toBytes21 = CURVE.toBytes || ((_c2, point, _isCompressed) => {
     const a25 = point.toAffine();
     return concatBytes2(Uint8Array.from([4]), Fp3.toBytes(a25.x), Fp3.toBytes(a25.y));
   });
@@ -275630,7 +275577,7 @@ function weierstrass(curveDef) {
   }
   const { ProjectivePoint: Point3, normPrivateKeyToScalar, weierstrassEquation, isWithinCurveOrder } = weierstrassPoints({
     ...CURVE,
-    toBytes(_c4, point, isCompressed) {
+    toBytes(_c2, point, isCompressed) {
       const a25 = point.toAffine();
       const x15 = Fp3.toBytes(a25.x);
       const cat = concatBytes2;
@@ -275870,20 +275817,20 @@ function weierstrass(curveDef) {
     if ("strict" in opts)
       throw new Error("options.strict was renamed to lowS");
     const { lowS, prehash } = opts;
-    let _sig2 = void 0;
+    let _sig = void 0;
     let P15;
     try {
       if (typeof sg === "string" || sg instanceof Uint8Array) {
         try {
-          _sig2 = Signature2.fromDER(sg);
+          _sig = Signature2.fromDER(sg);
         } catch (derError) {
           if (!(derError instanceof DER.Err))
             throw derError;
-          _sig2 = Signature2.fromCompact(sg);
+          _sig = Signature2.fromCompact(sg);
         }
       } else if (typeof sg === "object" && typeof sg.r === "bigint" && typeof sg.s === "bigint") {
         const { r: r20, s: s28 } = sg;
-        _sig2 = new Signature2(r20, s28);
+        _sig = new Signature2(r20, s28);
       } else {
         throw new Error("PARSE");
       }
@@ -275893,11 +275840,11 @@ function weierstrass(curveDef) {
         throw new Error(`signature must be Signature instance, Uint8Array or hex string`);
       return false;
     }
-    if (lowS && _sig2.hasHighS())
+    if (lowS && _sig.hasHighS())
       return false;
     if (prehash)
       msgHash = CURVE.hash(msgHash);
-    const { r: r19, s: s27 } = _sig2;
+    const { r: r19, s: s27 } = _sig;
     const h20 = bits2int_modN(msgHash);
     const is3 = invN(s27);
     const u1 = modN2(h20 * is3);
@@ -276038,22 +275985,11 @@ var _guard3 = {};
 function toUint256(value) {
   return zeroPadValue(toBeArray(value), 32);
 }
-var _r, _s, _v, _networkV;
-var _Signature = class _Signature {
-  /**
-   *  @private
-   */
-  constructor(guard, r19, s27, v20) {
-    __privateAdd(this, _r);
-    __privateAdd(this, _s);
-    __privateAdd(this, _v);
-    __privateAdd(this, _networkV);
-    assertPrivate(guard, _guard3, "Signature");
-    __privateSet(this, _r, r19);
-    __privateSet(this, _s, s27);
-    __privateSet(this, _v, v20);
-    __privateSet(this, _networkV, null);
-  }
+var Signature = class _Signature {
+  #r;
+  #s;
+  #v;
+  #networkV;
   /**
    *  The ``r`` value for a signature.
    *
@@ -276061,22 +275997,22 @@ var _Signature = class _Signature {
    *  challenge point, from which the ``y`` can be computed.
    */
   get r() {
-    return __privateGet(this, _r);
+    return this.#r;
   }
   set r(value) {
     assertArgument(dataLength(value) === 32, "invalid r", "value", value);
-    __privateSet(this, _r, hexlify(value));
+    this.#r = hexlify(value);
   }
   /**
    *  The ``s`` value for a signature.
    */
   get s() {
-    assertArgument(parseInt(__privateGet(this, _s).substring(0, 3)) < 8, "non-canonical s; use ._s", "s", __privateGet(this, _s));
-    return __privateGet(this, _s);
+    assertArgument(parseInt(this.#s.substring(0, 3)) < 8, "non-canonical s; use ._s", "s", this.#s);
+    return this.#s;
   }
-  set s(_value2) {
-    assertArgument(dataLength(_value2) === 32, "invalid s", "value", _value2);
-    __privateSet(this, _s, hexlify(_value2));
+  set s(_value) {
+    assertArgument(dataLength(_value) === 32, "invalid s", "value", _value);
+    this.#s = hexlify(_value);
   }
   /**
    *  Return the s value, unchecked for EIP-2 compliance.
@@ -276087,13 +276023,13 @@ var _Signature = class _Signature {
    *  signatures.
    */
   get _s() {
-    return __privateGet(this, _s);
+    return this.#s;
   }
   /**
    *  Returns true if the Signature is valid for [[link-eip-2]] signatures.
    */
   isValid() {
-    const s27 = BigInt(__privateGet(this, _s));
+    const s27 = BigInt(this.#s);
     return s27 <= BN_N_2;
   }
   /**
@@ -276107,19 +276043,19 @@ var _Signature = class _Signature {
    *  purposes.
    */
   get v() {
-    return __privateGet(this, _v);
+    return this.#v;
   }
   set v(value) {
     const v20 = getNumber(value, "value");
     assertArgument(v20 === 27 || v20 === 28, "invalid v", "v", value);
-    __privateSet(this, _v, v20);
+    this.#v = v20;
   }
   /**
    *  The EIP-155 ``v`` for legacy transactions. For non-legacy
    *  transactions, this value is ``null``.
    */
   get networkV() {
-    return __privateGet(this, _networkV);
+    return this.#networkV;
   }
   /**
    *  The chain ID for EIP-155 legacy transactions. For non-legacy
@@ -276164,6 +276100,16 @@ var _Signature = class _Signature {
     return concat([this.r, this.s, this.yParity ? "0x1c" : "0x1b"]);
   }
   /**
+   *  @private
+   */
+  constructor(guard, r19, s27, v20) {
+    assertPrivate(guard, _guard3, "Signature");
+    this.#r = r19;
+    this.#s = s27;
+    this.#v = v20;
+    this.#networkV = null;
+  }
+  /**
    *  Returns the canonical signature.
    *
    *  This is only necessary when dealing with legacy transaction which
@@ -276178,7 +276124,7 @@ var _Signature = class _Signature {
     const v20 = 55 - this.v;
     const result = new _Signature(_guard3, this.r, toUint256(s27), v20);
     if (this.networkV) {
-      __privateSet(result, _networkV, this.networkV);
+      result.#networkV = this.networkV;
     }
     return result;
   }
@@ -276188,7 +276134,7 @@ var _Signature = class _Signature {
   clone() {
     const clone4 = new _Signature(_guard3, this.r, this._s, this.v);
     if (this.networkV) {
-      __privateSet(clone4, _networkV, this.networkV);
+      clone4.#networkV = this.networkV;
     }
     return clone4;
   }
@@ -276317,9 +276263,9 @@ var _Signature = class _Signature {
     if (sig instanceof _Signature) {
       return sig.clone();
     }
-    const _r7 = sig.r;
-    assertError(_r7 != null, "missing r");
-    const r19 = toUint256(_r7);
+    const _r5 = sig.r;
+    assertError(_r5 != null, "missing r");
+    const r19 = toUint256(_r5);
     const s27 = (function(s28, yParityAndS) {
       if (s28 != null) {
         return toUint256(s28);
@@ -276332,9 +276278,9 @@ var _Signature = class _Signature {
       }
       assertError(false, "missing s");
     })(sig.s, sig.yParityAndS);
-    const { networkV, v: v20 } = (function(_v3, yParityAndS, yParity) {
-      if (_v3 != null) {
-        const v21 = getBigInt(_v3);
+    const { networkV, v: v20 } = (function(_v, yParityAndS, yParity) {
+      if (_v != null) {
+        const v21 = getBigInt(_v);
         return {
           networkV: v21 >= BN_35 ? v21 : void 0,
           v: _Signature.getNormalizedV(v21)
@@ -276357,35 +276303,29 @@ var _Signature = class _Signature {
     })(sig.v, sig.yParityAndS, sig.yParity);
     const result = new _Signature(_guard3, r19, s27, v20);
     if (networkV) {
-      __privateSet(result, _networkV, networkV);
+      result.#networkV = networkV;
     }
     assertError(sig.yParity == null || getNumber(sig.yParity, "sig.yParity") === result.yParity, "yParity mismatch");
     assertError(sig.yParityAndS == null || sig.yParityAndS === result.yParityAndS, "yParityAndS mismatch");
     return result;
   }
 };
-_r = new WeakMap();
-_s = new WeakMap();
-_v = new WeakMap();
-_networkV = new WeakMap();
-var Signature = _Signature;
 
 // ../node_modules/ethers/lib.esm/crypto/signing-key.js
-var _privateKey;
-var _SigningKey = class _SigningKey {
+var SigningKey = class _SigningKey {
+  #privateKey;
   /**
    *  Creates a new **SigningKey** for %%privateKey%%.
    */
   constructor(privateKey) {
-    __privateAdd(this, _privateKey);
     assertArgument(dataLength(privateKey) === 32, "invalid private key", "privateKey", "[REDACTED]");
-    __privateSet(this, _privateKey, hexlify(privateKey));
+    this.#privateKey = hexlify(privateKey);
   }
   /**
    *  The private key.
    */
   get privateKey() {
-    return __privateGet(this, _privateKey);
+    return this.#privateKey;
   }
   /**
    *  The uncompressed public key.
@@ -276394,7 +276334,7 @@ var _SigningKey = class _SigningKey {
    * characters long (the ``0x`` prefix and 130 hexadecimal nibbles).
    */
   get publicKey() {
-    return _SigningKey.computePublicKey(__privateGet(this, _privateKey));
+    return _SigningKey.computePublicKey(this.#privateKey);
   }
   /**
    *  The compressed public key.
@@ -276404,14 +276344,14 @@ var _SigningKey = class _SigningKey {
    *  nibbles)
    */
   get compressedPublicKey() {
-    return _SigningKey.computePublicKey(__privateGet(this, _privateKey), true);
+    return _SigningKey.computePublicKey(this.#privateKey, true);
   }
   /**
    *  Return the signature of the signed %%digest%%.
    */
   sign(digest2) {
     assertArgument(dataLength(digest2) === 32, "invalid digest length", "digest", digest2);
-    const sig = secp256k1.sign(getBytesCopy(digest2), getBytesCopy(__privateGet(this, _privateKey)), {
+    const sig = secp256k1.sign(getBytesCopy(digest2), getBytesCopy(this.#privateKey), {
       lowS: true
     });
     return Signature.from({
@@ -276444,7 +276384,7 @@ var _SigningKey = class _SigningKey {
    */
   computeSharedSecret(other) {
     const pubKey = _SigningKey.computePublicKey(other);
-    return hexlify(secp256k1.getSharedSecret(getBytesCopy(__privateGet(this, _privateKey)), getBytes(pubKey), false));
+    return hexlify(secp256k1.getSharedSecret(getBytesCopy(this.#privateKey), getBytes(pubKey), false));
   }
   /**
    *  Compute the public key for %%key%%, optionally %%compressed%%.
@@ -276529,8 +276469,6 @@ var _SigningKey = class _SigningKey {
     return "0x" + pub0.add(pub1).toHex(!!compressed);
   }
 };
-_privateKey = new WeakMap();
-var SigningKey = _SigningKey;
 
 // ../node_modules/ethers/lib.esm/crypto/index.js
 function lock() {
@@ -276708,31 +276646,30 @@ function b(value, size12) {
   return new Typed(_gaurd, `bytes${size12 ? size12 : ""}`, value, { size: size12 });
 }
 var _typedSymbol = /* @__PURE__ */ Symbol.for("_ethers_typed");
-var _options;
-var _Typed = class _Typed {
+var Typed = class _Typed {
+  /**
+   *  The type, as a Solidity-compatible type.
+   */
+  type;
+  /**
+   *  The actual value.
+   */
+  value;
+  #options;
+  /**
+   *  @_ignore:
+   */
+  _typedSymbol;
   /**
    *  @_ignore:
    */
   constructor(gaurd, type2, value, options) {
-    /**
-     *  The type, as a Solidity-compatible type.
-     */
-    __publicField(this, "type");
-    /**
-     *  The actual value.
-     */
-    __publicField(this, "value");
-    __privateAdd(this, _options);
-    /**
-     *  @_ignore:
-     */
-    __publicField(this, "_typedSymbol");
     if (options == null) {
       options = null;
     }
     assertPrivate(_gaurd, gaurd, "Typed");
     defineProperties(this, { _typedSymbol, type: type2, value });
-    __privateSet(this, _options, options);
+    this.#options = options;
     this.format();
   }
   /**
@@ -276791,7 +276728,7 @@ var _Typed = class _Typed {
     if (this.type !== "tuple") {
       throw TypeError("not a tuple");
     }
-    return __privateGet(this, _options);
+    return this.#options;
   }
   // Returns the length of this type as an array
   // - `null` indicates the length is unforced, it could be dynamic
@@ -276806,10 +276743,10 @@ var _Typed = class _Typed {
     if (this.type !== "array") {
       throw TypeError("not an array");
     }
-    if (__privateGet(this, _options) === true) {
+    if (this.#options === true) {
       return -1;
     }
-    if (__privateGet(this, _options) === false) {
+    if (this.#options === false) {
       return this.value.length;
     }
     return null;
@@ -277475,8 +277412,6 @@ var _Typed = class _Typed {
     return value;
   }
 };
-_options = new WeakMap();
-var Typed = _Typed;
 
 // ../node_modules/ethers/lib.esm/abi/coders/address.js
 var AddressCoder = class extends Coder {
@@ -277486,12 +277421,12 @@ var AddressCoder = class extends Coder {
   defaultValue() {
     return "0x0000000000000000000000000000000000000000";
   }
-  encode(writer, _value2) {
-    let value = Typed.dereference(_value2, "string");
+  encode(writer, _value) {
+    let value = Typed.dereference(_value, "string");
     try {
       value = getAddress(value);
     } catch (error2) {
-      return this._throwError(error2.message, _value2);
+      return this._throwError(error2.message, _value);
     }
     return writer.writeValue(value);
   }
@@ -277502,9 +277437,9 @@ var AddressCoder = class extends Coder {
 
 // ../node_modules/ethers/lib.esm/abi/coders/anonymous.js
 var AnonymousCoder = class extends Coder {
+  coder;
   constructor(coder) {
     super(coder.name, coder.type, "_", coder.dynamic);
-    __publicField(this, "coder");
     this.coder = coder;
   }
   defaultValue() {
@@ -277601,12 +277536,12 @@ function unpack(reader, coders) {
   return Result.fromItems(values, keys3);
 }
 var ArrayCoder = class extends Coder {
+  coder;
+  length;
   constructor(coder, length2, localName) {
     const type2 = coder.type + "[" + (length2 >= 0 ? length2 : "") + "]";
     const dynamic = length2 === -1 || coder.dynamic;
     super("array", type2, localName, dynamic);
-    __publicField(this, "coder");
-    __publicField(this, "length");
     defineProperties(this, { coder, length: length2 });
   }
   defaultValue() {
@@ -277617,8 +277552,8 @@ var ArrayCoder = class extends Coder {
     }
     return result;
   }
-  encode(writer, _value2) {
-    const value = Typed.dereference(_value2, "array");
+  encode(writer, _value) {
+    const value = Typed.dereference(_value, "array");
     if (!Array.isArray(value)) {
       this._throwError("expected array value", value);
     }
@@ -277656,8 +277591,8 @@ var BooleanCoder = class extends Coder {
   defaultValue() {
     return false;
   }
-  encode(writer, _value2) {
-    const value = Typed.dereference(_value2, "bool");
+  encode(writer, _value) {
+    const value = Typed.dereference(_value, "bool");
     return writer.writeValue(value ? 1 : 0);
   }
   decode(reader) {
@@ -277694,19 +277629,19 @@ var BytesCoder = class extends DynamicBytesCoder {
 
 // ../node_modules/ethers/lib.esm/abi/coders/fixed-bytes.js
 var FixedBytesCoder = class extends Coder {
+  size;
   constructor(size12, localName) {
     let name2 = "bytes" + String(size12);
     super(name2, name2, localName, false);
-    __publicField(this, "size");
     defineProperties(this, { size: size12 }, { size: "number" });
   }
   defaultValue() {
     return "0x0000000000000000000000000000000000000000000000000000000000000000".substring(0, 2 + this.size * 2);
   }
-  encode(writer, _value2) {
-    let data = getBytesCopy(Typed.dereference(_value2, this.type));
+  encode(writer, _value) {
+    let data = getBytesCopy(Typed.dereference(_value, this.type));
     if (data.length !== this.size) {
-      this._throwError("incorrect data length", _value2);
+      this._throwError("incorrect data length", _value);
     }
     return writer.writeBytes(data);
   }
@@ -277741,27 +277676,27 @@ var BN_06 = BigInt(0);
 var BN_14 = BigInt(1);
 var BN_MAX_UINT256 = BigInt("0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
 var NumberCoder = class extends Coder {
+  size;
+  signed;
   constructor(size12, signed2, localName) {
     const name2 = (signed2 ? "int" : "uint") + size12 * 8;
     super(name2, name2, localName, false);
-    __publicField(this, "size");
-    __publicField(this, "signed");
     defineProperties(this, { size: size12, signed: signed2 }, { size: "number", signed: "boolean" });
   }
   defaultValue() {
     return 0;
   }
-  encode(writer, _value2) {
-    let value = getBigInt(Typed.dereference(_value2, this.type));
+  encode(writer, _value) {
+    let value = getBigInt(Typed.dereference(_value, this.type));
     let maxUintValue = mask(BN_MAX_UINT256, WordSize * 8);
     if (this.signed) {
       let bounds = mask(maxUintValue, this.size * 8 - 1);
       if (value > bounds || value < -(bounds + BN_14)) {
-        this._throwError("value out-of-bounds", _value2);
+        this._throwError("value out-of-bounds", _value);
       }
       value = toTwos(value, 8 * WordSize);
     } else if (value < BN_06 || value > mask(maxUintValue, this.size * 8)) {
-      this._throwError("value out-of-bounds", _value2);
+      this._throwError("value out-of-bounds", _value);
     }
     return writer.writeValue(value);
   }
@@ -277782,8 +277717,8 @@ var StringCoder = class extends DynamicBytesCoder {
   defaultValue() {
     return "";
   }
-  encode(writer, _value2) {
-    return super.encode(writer, toUtf8Bytes(Typed.dereference(_value2, "string")));
+  encode(writer, _value) {
+    return super.encode(writer, toUtf8Bytes(Typed.dereference(_value, "string")));
   }
   decode(reader) {
     return toUtf8String(super.decode(reader));
@@ -277792,6 +277727,7 @@ var StringCoder = class extends DynamicBytesCoder {
 
 // ../node_modules/ethers/lib.esm/abi/coders/tuple.js
 var TupleCoder = class extends Coder {
+  coders;
   constructor(coders, localName) {
     let dynamic = false;
     const types3 = [];
@@ -277803,7 +277739,6 @@ var TupleCoder = class extends Coder {
     });
     const type2 = "tuple(" + types3.join(",") + ")";
     super("tuple", type2, localName, dynamic);
-    __publicField(this, "coders");
     defineProperties(this, { coders: Object.freeze(coders.slice()) });
   }
   defaultValue() {
@@ -277836,8 +277771,8 @@ var TupleCoder = class extends Coder {
     });
     return Object.freeze(values);
   }
-  encode(writer, _value2) {
-    const value = Typed.dereference(_value2, "tuple");
+  encode(writer, _value) {
+    const value = Typed.dereference(_value, "tuple");
     return pack(writer, this.coders, value);
   }
   decode(reader) {
@@ -277994,22 +277929,22 @@ function handleAuthorizationList(value, param) {
     assertArgument(false, error2.message, param, value);
   }
 }
-function handleNumber(_value2, param) {
-  if (_value2 === "0x") {
+function handleNumber(_value, param) {
+  if (_value === "0x") {
     return 0;
   }
-  return getNumber(_value2, param);
+  return getNumber(_value, param);
 }
-function handleUint(_value2, param) {
-  if (_value2 === "0x") {
+function handleUint(_value, param) {
+  if (_value === "0x") {
     return BN_07;
   }
-  const value = getBigInt(_value2, param);
+  const value = getBigInt(_value, param);
   assertArgument(value <= BN_MAX_UINT, "value exceeds uint size", param, value);
   return value;
 }
-function formatNumber(_value2, name2) {
-  const value = getBigInt(_value2, "value");
+function formatNumber(_value, name2) {
+  const value = getBigInt(_value, "value");
   const result = toBeArray(value);
   assertArgument(result.length <= 32, `value too large`, `tx.${name2}`, value);
   return result;
@@ -278377,50 +278312,25 @@ function _serializeEip7702(tx, sig) {
   }
   return concat(["0x04", encodeRlp(fields)]);
 }
-var _type, _to, _data3, _nonce, _gasLimit, _gasPrice, _maxPriorityFeePerGas, _maxFeePerGas, _value, _chainId, _sig, _accessList, _maxFeePerBlobGas, _blobVersionedHashes, _kzg, _blobs, _auths, _blobWrapperVersion, _Transaction_instances, getSerialized_fn;
-var _Transaction = class _Transaction {
-  /**
-   *  Creates a new Transaction with default values.
-   */
-  constructor() {
-    __privateAdd(this, _Transaction_instances);
-    __privateAdd(this, _type);
-    __privateAdd(this, _to);
-    __privateAdd(this, _data3);
-    __privateAdd(this, _nonce);
-    __privateAdd(this, _gasLimit);
-    __privateAdd(this, _gasPrice);
-    __privateAdd(this, _maxPriorityFeePerGas);
-    __privateAdd(this, _maxFeePerGas);
-    __privateAdd(this, _value);
-    __privateAdd(this, _chainId);
-    __privateAdd(this, _sig);
-    __privateAdd(this, _accessList);
-    __privateAdd(this, _maxFeePerBlobGas);
-    __privateAdd(this, _blobVersionedHashes);
-    __privateAdd(this, _kzg);
-    __privateAdd(this, _blobs);
-    __privateAdd(this, _auths);
-    __privateAdd(this, _blobWrapperVersion);
-    __privateSet(this, _type, null);
-    __privateSet(this, _to, null);
-    __privateSet(this, _nonce, 0);
-    __privateSet(this, _gasLimit, BN_07);
-    __privateSet(this, _gasPrice, null);
-    __privateSet(this, _maxPriorityFeePerGas, null);
-    __privateSet(this, _maxFeePerGas, null);
-    __privateSet(this, _data3, "0x");
-    __privateSet(this, _value, BN_07);
-    __privateSet(this, _chainId, BN_07);
-    __privateSet(this, _sig, null);
-    __privateSet(this, _accessList, null);
-    __privateSet(this, _maxFeePerBlobGas, null);
-    __privateSet(this, _blobVersionedHashes, null);
-    __privateSet(this, _kzg, null);
-    __privateSet(this, _blobs, null);
-    __privateSet(this, _auths, null);
-    __privateSet(this, _blobWrapperVersion, null);
-  }
+var Transaction = class _Transaction {
+  #type;
+  #to;
+  #data;
+  #nonce;
+  #gasLimit;
+  #gasPrice;
+  #maxPriorityFeePerGas;
+  #maxFeePerGas;
+  #value;
+  #chainId;
+  #sig;
+  #accessList;
+  #maxFeePerBlobGas;
+  #blobVersionedHashes;
+  #kzg;
+  #blobs;
+  #auths;
+  #blobWrapperVersion;
   /**
    *  The transaction type.
    *
@@ -278428,36 +278338,36 @@ var _Transaction = class _Transaction {
    *  explicit properties.
    */
   get type() {
-    return __privateGet(this, _type);
+    return this.#type;
   }
   set type(value) {
     switch (value) {
       case null:
-        __privateSet(this, _type, null);
+        this.#type = null;
         break;
       case 0:
       case "legacy":
-        __privateSet(this, _type, 0);
+        this.#type = 0;
         break;
       case 1:
       case "berlin":
       case "eip-2930":
-        __privateSet(this, _type, 1);
+        this.#type = 1;
         break;
       case 2:
       case "london":
       case "eip-1559":
-        __privateSet(this, _type, 2);
+        this.#type = 2;
         break;
       case 3:
       case "cancun":
       case "eip-4844":
-        __privateSet(this, _type, 3);
+        this.#type = 3;
         break;
       case 4:
       case "pectra":
       case "eip-7702":
-        __privateSet(this, _type, 4);
+        this.#type = 4;
         break;
       default:
         assertArgument(false, "unsupported transaction type", "type", value);
@@ -278486,32 +278396,32 @@ var _Transaction = class _Transaction {
    *  transaction is an ``init`` transaction.
    */
   get to() {
-    const value = __privateGet(this, _to);
+    const value = this.#to;
     if (value == null && this.type === 3) {
       return ZeroAddress;
     }
     return value;
   }
   set to(value) {
-    __privateSet(this, _to, value == null ? null : getAddress(value));
+    this.#to = value == null ? null : getAddress(value);
   }
   /**
    *  The transaction nonce.
    */
   get nonce() {
-    return __privateGet(this, _nonce);
+    return this.#nonce;
   }
   set nonce(value) {
-    __privateSet(this, _nonce, getNumber(value, "value"));
+    this.#nonce = getNumber(value, "value");
   }
   /**
    *  The gas limit.
    */
   get gasLimit() {
-    return __privateGet(this, _gasLimit);
+    return this.#gasLimit;
   }
   set gasLimit(value) {
-    __privateSet(this, _gasLimit, getBigInt(value));
+    this.#gasLimit = getBigInt(value);
   }
   /**
    *  The gas price.
@@ -278520,21 +278430,21 @@ var _Transaction = class _Transaction {
    *  EIP-1559 networks, this should be ``null``.
    */
   get gasPrice() {
-    const value = __privateGet(this, _gasPrice);
+    const value = this.#gasPrice;
     if (value == null && (this.type === 0 || this.type === 1)) {
       return BN_07;
     }
     return value;
   }
   set gasPrice(value) {
-    __privateSet(this, _gasPrice, value == null ? null : getBigInt(value, "gasPrice"));
+    this.#gasPrice = value == null ? null : getBigInt(value, "gasPrice");
   }
   /**
    *  The maximum priority fee per unit of gas to pay. On legacy
    *  networks this should be ``null``.
    */
   get maxPriorityFeePerGas() {
-    const value = __privateGet(this, _maxPriorityFeePerGas);
+    const value = this.#maxPriorityFeePerGas;
     if (value == null) {
       if (this.type === 2 || this.type === 3) {
         return BN_07;
@@ -278544,14 +278454,14 @@ var _Transaction = class _Transaction {
     return value;
   }
   set maxPriorityFeePerGas(value) {
-    __privateSet(this, _maxPriorityFeePerGas, value == null ? null : getBigInt(value, "maxPriorityFeePerGas"));
+    this.#maxPriorityFeePerGas = value == null ? null : getBigInt(value, "maxPriorityFeePerGas");
   }
   /**
    *  The maximum total fee per unit of gas to pay. On legacy
    *  networks this should be ``null``.
    */
   get maxFeePerGas() {
-    const value = __privateGet(this, _maxFeePerGas);
+    const value = this.#maxFeePerGas;
     if (value == null) {
       if (this.type === 2 || this.type === 3) {
         return BN_07;
@@ -278561,44 +278471,44 @@ var _Transaction = class _Transaction {
     return value;
   }
   set maxFeePerGas(value) {
-    __privateSet(this, _maxFeePerGas, value == null ? null : getBigInt(value, "maxFeePerGas"));
+    this.#maxFeePerGas = value == null ? null : getBigInt(value, "maxFeePerGas");
   }
   /**
    *  The transaction data. For ``init`` transactions this is the
    *  deployment code.
    */
   get data() {
-    return __privateGet(this, _data3);
+    return this.#data;
   }
   set data(value) {
-    __privateSet(this, _data3, hexlify(value));
+    this.#data = hexlify(value);
   }
   /**
    *  The amount of ether (in wei) to send in this transactions.
    */
   get value() {
-    return __privateGet(this, _value);
+    return this.#value;
   }
   set value(value) {
-    __privateSet(this, _value, getBigInt(value, "value"));
+    this.#value = getBigInt(value, "value");
   }
   /**
    *  The chain ID this transaction is valid on.
    */
   get chainId() {
-    return __privateGet(this, _chainId);
+    return this.#chainId;
   }
   set chainId(value) {
-    __privateSet(this, _chainId, getBigInt(value));
+    this.#chainId = getBigInt(value);
   }
   /**
    *  If signed, the signature for this transaction.
    */
   get signature() {
-    return __privateGet(this, _sig) || null;
+    return this.#sig || null;
   }
   set signature(value) {
-    __privateSet(this, _sig, value == null ? null : Signature.from(value));
+    this.#sig = value == null ? null : Signature.from(value);
   }
   isValid() {
     const sig = this.signature;
@@ -278622,7 +278532,7 @@ var _Transaction = class _Transaction {
    *  bytecode and state variable access within contract execution.
    */
   get accessList() {
-    const value = __privateGet(this, _accessList) || null;
+    const value = this.#accessList || null;
     if (value == null) {
       if (this.type === 1 || this.type === 2 || this.type === 3) {
         return [];
@@ -278632,10 +278542,10 @@ var _Transaction = class _Transaction {
     return value;
   }
   set accessList(value) {
-    __privateSet(this, _accessList, value == null ? null : accessListify(value));
+    this.#accessList = value == null ? null : accessListify(value);
   }
   get authorizationList() {
-    const value = __privateGet(this, _auths) || null;
+    const value = this.#auths || null;
     if (value == null) {
       if (this.type === 4) {
         return [];
@@ -278644,26 +278554,26 @@ var _Transaction = class _Transaction {
     return value;
   }
   set authorizationList(auths) {
-    __privateSet(this, _auths, auths == null ? null : auths.map((a25) => authorizationify(a25)));
+    this.#auths = auths == null ? null : auths.map((a25) => authorizationify(a25));
   }
   /**
    *  The max fee per blob gas for Cancun transactions.
    */
   get maxFeePerBlobGas() {
-    const value = __privateGet(this, _maxFeePerBlobGas);
+    const value = this.#maxFeePerBlobGas;
     if (value == null && this.type === 3) {
       return BN_07;
     }
     return value;
   }
   set maxFeePerBlobGas(value) {
-    __privateSet(this, _maxFeePerBlobGas, value == null ? null : getBigInt(value, "maxFeePerBlobGas"));
+    this.#maxFeePerBlobGas = value == null ? null : getBigInt(value, "maxFeePerBlobGas");
   }
   /**
    *  The BLOb versioned hashes for Cancun transactions.
    */
   get blobVersionedHashes() {
-    let value = __privateGet(this, _blobVersionedHashes);
+    let value = this.#blobVersionedHashes;
     if (value == null && this.type === 3) {
       return [];
     }
@@ -278677,7 +278587,7 @@ var _Transaction = class _Transaction {
         assertArgument(isHexString(value[i17], 32), "invalid blobVersionedHash", `value[${i17}]`, value[i17]);
       }
     }
-    __privateSet(this, _blobVersionedHashes, value);
+    this.#blobVersionedHashes = value;
   }
   /**
    *  The BLObs for the Transaction, if any.
@@ -278708,22 +278618,22 @@ var _Transaction = class _Transaction {
    *  present.
    */
   get blobs() {
-    if (__privateGet(this, _blobs) == null) {
+    if (this.#blobs == null) {
       return null;
     }
-    return __privateGet(this, _blobs).map((b16) => Object.assign({}, b16));
+    return this.#blobs.map((b16) => Object.assign({}, b16));
   }
-  set blobs(_blobs2) {
-    if (_blobs2 == null) {
-      __privateSet(this, _blobs, null);
+  set blobs(_blobs) {
+    if (_blobs == null) {
+      this.#blobs = null;
       return;
     }
     const blobs = [];
     const versionedHashes = [];
-    for (let i17 = 0; i17 < _blobs2.length; i17++) {
-      const blob = _blobs2[i17];
+    for (let i17 = 0; i17 < _blobs.length; i17++) {
+      const blob = _blobs[i17];
       if (isBytesLike(blob)) {
-        assert(__privateGet(this, _kzg), "adding a raw blob requires a KZG library", "UNSUPPORTED_OPERATION", {
+        assert(this.#kzg, "adding a raw blob requires a KZG library", "UNSUPPORTED_OPERATION", {
           operation: "set blobs()"
         });
         let data = getBytes(blob);
@@ -278733,8 +278643,8 @@ var _Transaction = class _Transaction {
           padded.set(data);
           data = padded;
         }
-        const commit = __privateGet(this, _kzg).blobToKzgCommitment(data);
-        const proof = hexlify(__privateGet(this, _kzg).computeBlobKzgProof(data, commit));
+        const commit = this.#kzg.blobToKzgCommitment(data);
+        const proof = hexlify(this.#kzg.computeBlobKzgProof(data, commit));
         blobs.push({
           data: hexlify(data),
           commitment: hexlify(commit),
@@ -278749,24 +278659,47 @@ var _Transaction = class _Transaction {
         versionedHashes.push(getVersionedHash(1, commitment));
       }
     }
-    __privateSet(this, _blobs, blobs);
-    __privateSet(this, _blobVersionedHashes, versionedHashes);
+    this.#blobs = blobs;
+    this.#blobVersionedHashes = versionedHashes;
   }
   get kzg() {
-    return __privateGet(this, _kzg);
+    return this.#kzg;
   }
   set kzg(kzg) {
     if (kzg == null) {
-      __privateSet(this, _kzg, null);
+      this.#kzg = null;
     } else {
-      __privateSet(this, _kzg, getKzgLibrary(kzg));
+      this.#kzg = getKzgLibrary(kzg);
     }
   }
   get blobWrapperVersion() {
-    return __privateGet(this, _blobWrapperVersion);
+    return this.#blobWrapperVersion;
   }
   set blobWrapperVersion(value) {
-    __privateSet(this, _blobWrapperVersion, value);
+    this.#blobWrapperVersion = value;
+  }
+  /**
+   *  Creates a new Transaction with default values.
+   */
+  constructor() {
+    this.#type = null;
+    this.#to = null;
+    this.#nonce = 0;
+    this.#gasLimit = BN_07;
+    this.#gasPrice = null;
+    this.#maxPriorityFeePerGas = null;
+    this.#maxFeePerGas = null;
+    this.#data = "0x";
+    this.#value = BN_07;
+    this.#chainId = BN_07;
+    this.#sig = null;
+    this.#accessList = null;
+    this.#maxFeePerBlobGas = null;
+    this.#blobVersionedHashes = null;
+    this.#kzg = null;
+    this.#blobs = null;
+    this.#auths = null;
+    this.#blobWrapperVersion = null;
   }
   /**
    *  The transaction hash, if signed. Otherwise, ``null``.
@@ -278775,7 +278708,7 @@ var _Transaction = class _Transaction {
     if (this.signature == null) {
       return null;
     }
-    return keccak256(__privateMethod(this, _Transaction_instances, getSerialized_fn).call(this, true, false));
+    return keccak256(this.#getSerialized(true, false));
   }
   /**
    *  The pre-image hash of this transaction.
@@ -278813,6 +278746,23 @@ var _Transaction = class _Transaction {
   isSigned() {
     return this.signature != null;
   }
+  #getSerialized(signed2, sidecar) {
+    assert(!signed2 || this.signature != null, "cannot serialize unsigned transaction; maybe you meant .unsignedSerialized", "UNSUPPORTED_OPERATION", { operation: ".serialized" });
+    const sig = signed2 ? this.signature : null;
+    switch (this.inferType()) {
+      case 0:
+        return _serializeLegacy(this, sig);
+      case 1:
+        return _serializeEip2930(this, sig);
+      case 2:
+        return _serializeEip1559(this, sig);
+      case 3:
+        return _serializeEip4844(this, sig, sidecar ? this.blobs : null);
+      case 4:
+        return _serializeEip7702(this, sig);
+    }
+    assert(false, "unsupported transaction type", "UNSUPPORTED_OPERATION", { operation: ".serialized" });
+  }
   /**
    *  The serialized transaction.
    *
@@ -278820,7 +278770,7 @@ var _Transaction = class _Transaction {
    *  use [[unsignedSerialized]].
    */
   get serialized() {
-    return __privateMethod(this, _Transaction_instances, getSerialized_fn).call(this, true, true);
+    return this.#getSerialized(true, true);
   }
   /**
    *  The transaction pre-image.
@@ -278829,7 +278779,7 @@ var _Transaction = class _Transaction {
    *  authorize this transaction.
    */
   get unsignedSerialized() {
-    return __privateMethod(this, _Transaction_instances, getSerialized_fn).call(this, false, false);
+    return this.#getSerialized(false, false);
   }
   /**
    *  Return the most "likely" type; currently the highest
@@ -278850,7 +278800,7 @@ var _Transaction = class _Transaction {
     const hasGasPrice = this.gasPrice != null;
     const hasFee = this.maxFeePerGas != null || this.maxPriorityFeePerGas != null;
     const hasAccessList = this.accessList != null;
-    const hasBlob = __privateGet(this, _maxFeePerBlobGas) != null || __privateGet(this, _blobVersionedHashes);
+    const hasBlob = this.#maxFeePerBlobGas != null || this.#blobVersionedHashes;
     if (this.maxFeePerGas != null && this.maxPriorityFeePerGas != null) {
       assert(this.maxFeePerGas >= this.maxPriorityFeePerGas, "priorityFee cannot be more than maxFee", "BAD_DATA", { value: this });
     }
@@ -279095,43 +279045,6 @@ var _Transaction = class _Transaction {
     return result;
   }
 };
-_type = new WeakMap();
-_to = new WeakMap();
-_data3 = new WeakMap();
-_nonce = new WeakMap();
-_gasLimit = new WeakMap();
-_gasPrice = new WeakMap();
-_maxPriorityFeePerGas = new WeakMap();
-_maxFeePerGas = new WeakMap();
-_value = new WeakMap();
-_chainId = new WeakMap();
-_sig = new WeakMap();
-_accessList = new WeakMap();
-_maxFeePerBlobGas = new WeakMap();
-_blobVersionedHashes = new WeakMap();
-_kzg = new WeakMap();
-_blobs = new WeakMap();
-_auths = new WeakMap();
-_blobWrapperVersion = new WeakMap();
-_Transaction_instances = new WeakSet();
-getSerialized_fn = function(signed2, sidecar) {
-  assert(!signed2 || this.signature != null, "cannot serialize unsigned transaction; maybe you meant .unsignedSerialized", "UNSUPPORTED_OPERATION", { operation: ".serialized" });
-  const sig = signed2 ? this.signature : null;
-  switch (this.inferType()) {
-    case 0:
-      return _serializeLegacy(this, sig);
-    case 1:
-      return _serializeEip2930(this, sig);
-    case 2:
-      return _serializeEip1559(this, sig);
-    case 3:
-      return _serializeEip4844(this, sig, sidecar ? this.blobs : null);
-    case 4:
-      return _serializeEip7702(this, sig);
-  }
-  assert(false, "unsupported transaction type", "UNSUPPORTED_OPERATION", { operation: ".serialized" });
-};
-var Transaction = _Transaction;
 
 // ../node_modules/ethers/lib.esm/hash/authorization.js
 function hashAuthorization(auth) {
@@ -279348,9 +279261,9 @@ function checkString(key) {
 var domainChecks = {
   name: checkString("name"),
   version: checkString("version"),
-  chainId: function(_value2) {
-    const value = getBigInt(_value2, "domain.chainId");
-    assertArgument(value >= 0, "invalid chain ID", "domain.chainId", _value2);
+  chainId: function(_value) {
+    const value = getBigInt(_value, "domain.chainId");
+    assertArgument(value >= 0, "invalid chain ID", "domain.chainId", _value);
     if (Number.isSafeInteger(value)) {
       return Number(value);
     }
@@ -279378,8 +279291,8 @@ function getBaseEncoder(type2) {
       assertArgument(width % 8 === 0 && width !== 0 && width <= 256 && match[2] === String(width), "invalid numeric width", "type", type2);
       const boundsUpper = mask(BN_MAX_UINT2562, signed2 ? width - 1 : width);
       const boundsLower = signed2 ? (boundsUpper + BN_15) * BN__1 : BN_08;
-      return function(_value2) {
-        const value = getBigInt(_value2, "value");
+      return function(_value) {
+        const value = getBigInt(_value, "value");
         assertArgument(value >= boundsLower && value <= boundsUpper, `value out-of-bounds for ${type2}`, "value", value);
         return toBeHex(signed2 ? toTwos(value, 256) : value, 32);
       };
@@ -279435,8 +279348,25 @@ function splitArray(type2) {
   }
   return { base: type2 };
 }
-var _types, _fullTypes, _encoderCache, _TypedDataEncoder_instances, getEncoder_fn;
-var _TypedDataEncoder = class _TypedDataEncoder {
+var TypedDataEncoder = class _TypedDataEncoder {
+  /**
+   *  The primary type for the structured [[types]].
+   *
+   *  This is derived automatically from the [[types]], since no
+   *  recursion is possible, once the DAG for the types is consturcted
+   *  internally, the primary type must be the only remaining type with
+   *  no parent nodes.
+   */
+  primaryType;
+  #types;
+  /**
+   *  The types.
+   */
+  get types() {
+    return JSON.parse(this.#types);
+  }
+  #fullTypes;
+  #encoderCache;
   /**
    *  Create a new **TypedDataEncoder** for %%types%%.
    *
@@ -279444,33 +279374,20 @@ var _TypedDataEncoder = class _TypedDataEncoder {
    *  do not violate the [[link-eip-712]] structural constraints as
    *  well as computes the [[primaryType]].
    */
-  constructor(_types2) {
-    __privateAdd(this, _TypedDataEncoder_instances);
-    /**
-     *  The primary type for the structured [[types]].
-     *
-     *  This is derived automatically from the [[types]], since no
-     *  recursion is possible, once the DAG for the types is consturcted
-     *  internally, the primary type must be the only remaining type with
-     *  no parent nodes.
-     */
-    __publicField(this, "primaryType");
-    __privateAdd(this, _types);
-    __privateAdd(this, _fullTypes);
-    __privateAdd(this, _encoderCache);
-    __privateSet(this, _fullTypes, /* @__PURE__ */ new Map());
-    __privateSet(this, _encoderCache, /* @__PURE__ */ new Map());
+  constructor(_types) {
+    this.#fullTypes = /* @__PURE__ */ new Map();
+    this.#encoderCache = /* @__PURE__ */ new Map();
     const links = /* @__PURE__ */ new Map();
     const parents = /* @__PURE__ */ new Map();
     const subtypes = /* @__PURE__ */ new Map();
     const types3 = {};
-    Object.keys(_types2).forEach((type2) => {
-      types3[type2] = _types2[type2].map(({ name: name2, type: type3 }) => {
+    Object.keys(_types).forEach((type2) => {
+      types3[type2] = _types[type2].map(({ name: name2, type: type3 }) => {
         let { base: base5, index: index3 } = splitArray(type3);
-        if (base5 === "int" && !_types2["int"]) {
+        if (base5 === "int" && !_types["int"]) {
           base5 = "int256";
         }
-        if (base5 === "uint" && !_types2["uint"]) {
+        if (base5 === "uint" && !_types["uint"]) {
           base5 = "uint256";
         }
         return { name: name2, type: base5 + (index3 || "") };
@@ -279479,29 +279396,29 @@ var _TypedDataEncoder = class _TypedDataEncoder {
       parents.set(type2, []);
       subtypes.set(type2, /* @__PURE__ */ new Set());
     });
-    __privateSet(this, _types, JSON.stringify(types3));
+    this.#types = JSON.stringify(types3);
     for (const name2 in types3) {
       const uniqueNames = /* @__PURE__ */ new Set();
       for (const field of types3[name2]) {
-        assertArgument(!uniqueNames.has(field.name), `duplicate variable name ${JSON.stringify(field.name)} in ${JSON.stringify(name2)}`, "types", _types2);
+        assertArgument(!uniqueNames.has(field.name), `duplicate variable name ${JSON.stringify(field.name)} in ${JSON.stringify(name2)}`, "types", _types);
         uniqueNames.add(field.name);
         const baseType = splitArray(field.type).base;
-        assertArgument(baseType !== name2, `circular type reference to ${JSON.stringify(baseType)}`, "types", _types2);
+        assertArgument(baseType !== name2, `circular type reference to ${JSON.stringify(baseType)}`, "types", _types);
         const encoder13 = getBaseEncoder(baseType);
         if (encoder13) {
           continue;
         }
-        assertArgument(parents.has(baseType), `unknown type ${JSON.stringify(baseType)}`, "types", _types2);
+        assertArgument(parents.has(baseType), `unknown type ${JSON.stringify(baseType)}`, "types", _types);
         parents.get(baseType).push(name2);
         links.get(name2).add(baseType);
       }
     }
     const primaryTypes = Array.from(parents.keys()).filter((n25) => parents.get(n25).length === 0);
-    assertArgument(primaryTypes.length !== 0, "missing primary type", "types", _types2);
-    assertArgument(primaryTypes.length === 1, `ambiguous primary types or unused types: ${primaryTypes.map((t48) => JSON.stringify(t48)).join(", ")}`, "types", _types2);
+    assertArgument(primaryTypes.length !== 0, "missing primary type", "types", _types);
+    assertArgument(primaryTypes.length === 1, `ambiguous primary types or unused types: ${primaryTypes.map((t48) => JSON.stringify(t48)).join(", ")}`, "types", _types);
     defineProperties(this, { primaryType: primaryTypes[0] });
     function checkCircular(type2, found) {
-      assertArgument(!found.has(type2), `circular type reference to ${JSON.stringify(type2)}`, "types", _types2);
+      assertArgument(!found.has(type2), `circular type reference to ${JSON.stringify(type2)}`, "types", _types);
       found.add(type2);
       for (const child of links.get(type2)) {
         if (!parents.has(child)) {
@@ -279518,31 +279435,62 @@ var _TypedDataEncoder = class _TypedDataEncoder {
     for (const [name2, set2] of subtypes) {
       const st6 = Array.from(set2);
       st6.sort();
-      __privateGet(this, _fullTypes).set(name2, encodeType(name2, types3[name2]) + st6.map((t48) => encodeType(t48, types3[t48])).join(""));
+      this.#fullTypes.set(name2, encodeType(name2, types3[name2]) + st6.map((t48) => encodeType(t48, types3[t48])).join(""));
     }
-  }
-  /**
-   *  The types.
-   */
-  get types() {
-    return JSON.parse(__privateGet(this, _types));
   }
   /**
    *  Returnthe encoder for the specific %%type%%.
    */
   getEncoder(type2) {
-    let encoder13 = __privateGet(this, _encoderCache).get(type2);
+    let encoder13 = this.#encoderCache.get(type2);
     if (!encoder13) {
-      encoder13 = __privateMethod(this, _TypedDataEncoder_instances, getEncoder_fn).call(this, type2);
-      __privateGet(this, _encoderCache).set(type2, encoder13);
+      encoder13 = this.#getEncoder(type2);
+      this.#encoderCache.set(type2, encoder13);
     }
     return encoder13;
+  }
+  #getEncoder(type2) {
+    {
+      const encoder13 = getBaseEncoder(type2);
+      if (encoder13) {
+        return encoder13;
+      }
+    }
+    const array = splitArray(type2).array;
+    if (array) {
+      const subtype = array.prefix;
+      const subEncoder = this.getEncoder(subtype);
+      return (value) => {
+        assertArgument(array.count === -1 || array.count === value.length, `array length mismatch; expected length ${array.count}`, "value", value);
+        let result = value.map(subEncoder);
+        if (this.#fullTypes.has(subtype)) {
+          result = result.map(keccak256);
+        }
+        return keccak256(concat(result));
+      };
+    }
+    const fields = this.types[type2];
+    if (fields) {
+      const encodedType = id(this.#fullTypes.get(type2));
+      return (value) => {
+        const values = fields.map(({ name: name2, type: type3 }) => {
+          const result = this.getEncoder(type3)(value[name2]);
+          if (this.#fullTypes.has(type3)) {
+            return keccak256(result);
+          }
+          return result;
+        });
+        values.unshift(encodedType);
+        return concat(values);
+      };
+    }
+    assertArgument(false, `unknown type: ${type2}`, "type", type2);
   }
   /**
    *  Return the full type for %%name%%.
    */
   encodeType(name2) {
-    const result = __privateGet(this, _fullTypes).get(name2);
+    const result = this.#fullTypes.get(name2);
     assertArgument(result, `unknown type: ${JSON.stringify(name2)}`, "name", name2);
     return result;
   }
@@ -279740,48 +279688,6 @@ var _TypedDataEncoder = class _TypedDataEncoder {
     };
   }
 };
-_types = new WeakMap();
-_fullTypes = new WeakMap();
-_encoderCache = new WeakMap();
-_TypedDataEncoder_instances = new WeakSet();
-getEncoder_fn = function(type2) {
-  {
-    const encoder13 = getBaseEncoder(type2);
-    if (encoder13) {
-      return encoder13;
-    }
-  }
-  const array = splitArray(type2).array;
-  if (array) {
-    const subtype = array.prefix;
-    const subEncoder = this.getEncoder(subtype);
-    return (value) => {
-      assertArgument(array.count === -1 || array.count === value.length, `array length mismatch; expected length ${array.count}`, "value", value);
-      let result = value.map(subEncoder);
-      if (__privateGet(this, _fullTypes).has(subtype)) {
-        result = result.map(keccak256);
-      }
-      return keccak256(concat(result));
-    };
-  }
-  const fields = this.types[type2];
-  if (fields) {
-    const encodedType = id(__privateGet(this, _fullTypes).get(type2));
-    return (value) => {
-      const values = fields.map(({ name: name2, type: type3 }) => {
-        const result = this.getEncoder(type3)(value[name2]);
-        if (__privateGet(this, _fullTypes).has(type3)) {
-          return keccak256(result);
-        }
-        return result;
-      });
-      values.unshift(encodedType);
-      return concat(values);
-    };
-  }
-  assertArgument(false, `unknown type: ${type2}`, "type", type2);
-};
-var TypedDataEncoder = _TypedDataEncoder;
 function verifyTypedData(domain, types3, value, signature) {
   return recoverAddress(TypedDataEncoder.hash(domain, types3, value), signature);
 }
@@ -279816,26 +279722,33 @@ var regexNumberPrefix = new RegExp("^([0-9]+)");
 var regexIdPrefix = new RegExp("^([a-zA-Z$_][a-zA-Z0-9$_]*)");
 var regexId = new RegExp("^([a-zA-Z$_][a-zA-Z0-9$_]*)$");
 var regexType = new RegExp("^(address|bool|bytes([0-9]*)|string|u?int([0-9]*))$");
-var _offset2, _tokens, _TokenString_instances, subTokenString_fn;
-var _TokenString = class _TokenString {
-  constructor(tokens2) {
-    __privateAdd(this, _TokenString_instances);
-    __privateAdd(this, _offset2);
-    __privateAdd(this, _tokens);
-    __privateSet(this, _offset2, 0);
-    __privateSet(this, _tokens, tokens2.slice());
-  }
+var TokenString = class _TokenString {
+  #offset;
+  #tokens;
   get offset() {
-    return __privateGet(this, _offset2);
+    return this.#offset;
   }
   get length() {
-    return __privateGet(this, _tokens).length - __privateGet(this, _offset2);
+    return this.#tokens.length - this.#offset;
+  }
+  constructor(tokens2) {
+    this.#offset = 0;
+    this.#tokens = tokens2.slice();
   }
   clone() {
-    return new _TokenString(__privateGet(this, _tokens));
+    return new _TokenString(this.#tokens);
   }
   reset() {
-    __privateSet(this, _offset2, 0);
+    this.#offset = 0;
+  }
+  #subTokenString(from36 = 0, to6 = 0) {
+    return new _TokenString(this.#tokens.slice(from36, to6).map((t48) => {
+      return Object.freeze(Object.assign({}, t48, {
+        match: t48.match - from36,
+        linkBack: t48.linkBack - from36,
+        linkNext: t48.linkNext - from36
+      }));
+    }));
   }
   // Pops and returns the value of the next token, if it is a keyword in allowed; throws if out of tokens
   popKeyword(allowed) {
@@ -279859,8 +279772,8 @@ var _TokenString = class _TokenString {
     if (top.type !== "OPEN_PAREN") {
       throw new Error("bad start");
     }
-    const result = __privateMethod(this, _TokenString_instances, subTokenString_fn).call(this, __privateGet(this, _offset2) + 1, top.match + 1);
-    __privateSet(this, _offset2, top.match + 1);
+    const result = this.#subTokenString(this.#offset + 1, top.match + 1);
+    this.#offset = top.match + 1;
     return result;
   }
   // Pops and returns the items within "(" ITEM1 "," ITEM2 "," ... ")"
@@ -279870,20 +279783,20 @@ var _TokenString = class _TokenString {
       throw new Error("bad start");
     }
     const result = [];
-    while (__privateGet(this, _offset2) < top.match - 1) {
+    while (this.#offset < top.match - 1) {
       const link5 = this.peek().linkNext;
-      result.push(__privateMethod(this, _TokenString_instances, subTokenString_fn).call(this, __privateGet(this, _offset2) + 1, link5));
-      __privateSet(this, _offset2, link5);
+      result.push(this.#subTokenString(this.#offset + 1, link5));
+      this.#offset = link5;
     }
-    __privateSet(this, _offset2, top.match + 1);
+    this.#offset = top.match + 1;
     return result;
   }
   // Returns the top Token, throwing if out of tokens
   peek() {
-    if (__privateGet(this, _offset2) >= __privateGet(this, _tokens).length) {
+    if (this.#offset >= this.#tokens.length) {
       throw new Error("out-of-bounds");
     }
-    return __privateGet(this, _tokens)[__privateGet(this, _offset2)];
+    return this.#tokens[this.#offset];
   }
   // Returns the next value, if it is a keyword in `allowed`
   peekKeyword(allowed) {
@@ -279901,31 +279814,18 @@ var _TokenString = class _TokenString {
   // Returns the next token; throws if out of tokens
   pop() {
     const result = this.peek();
-    __privateWrapper(this, _offset2)._++;
+    this.#offset++;
     return result;
   }
   toString() {
     const tokens2 = [];
-    for (let i17 = __privateGet(this, _offset2); i17 < __privateGet(this, _tokens).length; i17++) {
-      const token = __privateGet(this, _tokens)[i17];
+    for (let i17 = this.#offset; i17 < this.#tokens.length; i17++) {
+      const token = this.#tokens[i17];
       tokens2.push(`${token.type}:${token.text}`);
     }
     return `<TokenString ${tokens2.join(" ")}>`;
   }
 };
-_offset2 = new WeakMap();
-_tokens = new WeakMap();
-_TokenString_instances = new WeakSet();
-subTokenString_fn = function(from36 = 0, to6 = 0) {
-  return new _TokenString(__privateGet(this, _tokens).slice(from36, to6).map((t48) => {
-    return Object.freeze(Object.assign({}, t48, {
-      match: t48.match - from36,
-      linkBack: t48.linkBack - from36,
-      linkNext: t48.linkNext - from36
-    }));
-  }));
-};
-var TokenString = _TokenString;
 function lex(text) {
   const tokens2 = [];
   const throwError2 = (message) => {
@@ -280109,50 +280009,48 @@ var ConstructorFragmentInternal = "_ConstructorInternal";
 var FallbackFragmentInternal = "_FallbackInternal";
 var FunctionFragmentInternal = "_FunctionInternal";
 var StructFragmentInternal = "_StructInternal";
-var _ParamType_instances, walkAsync_fn;
-var _ParamType = class _ParamType {
+var ParamType = class _ParamType {
+  /**
+   *  The local name of the parameter (or ``""`` if unbound)
+   */
+  name;
+  /**
+   *  The fully qualified type (e.g. ``"address"``, ``"tuple(address)"``,
+   *  ``"uint256[3][]"``)
+   */
+  type;
+  /**
+   *  The base type (e.g. ``"address"``, ``"tuple"``, ``"array"``)
+   */
+  baseType;
+  /**
+   *  True if the parameters is indexed.
+   *
+   *  For non-indexable types this is ``null``.
+   */
+  indexed;
+  /**
+   *  The components for the tuple.
+   *
+   *  For non-tuple types this is ``null``.
+   */
+  components;
+  /**
+   *  The array length, or ``-1`` for dynamic-lengthed arrays.
+   *
+   *  For non-array types this is ``null``.
+   */
+  arrayLength;
+  /**
+   *  The type of each child in the array.
+   *
+   *  For non-array types this is ``null``.
+   */
+  arrayChildren;
   /**
    *  @private
    */
   constructor(guard, name2, type2, baseType, indexed, components, arrayLength, arrayChildren) {
-    __privateAdd(this, _ParamType_instances);
-    /**
-     *  The local name of the parameter (or ``""`` if unbound)
-     */
-    __publicField(this, "name");
-    /**
-     *  The fully qualified type (e.g. ``"address"``, ``"tuple(address)"``,
-     *  ``"uint256[3][]"``)
-     */
-    __publicField(this, "type");
-    /**
-     *  The base type (e.g. ``"address"``, ``"tuple"``, ``"array"``)
-     */
-    __publicField(this, "baseType");
-    /**
-     *  True if the parameters is indexed.
-     *
-     *  For non-indexable types this is ``null``.
-     */
-    __publicField(this, "indexed");
-    /**
-     *  The components for the tuple.
-     *
-     *  For non-tuple types this is ``null``.
-     */
-    __publicField(this, "components");
-    /**
-     *  The array length, or ``-1`` for dynamic-lengthed arrays.
-     *
-     *  For non-array types this is ``null``.
-     */
-    __publicField(this, "arrayLength");
-    /**
-     *  The type of each child in the array.
-     *
-     *  For non-array types this is ``null``.
-     */
-    __publicField(this, "arrayChildren");
     assertPrivate(guard, _guard4, "ParamType");
     Object.defineProperty(this, internal, { value: ParamTypeInternal });
     if (components) {
@@ -280292,6 +280190,63 @@ var _ParamType = class _ParamType {
     }
     return process2(this.type, value);
   }
+  #walkAsync(promises, value, process2, setValue) {
+    if (this.isArray()) {
+      if (!Array.isArray(value)) {
+        throw new Error("invalid array value");
+      }
+      if (this.arrayLength !== -1 && value.length !== this.arrayLength) {
+        throw new Error("array is wrong length");
+      }
+      const childType = this.arrayChildren;
+      const result2 = value.slice();
+      result2.forEach((value2, index3) => {
+        childType.#walkAsync(promises, value2, process2, (value3) => {
+          result2[index3] = value3;
+        });
+      });
+      setValue(result2);
+      return;
+    }
+    if (this.isTuple()) {
+      const components = this.components;
+      let result2;
+      if (Array.isArray(value)) {
+        result2 = value.slice();
+      } else {
+        if (value == null || typeof value !== "object") {
+          throw new Error("invalid tuple value");
+        }
+        result2 = components.map((param) => {
+          if (!param.name) {
+            throw new Error("cannot use object value with unnamed components");
+          }
+          if (!(param.name in value)) {
+            throw new Error(`missing value for component ${param.name}`);
+          }
+          return value[param.name];
+        });
+      }
+      if (result2.length !== this.components.length) {
+        throw new Error("array is wrong length");
+      }
+      result2.forEach((value2, index3) => {
+        components[index3].#walkAsync(promises, value2, process2, (value3) => {
+          result2[index3] = value3;
+        });
+      });
+      setValue(result2);
+      return;
+    }
+    const result = process2(this.type, value);
+    if (result.then) {
+      promises.push((async function() {
+        setValue(await result);
+      })());
+    } else {
+      setValue(result);
+    }
+  }
   /**
    *  Walks the **ParamType** with %%value%%, asynchronously calling
    *  %%process%% on each type, destructing the %%value%% recursively.
@@ -280302,7 +280257,7 @@ var _ParamType = class _ParamType {
   async walkAsync(value, process2) {
     const promises = [];
     const result = [value];
-    __privateMethod(this, _ParamType_instances, walkAsync_fn).call(this, promises, value, process2, (value2) => {
+    this.#walkAsync(promises, value, process2, (value2) => {
       result[0] = value2;
     });
     if (promises.length) {
@@ -280399,80 +280354,19 @@ var _ParamType = class _ParamType {
     return value && value[internal] === ParamTypeInternal;
   }
 };
-_ParamType_instances = new WeakSet();
-walkAsync_fn = function(promises, value, process2, setValue) {
-  if (this.isArray()) {
-    if (!Array.isArray(value)) {
-      throw new Error("invalid array value");
-    }
-    if (this.arrayLength !== -1 && value.length !== this.arrayLength) {
-      throw new Error("array is wrong length");
-    }
-    const childType = this.arrayChildren;
-    const result2 = value.slice();
-    result2.forEach((value2, index3) => {
-      var _a16;
-      __privateMethod(_a16 = childType, _ParamType_instances, walkAsync_fn).call(_a16, promises, value2, process2, (value3) => {
-        result2[index3] = value3;
-      });
-    });
-    setValue(result2);
-    return;
-  }
-  if (this.isTuple()) {
-    const components = this.components;
-    let result2;
-    if (Array.isArray(value)) {
-      result2 = value.slice();
-    } else {
-      if (value == null || typeof value !== "object") {
-        throw new Error("invalid tuple value");
-      }
-      result2 = components.map((param) => {
-        if (!param.name) {
-          throw new Error("cannot use object value with unnamed components");
-        }
-        if (!(param.name in value)) {
-          throw new Error(`missing value for component ${param.name}`);
-        }
-        return value[param.name];
-      });
-    }
-    if (result2.length !== this.components.length) {
-      throw new Error("array is wrong length");
-    }
-    result2.forEach((value2, index3) => {
-      var _a16;
-      __privateMethod(_a16 = components[index3], _ParamType_instances, walkAsync_fn).call(_a16, promises, value2, process2, (value3) => {
-        result2[index3] = value3;
-      });
-    });
-    setValue(result2);
-    return;
-  }
-  const result = process2(this.type, value);
-  if (result.then) {
-    promises.push((async function() {
-      setValue(await result);
-    })());
-  } else {
-    setValue(result);
-  }
-};
-var ParamType = _ParamType;
 var Fragment = class _Fragment {
+  /**
+   *  The type of the fragment.
+   */
+  type;
+  /**
+   *  The inputs for the fragment.
+   */
+  inputs;
   /**
    *  @private
    */
   constructor(guard, type2, inputs) {
-    /**
-     *  The type of the fragment.
-     */
-    __publicField(this, "type");
-    /**
-     *  The inputs for the fragment.
-     */
-    __publicField(this, "inputs");
     assertPrivate(guard, _guard4, "Fragment");
     inputs = Object.freeze(inputs.slice());
     defineProperties(this, { type: type2, inputs });
@@ -280561,14 +280455,14 @@ var Fragment = class _Fragment {
 };
 var NamedFragment = class extends Fragment {
   /**
+   *  The name of the fragment.
+   */
+  name;
+  /**
    *  @private
    */
   constructor(guard, type2, name2, inputs) {
     super(guard, type2, inputs);
-    /**
-     *  The name of the fragment.
-     */
-    __publicField(this, "name");
     assertArgument(typeof name2 === "string" && name2.match(regexId), "invalid identifier", "name", name2);
     inputs = Object.freeze(inputs.slice());
     defineProperties(this, { name: name2 });
@@ -280639,14 +280533,14 @@ var ErrorFragment = class _ErrorFragment extends NamedFragment {
 };
 var EventFragment = class _EventFragment extends NamedFragment {
   /**
+   *  Whether this event is anonymous.
+   */
+  anonymous;
+  /**
    *  @private
    */
   constructor(guard, name2, inputs, anonymous) {
     super(guard, "event", name2, inputs);
-    /**
-     *  Whether this event is anonymous.
-     */
-    __publicField(this, "anonymous");
     Object.defineProperty(this, internal, { value: EventFragmentInternal });
     defineProperties(this, { anonymous });
   }
@@ -280721,18 +280615,18 @@ var EventFragment = class _EventFragment extends NamedFragment {
 };
 var ConstructorFragment = class _ConstructorFragment extends Fragment {
   /**
+   *  Whether the constructor can receive an endowment.
+   */
+  payable;
+  /**
+   *  The recommended gas limit for deployment or ``null``.
+   */
+  gas;
+  /**
    *  @private
    */
   constructor(guard, type2, inputs, payable, gas2) {
     super(guard, type2, inputs);
-    /**
-     *  Whether the constructor can receive an endowment.
-     */
-    __publicField(this, "payable");
-    /**
-     *  The recommended gas limit for deployment or ``null``.
-     */
-    __publicField(this, "gas");
     Object.defineProperty(this, internal, { value: ConstructorFragmentInternal });
     defineProperties(this, { payable, gas: gas2 });
   }
@@ -280791,12 +280685,12 @@ var ConstructorFragment = class _ConstructorFragment extends Fragment {
   }
 };
 var FallbackFragment = class _FallbackFragment extends Fragment {
+  /**
+   *  If the function can be sent value during invocation.
+   */
+  payable;
   constructor(guard, inputs, payable) {
     super(guard, "fallback", inputs);
-    /**
-     *  If the function can be sent value during invocation.
-     */
-    __publicField(this, "payable");
     Object.defineProperty(this, internal, { value: FallbackFragmentInternal });
     defineProperties(this, { payable });
   }
@@ -280871,31 +280765,31 @@ var FallbackFragment = class _FallbackFragment extends Fragment {
 };
 var FunctionFragment = class _FunctionFragment extends NamedFragment {
   /**
+   *  If the function is constant (e.g. ``pure`` or ``view`` functions).
+   */
+  constant;
+  /**
+   *  The returned types for the result of calling this function.
+   */
+  outputs;
+  /**
+   *  The state mutability (e.g. ``payable``, ``nonpayable``, ``view``
+   *  or ``pure``)
+   */
+  stateMutability;
+  /**
+   *  If the function can be sent value during invocation.
+   */
+  payable;
+  /**
+   *  The recommended gas limit to send when calling this function.
+   */
+  gas;
+  /**
    *  @private
    */
   constructor(guard, name2, stateMutability, inputs, outputs, gas2) {
     super(guard, "function", name2, inputs);
-    /**
-     *  If the function is constant (e.g. ``pure`` or ``view`` functions).
-     */
-    __publicField(this, "constant");
-    /**
-     *  The returned types for the result of calling this function.
-     */
-    __publicField(this, "outputs");
-    /**
-     *  The state mutability (e.g. ``payable``, ``nonpayable``, ``view``
-     *  or ``pure``)
-     */
-    __publicField(this, "stateMutability");
-    /**
-     *  If the function can be sent value during invocation.
-     */
-    __publicField(this, "payable");
-    /**
-     *  The recommended gas limit to send when calling this function.
-     */
-    __publicField(this, "gas");
     Object.defineProperty(this, internal, { value: FunctionFragmentInternal });
     outputs = Object.freeze(outputs.slice());
     const constant = stateMutability === "view" || stateMutability === "pure";
@@ -281121,10 +281015,39 @@ function getBuiltinCallException(action, tx, data, abiCoder) {
     revert: revert2
   });
 }
-var _AbiCoder_instances, getCoder_fn;
-var _AbiCoder = class _AbiCoder {
-  constructor() {
-    __privateAdd(this, _AbiCoder_instances);
+var AbiCoder = class _AbiCoder {
+  #getCoder(param) {
+    if (param.isArray()) {
+      return new ArrayCoder(this.#getCoder(param.arrayChildren), param.arrayLength, param.name);
+    }
+    if (param.isTuple()) {
+      return new TupleCoder(param.components.map((c32) => this.#getCoder(c32)), param.name);
+    }
+    switch (param.baseType) {
+      case "address":
+        return new AddressCoder(param.name);
+      case "bool":
+        return new BooleanCoder(param.name);
+      case "string":
+        return new StringCoder(param.name);
+      case "bytes":
+        return new BytesCoder(param.name);
+      case "":
+        return new NullCoder(param.name);
+    }
+    let match = param.type.match(paramTypeNumber);
+    if (match) {
+      let size12 = parseInt(match[2] || "256");
+      assertArgument(size12 !== 0 && size12 <= 256 && size12 % 8 === 0, "invalid " + match[1] + " bit length", "param", param);
+      return new NumberCoder(size12 / 8, match[1] === "int", param.name);
+    }
+    match = param.type.match(paramTypeBytes);
+    if (match) {
+      let size12 = parseInt(match[1]);
+      assertArgument(size12 !== 0 && size12 <= 32, "invalid bytes length", "param", param);
+      return new FixedBytesCoder(size12, param.name);
+    }
+    assertArgument(false, "invalid type", "type", param.type);
   }
   /**
    *  Get the default values for the given %%types%%.
@@ -281133,7 +281056,7 @@ var _AbiCoder = class _AbiCoder {
    *  is by default ``false``.
    */
   getDefaultValue(types3) {
-    const coders = types3.map((type2) => __privateMethod(this, _AbiCoder_instances, getCoder_fn).call(this, ParamType.from(type2)));
+    const coders = types3.map((type2) => this.#getCoder(ParamType.from(type2)));
     const coder = new TupleCoder(coders, "_");
     return coder.defaultValue();
   }
@@ -281144,7 +281067,7 @@ var _AbiCoder = class _AbiCoder {
    */
   encode(types3, values) {
     assertArgumentCount(values.length, types3.length, "types/values length mismatch");
-    const coders = types3.map((type2) => __privateMethod(this, _AbiCoder_instances, getCoder_fn).call(this, ParamType.from(type2)));
+    const coders = types3.map((type2) => this.#getCoder(ParamType.from(type2)));
     const coder = new TupleCoder(coders, "_");
     const writer = new Writer();
     coder.encode(writer, values);
@@ -281158,7 +281081,7 @@ var _AbiCoder = class _AbiCoder {
    *  padded event data emitted from ``external`` functions.
    */
   decode(types3, data, loose) {
-    const coders = types3.map((type2) => __privateMethod(this, _AbiCoder_instances, getCoder_fn).call(this, ParamType.from(type2)));
+    const coders = types3.map((type2) => this.#getCoder(ParamType.from(type2)));
     const coder = new TupleCoder(coders, "_");
     return coder.decode(new Reader(data, loose, defaultMaxInflation));
   }
@@ -281186,41 +281109,6 @@ var _AbiCoder = class _AbiCoder {
     return getBuiltinCallException(action, tx, data, _AbiCoder.defaultAbiCoder());
   }
 };
-_AbiCoder_instances = new WeakSet();
-getCoder_fn = function(param) {
-  if (param.isArray()) {
-    return new ArrayCoder(__privateMethod(this, _AbiCoder_instances, getCoder_fn).call(this, param.arrayChildren), param.arrayLength, param.name);
-  }
-  if (param.isTuple()) {
-    return new TupleCoder(param.components.map((c32) => __privateMethod(this, _AbiCoder_instances, getCoder_fn).call(this, c32)), param.name);
-  }
-  switch (param.baseType) {
-    case "address":
-      return new AddressCoder(param.name);
-    case "bool":
-      return new BooleanCoder(param.name);
-    case "string":
-      return new StringCoder(param.name);
-    case "bytes":
-      return new BytesCoder(param.name);
-    case "":
-      return new NullCoder(param.name);
-  }
-  let match = param.type.match(paramTypeNumber);
-  if (match) {
-    let size12 = parseInt(match[2] || "256");
-    assertArgument(size12 !== 0 && size12 <= 256 && size12 % 8 === 0, "invalid " + match[1] + " bit length", "param", param);
-    return new NumberCoder(size12 / 8, match[1] === "int", param.name);
-  }
-  match = param.type.match(paramTypeBytes);
-  if (match) {
-    let size12 = parseInt(match[1]);
-    assertArgument(size12 !== 0 && size12 <= 32, "invalid bytes length", "param", param);
-    return new FixedBytesCoder(size12, param.name);
-  }
-  assertArgument(false, "invalid type", "type", param.type);
-};
-var AbiCoder = _AbiCoder;
 
 // ../node_modules/ethers/lib.esm/abi/bytes32.js
 function encodeBytes32String(text) {
@@ -281248,29 +281136,29 @@ function decodeBytes32String(_bytes) {
 // ../node_modules/ethers/lib.esm/abi/interface.js
 var LogDescription = class {
   /**
+   *  The matching fragment for the ``topic0``.
+   */
+  fragment;
+  /**
+   *  The name of the Event.
+   */
+  name;
+  /**
+   *  The full Event signature.
+   */
+  signature;
+  /**
+   *  The topic hash for the Event.
+   */
+  topic;
+  /**
+   *  The arguments passed into the Event with ``emit``.
+   */
+  args;
+  /**
    *  @_ignore:
    */
   constructor(fragment, topic, args) {
-    /**
-     *  The matching fragment for the ``topic0``.
-     */
-    __publicField(this, "fragment");
-    /**
-     *  The name of the Event.
-     */
-    __publicField(this, "name");
-    /**
-     *  The full Event signature.
-     */
-    __publicField(this, "signature");
-    /**
-     *  The topic hash for the Event.
-     */
-    __publicField(this, "topic");
-    /**
-     *  The arguments passed into the Event with ``emit``.
-     */
-    __publicField(this, "args");
     const name2 = fragment.name, signature = fragment.format();
     defineProperties(this, {
       fragment,
@@ -281283,33 +281171,33 @@ var LogDescription = class {
 };
 var TransactionDescription = class {
   /**
+   *  The matching fragment from the transaction ``data``.
+   */
+  fragment;
+  /**
+   *  The name of the Function from the transaction ``data``.
+   */
+  name;
+  /**
+   *  The arguments passed to the Function from the transaction ``data``.
+   */
+  args;
+  /**
+   *  The full Function signature from the transaction ``data``.
+   */
+  signature;
+  /**
+   *  The selector for the Function from the transaction ``data``.
+   */
+  selector;
+  /**
+   *  The ``value`` (in wei) from the transaction.
+   */
+  value;
+  /**
    *  @_ignore:
    */
   constructor(fragment, selector, args, value) {
-    /**
-     *  The matching fragment from the transaction ``data``.
-     */
-    __publicField(this, "fragment");
-    /**
-     *  The name of the Function from the transaction ``data``.
-     */
-    __publicField(this, "name");
-    /**
-     *  The arguments passed to the Function from the transaction ``data``.
-     */
-    __publicField(this, "args");
-    /**
-     *  The full Function signature from the transaction ``data``.
-     */
-    __publicField(this, "signature");
-    /**
-     *  The selector for the Function from the transaction ``data``.
-     */
-    __publicField(this, "selector");
-    /**
-     *  The ``value`` (in wei) from the transaction.
-     */
-    __publicField(this, "value");
     const name2 = fragment.name, signature = fragment.format();
     defineProperties(this, {
       fragment,
@@ -281323,29 +281211,29 @@ var TransactionDescription = class {
 };
 var ErrorDescription = class {
   /**
+   *  The matching fragment.
+   */
+  fragment;
+  /**
+   *  The name of the Error.
+   */
+  name;
+  /**
+   *  The arguments passed to the Error with ``revert``.
+   */
+  args;
+  /**
+   *  The full Error signature.
+   */
+  signature;
+  /**
+   *  The selector for the Error.
+   */
+  selector;
+  /**
    *  @_ignore:
    */
   constructor(fragment, selector, args) {
-    /**
-     *  The matching fragment.
-     */
-    __publicField(this, "fragment");
-    /**
-     *  The name of the Error.
-     */
-    __publicField(this, "name");
-    /**
-     *  The arguments passed to the Error with ``revert``.
-     */
-    __publicField(this, "args");
-    /**
-     *  The full Error signature.
-     */
-    __publicField(this, "signature");
-    /**
-     *  The selector for the Error.
-     */
-    __publicField(this, "selector");
     const name2 = fragment.name, signature = fragment.format();
     defineProperties(this, {
       fragment,
@@ -281358,19 +281246,13 @@ var ErrorDescription = class {
 };
 var Indexed = class {
   /**
+   *  The ``keccak256`` of the value logged.
+   */
+  hash;
+  /**
    *  @_ignore:
    */
-  constructor(hash6) {
-    /**
-     *  The ``keccak256`` of the value logged.
-     */
-    __publicField(this, "hash");
-    /**
-     *  @_ignore:
-     */
-    __publicField(this, "_isIndexed");
-    defineProperties(this, { hash: hash6, _isIndexed: true });
-  }
+  _isIndexed;
   /**
    *  Returns ``true`` if %%value%% is an **Indexed**.
    *
@@ -281378,6 +281260,12 @@ var Indexed = class {
    */
   static isIndexed(value) {
     return !!(value && value._isIndexed);
+  }
+  /**
+   *  @_ignore:
+   */
+  constructor(hash6) {
+    defineProperties(this, { hash: hash6, _isIndexed: true });
   }
 };
 var PanicReasons2 = {
@@ -281414,43 +281302,41 @@ var BuiltinErrors = {
     }
   }
 };
-var _errors, _events, _functions, _abiCoder, _Interface_instances, getFunction_fn, getEvent_fn;
-var _Interface = class _Interface {
+var Interface = class _Interface {
+  /**
+   *  All the Contract ABI members (i.e. methods, events, errors, etc).
+   */
+  fragments;
+  /**
+   *  The Contract constructor.
+   */
+  deploy;
+  /**
+   *  The Fallback method, if any.
+   */
+  fallback;
+  /**
+   *  If receiving ether is supported.
+   */
+  receive;
+  #errors;
+  #events;
+  #functions;
+  //    #structs: Map<string, StructFragment>;
+  #abiCoder;
   /**
    *  Create a new Interface for the %%fragments%%.
    */
   constructor(fragments) {
-    __privateAdd(this, _Interface_instances);
-    /**
-     *  All the Contract ABI members (i.e. methods, events, errors, etc).
-     */
-    __publicField(this, "fragments");
-    /**
-     *  The Contract constructor.
-     */
-    __publicField(this, "deploy");
-    /**
-     *  The Fallback method, if any.
-     */
-    __publicField(this, "fallback");
-    /**
-     *  If receiving ether is supported.
-     */
-    __publicField(this, "receive");
-    __privateAdd(this, _errors);
-    __privateAdd(this, _events);
-    __privateAdd(this, _functions);
-    //    #structs: Map<string, StructFragment>;
-    __privateAdd(this, _abiCoder);
     let abi4 = [];
     if (typeof fragments === "string") {
       abi4 = JSON.parse(fragments);
     } else {
       abi4 = fragments;
     }
-    __privateSet(this, _functions, /* @__PURE__ */ new Map());
-    __privateSet(this, _errors, /* @__PURE__ */ new Map());
-    __privateSet(this, _events, /* @__PURE__ */ new Map());
+    this.#functions = /* @__PURE__ */ new Map();
+    this.#errors = /* @__PURE__ */ new Map();
+    this.#events = /* @__PURE__ */ new Map();
     const frags = [];
     for (const a25 of abi4) {
       try {
@@ -281464,7 +281350,7 @@ var _Interface = class _Interface {
     });
     let fallback3 = null;
     let receive = false;
-    __privateSet(this, _abiCoder, this.getAbiCoder());
+    this.#abiCoder = this.getAbiCoder();
     this.fragments.forEach((fragment, index3) => {
       let bucket;
       switch (fragment.type) {
@@ -281485,13 +281371,13 @@ var _Interface = class _Interface {
           }
           return;
         case "function":
-          bucket = __privateGet(this, _functions);
+          bucket = this.#functions;
           break;
         case "event":
-          bucket = __privateGet(this, _events);
+          bucket = this.#events;
           break;
         case "error":
-          bucket = __privateGet(this, _errors);
+          bucket = this.#errors;
           break;
         default:
           return;
@@ -281534,12 +281420,88 @@ var _Interface = class _Interface {
   getAbiCoder() {
     return AbiCoder.defaultAbiCoder();
   }
+  // Find a function definition by any means necessary (unless it is ambiguous)
+  #getFunction(key, values, forceUnique) {
+    if (isHexString(key)) {
+      const selector = key.toLowerCase();
+      for (const fragment of this.#functions.values()) {
+        if (selector === fragment.selector) {
+          return fragment;
+        }
+      }
+      return null;
+    }
+    if (key.indexOf("(") === -1) {
+      const matching = [];
+      for (const [name2, fragment] of this.#functions) {
+        if (name2.split(
+          "("
+          /* fix:) */
+        )[0] === key) {
+          matching.push(fragment);
+        }
+      }
+      if (values) {
+        const lastValue = values.length > 0 ? values[values.length - 1] : null;
+        let valueLength = values.length;
+        let allowOptions = true;
+        if (Typed.isTyped(lastValue) && lastValue.type === "overrides") {
+          allowOptions = false;
+          valueLength--;
+        }
+        for (let i17 = matching.length - 1; i17 >= 0; i17--) {
+          const inputs = matching[i17].inputs.length;
+          if (inputs !== valueLength && (!allowOptions || inputs !== valueLength - 1)) {
+            matching.splice(i17, 1);
+          }
+        }
+        for (let i17 = matching.length - 1; i17 >= 0; i17--) {
+          const inputs = matching[i17].inputs;
+          for (let j15 = 0; j15 < values.length; j15++) {
+            if (!Typed.isTyped(values[j15])) {
+              continue;
+            }
+            if (j15 >= inputs.length) {
+              if (values[j15].type === "overrides") {
+                continue;
+              }
+              matching.splice(i17, 1);
+              break;
+            }
+            if (values[j15].type !== inputs[j15].baseType) {
+              matching.splice(i17, 1);
+              break;
+            }
+          }
+        }
+      }
+      if (matching.length === 1 && values && values.length !== matching[0].inputs.length) {
+        const lastArg = values[values.length - 1];
+        if (lastArg == null || Array.isArray(lastArg) || typeof lastArg !== "object") {
+          matching.splice(0, 1);
+        }
+      }
+      if (matching.length === 0) {
+        return null;
+      }
+      if (matching.length > 1 && forceUnique) {
+        const matchStr = matching.map((m12) => JSON.stringify(m12.format())).join(", ");
+        assertArgument(false, `ambiguous function description (i.e. matches ${matchStr})`, "key", key);
+      }
+      return matching[0];
+    }
+    const result = this.#functions.get(FunctionFragment.from(key).format());
+    if (result) {
+      return result;
+    }
+    return null;
+  }
   /**
    *  Get the function name for %%key%%, which may be a function selector,
    *  function name or function signature that belongs to the ABI.
    */
   getFunctionName(key) {
-    const fragment = __privateMethod(this, _Interface_instances, getFunction_fn).call(this, key, null, false);
+    const fragment = this.#getFunction(key, null, false);
     assertArgument(fragment, "no matching function", "key", key);
     return fragment.name;
   }
@@ -281551,7 +281513,7 @@ var _Interface = class _Interface {
    *  accessing the [[FunctionFragment]] may require refinement.
    */
   hasFunction(key) {
-    return !!__privateMethod(this, _Interface_instances, getFunction_fn).call(this, key, null, false);
+    return !!this.#getFunction(key, null, false);
   }
   /**
    *  Get the [[FunctionFragment]] for %%key%%, which may be a function
@@ -281564,25 +281526,80 @@ var _Interface = class _Interface {
    *  the ABI, this will throw.
    */
   getFunction(key, values) {
-    return __privateMethod(this, _Interface_instances, getFunction_fn).call(this, key, values || null, true);
+    return this.#getFunction(key, values || null, true);
   }
   /**
    *  Iterate over all functions, calling %%callback%%, sorted by their name.
    */
   forEachFunction(callback) {
-    const names4 = Array.from(__privateGet(this, _functions).keys());
+    const names4 = Array.from(this.#functions.keys());
     names4.sort((a25, b16) => a25.localeCompare(b16));
     for (let i17 = 0; i17 < names4.length; i17++) {
       const name2 = names4[i17];
-      callback(__privateGet(this, _functions).get(name2), i17);
+      callback(this.#functions.get(name2), i17);
     }
+  }
+  // Find an event definition by any means necessary (unless it is ambiguous)
+  #getEvent(key, values, forceUnique) {
+    if (isHexString(key)) {
+      const eventTopic = key.toLowerCase();
+      for (const fragment of this.#events.values()) {
+        if (eventTopic === fragment.topicHash) {
+          return fragment;
+        }
+      }
+      return null;
+    }
+    if (key.indexOf("(") === -1) {
+      const matching = [];
+      for (const [name2, fragment] of this.#events) {
+        if (name2.split(
+          "("
+          /* fix:) */
+        )[0] === key) {
+          matching.push(fragment);
+        }
+      }
+      if (values) {
+        for (let i17 = matching.length - 1; i17 >= 0; i17--) {
+          if (matching[i17].inputs.length < values.length) {
+            matching.splice(i17, 1);
+          }
+        }
+        for (let i17 = matching.length - 1; i17 >= 0; i17--) {
+          const inputs = matching[i17].inputs;
+          for (let j15 = 0; j15 < values.length; j15++) {
+            if (!Typed.isTyped(values[j15])) {
+              continue;
+            }
+            if (values[j15].type !== inputs[j15].baseType) {
+              matching.splice(i17, 1);
+              break;
+            }
+          }
+        }
+      }
+      if (matching.length === 0) {
+        return null;
+      }
+      if (matching.length > 1 && forceUnique) {
+        const matchStr = matching.map((m12) => JSON.stringify(m12.format())).join(", ");
+        assertArgument(false, `ambiguous event description (i.e. matches ${matchStr})`, "key", key);
+      }
+      return matching[0];
+    }
+    const result = this.#events.get(EventFragment.from(key).format());
+    if (result) {
+      return result;
+    }
+    return null;
   }
   /**
    *  Get the event name for %%key%%, which may be a topic hash,
    *  event name or event signature that belongs to the ABI.
    */
   getEventName(key) {
-    const fragment = __privateMethod(this, _Interface_instances, getEvent_fn).call(this, key, null, false);
+    const fragment = this.#getEvent(key, null, false);
     assertArgument(fragment, "no matching event", "key", key);
     return fragment.name;
   }
@@ -281594,7 +281611,7 @@ var _Interface = class _Interface {
    *  accessing the [[EventFragment]] may require refinement.
    */
   hasEvent(key) {
-    return !!__privateMethod(this, _Interface_instances, getEvent_fn).call(this, key, null, false);
+    return !!this.#getEvent(key, null, false);
   }
   /**
    *  Get the [[EventFragment]] for %%key%%, which may be a topic hash,
@@ -281607,17 +281624,17 @@ var _Interface = class _Interface {
    *  the ABI, this will throw.
    */
   getEvent(key, values) {
-    return __privateMethod(this, _Interface_instances, getEvent_fn).call(this, key, values || null, true);
+    return this.#getEvent(key, values || null, true);
   }
   /**
    *  Iterate over all events, calling %%callback%%, sorted by their name.
    */
   forEachEvent(callback) {
-    const names4 = Array.from(__privateGet(this, _events).keys());
+    const names4 = Array.from(this.#events.keys());
     names4.sort((a25, b16) => a25.localeCompare(b16));
     for (let i17 = 0; i17 < names4.length; i17++) {
       const name2 = names4[i17];
-      callback(__privateGet(this, _events).get(name2), i17);
+      callback(this.#events.get(name2), i17);
     }
   }
   /**
@@ -281636,7 +281653,7 @@ var _Interface = class _Interface {
       if (BuiltinErrors[selector]) {
         return ErrorFragment.from(BuiltinErrors[selector].signature);
       }
-      for (const fragment of __privateGet(this, _errors).values()) {
+      for (const fragment of this.#errors.values()) {
         if (selector === fragment.selector) {
           return fragment;
         }
@@ -281645,7 +281662,7 @@ var _Interface = class _Interface {
     }
     if (key.indexOf("(") === -1) {
       const matching = [];
-      for (const [name2, fragment] of __privateGet(this, _errors)) {
+      for (const [name2, fragment] of this.#errors) {
         if (name2.split(
           "("
           /* fix:) */
@@ -281674,7 +281691,7 @@ var _Interface = class _Interface {
     if (key === "Panic(uint256)") {
       return ErrorFragment.from("error Panic(uint256)");
     }
-    const result = __privateGet(this, _errors).get(key);
+    const result = this.#errors.get(key);
     if (result) {
       return result;
     }
@@ -281684,11 +281701,11 @@ var _Interface = class _Interface {
    *  Iterate over all errors, calling %%callback%%, sorted by their name.
    */
   forEachError(callback) {
-    const names4 = Array.from(__privateGet(this, _errors).keys());
+    const names4 = Array.from(this.#errors.keys());
     names4.sort((a25, b16) => a25.localeCompare(b16));
     for (let i17 = 0; i17 < names4.length; i17++) {
       const name2 = names4[i17];
-      callback(__privateGet(this, _errors).get(name2), i17);
+      callback(this.#errors.get(name2), i17);
     }
   }
   // Get the 4-byte selector used by Solidity to identify a function
@@ -281720,10 +281737,10 @@ var _Interface = class _Interface {
   }
   */
   _decodeParams(params, data) {
-    return __privateGet(this, _abiCoder).decode(params, data);
+    return this.#abiCoder.decode(params, data);
   }
   _encodeParams(params, values) {
-    return __privateGet(this, _abiCoder).encode(params, values);
+    return this.#abiCoder.encode(params, values);
   }
   /**
    *  Encodes a ``tx.data`` object for deploying the Contract with
@@ -281821,7 +281838,7 @@ var _Interface = class _Interface {
     const bytes2 = getBytesCopy(data);
     if (bytes2.length % 32 === 0) {
       try {
-        return __privateGet(this, _abiCoder).decode(fragment.outputs, bytes2);
+        return this.#abiCoder.decode(fragment.outputs, bytes2);
       } catch (error2) {
         message = "could not decode result data";
       }
@@ -281831,8 +281848,8 @@ var _Interface = class _Interface {
       info: { method: fragment.name, signature: fragment.format() }
     });
   }
-  makeError(_data5, tx) {
-    const data = getBytes(_data5, "data");
+  makeError(_data, tx) {
+    const data = getBytes(_data, "data");
     const error2 = AbiCoder.getBuiltinCallException("call", tx, data);
     const customPrefix = "execution reverted (unknown custom error)";
     if (error2.message.startsWith(customPrefix)) {
@@ -281840,7 +281857,7 @@ var _Interface = class _Interface {
       const ef2 = this.getError(selector);
       if (ef2) {
         try {
-          const args = __privateGet(this, _abiCoder).decode(ef2.inputs, data.slice(4));
+          const args = this.#abiCoder.decode(ef2.inputs, data.slice(4));
           error2.revert = {
             name: ef2.name,
             signature: ef2.format(),
@@ -281877,7 +281894,7 @@ var _Interface = class _Interface {
       assertArgument(f34, "unknown function", "fragment", fragment);
       fragment = f34;
     }
-    return hexlify(__privateGet(this, _abiCoder).encode(fragment.outputs, values || []));
+    return hexlify(this.#abiCoder.encode(fragment.outputs, values || []));
   }
   /*
       spelunk(inputs: Array<ParamType>, values: ReadonlyArray<any>, processfunc: (type: string, value: any) => Promise<any>): Promise<Array<any>> {
@@ -281934,7 +281951,7 @@ var _Interface = class _Interface {
       } else if (param.type.match(/^bytes/)) {
         value = zeroPadBytes(value, 32);
       } else if (param.type === "address") {
-        __privateGet(this, _abiCoder).encode(["address"], [value]);
+        this.#abiCoder.encode(["address"], [value]);
       }
       return zeroPadValue(hexlify(value), 32);
     };
@@ -281982,7 +281999,7 @@ var _Interface = class _Interface {
         } else if (param.baseType === "tuple" || param.baseType === "array") {
           throw new Error("not implemented");
         } else {
-          topics.push(__privateGet(this, _abiCoder).encode([param.type], [value]));
+          topics.push(this.#abiCoder.encode([param.type], [value]));
         }
       } else {
         dataTypes.push(param);
@@ -281990,7 +282007,7 @@ var _Interface = class _Interface {
       }
     });
     return {
-      data: __privateGet(this, _abiCoder).encode(dataTypes, dataValues),
+      data: this.#abiCoder.encode(dataTypes, dataValues),
       topics
     };
   }
@@ -282023,8 +282040,8 @@ var _Interface = class _Interface {
         dynamic.push(false);
       }
     });
-    const resultIndexed = topics != null ? __privateGet(this, _abiCoder).decode(indexed, concat(topics)) : null;
-    const resultNonIndexed = __privateGet(this, _abiCoder).decode(nonIndexed, data, true);
+    const resultIndexed = topics != null ? this.#abiCoder.decode(indexed, concat(topics)) : null;
+    const resultNonIndexed = this.#abiCoder.decode(nonIndexed, data, true);
     const values = [];
     const keys3 = [];
     let nonIndexedIndex = 0, indexedIndex = 0;
@@ -282067,7 +282084,7 @@ var _Interface = class _Interface {
     if (!fragment) {
       return null;
     }
-    const args = __privateGet(this, _abiCoder).decode(fragment.inputs, data.slice(4));
+    const args = this.#abiCoder.decode(fragment.inputs, data.slice(4));
     return new TransactionDescription(fragment, fragment.selector, args, value);
   }
   parseCallResult(data) {
@@ -282098,7 +282115,7 @@ var _Interface = class _Interface {
     if (!fragment) {
       return null;
     }
-    const args = __privateGet(this, _abiCoder).decode(fragment.inputs, dataSlice(hexData, 4));
+    const args = this.#abiCoder.decode(fragment.inputs, dataSlice(hexData, 4));
     return new ErrorDescription(fragment, fragment.selector, args);
   }
   /**
@@ -282123,143 +282140,6 @@ var _Interface = class _Interface {
     return new _Interface(value);
   }
 };
-_errors = new WeakMap();
-_events = new WeakMap();
-_functions = new WeakMap();
-_abiCoder = new WeakMap();
-_Interface_instances = new WeakSet();
-// Find a function definition by any means necessary (unless it is ambiguous)
-getFunction_fn = function(key, values, forceUnique) {
-  if (isHexString(key)) {
-    const selector = key.toLowerCase();
-    for (const fragment of __privateGet(this, _functions).values()) {
-      if (selector === fragment.selector) {
-        return fragment;
-      }
-    }
-    return null;
-  }
-  if (key.indexOf("(") === -1) {
-    const matching = [];
-    for (const [name2, fragment] of __privateGet(this, _functions)) {
-      if (name2.split(
-        "("
-        /* fix:) */
-      )[0] === key) {
-        matching.push(fragment);
-      }
-    }
-    if (values) {
-      const lastValue = values.length > 0 ? values[values.length - 1] : null;
-      let valueLength = values.length;
-      let allowOptions = true;
-      if (Typed.isTyped(lastValue) && lastValue.type === "overrides") {
-        allowOptions = false;
-        valueLength--;
-      }
-      for (let i17 = matching.length - 1; i17 >= 0; i17--) {
-        const inputs = matching[i17].inputs.length;
-        if (inputs !== valueLength && (!allowOptions || inputs !== valueLength - 1)) {
-          matching.splice(i17, 1);
-        }
-      }
-      for (let i17 = matching.length - 1; i17 >= 0; i17--) {
-        const inputs = matching[i17].inputs;
-        for (let j15 = 0; j15 < values.length; j15++) {
-          if (!Typed.isTyped(values[j15])) {
-            continue;
-          }
-          if (j15 >= inputs.length) {
-            if (values[j15].type === "overrides") {
-              continue;
-            }
-            matching.splice(i17, 1);
-            break;
-          }
-          if (values[j15].type !== inputs[j15].baseType) {
-            matching.splice(i17, 1);
-            break;
-          }
-        }
-      }
-    }
-    if (matching.length === 1 && values && values.length !== matching[0].inputs.length) {
-      const lastArg = values[values.length - 1];
-      if (lastArg == null || Array.isArray(lastArg) || typeof lastArg !== "object") {
-        matching.splice(0, 1);
-      }
-    }
-    if (matching.length === 0) {
-      return null;
-    }
-    if (matching.length > 1 && forceUnique) {
-      const matchStr = matching.map((m12) => JSON.stringify(m12.format())).join(", ");
-      assertArgument(false, `ambiguous function description (i.e. matches ${matchStr})`, "key", key);
-    }
-    return matching[0];
-  }
-  const result = __privateGet(this, _functions).get(FunctionFragment.from(key).format());
-  if (result) {
-    return result;
-  }
-  return null;
-};
-// Find an event definition by any means necessary (unless it is ambiguous)
-getEvent_fn = function(key, values, forceUnique) {
-  if (isHexString(key)) {
-    const eventTopic = key.toLowerCase();
-    for (const fragment of __privateGet(this, _events).values()) {
-      if (eventTopic === fragment.topicHash) {
-        return fragment;
-      }
-    }
-    return null;
-  }
-  if (key.indexOf("(") === -1) {
-    const matching = [];
-    for (const [name2, fragment] of __privateGet(this, _events)) {
-      if (name2.split(
-        "("
-        /* fix:) */
-      )[0] === key) {
-        matching.push(fragment);
-      }
-    }
-    if (values) {
-      for (let i17 = matching.length - 1; i17 >= 0; i17--) {
-        if (matching[i17].inputs.length < values.length) {
-          matching.splice(i17, 1);
-        }
-      }
-      for (let i17 = matching.length - 1; i17 >= 0; i17--) {
-        const inputs = matching[i17].inputs;
-        for (let j15 = 0; j15 < values.length; j15++) {
-          if (!Typed.isTyped(values[j15])) {
-            continue;
-          }
-          if (values[j15].type !== inputs[j15].baseType) {
-            matching.splice(i17, 1);
-            break;
-          }
-        }
-      }
-    }
-    if (matching.length === 0) {
-      return null;
-    }
-    if (matching.length > 1 && forceUnique) {
-      const matchStr = matching.map((m12) => JSON.stringify(m12.format())).join(", ");
-      assertArgument(false, `ambiguous event description (i.e. matches ${matchStr})`, "key", key);
-    }
-    return matching[0];
-  }
-  const result = __privateGet(this, _events).get(EventFragment.from(key).format());
-  if (result) {
-    return result;
-  }
-  return null;
-};
-var Interface = _Interface;
 
 // ../node_modules/ethers/lib.esm/providers/provider.js
 var BN_09 = BigInt(0);
@@ -282277,37 +282157,37 @@ function toJson(value) {
 }
 var FeeData = class {
   /**
+   *  The gas price for legacy networks.
+   */
+  gasPrice;
+  /**
+   *  The maximum fee to pay per gas.
+   *
+   *  The base fee per gas is defined by the network and based on
+   *  congestion, increasing the cost during times of heavy load
+   *  and lowering when less busy.
+   *
+   *  The actual fee per gas will be the base fee for the block
+   *  and the priority fee, up to the max fee per gas.
+   *
+   *  This will be ``null`` on legacy networks (i.e. [pre-EIP-1559](link-eip-1559))
+   */
+  maxFeePerGas;
+  /**
+   *  The additional amout to pay per gas to encourage a validator
+   *  to include the transaction.
+   *
+   *  The purpose of this is to compensate the validator for the
+   *  adjusted risk for including a given transaction.
+   *
+   *  This will be ``null`` on legacy networks (i.e. [pre-EIP-1559](link-eip-1559))
+   */
+  maxPriorityFeePerGas;
+  /**
    *  Creates a new FeeData for %%gasPrice%%, %%maxFeePerGas%% and
    *  %%maxPriorityFeePerGas%%.
    */
   constructor(gasPrice, maxFeePerGas, maxPriorityFeePerGas) {
-    /**
-     *  The gas price for legacy networks.
-     */
-    __publicField(this, "gasPrice");
-    /**
-     *  The maximum fee to pay per gas.
-     *
-     *  The base fee per gas is defined by the network and based on
-     *  congestion, increasing the cost during times of heavy load
-     *  and lowering when less busy.
-     *
-     *  The actual fee per gas will be the base fee for the block
-     *  and the priority fee, up to the max fee per gas.
-     *
-     *  This will be ``null`` on legacy networks (i.e. [pre-EIP-1559](link-eip-1559))
-     */
-    __publicField(this, "maxFeePerGas");
-    /**
-     *  The additional amout to pay per gas to encourage a validator
-     *  to include the transaction.
-     *
-     *  The purpose of this is to compensate the validator for the
-     *  adjusted risk for including a given transaction.
-     *
-     *  This will be ``null`` on legacy networks (i.e. [pre-EIP-1559](link-eip-1559))
-     */
-    __publicField(this, "maxPriorityFeePerGas");
     defineProperties(this, {
       gasPrice: getValue2(gasPrice),
       maxFeePerGas: getValue2(maxFeePerGas),
@@ -282386,8 +282266,109 @@ function copyRequest(req) {
   }
   return result;
 }
-var _transactions;
 var Block = class {
+  /**
+   *  The provider connected to the block used to fetch additional details
+   *  if necessary.
+   */
+  provider;
+  /**
+   *  The block number, sometimes called the block height. This is a
+   *  sequential number that is one higher than the parent block.
+   */
+  number;
+  /**
+   *  The block hash.
+   *
+   *  This hash includes all properties, so can be safely used to identify
+   *  an exact set of block properties.
+   */
+  hash;
+  /**
+   *  The timestamp for this block, which is the number of seconds since
+   *  epoch that this block was included.
+   */
+  timestamp;
+  /**
+   *  The block hash of the parent block.
+   */
+  parentHash;
+  /**
+   *  The hash tree root of the parent beacon block for the given
+   *  execution block. See [[link-eip-4788]].
+   */
+  parentBeaconBlockRoot;
+  /**
+   *  The nonce.
+   *
+   *  On legacy networks, this is the random number inserted which
+   *  permitted the difficulty target to be reached.
+   */
+  nonce;
+  /**
+   *  The difficulty target.
+   *
+   *  On legacy networks, this is the proof-of-work target required
+   *  for a block to meet the protocol rules to be included.
+   *
+   *  On modern networks, this is a random number arrived at using
+   *  randao.  @TODO: Find links?
+   */
+  difficulty;
+  /**
+   *  The total gas limit for this block.
+   */
+  gasLimit;
+  /**
+   *  The total gas used in this block.
+   */
+  gasUsed;
+  /**
+   *  The root hash for the global state after applying changes
+   *  in this block.
+   */
+  stateRoot;
+  /**
+   *  The hash of the transaction receipts trie.
+   */
+  receiptsRoot;
+  /**
+   *  The hash of the transactions.
+   */
+  transactionsRoot;
+  /**
+   *  The total amount of blob gas consumed by the transactions
+   *  within the block. See [[link-eip-4844]].
+   */
+  blobGasUsed;
+  /**
+   *  The running total of blob gas consumed in excess of the
+   *  target, prior to the block. See [[link-eip-4844]].
+   */
+  excessBlobGas;
+  /**
+   *  The miner coinbase address, wihch receives any subsidies for
+   *  including this block.
+   */
+  miner;
+  /**
+   *  The latest RANDAO mix of the post beacon state of
+   *  the previous block.
+   */
+  prevRandao;
+  /**
+   *  Any extra data the validator wished to include.
+   */
+  extraData;
+  /**
+   *  The base fee per gas that all transactions in this block were
+   *  charged.
+   *
+   *  This adjusts after each block, depending on how congested the network
+   *  is.
+   */
+  baseFeePerGas;
+  #transactions;
   /**
    *  Create a new **Block** object.
    *
@@ -282395,114 +282376,12 @@ var Block = class {
    *  low-level library.
    */
   constructor(block2, provider) {
-    /**
-     *  The provider connected to the block used to fetch additional details
-     *  if necessary.
-     */
-    __publicField(this, "provider");
-    /**
-     *  The block number, sometimes called the block height. This is a
-     *  sequential number that is one higher than the parent block.
-     */
-    __publicField(this, "number");
-    /**
-     *  The block hash.
-     *
-     *  This hash includes all properties, so can be safely used to identify
-     *  an exact set of block properties.
-     */
-    __publicField(this, "hash");
-    /**
-     *  The timestamp for this block, which is the number of seconds since
-     *  epoch that this block was included.
-     */
-    __publicField(this, "timestamp");
-    /**
-     *  The block hash of the parent block.
-     */
-    __publicField(this, "parentHash");
-    /**
-     *  The hash tree root of the parent beacon block for the given
-     *  execution block. See [[link-eip-4788]].
-     */
-    __publicField(this, "parentBeaconBlockRoot");
-    /**
-     *  The nonce.
-     *
-     *  On legacy networks, this is the random number inserted which
-     *  permitted the difficulty target to be reached.
-     */
-    __publicField(this, "nonce");
-    /**
-     *  The difficulty target.
-     *
-     *  On legacy networks, this is the proof-of-work target required
-     *  for a block to meet the protocol rules to be included.
-     *
-     *  On modern networks, this is a random number arrived at using
-     *  randao.  @TODO: Find links?
-     */
-    __publicField(this, "difficulty");
-    /**
-     *  The total gas limit for this block.
-     */
-    __publicField(this, "gasLimit");
-    /**
-     *  The total gas used in this block.
-     */
-    __publicField(this, "gasUsed");
-    /**
-     *  The root hash for the global state after applying changes
-     *  in this block.
-     */
-    __publicField(this, "stateRoot");
-    /**
-     *  The hash of the transaction receipts trie.
-     */
-    __publicField(this, "receiptsRoot");
-    /**
-     *  The hash of the transactions.
-     */
-    __publicField(this, "transactionsRoot");
-    /**
-     *  The total amount of blob gas consumed by the transactions
-     *  within the block. See [[link-eip-4844]].
-     */
-    __publicField(this, "blobGasUsed");
-    /**
-     *  The running total of blob gas consumed in excess of the
-     *  target, prior to the block. See [[link-eip-4844]].
-     */
-    __publicField(this, "excessBlobGas");
-    /**
-     *  The miner coinbase address, wihch receives any subsidies for
-     *  including this block.
-     */
-    __publicField(this, "miner");
-    /**
-     *  The latest RANDAO mix of the post beacon state of
-     *  the previous block.
-     */
-    __publicField(this, "prevRandao");
-    /**
-     *  Any extra data the validator wished to include.
-     */
-    __publicField(this, "extraData");
-    /**
-     *  The base fee per gas that all transactions in this block were
-     *  charged.
-     *
-     *  This adjusts after each block, depending on how congested the network
-     *  is.
-     */
-    __publicField(this, "baseFeePerGas");
-    __privateAdd(this, _transactions);
-    __privateSet(this, _transactions, block2.transactions.map((tx) => {
+    this.#transactions = block2.transactions.map((tx) => {
       if (typeof tx !== "string") {
         return new TransactionResponse(tx, provider);
       }
       return tx;
-    }));
+    });
     defineProperties(this, {
       provider,
       hash: getValue2(block2.hash),
@@ -282530,7 +282409,7 @@ var Block = class {
    *  they were executed within the block.
    */
   get transactions() {
-    return __privateGet(this, _transactions).map((tx) => {
+    return this.#transactions.map((tx) => {
       if (typeof tx === "string") {
         return tx;
       }
@@ -282546,7 +282425,7 @@ var Block = class {
    *  into [[Provider-getBlock]].
    */
   get prefetchedTransactions() {
-    const txs = __privateGet(this, _transactions).slice();
+    const txs = this.#transactions.slice();
     if (txs.length === 0) {
       return [];
     }
@@ -282602,7 +282481,7 @@ var Block = class {
    *  The number of transactions in this block.
    */
   get length() {
-    return __privateGet(this, _transactions).length;
+    return this.#transactions.length;
   }
   /**
    *  The [[link-js-date]] this block was included at.
@@ -282619,10 +282498,10 @@ var Block = class {
   async getTransaction(indexOrHash) {
     let tx = void 0;
     if (typeof indexOrHash === "number") {
-      tx = __privateGet(this, _transactions)[indexOrHash];
+      tx = this.#transactions[indexOrHash];
     } else {
       const hash6 = indexOrHash.toLowerCase();
-      for (const v20 of __privateGet(this, _transactions)) {
+      for (const v20 of this.#transactions) {
         if (typeof v20 === "string") {
           if (v20 !== hash6) {
             continue;
@@ -282689,66 +282568,65 @@ var Block = class {
     return createOrphanedBlockFilter(this);
   }
 };
-_transactions = new WeakMap();
 var Log = class {
+  /**
+   *  The provider connected to the log used to fetch additional details
+   *  if necessary.
+   */
+  provider;
+  /**
+   *  The transaction hash of the transaction this log occurred in. Use the
+   *  [[Log-getTransaction]] to get the [[TransactionResponse]].
+   */
+  transactionHash;
+  /**
+   *  The block hash of the block this log occurred in. Use the
+   *  [[Log-getBlock]] to get the [[Block]].
+   */
+  blockHash;
+  /**
+   *  The block number of the block this log occurred in. It is preferred
+   *  to use the [[Block-hash]] when fetching the related [[Block]],
+   *  since in the case of an orphaned block, the block at that height may
+   *  have changed.
+   */
+  blockNumber;
+  /**
+   *  If the **Log** represents a block that was removed due to an orphaned
+   *  block, this will be true.
+   *
+   *  This can only happen within an orphan event listener.
+   */
+  removed;
+  /**
+   *  The address of the contract that emitted this log.
+   */
+  address;
+  /**
+   *  The data included in this log when it was emitted.
+   */
+  data;
+  /**
+   *  The indexed topics included in this log when it was emitted.
+   *
+   *  All topics are included in the bloom filters, so they can be
+   *  efficiently filtered using the [[Provider-getLogs]] method.
+   */
+  topics;
+  /**
+   *  The index within the block this log occurred at. This is generally
+   *  not useful to developers, but can be used with the various roots
+   *  to proof inclusion within a block.
+   */
+  index;
+  /**
+   *  The index within the transaction of this log.
+   */
+  transactionIndex;
   /**
    *  @_ignore:
    */
   constructor(log, provider) {
-    /**
-     *  The provider connected to the log used to fetch additional details
-     *  if necessary.
-     */
-    __publicField(this, "provider");
-    /**
-     *  The transaction hash of the transaction this log occurred in. Use the
-     *  [[Log-getTransaction]] to get the [[TransactionResponse]].
-     */
-    __publicField(this, "transactionHash");
-    /**
-     *  The block hash of the block this log occurred in. Use the
-     *  [[Log-getBlock]] to get the [[Block]].
-     */
-    __publicField(this, "blockHash");
-    /**
-     *  The block number of the block this log occurred in. It is preferred
-     *  to use the [[Block-hash]] when fetching the related [[Block]],
-     *  since in the case of an orphaned block, the block at that height may
-     *  have changed.
-     */
-    __publicField(this, "blockNumber");
-    /**
-     *  If the **Log** represents a block that was removed due to an orphaned
-     *  block, this will be true.
-     *
-     *  This can only happen within an orphan event listener.
-     */
-    __publicField(this, "removed");
-    /**
-     *  The address of the contract that emitted this log.
-     */
-    __publicField(this, "address");
-    /**
-     *  The data included in this log when it was emitted.
-     */
-    __publicField(this, "data");
-    /**
-     *  The indexed topics included in this log when it was emitted.
-     *
-     *  All topics are included in the bloom filters, so they can be
-     *  efficiently filtered using the [[Provider-getLogs]] method.
-     */
-    __publicField(this, "topics");
-    /**
-     *  The index within the block this log occurred at. This is generally
-     *  not useful to developers, but can be used with the various roots
-     *  to proof inclusion within a block.
-     */
-    __publicField(this, "index");
-    /**
-     *  The index within the transaction of this log.
-     */
-    __publicField(this, "transactionIndex");
     this.provider = provider;
     const topics = Object.freeze(log.topics.slice());
     defineProperties(this, {
@@ -282813,111 +282691,110 @@ var Log = class {
     return createRemovedLogFilter(this);
   }
 };
-var _logs;
 var TransactionReceipt = class {
+  /**
+   *  The provider connected to the log used to fetch additional details
+   *  if necessary.
+   */
+  provider;
+  /**
+   *  The address the transaction was sent to.
+   */
+  to;
+  /**
+   *  The sender of the transaction.
+   */
+  from;
+  /**
+   *  The address of the contract if the transaction was directly
+   *  responsible for deploying one.
+   *
+   *  This is non-null **only** if the ``to`` is empty and the ``data``
+   *  was successfully executed as initcode.
+   */
+  contractAddress;
+  /**
+   *  The transaction hash.
+   */
+  hash;
+  /**
+   *  The index of this transaction within the block transactions.
+   */
+  index;
+  /**
+   *  The block hash of the [[Block]] this transaction was included in.
+   */
+  blockHash;
+  /**
+   *  The block number of the [[Block]] this transaction was included in.
+   */
+  blockNumber;
+  /**
+   *  The bloom filter bytes that represent all logs that occurred within
+   *  this transaction. This is generally not useful for most developers,
+   *  but can be used to validate the included logs.
+   */
+  logsBloom;
+  /**
+   *  The actual amount of gas used by this transaction.
+   *
+   *  When creating a transaction, the amount of gas that will be used can
+   *  only be approximated, but the sender must pay the gas fee for the
+   *  entire gas limit. After the transaction, the difference is refunded.
+   */
+  gasUsed;
+  /**
+   *  The gas used for BLObs. See [[link-eip-4844]].
+   */
+  blobGasUsed;
+  /**
+   *  The amount of gas used by all transactions within the block for this
+   *  and all transactions with a lower ``index``.
+   *
+   *  This is generally not useful for developers but can be used to
+   *  validate certain aspects of execution.
+   */
+  cumulativeGasUsed;
+  /**
+   *  The actual gas price used during execution.
+   *
+   *  Due to the complexity of [[link-eip-1559]] this value can only
+   *  be caluclated after the transaction has been mined, snce the base
+   *  fee is protocol-enforced.
+   */
+  gasPrice;
+  /**
+   *  The price paid per BLOB in gas. See [[link-eip-4844]].
+   */
+  blobGasPrice;
+  /**
+   *  The [[link-eip-2718]] transaction type.
+   */
+  type;
+  //readonly byzantium!: boolean;
+  /**
+   *  The status of this transaction, indicating success (i.e. ``1``) or
+   *  a revert (i.e. ``0``).
+   *
+   *  This is available in post-byzantium blocks, but some backends may
+   *  backfill this value.
+   */
+  status;
+  /**
+   *  The root hash of this transaction.
+   *
+   *  This is no present and was only included in pre-byzantium blocks, but
+   *  could be used to validate certain parts of the receipt.
+   */
+  root;
+  #logs;
   /**
    *  @_ignore:
    */
   constructor(tx, provider) {
-    /**
-     *  The provider connected to the log used to fetch additional details
-     *  if necessary.
-     */
-    __publicField(this, "provider");
-    /**
-     *  The address the transaction was sent to.
-     */
-    __publicField(this, "to");
-    /**
-     *  The sender of the transaction.
-     */
-    __publicField(this, "from");
-    /**
-     *  The address of the contract if the transaction was directly
-     *  responsible for deploying one.
-     *
-     *  This is non-null **only** if the ``to`` is empty and the ``data``
-     *  was successfully executed as initcode.
-     */
-    __publicField(this, "contractAddress");
-    /**
-     *  The transaction hash.
-     */
-    __publicField(this, "hash");
-    /**
-     *  The index of this transaction within the block transactions.
-     */
-    __publicField(this, "index");
-    /**
-     *  The block hash of the [[Block]] this transaction was included in.
-     */
-    __publicField(this, "blockHash");
-    /**
-     *  The block number of the [[Block]] this transaction was included in.
-     */
-    __publicField(this, "blockNumber");
-    /**
-     *  The bloom filter bytes that represent all logs that occurred within
-     *  this transaction. This is generally not useful for most developers,
-     *  but can be used to validate the included logs.
-     */
-    __publicField(this, "logsBloom");
-    /**
-     *  The actual amount of gas used by this transaction.
-     *
-     *  When creating a transaction, the amount of gas that will be used can
-     *  only be approximated, but the sender must pay the gas fee for the
-     *  entire gas limit. After the transaction, the difference is refunded.
-     */
-    __publicField(this, "gasUsed");
-    /**
-     *  The gas used for BLObs. See [[link-eip-4844]].
-     */
-    __publicField(this, "blobGasUsed");
-    /**
-     *  The amount of gas used by all transactions within the block for this
-     *  and all transactions with a lower ``index``.
-     *
-     *  This is generally not useful for developers but can be used to
-     *  validate certain aspects of execution.
-     */
-    __publicField(this, "cumulativeGasUsed");
-    /**
-     *  The actual gas price used during execution.
-     *
-     *  Due to the complexity of [[link-eip-1559]] this value can only
-     *  be caluclated after the transaction has been mined, snce the base
-     *  fee is protocol-enforced.
-     */
-    __publicField(this, "gasPrice");
-    /**
-     *  The price paid per BLOB in gas. See [[link-eip-4844]].
-     */
-    __publicField(this, "blobGasPrice");
-    /**
-     *  The [[link-eip-2718]] transaction type.
-     */
-    __publicField(this, "type");
-    //readonly byzantium!: boolean;
-    /**
-     *  The status of this transaction, indicating success (i.e. ``1``) or
-     *  a revert (i.e. ``0``).
-     *
-     *  This is available in post-byzantium blocks, but some backends may
-     *  backfill this value.
-     */
-    __publicField(this, "status");
-    /**
-     *  The root hash of this transaction.
-     *
-     *  This is no present and was only included in pre-byzantium blocks, but
-     *  could be used to validate certain parts of the receipt.
-     */
-    __publicField(this, "root");
-    __privateAdd(this, _logs);
-    __privateSet(this, _logs, Object.freeze(tx.logs.map((log) => {
+    this.#logs = Object.freeze(tx.logs.map((log) => {
       return new Log(log, provider);
-    })));
+    }));
     let gasPrice = BN_09;
     if (tx.effectiveGasPrice != null) {
       gasPrice = tx.effectiveGasPrice;
@@ -282949,7 +282826,7 @@ var TransactionReceipt = class {
    *  The logs for this transaction.
    */
   get logs() {
-    return __privateGet(this, _logs);
+    return this.#logs;
   }
   /**
    *  Returns a JSON-compatible representation.
@@ -283062,132 +282939,130 @@ var TransactionReceipt = class {
     return createReorderedTransactionFilter(this, other);
   }
 };
-_logs = new WeakMap();
-var _startBlock;
-var _TransactionResponse = class _TransactionResponse {
+var TransactionResponse = class _TransactionResponse {
+  /**
+   *  The provider this is connected to, which will influence how its
+   *  methods will resolve its async inspection methods.
+   */
+  provider;
+  /**
+   *  The block number of the block that this transaction was included in.
+   *
+   *  This is ``null`` for pending transactions.
+   */
+  blockNumber;
+  /**
+   *  The blockHash of the block that this transaction was included in.
+   *
+   *  This is ``null`` for pending transactions.
+   */
+  blockHash;
+  /**
+   *  The index within the block that this transaction resides at.
+   */
+  index;
+  /**
+   *  The transaction hash.
+   */
+  hash;
+  /**
+   *  The [[link-eip-2718]] transaction envelope type. This is
+   *  ``0`` for legacy transactions types.
+   */
+  type;
+  /**
+   *  The receiver of this transaction.
+   *
+   *  If ``null``, then the transaction is an initcode transaction.
+   *  This means the result of executing the [[data]] will be deployed
+   *  as a new contract on chain (assuming it does not revert) and the
+   *  address may be computed using [[getCreateAddress]].
+   */
+  to;
+  /**
+   *  The sender of this transaction. It is implicitly computed
+   *  from the transaction pre-image hash (as the digest) and the
+   *  [[signature]] using ecrecover.
+   */
+  from;
+  /**
+   *  The nonce, which is used to prevent replay attacks and offer
+   *  a method to ensure transactions from a given sender are explicitly
+   *  ordered.
+   *
+   *  When sending a transaction, this must be equal to the number of
+   *  transactions ever sent by [[from]].
+   */
+  nonce;
+  /**
+   *  The maximum units of gas this transaction can consume. If execution
+   *  exceeds this, the entries transaction is reverted and the sender
+   *  is charged for the full amount, despite not state changes being made.
+   */
+  gasLimit;
+  /**
+   *  The gas price can have various values, depending on the network.
+   *
+   *  In modern networks, for transactions that are included this is
+   *  the //effective gas price// (the fee per gas that was actually
+   *  charged), while for transactions that have not been included yet
+   *  is the [[maxFeePerGas]].
+   *
+   *  For legacy transactions, or transactions on legacy networks, this
+   *  is the fee that will be charged per unit of gas the transaction
+   *  consumes.
+   */
+  gasPrice;
+  /**
+   *  The maximum priority fee (per unit of gas) to allow a
+   *  validator to charge the sender. This is inclusive of the
+   *  [[maxFeeFeePerGas]].
+   */
+  maxPriorityFeePerGas;
+  /**
+   *  The maximum fee (per unit of gas) to allow this transaction
+   *  to charge the sender.
+   */
+  maxFeePerGas;
+  /**
+   *  The [[link-eip-4844]] max fee per BLOb gas.
+   */
+  maxFeePerBlobGas;
+  /**
+   *  The data.
+   */
+  data;
+  /**
+   *  The value, in wei. Use [[formatEther]] to format this value
+   *  as ether.
+   */
+  value;
+  /**
+   *  The chain ID.
+   */
+  chainId;
+  /**
+   *  The signature.
+   */
+  signature;
+  /**
+   *  The [[link-eip-2930]] access list for transaction types that
+   *  support it, otherwise ``null``.
+   */
+  accessList;
+  /**
+   *  The [[link-eip-4844]] BLOb versioned hashes.
+   */
+  blobVersionedHashes;
+  /**
+   *  The [[link-eip-7702]] authorizations (if any).
+   */
+  authorizationList;
+  #startBlock;
   /**
    *  @_ignore:
    */
   constructor(tx, provider) {
-    /**
-     *  The provider this is connected to, which will influence how its
-     *  methods will resolve its async inspection methods.
-     */
-    __publicField(this, "provider");
-    /**
-     *  The block number of the block that this transaction was included in.
-     *
-     *  This is ``null`` for pending transactions.
-     */
-    __publicField(this, "blockNumber");
-    /**
-     *  The blockHash of the block that this transaction was included in.
-     *
-     *  This is ``null`` for pending transactions.
-     */
-    __publicField(this, "blockHash");
-    /**
-     *  The index within the block that this transaction resides at.
-     */
-    __publicField(this, "index");
-    /**
-     *  The transaction hash.
-     */
-    __publicField(this, "hash");
-    /**
-     *  The [[link-eip-2718]] transaction envelope type. This is
-     *  ``0`` for legacy transactions types.
-     */
-    __publicField(this, "type");
-    /**
-     *  The receiver of this transaction.
-     *
-     *  If ``null``, then the transaction is an initcode transaction.
-     *  This means the result of executing the [[data]] will be deployed
-     *  as a new contract on chain (assuming it does not revert) and the
-     *  address may be computed using [[getCreateAddress]].
-     */
-    __publicField(this, "to");
-    /**
-     *  The sender of this transaction. It is implicitly computed
-     *  from the transaction pre-image hash (as the digest) and the
-     *  [[signature]] using ecrecover.
-     */
-    __publicField(this, "from");
-    /**
-     *  The nonce, which is used to prevent replay attacks and offer
-     *  a method to ensure transactions from a given sender are explicitly
-     *  ordered.
-     *
-     *  When sending a transaction, this must be equal to the number of
-     *  transactions ever sent by [[from]].
-     */
-    __publicField(this, "nonce");
-    /**
-     *  The maximum units of gas this transaction can consume. If execution
-     *  exceeds this, the entries transaction is reverted and the sender
-     *  is charged for the full amount, despite not state changes being made.
-     */
-    __publicField(this, "gasLimit");
-    /**
-     *  The gas price can have various values, depending on the network.
-     *
-     *  In modern networks, for transactions that are included this is
-     *  the //effective gas price// (the fee per gas that was actually
-     *  charged), while for transactions that have not been included yet
-     *  is the [[maxFeePerGas]].
-     *
-     *  For legacy transactions, or transactions on legacy networks, this
-     *  is the fee that will be charged per unit of gas the transaction
-     *  consumes.
-     */
-    __publicField(this, "gasPrice");
-    /**
-     *  The maximum priority fee (per unit of gas) to allow a
-     *  validator to charge the sender. This is inclusive of the
-     *  [[maxFeeFeePerGas]].
-     */
-    __publicField(this, "maxPriorityFeePerGas");
-    /**
-     *  The maximum fee (per unit of gas) to allow this transaction
-     *  to charge the sender.
-     */
-    __publicField(this, "maxFeePerGas");
-    /**
-     *  The [[link-eip-4844]] max fee per BLOb gas.
-     */
-    __publicField(this, "maxFeePerBlobGas");
-    /**
-     *  The data.
-     */
-    __publicField(this, "data");
-    /**
-     *  The value, in wei. Use [[formatEther]] to format this value
-     *  as ether.
-     */
-    __publicField(this, "value");
-    /**
-     *  The chain ID.
-     */
-    __publicField(this, "chainId");
-    /**
-     *  The signature.
-     */
-    __publicField(this, "signature");
-    /**
-     *  The [[link-eip-2930]] access list for transaction types that
-     *  support it, otherwise ``null``.
-     */
-    __publicField(this, "accessList");
-    /**
-     *  The [[link-eip-4844]] BLOb versioned hashes.
-     */
-    __publicField(this, "blobVersionedHashes");
-    /**
-     *  The [[link-eip-7702]] authorizations (if any).
-     */
-    __publicField(this, "authorizationList");
-    __privateAdd(this, _startBlock);
     this.provider = provider;
     this.blockNumber = tx.blockNumber != null ? tx.blockNumber : null;
     this.blockHash = tx.blockHash != null ? tx.blockHash : null;
@@ -283209,7 +283084,7 @@ var _TransactionResponse = class _TransactionResponse {
     this.accessList = tx.accessList != null ? tx.accessList : null;
     this.blobVersionedHashes = tx.blobVersionedHashes != null ? tx.blobVersionedHashes : null;
     this.authorizationList = tx.authorizationList != null ? tx.authorizationList : null;
-    __privateSet(this, _startBlock, -1);
+    this.#startBlock = -1;
   }
   /**
    *  Returns a JSON-compatible representation of this transaction.
@@ -283295,10 +283170,10 @@ var _TransactionResponse = class _TransactionResponse {
    *  and the transaction has not been mined, otherwise this will
    *  wait until enough confirmations have completed.
    */
-  async wait(_confirms, _timeout2) {
+  async wait(_confirms, _timeout) {
     const confirms = _confirms == null ? 1 : _confirms;
-    const timeout = _timeout2 == null ? 0 : _timeout2;
-    let startBlock = __privateGet(this, _startBlock);
+    const timeout = _timeout == null ? 0 : _timeout;
+    let startBlock = this.#startBlock;
     let nextScan = -1;
     let stopScanning = startBlock === -1 ? true : false;
     const checkReplacement = async () => {
@@ -283322,8 +283197,8 @@ var _TransactionResponse = class _TransactionResponse {
       }
       if (nextScan === -1) {
         nextScan = startBlock - 3;
-        if (nextScan < __privateGet(this, _startBlock)) {
-          nextScan = __privateGet(this, _startBlock);
+        if (nextScan < this.#startBlock) {
+          nextScan = this.#startBlock;
         }
       }
       while (nextScan <= blockNumber) {
@@ -283538,12 +283413,10 @@ var _TransactionResponse = class _TransactionResponse {
   replaceableTransaction(startBlock) {
     assertArgument(Number.isInteger(startBlock) && startBlock >= 0, "invalid startBlock", "startBlock", startBlock);
     const tx = new _TransactionResponse(this, this.provider);
-    __privateSet(tx, _startBlock, startBlock);
+    tx.#startBlock = startBlock;
     return tx;
   }
 };
-_startBlock = new WeakMap();
-var TransactionResponse = _TransactionResponse;
 function createOrphanedBlockFilter(block2) {
   return { orphan: "drop-block", hash: block2.hash, number: block2.number };
 }
@@ -283568,22 +283441,22 @@ function createRemovedLogFilter(log) {
 // ../node_modules/ethers/lib.esm/contract/wrappers.js
 var EventLog = class extends Log {
   /**
+   *  The Contract Interface.
+   */
+  interface;
+  /**
+   *  The matching event.
+   */
+  fragment;
+  /**
+   *  The parsed arguments passed to the event by ``emit``.
+   */
+  args;
+  /**
    * @_ignore:
    */
   constructor(log, iface, fragment) {
     super(log, log.provider);
-    /**
-     *  The Contract Interface.
-     */
-    __publicField(this, "interface");
-    /**
-     *  The matching event.
-     */
-    __publicField(this, "fragment");
-    /**
-     *  The parsed arguments passed to the event by ``emit``.
-     */
-    __publicField(this, "args");
     const args = iface.decodeEventLog(fragment, log.data, log.topics);
     defineProperties(this, { args, fragment, interface: iface });
   }
@@ -283602,26 +283475,25 @@ var EventLog = class extends Log {
 };
 var UndecodedEventLog = class extends Log {
   /**
+   *  The error encounted when trying to decode the log.
+   */
+  error;
+  /**
    * @_ignore:
    */
   constructor(log, error2) {
     super(log, log.provider);
-    /**
-     *  The error encounted when trying to decode the log.
-     */
-    __publicField(this, "error");
     defineProperties(this, { error: error2 });
   }
 };
-var _iface;
 var ContractTransactionReceipt = class extends TransactionReceipt {
+  #iface;
   /**
    *  @_ignore:
    */
   constructor(iface, provider, tx) {
     super(tx, provider);
-    __privateAdd(this, _iface);
-    __privateSet(this, _iface, iface);
+    this.#iface = iface;
   }
   /**
    *  The parsed logs for any [[Log]] which has a matching event in the
@@ -283629,10 +283501,10 @@ var ContractTransactionReceipt = class extends TransactionReceipt {
    */
   get logs() {
     return super.logs.map((log) => {
-      const fragment = log.topics.length ? __privateGet(this, _iface).getEvent(log.topics[0]) : null;
+      const fragment = log.topics.length ? this.#iface.getEvent(log.topics[0]) : null;
       if (fragment) {
         try {
-          return new EventLog(log, __privateGet(this, _iface), fragment);
+          return new EventLog(log, this.#iface, fragment);
         } catch (error2) {
           return new UndecodedEventLog(log, error2);
         }
@@ -283641,16 +283513,14 @@ var ContractTransactionReceipt = class extends TransactionReceipt {
     });
   }
 };
-_iface = new WeakMap();
-var _iface2;
 var ContractTransactionResponse = class extends TransactionResponse {
+  #iface;
   /**
    *  @_ignore:
    */
   constructor(iface, provider, tx) {
     super(tx, provider);
-    __privateAdd(this, _iface2);
-    __privateSet(this, _iface2, iface);
+    this.#iface = iface;
   }
   /**
    *  Resolves once this transaction has been mined and has
@@ -283666,20 +283536,19 @@ var ContractTransactionResponse = class extends TransactionResponse {
     if (receipt == null) {
       return null;
     }
-    return new ContractTransactionReceipt(__privateGet(this, _iface2), this.provider, receipt);
+    return new ContractTransactionReceipt(this.#iface, this.provider, receipt);
   }
 };
-_iface2 = new WeakMap();
 var ContractUnknownEventPayload = class extends EventPayload {
+  /**
+   *  The log with no matching events.
+   */
+  log;
   /**
    *  @_event:
    */
   constructor(contract, listener, filter2, log) {
     super(contract, listener, filter2);
-    /**
-     *  The log with no matching events.
-     */
-    __publicField(this, "log");
     defineProperties(this, { log });
   }
   /**
@@ -283749,18 +283618,17 @@ function getResolver(value) {
   }
   return void 0;
 }
-var _filter;
 var PreparedTopicFilter = class {
+  #filter;
+  fragment;
   constructor(contract, fragment, args) {
-    __privateAdd(this, _filter);
-    __publicField(this, "fragment");
     defineProperties(this, { fragment });
     if (fragment.inputs.length < args.length) {
       throw new Error("too many arguments");
     }
     const runner = getRunner(contract.runner, "resolveName");
     const resolver = canResolve(runner) ? runner : null;
-    __privateSet(this, _filter, (async function() {
+    this.#filter = (async function() {
       const resolvedArgs = await Promise.all(fragment.inputs.map((param, index3) => {
         const arg = args[index3];
         if (arg == null) {
@@ -283777,13 +283645,12 @@ var PreparedTopicFilter = class {
         });
       }));
       return contract.interface.encodeFilterTopics(fragment, resolvedArgs);
-    })());
+    })();
   }
   getTopicFilter() {
-    return __privateGet(this, _filter);
+    return this.#filter;
   }
 };
-_filter = new WeakMap();
 function getRunner(value, feature) {
   if (value == null) {
     return null;
@@ -284172,47 +284039,45 @@ async function emit(contract, event, args, payloadFunc) {
   return await resultPromise;
 }
 var passProperties2 = ["then"];
-var _a;
-_a = internal2;
-var _BaseContract = class _BaseContract {
+var BaseContract = class _BaseContract {
+  /**
+   *  The target to connect to.
+   *
+   *  This can be an address, ENS name or any [[Addressable]], such as
+   *  another contract. To get the resolved address, use the ``getAddress``
+   *  method.
+   */
+  target;
+  /**
+   *  The contract Interface.
+   */
+  interface;
+  /**
+   *  The connected runner. This is generally a [[Provider]] or a
+   *  [[Signer]], which dictates what operations are supported.
+   *
+   *  For example, a **Contract** connected to a [[Provider]] may
+   *  only execute read-only operations.
+   */
+  runner;
+  /**
+   *  All the Events available on this contract.
+   */
+  filters;
+  /**
+   *  @_ignore:
+   */
+  [internal2];
+  /**
+   *  The fallback or receive function if any.
+   */
+  fallback;
   /**
    *  Creates a new contract connected to %%target%% with the %%abi%% and
    *  optionally connected to a %%runner%% to perform operations on behalf
    *  of.
    */
   constructor(target, abi4, runner, _deployTx) {
-    /**
-     *  The target to connect to.
-     *
-     *  This can be an address, ENS name or any [[Addressable]], such as
-     *  another contract. To get the resolved address, use the ``getAddress``
-     *  method.
-     */
-    __publicField(this, "target");
-    /**
-     *  The contract Interface.
-     */
-    __publicField(this, "interface");
-    /**
-     *  The connected runner. This is generally a [[Provider]] or a
-     *  [[Signer]], which dictates what operations are supported.
-     *
-     *  For example, a **Contract** connected to a [[Provider]] may
-     *  only execute read-only operations.
-     */
-    __publicField(this, "runner");
-    /**
-     *  All the Events available on this contract.
-     */
-    __publicField(this, "filters");
-    /**
-     *  @_ignore:
-     */
-    __publicField(this, _a);
-    /**
-     *  The fallback or receive function if any.
-     */
-    __publicField(this, "fallback");
     assertArgument(typeof target === "string" || isAddressable(target), "invalid value for Contract target", "target", target);
     if (runner == null) {
       runner = null;
@@ -284599,7 +284464,6 @@ var _BaseContract = class _BaseContract {
     return contract;
   }
 };
-var BaseContract = _BaseContract;
 function _ContractBase() {
   return BaseContract;
 }
@@ -284609,6 +284473,18 @@ var Contract = class extends _ContractBase() {
 // ../node_modules/ethers/lib.esm/contract/factory.js
 var ContractFactory = class _ContractFactory {
   /**
+   *  The Contract Interface.
+   */
+  interface;
+  /**
+   *  The Contract deployment bytecode. Often called the initcode.
+   */
+  bytecode;
+  /**
+   *  The ContractRunner to deploy the Contract as.
+   */
+  runner;
+  /**
    *  Create a new **ContractFactory** with %%abi%% and %%bytecode%%,
    *  optionally connected to %%runner%%.
    *
@@ -284616,18 +284492,6 @@ var ContractFactory = class _ContractFactory {
    *  standard Solidity JSON output.
    */
   constructor(abi4, bytecode, runner) {
-    /**
-     *  The Contract Interface.
-     */
-    __publicField(this, "interface");
-    /**
-     *  The Contract deployment bytecode. Often called the initcode.
-     */
-    __publicField(this, "bytecode");
-    /**
-     *  The ContractRunner to deploy the Contract as.
-     */
-    __publicField(this, "runner");
     const iface = Interface.from(abi4);
     if (bytecode instanceof Uint8Array) {
       bytecode = hexlify(getBytes(bytecode));
@@ -284723,13 +284587,13 @@ function getIpfsLink(link5) {
 }
 var MulticoinProviderPlugin = class {
   /**
+   *  The name.
+   */
+  name;
+  /**
    *  Creates a new **MulticoinProviderPluing** for %%name%%.
    */
   constructor(name2) {
-    /**
-     *  The name.
-     */
-    __publicField(this, "name");
     defineProperties(this, { name: name2 });
   }
   connect(provider) {
@@ -284764,28 +284628,26 @@ var matchers = [
 function isEvmCoinType(coinType) {
   return coinType === BN_60 || coinType >= 2147483648 && coinType <= 4294967295;
 }
-var _supports2544, _resolver, _EnsResolver_instances, fetch_fn, _EnsResolver_static, getResolver_fn;
-var _EnsResolver = class _EnsResolver {
+var EnsResolver = class _EnsResolver {
+  /**
+   *  The connected provider.
+   */
+  provider;
+  /**
+   *  The address of the resolver.
+   */
+  address;
+  /**
+   *  The name this resolver was resolved against.
+   */
+  name;
+  // For EIP-2544 names, the ancestor that provided the resolver
+  #supports2544;
+  #resolver;
   constructor(provider, address, name2, supportsWildcard) {
-    __privateAdd(this, _EnsResolver_instances);
-    /**
-     *  The connected provider.
-     */
-    __publicField(this, "provider");
-    /**
-     *  The address of the resolver.
-     */
-    __publicField(this, "address");
-    /**
-     *  The name this resolver was resolved against.
-     */
-    __publicField(this, "name");
-    // For EIP-2544 names, the ancestor that provided the resolver
-    __privateAdd(this, _supports2544);
-    __privateAdd(this, _resolver);
     defineProperties(this, { provider, address, name: name2 });
-    __privateSet(this, _supports2544, supportsWildcard != null ? Promise.resolve(supportsWildcard) : null);
-    __privateSet(this, _resolver, new Contract(address, [
+    this.#supports2544 = supportsWildcard != null ? Promise.resolve(supportsWildcard) : null;
+    this.#resolver = new Contract(address, [
       "function supportsInterface(bytes4) view returns (bool)",
       "function resolve(bytes, bytes) view returns (bytes)",
       "function addr(bytes32) view returns (address)",
@@ -284793,26 +284655,56 @@ var _EnsResolver = class _EnsResolver {
       "function text(bytes32, string) view returns (string)",
       "function contenthash(bytes32) view returns (bytes)",
       "function name(bytes32) view returns (string)"
-    ], provider));
+    ], provider);
   }
   /**
    *  Resolves to true if the resolver supports wildcard resolution.
    */
   async supportsWildcard() {
-    if (__privateGet(this, _supports2544) == null) {
-      __privateSet(this, _supports2544, (async () => {
+    if (this.#supports2544 == null) {
+      this.#supports2544 = (async () => {
         try {
-          return await __privateGet(this, _resolver).supportsInterface("0x9061b923");
+          return await this.#resolver.supportsInterface("0x9061b923");
         } catch (error2) {
           if (isError(error2, "CALL_EXCEPTION")) {
             return false;
           }
-          __privateSet(this, _supports2544, null);
+          this.#supports2544 = null;
           throw error2;
         }
-      })());
+      })();
     }
-    return await __privateGet(this, _supports2544);
+    return await this.#supports2544;
+  }
+  async #fetch(funcName, params) {
+    params = (params || []).slice();
+    const iface = this.#resolver.interface;
+    params.unshift(namehash(this.name));
+    let fragment = null;
+    if (await this.supportsWildcard()) {
+      fragment = iface.getFunction(funcName);
+      assert(fragment, "missing fragment", "UNKNOWN_ERROR", {
+        info: { funcName }
+      });
+      params = [
+        dnsEncode(this.name, 255),
+        iface.encodeFunctionData(fragment, params)
+      ];
+      funcName = "resolve(bytes,bytes)";
+    }
+    params.push({ enableCcipRead: true });
+    try {
+      const result = await this.#resolver[funcName](...params);
+      if (fragment) {
+        return iface.decodeFunctionResult(fragment, result)[0];
+      }
+      return result;
+    } catch (error2) {
+      if (!isError(error2, "CALL_EXCEPTION")) {
+        throw error2;
+      }
+    }
+    return null;
   }
   /**
    *  Resolves to the address for %%coinType%% or null if the
@@ -284822,7 +284714,7 @@ var _EnsResolver = class _EnsResolver {
     const coinType = _coinType == null ? BN_60 : getBigInt(_coinType);
     if (coinType === BN_60) {
       try {
-        const result = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "addr(bytes32)");
+        const result = await this.#fetch("addr(bytes32)");
         if (result == null || result === ZeroAddress) {
           return null;
         }
@@ -284835,7 +284727,7 @@ var _EnsResolver = class _EnsResolver {
       }
     }
     if (isEvmCoinType(coinType)) {
-      const data2 = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "addr(bytes32,uint)", [coinType]);
+      const data2 = await this.#fetch("addr(bytes32,uint)", [coinType]);
       if (isHexString(data2, 20)) {
         return getAddress(data2);
       }
@@ -284843,7 +284735,7 @@ var _EnsResolver = class _EnsResolver {
     }
     if (coinType >= 0 && coinType < 2147483648) {
       let ethCoinType = coinType + BigInt(2147483648);
-      const data2 = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "addr(bytes32,uint)", [ethCoinType]);
+      const data2 = await this.#fetch("addr(bytes32,uint)", [ethCoinType]);
       if (isHexString(data2, 20)) {
         return getAddress(data2);
       }
@@ -284861,7 +284753,7 @@ var _EnsResolver = class _EnsResolver {
     if (coinPlugin == null) {
       return null;
     }
-    const data = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "addr(bytes32,uint)", [coinType]);
+    const data = await this.#fetch("addr(bytes32,uint)", [coinType]);
     if (data == null || data === "0x") {
       return null;
     }
@@ -284881,7 +284773,7 @@ var _EnsResolver = class _EnsResolver {
    *  if unconfigured.
    */
   async getText(key) {
-    const data = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "text(bytes32,string)", [key]);
+    const data = await this.#fetch("text(bytes32,string)", [key]);
     if (data == null || data === "0x") {
       return null;
     }
@@ -284891,7 +284783,7 @@ var _EnsResolver = class _EnsResolver {
    *  Rsolves to the content-hash or ``null`` if unconfigured.
    */
   async getContentHash() {
-    const data = await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "contenthash(bytes32)");
+    const data = await this.#fetch("contenthash(bytes32)");
     if (data == null || data === "0x") {
       return null;
     }
@@ -284913,7 +284805,7 @@ var _EnsResolver = class _EnsResolver {
     });
   }
   async getName() {
-    return await __privateMethod(this, _EnsResolver_instances, fetch_fn).call(this, "name(bytes32)");
+    return await this.#fetch("name(bytes32)");
   }
   /**
    *  Resolves to the avatar url or ``null`` if the avatar is either
@@ -285076,6 +284968,24 @@ var _EnsResolver = class _EnsResolver {
     }
     return null;
   }
+  static async #getResolver(provider, name2) {
+    const ensAddr = await _EnsResolver.getEnsAddress(provider);
+    try {
+      const contract = new Contract(ensAddr, [
+        "function resolver(bytes32) view returns (address)"
+      ], provider);
+      const addr = await contract.resolver(namehash(name2), {
+        enableCcipRead: true
+      });
+      if (addr === ZeroAddress) {
+        return null;
+      }
+      return addr;
+    } catch (error2) {
+      throw error2;
+    }
+    return null;
+  }
   static async lookupAddress(provider, address, _coinType) {
     const coinType = _coinType == null ? BN_60 : getBigInt(_coinType);
     if (isEvmCoinType(coinType)) {
@@ -285131,7 +285041,6 @@ var _EnsResolver = class _EnsResolver {
    *  ``null`` if unconfigured.
    */
   static async fromName(provider, name2) {
-    var _a16;
     const universal = await createUniversal(provider);
     if (universal) {
       let dnsName;
@@ -285151,7 +285060,7 @@ var _EnsResolver = class _EnsResolver {
       if (name2 !== "eth" && currentName === "eth") {
         return null;
       }
-      const addr = await __privateMethod(_a16 = _EnsResolver, _EnsResolver_static, getResolver_fn).call(_a16, provider, currentName);
+      const addr = await _EnsResolver.#getResolver(provider, currentName);
       if (addr != null) {
         const resolver = new _EnsResolver(provider, addr, name2);
         if (currentName !== name2 && !await resolver.supportsWildcard()) {
@@ -285163,60 +285072,6 @@ var _EnsResolver = class _EnsResolver {
     }
   }
 };
-_supports2544 = new WeakMap();
-_resolver = new WeakMap();
-_EnsResolver_instances = new WeakSet();
-fetch_fn = async function(funcName, params) {
-  params = (params || []).slice();
-  const iface = __privateGet(this, _resolver).interface;
-  params.unshift(namehash(this.name));
-  let fragment = null;
-  if (await this.supportsWildcard()) {
-    fragment = iface.getFunction(funcName);
-    assert(fragment, "missing fragment", "UNKNOWN_ERROR", {
-      info: { funcName }
-    });
-    params = [
-      dnsEncode(this.name, 255),
-      iface.encodeFunctionData(fragment, params)
-    ];
-    funcName = "resolve(bytes,bytes)";
-  }
-  params.push({ enableCcipRead: true });
-  try {
-    const result = await __privateGet(this, _resolver)[funcName](...params);
-    if (fragment) {
-      return iface.decodeFunctionResult(fragment, result)[0];
-    }
-    return result;
-  } catch (error2) {
-    if (!isError(error2, "CALL_EXCEPTION")) {
-      throw error2;
-    }
-  }
-  return null;
-};
-_EnsResolver_static = new WeakSet();
-getResolver_fn = async function(provider, name2) {
-  const ensAddr = await _EnsResolver.getEnsAddress(provider);
-  try {
-    const contract = new Contract(ensAddr, [
-      "function resolver(bytes32) view returns (address)"
-    ], provider);
-    const addr = await contract.resolver(namehash(name2), {
-      enableCcipRead: true
-    });
-    if (addr === ZeroAddress) {
-      return null;
-    }
-    return addr;
-  } catch (error2) {
-    throw error2;
-  }
-  return null;
-};
-__privateAdd(_EnsResolver, _EnsResolver_static);
-var EnsResolver = _EnsResolver;
 async function createUniversal(provider) {
   const address = await EnsResolver.getUniversalResolverAddress(provider);
   if (!address) {
@@ -285476,16 +285331,16 @@ var EnsAddress = "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e";
 var inspect3 = /* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom");
 var NetworkPlugin = class _NetworkPlugin {
   /**
+   *  The name of the plugin.
+   *
+   *  It is recommended to use reverse-domain-notation, which permits
+   *  unique names with a known authority as well as hierarchal entries.
+   */
+  name;
+  /**
    *  Creates a new **NetworkPlugin**.
    */
   constructor(name2) {
-    /**
-     *  The name of the plugin.
-     *
-     *  It is recommended to use reverse-domain-notation, which permits
-     *  unique names with a known authority as well as hierarchal entries.
-     */
-    __publicField(this, "name");
     defineProperties(this, { name: name2 });
   }
   [inspect3]() {
@@ -285503,6 +285358,37 @@ var NetworkPlugin = class _NetworkPlugin {
 };
 var GasCostPlugin = class _GasCostPlugin extends NetworkPlugin {
   /**
+   *  The block number to treat these values as valid from.
+   *
+   *  This allows a hardfork to have updated values included as well as
+   *  mulutiple hardforks to be supported.
+   */
+  effectiveBlock;
+  /**
+   *  The transactions base fee.
+   */
+  txBase;
+  /**
+   *  The fee for creating a new account.
+   */
+  txCreate;
+  /**
+   *  The fee per zero-byte in the data.
+   */
+  txDataZero;
+  /**
+   *  The fee per non-zero-byte in the data.
+   */
+  txDataNonzero;
+  /**
+   *  The fee per storage key in the [[link-eip-2930]] access list.
+   */
+  txAccessListStorageKey;
+  /**
+   *  The fee per address in the [[link-eip-2930]] access list.
+   */
+  txAccessListAddress;
+  /**
    *  Creates a new GasCostPlugin from %%effectiveBlock%% until the
    *  latest block or another GasCostPlugin supercedes that block number,
    *  with the associated %%costs%%.
@@ -285512,37 +285398,6 @@ var GasCostPlugin = class _GasCostPlugin extends NetworkPlugin {
       effectiveBlock = 0;
     }
     super(`org.ethers.network.plugins.GasCost#${effectiveBlock || 0}`);
-    /**
-     *  The block number to treat these values as valid from.
-     *
-     *  This allows a hardfork to have updated values included as well as
-     *  mulutiple hardforks to be supported.
-     */
-    __publicField(this, "effectiveBlock");
-    /**
-     *  The transactions base fee.
-     */
-    __publicField(this, "txBase");
-    /**
-     *  The fee for creating a new account.
-     */
-    __publicField(this, "txCreate");
-    /**
-     *  The fee per zero-byte in the data.
-     */
-    __publicField(this, "txDataZero");
-    /**
-     *  The fee per non-zero-byte in the data.
-     */
-    __publicField(this, "txDataNonzero");
-    /**
-     *  The fee per storage key in the [[link-eip-2930]] access list.
-     */
-    __publicField(this, "txAccessListStorageKey");
-    /**
-     *  The fee per address in the [[link-eip-2930]] access list.
-     */
-    __publicField(this, "txAccessListAddress");
     const props = { effectiveBlock };
     function set2(name2, nullish) {
       let value = (costs || {})[name2];
@@ -285569,24 +285424,24 @@ var GasCostPlugin = class _GasCostPlugin extends NetworkPlugin {
 };
 var EnsPlugin = class _EnsPlugin extends NetworkPlugin {
   /**
+   *  The ENS Registrty Contract address.
+   */
+  address;
+  /**
+   *  The chain ID that the ENS contract lives on.
+   */
+  targetNetwork;
+  /**
+   *  The Universal Resolver Contract Address.
+   */
+  universalResolver;
+  /**
    *  Creates a new **EnsPlugin** connected to %%address%% on the
    *  %%targetNetwork%%. The default ENS address and mainnet is used
    *  if unspecified.
    */
   constructor(address, targetNetwork, universalResolver) {
     super("org.ethers.plugins.network.Ens");
-    /**
-     *  The ENS Registrty Contract address.
-     */
-    __publicField(this, "address");
-    /**
-     *  The chain ID that the ENS contract lives on.
-     */
-    __publicField(this, "targetNetwork");
-    /**
-     *  The Universal Resolver Contract Address.
-     */
-    __publicField(this, "universalResolver");
     defineProperties(this, {
       address: address || EnsAddress,
       targetNetwork: targetNetwork == null ? 1 : targetNetwork,
@@ -285600,58 +285455,54 @@ var EnsPlugin = class _EnsPlugin extends NetworkPlugin {
     return new _EnsPlugin(this.address, this.targetNetwork, this.universalResolver);
   }
 };
-var _feeDataFunc;
-var _FeeDataNetworkPlugin = class _FeeDataNetworkPlugin extends NetworkPlugin {
+var FeeDataNetworkPlugin = class _FeeDataNetworkPlugin extends NetworkPlugin {
+  #feeDataFunc;
+  /**
+   *  The fee data function provided to the constructor.
+   */
+  get feeDataFunc() {
+    return this.#feeDataFunc;
+  }
   /**
    *  Creates a new **FeeDataNetworkPlugin**.
    */
   constructor(feeDataFunc) {
     super("org.ethers.plugins.network.FeeData");
-    __privateAdd(this, _feeDataFunc);
-    __privateSet(this, _feeDataFunc, feeDataFunc);
-  }
-  /**
-   *  The fee data function provided to the constructor.
-   */
-  get feeDataFunc() {
-    return __privateGet(this, _feeDataFunc);
+    this.#feeDataFunc = feeDataFunc;
   }
   /**
    *  Resolves to the fee data.
    */
   async getFeeData(provider) {
-    return await __privateGet(this, _feeDataFunc).call(this, provider);
+    return await this.#feeDataFunc(provider);
   }
   clone() {
-    return new _FeeDataNetworkPlugin(__privateGet(this, _feeDataFunc));
+    return new _FeeDataNetworkPlugin(this.#feeDataFunc);
   }
 };
-_feeDataFunc = new WeakMap();
-var FeeDataNetworkPlugin = _FeeDataNetworkPlugin;
-var _url2, _processFunc;
 var FetchUrlFeeDataNetworkPlugin = class extends NetworkPlugin {
+  #url;
+  #processFunc;
+  /**
+   *  The URL to initialize the FetchRequest with in %%processFunc%%.
+   */
+  get url() {
+    return this.#url;
+  }
+  /**
+   *  The callback to use when computing the FeeData.
+   */
+  get processFunc() {
+    return this.#processFunc;
+  }
   /**
    *  Creates a new **FetchUrlFeeDataNetworkPlugin** which will
    *  be used when computing the fee data for the network.
    */
   constructor(url, processFunc) {
     super("org.ethers.plugins.network.FetchUrlFeeDataPlugin");
-    __privateAdd(this, _url2);
-    __privateAdd(this, _processFunc);
-    __privateSet(this, _url2, url);
-    __privateSet(this, _processFunc, processFunc);
-  }
-  /**
-   *  The URL to initialize the FetchRequest with in %%processFunc%%.
-   */
-  get url() {
-    return __privateGet(this, _url2);
-  }
-  /**
-   *  The callback to use when computing the FeeData.
-   */
-  get processFunc() {
-    return __privateGet(this, _processFunc);
+    this.#url = url;
+    this.#processFunc = processFunc;
   }
   toString() {
     return `${this.name} { url: ${this.url} }`;
@@ -285661,31 +285512,28 @@ var FetchUrlFeeDataNetworkPlugin = class extends NetworkPlugin {
     return this;
   }
 };
-_url2 = new WeakMap();
-_processFunc = new WeakMap();
 
 // ../node_modules/ethers/lib.esm/providers/network.js
 var inspect4 = /* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom");
 var Networks = /* @__PURE__ */ new Map();
-var _name, _chainId2, _plugins;
-var _Network = class _Network {
+var Network = class _Network {
+  #name;
+  #chainId;
+  #plugins;
   /**
    *  Creates a new **Network** for %%name%% and %%chainId%%.
    */
   constructor(name2, chainId) {
-    __privateAdd(this, _name);
-    __privateAdd(this, _chainId2);
-    __privateAdd(this, _plugins);
-    __privateSet(this, _name, name2);
-    __privateSet(this, _chainId2, getBigInt(chainId));
-    __privateSet(this, _plugins, /* @__PURE__ */ new Map());
+    this.#name = name2;
+    this.#chainId = getBigInt(chainId);
+    this.#plugins = /* @__PURE__ */ new Map();
   }
   [inspect4]() {
     return this.toString();
   }
   toString() {
     const plugins = [];
-    for (const plugin of __privateGet(this, _plugins).values()) {
+    for (const plugin of this.#plugins.values()) {
       plugins.push(plugin.toString());
     }
     return `Network { name: ${this.name}, chainId: ${this.chainId}, plugins: [ ${plugins.join(", ")} ] }`;
@@ -285703,19 +285551,19 @@ var _Network = class _Network {
    *  names.
    */
   get name() {
-    return __privateGet(this, _name);
+    return this.#name;
   }
   set name(value) {
-    __privateSet(this, _name, value);
+    this.#name = value;
   }
   /**
    *  The network chain ID.
    */
   get chainId() {
-    return __privateGet(this, _chainId2);
+    return this.#chainId;
   }
   set chainId(value) {
-    __privateSet(this, _chainId2, getBigInt(value, "chainId"));
+    this.#chainId = getBigInt(value, "chainId");
   }
   /**
    *  Returns true if %%other%% matches this network. Any chain ID
@@ -285761,17 +285609,17 @@ var _Network = class _Network {
    *  Returns the list of plugins currently attached to this Network.
    */
   get plugins() {
-    return Array.from(__privateGet(this, _plugins).values());
+    return Array.from(this.#plugins.values());
   }
   /**
    *  Attach a new %%plugin%% to this Network. The network name
    *  must be unique, excluding any fragment.
    */
   attachPlugin(plugin) {
-    if (__privateGet(this, _plugins).get(plugin.name)) {
+    if (this.#plugins.get(plugin.name)) {
       throw new Error(`cannot replace existing plugin: ${plugin.name} `);
     }
-    __privateGet(this, _plugins).set(plugin.name, plugin.clone());
+    this.#plugins.set(plugin.name, plugin.clone());
     return this;
   }
   /**
@@ -285780,7 +285628,7 @@ var _Network = class _Network {
    *  a fragment.
    */
   getPlugin(name2) {
-    return __privateGet(this, _plugins).get(name2) || null;
+    return this.#plugins.get(name2) || null;
   }
   /**
    *  Gets a list of all plugins that match %%name%%, with otr without
@@ -285879,21 +285727,17 @@ var _Network = class _Network {
     Networks.set(nameOrChainId, networkFunc);
   }
 };
-_name = new WeakMap();
-_chainId2 = new WeakMap();
-_plugins = new WeakMap();
-var Network = _Network;
-function parseUnits2(_value2, decimals) {
-  const value = String(_value2);
+function parseUnits2(_value, decimals) {
+  const value = String(_value);
   if (!value.match(/^[0-9.]+$/)) {
-    throw new Error(`invalid gwei value: ${_value2}`);
+    throw new Error(`invalid gwei value: ${_value}`);
   }
   const comps = value.split(".");
   if (comps.length === 1) {
     comps.push("");
   }
   if (comps.length !== 2) {
-    throw new Error(`invalid gwei value: ${_value2}`);
+    throw new Error(`invalid gwei value: ${_value}`);
   }
   while (comps[1].length < decimals) {
     comps[1] += "0";
@@ -286013,99 +285857,91 @@ function injectCommonNetworks() {
 function copy(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
-var _provider, _poller, _interval, _blockNumber, _PollingBlockSubscriber_instances, poll_fn;
 var PollingBlockSubscriber = class {
+  #provider;
+  #poller;
+  #interval;
+  // The most recent block we have scanned for events. The value -2
+  // indicates we still need to fetch an initial block number
+  #blockNumber;
   /**
    *  Create a new **PollingBlockSubscriber** attached to %%provider%%.
    */
   constructor(provider) {
-    __privateAdd(this, _PollingBlockSubscriber_instances);
-    __privateAdd(this, _provider);
-    __privateAdd(this, _poller);
-    __privateAdd(this, _interval);
-    // The most recent block we have scanned for events. The value -2
-    // indicates we still need to fetch an initial block number
-    __privateAdd(this, _blockNumber);
-    __privateSet(this, _provider, provider);
-    __privateSet(this, _poller, null);
-    __privateSet(this, _interval, 4e3);
-    __privateSet(this, _blockNumber, -2);
+    this.#provider = provider;
+    this.#poller = null;
+    this.#interval = 4e3;
+    this.#blockNumber = -2;
   }
   /**
    *  The polling interval.
    */
   get pollingInterval() {
-    return __privateGet(this, _interval);
+    return this.#interval;
   }
   set pollingInterval(value) {
-    __privateSet(this, _interval, value);
+    this.#interval = value;
+  }
+  async #poll() {
+    try {
+      const blockNumber = await this.#provider.getBlockNumber();
+      if (this.#blockNumber === -2) {
+        this.#blockNumber = blockNumber;
+        return;
+      }
+      if (blockNumber !== this.#blockNumber) {
+        for (let b16 = this.#blockNumber + 1; b16 <= blockNumber; b16++) {
+          if (this.#poller == null) {
+            return;
+          }
+          await this.#provider.emit("block", b16);
+        }
+        this.#blockNumber = blockNumber;
+      }
+    } catch (error2) {
+    }
+    if (this.#poller == null) {
+      return;
+    }
+    this.#poller = this.#provider._setTimeout(this.#poll.bind(this), this.#interval);
   }
   start() {
-    if (__privateGet(this, _poller)) {
+    if (this.#poller) {
       return;
     }
-    __privateSet(this, _poller, __privateGet(this, _provider)._setTimeout(__privateMethod(this, _PollingBlockSubscriber_instances, poll_fn).bind(this), __privateGet(this, _interval)));
-    __privateMethod(this, _PollingBlockSubscriber_instances, poll_fn).call(this);
+    this.#poller = this.#provider._setTimeout(this.#poll.bind(this), this.#interval);
+    this.#poll();
   }
   stop() {
-    if (!__privateGet(this, _poller)) {
+    if (!this.#poller) {
       return;
     }
-    __privateGet(this, _provider)._clearTimeout(__privateGet(this, _poller));
-    __privateSet(this, _poller, null);
+    this.#provider._clearTimeout(this.#poller);
+    this.#poller = null;
   }
   pause(dropWhilePaused) {
     this.stop();
     if (dropWhilePaused) {
-      __privateSet(this, _blockNumber, -2);
+      this.#blockNumber = -2;
     }
   }
   resume() {
     this.start();
   }
 };
-_provider = new WeakMap();
-_poller = new WeakMap();
-_interval = new WeakMap();
-_blockNumber = new WeakMap();
-_PollingBlockSubscriber_instances = new WeakSet();
-poll_fn = async function() {
-  try {
-    const blockNumber = await __privateGet(this, _provider).getBlockNumber();
-    if (__privateGet(this, _blockNumber) === -2) {
-      __privateSet(this, _blockNumber, blockNumber);
-      return;
-    }
-    if (blockNumber !== __privateGet(this, _blockNumber)) {
-      for (let b16 = __privateGet(this, _blockNumber) + 1; b16 <= blockNumber; b16++) {
-        if (__privateGet(this, _poller) == null) {
-          return;
-        }
-        await __privateGet(this, _provider).emit("block", b16);
-      }
-      __privateSet(this, _blockNumber, blockNumber);
-    }
-  } catch (error2) {
-  }
-  if (__privateGet(this, _poller) == null) {
-    return;
-  }
-  __privateSet(this, _poller, __privateGet(this, _provider)._setTimeout(__privateMethod(this, _PollingBlockSubscriber_instances, poll_fn).bind(this), __privateGet(this, _interval)));
-};
-var _provider2, _poll, _running;
 var OnBlockSubscriber = class {
+  #provider;
+  #poll;
+  #running;
   /**
    *  Create a new **OnBlockSubscriber** attached to %%provider%%.
    */
   constructor(provider) {
-    __privateAdd(this, _provider2);
-    __privateAdd(this, _poll);
-    __privateAdd(this, _running);
-    __privateSet(this, _provider2, provider);
-    __privateSet(this, _running, false);
-    __privateSet(this, _poll, (blockNumber) => {
-      this._poll(blockNumber, __privateGet(this, _provider2));
-    });
+    this.#provider = provider;
+    this.#running = false;
+    this.#poll = (blockNumber) => {
+      this._poll(blockNumber, this.#provider);
+    };
   }
   /**
    *  Called on every new block.
@@ -286114,19 +285950,19 @@ var OnBlockSubscriber = class {
     throw new Error("sub-classes must override this");
   }
   start() {
-    if (__privateGet(this, _running)) {
+    if (this.#running) {
       return;
     }
-    __privateSet(this, _running, true);
-    __privateGet(this, _poll).call(this, -2);
-    __privateGet(this, _provider2).on("block", __privateGet(this, _poll));
+    this.#running = true;
+    this.#poll(-2);
+    this.#provider.on("block", this.#poll);
   }
   stop() {
-    if (!__privateGet(this, _running)) {
+    if (!this.#running) {
       return;
     }
-    __privateSet(this, _running, false);
-    __privateGet(this, _provider2).off("block", __privateGet(this, _poll));
+    this.#running = false;
+    this.#provider.off("block", this.#poll);
   }
   pause(dropWhilePaused) {
     this.stop();
@@ -286135,144 +285971,126 @@ var OnBlockSubscriber = class {
     this.start();
   }
 };
-_provider2 = new WeakMap();
-_poll = new WeakMap();
-_running = new WeakMap();
-var _tag, _lastBlock;
 var PollingBlockTagSubscriber = class extends OnBlockSubscriber {
+  #tag;
+  #lastBlock;
   constructor(provider, tag) {
     super(provider);
-    __privateAdd(this, _tag);
-    __privateAdd(this, _lastBlock);
-    __privateSet(this, _tag, tag);
-    __privateSet(this, _lastBlock, -2);
+    this.#tag = tag;
+    this.#lastBlock = -2;
   }
   pause(dropWhilePaused) {
     if (dropWhilePaused) {
-      __privateSet(this, _lastBlock, -2);
+      this.#lastBlock = -2;
     }
     super.pause(dropWhilePaused);
   }
   async _poll(blockNumber, provider) {
-    const block2 = await provider.getBlock(__privateGet(this, _tag));
+    const block2 = await provider.getBlock(this.#tag);
     if (block2 == null) {
       return;
     }
-    if (__privateGet(this, _lastBlock) === -2) {
-      __privateSet(this, _lastBlock, block2.number);
-    } else if (block2.number > __privateGet(this, _lastBlock)) {
-      provider.emit(__privateGet(this, _tag), block2.number);
-      __privateSet(this, _lastBlock, block2.number);
+    if (this.#lastBlock === -2) {
+      this.#lastBlock = block2.number;
+    } else if (block2.number > this.#lastBlock) {
+      provider.emit(this.#tag, block2.number);
+      this.#lastBlock = block2.number;
     }
   }
 };
-_tag = new WeakMap();
-_lastBlock = new WeakMap();
-var _filter2;
 var PollingOrphanSubscriber = class extends OnBlockSubscriber {
+  #filter;
   constructor(provider, filter2) {
     super(provider);
-    __privateAdd(this, _filter2);
-    __privateSet(this, _filter2, copy(filter2));
+    this.#filter = copy(filter2);
   }
   async _poll(blockNumber, provider) {
     throw new Error("@TODO");
-    console.log(__privateGet(this, _filter2));
+    console.log(this.#filter);
   }
 };
-_filter2 = new WeakMap();
-var _hash;
 var PollingTransactionSubscriber = class extends OnBlockSubscriber {
+  #hash;
   /**
    *  Create a new **PollingTransactionSubscriber** attached to
    *  %%provider%%, listening for %%hash%%.
    */
   constructor(provider, hash6) {
     super(provider);
-    __privateAdd(this, _hash);
-    __privateSet(this, _hash, hash6);
+    this.#hash = hash6;
   }
   async _poll(blockNumber, provider) {
-    const tx = await provider.getTransactionReceipt(__privateGet(this, _hash));
+    const tx = await provider.getTransactionReceipt(this.#hash);
     if (tx) {
-      provider.emit(__privateGet(this, _hash), tx);
+      provider.emit(this.#hash, tx);
     }
   }
 };
-_hash = new WeakMap();
-var _provider3, _filter3, _poller2, _running2, _blockNumber2, _PollingEventSubscriber_instances, poll_fn2;
 var PollingEventSubscriber = class {
+  #provider;
+  #filter;
+  #poller;
+  #running;
+  // The most recent block we have scanned for events. The value -2
+  // indicates we still need to fetch an initial block number
+  #blockNumber;
   /**
    *  Create a new **PollingTransactionSubscriber** attached to
    *  %%provider%%, listening for %%filter%%.
    */
   constructor(provider, filter2) {
-    __privateAdd(this, _PollingEventSubscriber_instances);
-    __privateAdd(this, _provider3);
-    __privateAdd(this, _filter3);
-    __privateAdd(this, _poller2);
-    __privateAdd(this, _running2);
-    // The most recent block we have scanned for events. The value -2
-    // indicates we still need to fetch an initial block number
-    __privateAdd(this, _blockNumber2);
-    __privateSet(this, _provider3, provider);
-    __privateSet(this, _filter3, copy(filter2));
-    __privateSet(this, _poller2, __privateMethod(this, _PollingEventSubscriber_instances, poll_fn2).bind(this));
-    __privateSet(this, _running2, false);
-    __privateSet(this, _blockNumber2, -2);
+    this.#provider = provider;
+    this.#filter = copy(filter2);
+    this.#poller = this.#poll.bind(this);
+    this.#running = false;
+    this.#blockNumber = -2;
+  }
+  async #poll(blockNumber) {
+    if (this.#blockNumber === -2) {
+      return;
+    }
+    const filter2 = copy(this.#filter);
+    filter2.fromBlock = this.#blockNumber + 1;
+    filter2.toBlock = blockNumber;
+    const logs = await this.#provider.getLogs(filter2);
+    if (logs.length === 0) {
+      if (this.#blockNumber < blockNumber - 60) {
+        this.#blockNumber = blockNumber - 60;
+      }
+      return;
+    }
+    for (const log of logs) {
+      this.#provider.emit(this.#filter, log);
+      this.#blockNumber = log.blockNumber;
+    }
   }
   start() {
-    if (__privateGet(this, _running2)) {
+    if (this.#running) {
       return;
     }
-    __privateSet(this, _running2, true);
-    if (__privateGet(this, _blockNumber2) === -2) {
-      __privateGet(this, _provider3).getBlockNumber().then((blockNumber) => {
-        __privateSet(this, _blockNumber2, blockNumber);
+    this.#running = true;
+    if (this.#blockNumber === -2) {
+      this.#provider.getBlockNumber().then((blockNumber) => {
+        this.#blockNumber = blockNumber;
       });
     }
-    __privateGet(this, _provider3).on("block", __privateGet(this, _poller2));
+    this.#provider.on("block", this.#poller);
   }
   stop() {
-    if (!__privateGet(this, _running2)) {
+    if (!this.#running) {
       return;
     }
-    __privateSet(this, _running2, false);
-    __privateGet(this, _provider3).off("block", __privateGet(this, _poller2));
+    this.#running = false;
+    this.#provider.off("block", this.#poller);
   }
   pause(dropWhilePaused) {
     this.stop();
     if (dropWhilePaused) {
-      __privateSet(this, _blockNumber2, -2);
+      this.#blockNumber = -2;
     }
   }
   resume() {
     this.start();
-  }
-};
-_provider3 = new WeakMap();
-_filter3 = new WeakMap();
-_poller2 = new WeakMap();
-_running2 = new WeakMap();
-_blockNumber2 = new WeakMap();
-_PollingEventSubscriber_instances = new WeakSet();
-poll_fn2 = async function(blockNumber) {
-  if (__privateGet(this, _blockNumber2) === -2) {
-    return;
-  }
-  const filter2 = copy(__privateGet(this, _filter3));
-  filter2.fromBlock = __privateGet(this, _blockNumber2) + 1;
-  filter2.toBlock = blockNumber;
-  const logs = await __privateGet(this, _provider3).getLogs(filter2);
-  if (logs.length === 0) {
-    if (__privateGet(this, _blockNumber2) < blockNumber - 60) {
-      __privateSet(this, _blockNumber2, blockNumber - 60);
-    }
-    return;
-  }
-  for (const log of logs) {
-    __privateGet(this, _provider3).emit(__privateGet(this, _filter3), log);
-    __privateSet(this, _blockNumber2, log.blockNumber);
   }
 };
 
@@ -286311,13 +286129,13 @@ function getTag(prefix, value) {
 }
 var UnmanagedSubscriber = class {
   /**
+   *  The name fof the event.
+   */
+  name;
+  /**
    *  Create a new UnmanagedSubscriber with %%name%%.
    */
   constructor(name2) {
-    /**
-     *  The name fof the event.
-     */
-    __publicField(this, "name");
     defineProperties(this, { name: name2 });
   }
   start() {
@@ -286337,15 +286155,15 @@ function concisify(items) {
   items.sort();
   return items;
 }
-async function getSubscription(_event2, provider) {
-  if (_event2 == null) {
+async function getSubscription(_event, provider) {
+  if (_event == null) {
     throw new Error("invalid event");
   }
-  if (Array.isArray(_event2)) {
-    _event2 = { topics: _event2 };
+  if (Array.isArray(_event)) {
+    _event = { topics: _event };
   }
-  if (typeof _event2 === "string") {
-    switch (_event2) {
+  if (typeof _event === "string") {
+    switch (_event) {
       case "block":
       case "debug":
       case "error":
@@ -286353,20 +286171,20 @@ async function getSubscription(_event2, provider) {
       case "network":
       case "pending":
       case "safe": {
-        return { type: _event2, tag: _event2 };
+        return { type: _event, tag: _event };
       }
     }
   }
-  if (isHexString(_event2, 32)) {
-    const hash6 = _event2.toLowerCase();
+  if (isHexString(_event, 32)) {
+    const hash6 = _event.toLowerCase();
     return { type: "transaction", tag: getTag("tx", { hash: hash6 }), hash: hash6 };
   }
-  if (_event2.orphan) {
-    const event = _event2;
+  if (_event.orphan) {
+    const event = _event;
     return { type: "orphan", tag: getTag("orphan", event), filter: copy2(event) };
   }
-  if (_event2.address || _event2.topics) {
-    const event = _event2;
+  if (_event.address || _event.topics) {
+    const event = _event;
     const filter2 = {
       topics: (event.topics || []).map((t48) => {
         if (t48 == null) {
@@ -286402,7 +286220,7 @@ async function getSubscription(_event2, provider) {
     }
     return { filter: filter2, tag: getTag("event", filter2), type: "event" };
   }
-  assertArgument(false, "unknown ProviderEvent", "event", _event2);
+  assertArgument(false, "unknown ProviderEvent", "event", _event);
 }
 function getTime2() {
   return (/* @__PURE__ */ new Date()).getTime();
@@ -286411,63 +286229,61 @@ var defaultOptions = {
   cacheTimeout: 250,
   pollingInterval: 4e3
 };
-var _subs, _plugins2, _pausedState, _destroyed, _networkPromise, _anyNetwork, _performCache, _lastBlockNumber, _nextTimer, _timers, _disableCcipRead, _requestRate, _requestTimes, _options2, _AbstractProvider_instances, getDelay_fn, perform_fn, call_fn, checkNetwork_fn, getAccountValue_fn, getBlock_fn, hasSub_fn, getSub_fn;
 var AbstractProvider = class {
+  #subs;
+  #plugins;
+  // null=unpaused, true=paused+dropWhilePaused, false=paused
+  #pausedState;
+  #destroyed;
+  #networkPromise;
+  #anyNetwork;
+  #performCache;
+  // The most recent block number if running an event or -1 if no "block" event
+  #lastBlockNumber;
+  #nextTimer;
+  #timers;
+  #disableCcipRead;
+  #requestRate;
+  #requestTimes;
+  #options;
   /**
    *  Create a new **AbstractProvider** connected to %%network%%, or
    *  use the various network detection capabilities to discover the
    *  [[Network]] if necessary.
    */
-  constructor(_network3, options) {
-    __privateAdd(this, _AbstractProvider_instances);
-    __privateAdd(this, _subs);
-    __privateAdd(this, _plugins2);
-    // null=unpaused, true=paused+dropWhilePaused, false=paused
-    __privateAdd(this, _pausedState);
-    __privateAdd(this, _destroyed);
-    __privateAdd(this, _networkPromise);
-    __privateAdd(this, _anyNetwork);
-    __privateAdd(this, _performCache);
-    // The most recent block number if running an event or -1 if no "block" event
-    __privateAdd(this, _lastBlockNumber);
-    __privateAdd(this, _nextTimer);
-    __privateAdd(this, _timers);
-    __privateAdd(this, _disableCcipRead);
-    __privateAdd(this, _requestRate);
-    __privateAdd(this, _requestTimes);
-    __privateAdd(this, _options2);
-    __privateSet(this, _options2, Object.assign({}, defaultOptions, options || {}));
-    if (_network3 === "any") {
-      __privateSet(this, _anyNetwork, true);
-      __privateSet(this, _networkPromise, null);
-    } else if (_network3) {
-      const network2 = Network.from(_network3);
-      __privateSet(this, _anyNetwork, false);
-      __privateSet(this, _networkPromise, Promise.resolve(network2));
+  constructor(_network, options) {
+    this.#options = Object.assign({}, defaultOptions, options || {});
+    if (_network === "any") {
+      this.#anyNetwork = true;
+      this.#networkPromise = null;
+    } else if (_network) {
+      const network2 = Network.from(_network);
+      this.#anyNetwork = false;
+      this.#networkPromise = Promise.resolve(network2);
       setTimeout(() => {
         this.emit("network", network2, null);
       }, 0);
     } else {
-      __privateSet(this, _anyNetwork, false);
-      __privateSet(this, _networkPromise, null);
+      this.#anyNetwork = false;
+      this.#networkPromise = null;
     }
-    __privateSet(this, _lastBlockNumber, -1);
-    __privateSet(this, _performCache, /* @__PURE__ */ new Map());
-    __privateSet(this, _subs, /* @__PURE__ */ new Map());
-    __privateSet(this, _plugins2, /* @__PURE__ */ new Map());
-    __privateSet(this, _pausedState, null);
-    __privateSet(this, _destroyed, false);
-    __privateSet(this, _nextTimer, 1);
-    __privateSet(this, _timers, /* @__PURE__ */ new Map());
-    __privateSet(this, _disableCcipRead, false);
-    __privateSet(this, _requestRate, 0);
-    __privateSet(this, _requestTimes, []);
+    this.#lastBlockNumber = -1;
+    this.#performCache = /* @__PURE__ */ new Map();
+    this.#subs = /* @__PURE__ */ new Map();
+    this.#plugins = /* @__PURE__ */ new Map();
+    this.#pausedState = null;
+    this.#destroyed = false;
+    this.#nextTimer = 1;
+    this.#timers = /* @__PURE__ */ new Map();
+    this.#disableCcipRead = false;
+    this.#requestRate = 0;
+    this.#requestTimes = [];
   }
   /**
    *  Limit the number of requests per second. (default: no limit)
    */
   get _requestRate() {
-    const value = __privateGet(this, _requestRate);
+    const value = this.#requestRate;
     if (value == 0) {
       return null;
     }
@@ -286477,10 +286293,10 @@ var AbstractProvider = class {
     if (value == null || value < 0) {
       value = 0;
     }
-    __privateSet(this, _requestRate, getNumber(value));
+    this.#requestRate = getNumber(value);
   }
   get pollingInterval() {
-    return __privateGet(this, _options2).pollingInterval;
+    return this.#options.pollingInterval;
   }
   /**
    *  Returns ``this``, to allow an **AbstractProvider** to implement
@@ -286493,33 +286309,77 @@ var AbstractProvider = class {
    *  Returns all the registered plug-ins.
    */
   get plugins() {
-    return Array.from(__privateGet(this, _plugins2).values());
+    return Array.from(this.#plugins.values());
   }
   /**
    *  Attach a new plug-in.
    */
   attachPlugin(plugin) {
-    if (__privateGet(this, _plugins2).get(plugin.name)) {
+    if (this.#plugins.get(plugin.name)) {
       throw new Error(`cannot replace existing plugin: ${plugin.name} `);
     }
-    __privateGet(this, _plugins2).set(plugin.name, plugin.connect(this));
+    this.#plugins.set(plugin.name, plugin.connect(this));
     return this;
   }
   /**
    *  Get a plugin by name.
    */
   getPlugin(name2) {
-    return __privateGet(this, _plugins2).get(name2) || null;
+    return this.#plugins.get(name2) || null;
   }
   /**
    *  Prevent any CCIP-read operation, regardless of whether requested
    *  in a [[call]] using ``enableCcipRead``.
    */
   get disableCcipRead() {
-    return __privateGet(this, _disableCcipRead);
+    return this.#disableCcipRead;
   }
   set disableCcipRead(value) {
-    __privateSet(this, _disableCcipRead, !!value);
+    this.#disableCcipRead = !!value;
+  }
+  #getDelay() {
+    let requestRate = this.#requestRate;
+    if (requestRate === 0) {
+      return 0;
+    }
+    const requests = this.#requestTimes;
+    const now2 = getTime2();
+    requests.push(now2);
+    const scanTime = now2 - 1e3;
+    while (requests.length && requests[0] < scanTime) {
+      requests.shift();
+    }
+    if (requests.length < requestRate) {
+      return 0;
+    }
+    return requests[0] + 1e3 - now2;
+  }
+  // Shares multiple identical requests made during the same 250ms
+  async #perform(req) {
+    const timeout = this.#options.cacheTimeout;
+    if (timeout < 0) {
+      const delay = this.#getDelay();
+      if (delay) {
+        await stall(delay);
+      }
+      return await this._perform(req);
+    }
+    const tag = getTag(req.method, req);
+    let perform = this.#performCache.get(tag);
+    if (!perform) {
+      const delay = this.#getDelay();
+      if (delay) {
+        await stall(delay);
+      }
+      perform = this._perform(req);
+      this.#performCache.set(tag, perform);
+      setTimeout(() => {
+        if (this.#performCache.get(tag) === perform) {
+          this.#performCache.delete(tag);
+        }
+      }, timeout);
+    }
+    return await perform;
   }
   /**
    *  Resolves to the data for executing the CCIP-read operations.
@@ -286626,9 +286486,9 @@ var AbstractProvider = class {
   }
   // State
   async getBlockNumber() {
-    const blockNumber = getNumber(await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getBlockNumber" }), "%response");
-    if (__privateGet(this, _lastBlockNumber) >= 0) {
-      __privateSet(this, _lastBlockNumber, blockNumber);
+    const blockNumber = getNumber(await this.#perform({ method: "getBlockNumber" }), "%response");
+    if (this.#lastBlockNumber >= 0) {
+      this.#lastBlockNumber = blockNumber;
     }
     return blockNumber;
   }
@@ -286670,8 +286530,8 @@ var AbstractProvider = class {
       if (blockTag >= 0) {
         return toQuantity(blockTag);
       }
-      if (__privateGet(this, _lastBlockNumber) >= 0) {
-        return toQuantity(__privateGet(this, _lastBlockNumber) + blockTag);
+      if (this.#lastBlockNumber >= 0) {
+        return toQuantity(this.#lastBlockNumber + blockTag);
       }
       return this.getBlockNumber().then((b16) => toQuantity(b16 + blockTag));
     }
@@ -286758,8 +286618,8 @@ var AbstractProvider = class {
    *  any ENS names or [[Addressable]] and returning if already a valid
    *  transaction.
    */
-  _getTransactionRequest(_request3) {
-    const request2 = copyRequest(_request3);
+  _getTransactionRequest(_request) {
+    const request2 = copyRequest(_request);
     const promises = [];
     ["to", "from"].forEach((key) => {
       if (request2[key] == null) {
@@ -286793,33 +286653,33 @@ var AbstractProvider = class {
     return request2;
   }
   async getNetwork() {
-    if (__privateGet(this, _networkPromise) == null) {
+    if (this.#networkPromise == null) {
       const detectNetwork = (async () => {
         try {
           const network2 = await this._detectNetwork();
           this.emit("network", network2, null);
           return network2;
         } catch (error2) {
-          if (__privateGet(this, _networkPromise) === detectNetwork) {
-            __privateSet(this, _networkPromise, null);
+          if (this.#networkPromise === detectNetwork) {
+            this.#networkPromise = null;
           }
           throw error2;
         }
       })();
-      __privateSet(this, _networkPromise, detectNetwork);
+      this.#networkPromise = detectNetwork;
       return (await detectNetwork).clone();
     }
-    const networkPromise = __privateGet(this, _networkPromise);
+    const networkPromise = this.#networkPromise;
     const [expected, actual] = await Promise.all([
       networkPromise,
       this._detectNetwork()
       // The actual connected network
     ]);
     if (expected.chainId !== actual.chainId) {
-      if (__privateGet(this, _anyNetwork)) {
+      if (this.#anyNetwork) {
         this.emit("network", actual, expected);
-        if (__privateGet(this, _networkPromise) === networkPromise) {
-          __privateSet(this, _networkPromise, Promise.resolve(actual));
+        if (this.#networkPromise === networkPromise) {
+          this.#networkPromise = Promise.resolve(actual);
         }
       } else {
         assert(false, `network changed: ${expected.chainId} => ${actual.chainId} `, "NETWORK_ERROR", {
@@ -286833,10 +286693,10 @@ var AbstractProvider = class {
     const network2 = await this.getNetwork();
     const getFeeDataFunc = async () => {
       const { _block, gasPrice, priorityFee } = await resolveProperties({
-        _block: __privateMethod(this, _AbstractProvider_instances, getBlock_fn).call(this, "latest", false),
+        _block: this.#getBlock("latest", false),
         gasPrice: (async () => {
           try {
-            const value = await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getGasPrice" });
+            const value = await this.#perform({ method: "getGasPrice" });
             return getBigInt(value, "%response");
           } catch (error2) {
           }
@@ -286844,7 +286704,7 @@ var AbstractProvider = class {
         })(),
         priorityFee: (async () => {
           try {
-            const value = await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getPriorityFee" });
+            const value = await this.#perform({ method: "getPriorityFee" });
             return getBigInt(value, "%response");
           } catch (error2) {
           }
@@ -286873,30 +286733,107 @@ var AbstractProvider = class {
     if (isPromise(tx)) {
       tx = await tx;
     }
-    return getBigInt(await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, {
+    return getBigInt(await this.#perform({
       method: "estimateGas",
       transaction: tx
     }), "%response");
+  }
+  async #call(tx, blockTag, attempt) {
+    assert(attempt < MAX_CCIP_REDIRECTS, "CCIP read exceeded maximum redirections", "OFFCHAIN_FAULT", {
+      reason: "TOO_MANY_REDIRECTS",
+      transaction: Object.assign({}, tx, { blockTag, enableCcipRead: true })
+    });
+    const transaction = copyRequest(tx);
+    try {
+      const delay = this.#getDelay();
+      if (delay) {
+        await stall(delay);
+      }
+      return hexlify(await this._perform({ method: "call", transaction, blockTag }));
+    } catch (error2) {
+      if (!this.disableCcipRead && isCallException(error2) && error2.data && attempt >= 0 && blockTag === "latest" && transaction.to != null && dataSlice(error2.data, 0, 4) === "0x556f1830") {
+        const data = error2.data;
+        const txSender = await resolveAddress(transaction.to, this);
+        let ccipArgs;
+        try {
+          ccipArgs = parseOffchainLookup(dataSlice(error2.data, 4));
+        } catch (error3) {
+          assert(false, error3.message, "OFFCHAIN_FAULT", {
+            reason: "BAD_DATA",
+            transaction,
+            info: { data }
+          });
+        }
+        assert(ccipArgs.sender.toLowerCase() === txSender.toLowerCase(), "CCIP Read sender mismatch", "CALL_EXCEPTION", {
+          action: "call",
+          data,
+          reason: "OffchainLookup",
+          transaction,
+          invocation: null,
+          revert: {
+            signature: "OffchainLookup(address,string[],bytes,bytes4,bytes)",
+            name: "OffchainLookup",
+            args: ccipArgs.errorArgs
+          }
+        });
+        const ccipResult = await this.ccipReadFetch(transaction, ccipArgs.calldata, ccipArgs.urls);
+        assert(ccipResult != null, "CCIP Read failed to fetch data", "OFFCHAIN_FAULT", {
+          reason: "FETCH_FAILED",
+          transaction,
+          info: { data: error2.data, errorArgs: ccipArgs.errorArgs }
+        });
+        const tx2 = {
+          to: txSender,
+          data: concat([ccipArgs.selector, encodeBytes([ccipResult, ccipArgs.extraData])])
+        };
+        this.emit("debug", { action: "sendCcipReadCall", transaction: tx2 });
+        try {
+          const result = await this.#call(tx2, blockTag, attempt + 1);
+          this.emit("debug", { action: "receiveCcipReadCallResult", transaction: Object.assign({}, tx2), result });
+          return result;
+        } catch (error3) {
+          this.emit("debug", { action: "receiveCcipReadCallError", transaction: Object.assign({}, tx2), error: error3 });
+          throw error3;
+        }
+      }
+      throw error2;
+    }
+  }
+  async #checkNetwork(promise) {
+    const { value } = await resolveProperties({
+      network: this.getNetwork(),
+      value: promise
+    });
+    return value;
   }
   async call(_tx) {
     const { tx, blockTag } = await resolveProperties({
       tx: this._getTransactionRequest(_tx),
       blockTag: this._getBlockTag(_tx.blockTag)
     });
-    return await __privateMethod(this, _AbstractProvider_instances, checkNetwork_fn).call(this, __privateMethod(this, _AbstractProvider_instances, call_fn).call(this, tx, blockTag, _tx.enableCcipRead ? 0 : -1));
+    return await this.#checkNetwork(this.#call(tx, blockTag, _tx.enableCcipRead ? 0 : -1));
+  }
+  // Account
+  async #getAccountValue(request2, _address, _blockTag) {
+    let address = this._getAddress(_address);
+    let blockTag = this._getBlockTag(_blockTag);
+    if (typeof address !== "string" || typeof blockTag !== "string") {
+      [address, blockTag] = await Promise.all([address, blockTag]);
+    }
+    return await this.#checkNetwork(this.#perform(Object.assign(request2, { address, blockTag })));
   }
   async getBalance(address, blockTag) {
-    return getBigInt(await __privateMethod(this, _AbstractProvider_instances, getAccountValue_fn).call(this, { method: "getBalance" }, address, blockTag), "%response");
+    return getBigInt(await this.#getAccountValue({ method: "getBalance" }, address, blockTag), "%response");
   }
   async getTransactionCount(address, blockTag) {
-    return getNumber(await __privateMethod(this, _AbstractProvider_instances, getAccountValue_fn).call(this, { method: "getTransactionCount" }, address, blockTag), "%response");
+    return getNumber(await this.#getAccountValue({ method: "getTransactionCount" }, address, blockTag), "%response");
   }
   async getCode(address, blockTag) {
-    return hexlify(await __privateMethod(this, _AbstractProvider_instances, getAccountValue_fn).call(this, { method: "getCode" }, address, blockTag));
+    return hexlify(await this.#getAccountValue({ method: "getCode" }, address, blockTag));
   }
   async getStorage(address, _position, blockTag) {
     const position = getBigInt(_position, "position");
-    return hexlify(await __privateMethod(this, _AbstractProvider_instances, getAccountValue_fn).call(this, { method: "getStorage", position }, address, blockTag));
+    return hexlify(await this.#getAccountValue({ method: "getStorage", position }, address, blockTag));
   }
   // Write
   async broadcastTransaction(signedTx) {
@@ -286914,11 +286851,29 @@ var AbstractProvider = class {
     }
     return this._wrapTransactionResponse(tx, network2).replaceableTransaction(blockNumber);
   }
+  async #getBlock(block2, includeTransactions) {
+    if (isHexString(block2, 32)) {
+      return await this.#perform({
+        method: "getBlock",
+        blockHash: block2,
+        includeTransactions
+      });
+    }
+    let blockTag = this._getBlockTag(block2);
+    if (typeof blockTag !== "string") {
+      blockTag = await blockTag;
+    }
+    return await this.#perform({
+      method: "getBlock",
+      blockTag,
+      includeTransactions
+    });
+  }
   // Queries
   async getBlock(block2, prefetchTxs) {
     const { network: network2, params } = await resolveProperties({
       network: this.getNetwork(),
-      params: __privateMethod(this, _AbstractProvider_instances, getBlock_fn).call(this, block2, !!prefetchTxs)
+      params: this.#getBlock(block2, !!prefetchTxs)
     });
     if (params == null) {
       return null;
@@ -286928,7 +286883,7 @@ var AbstractProvider = class {
   async getTransaction(hash6) {
     const { network: network2, params } = await resolveProperties({
       network: this.getNetwork(),
-      params: __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getTransaction", hash: hash6 })
+      params: this.#perform({ method: "getTransaction", hash: hash6 })
     });
     if (params == null) {
       return null;
@@ -286938,13 +286893,13 @@ var AbstractProvider = class {
   async getTransactionReceipt(hash6) {
     const { network: network2, params } = await resolveProperties({
       network: this.getNetwork(),
-      params: __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getTransactionReceipt", hash: hash6 })
+      params: this.#perform({ method: "getTransactionReceipt", hash: hash6 })
     });
     if (params == null) {
       return null;
     }
     if (params.gasPrice == null && params.effectiveGasPrice == null) {
-      const tx = await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getTransaction", hash: hash6 });
+      const tx = await this.#perform({ method: "getTransaction", hash: hash6 });
       if (tx == null) {
         throw new Error("report this; could not find tx or effectiveGasPrice");
       }
@@ -286955,7 +286910,7 @@ var AbstractProvider = class {
   async getTransactionResult(hash6) {
     const { result } = await resolveProperties({
       network: this.getNetwork(),
-      result: __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getTransactionResult", hash: hash6 })
+      result: this.#perform({ method: "getTransactionResult", hash: hash6 })
     });
     if (result == null) {
       return null;
@@ -286963,14 +286918,14 @@ var AbstractProvider = class {
     return hexlify(result);
   }
   // Bloom-filter Queries
-  async getLogs(_filter5) {
-    let filter2 = this._getFilter(_filter5);
+  async getLogs(_filter) {
+    let filter2 = this._getFilter(_filter);
     if (isPromise(filter2)) {
       filter2 = await filter2;
     }
     const { network: network2, params } = await resolveProperties({
       network: this.getNetwork(),
-      params: __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, { method: "getLogs", filter: filter2 })
+      params: this.#perform({ method: "getLogs", filter: filter2 })
     });
     return params.map((p17) => this._wrapLog(p17, network2));
   }
@@ -287047,14 +287002,14 @@ var AbstractProvider = class {
    *  Clear a timer created using the [[_setTimeout]] method.
    */
   _clearTimeout(timerId) {
-    const timer = __privateGet(this, _timers).get(timerId);
+    const timer = this.#timers.get(timerId);
     if (!timer) {
       return;
     }
     if (timer.timer) {
       clearTimeout(timer.timer);
     }
-    __privateGet(this, _timers).delete(timerId);
+    this.#timers.delete(timerId);
   }
   /**
    *  Create a timer that will execute %%func%% after at least %%timeout%%
@@ -287068,16 +287023,16 @@ var AbstractProvider = class {
     if (timeout == null) {
       timeout = 0;
     }
-    const timerId = __privateWrapper(this, _nextTimer)._++;
+    const timerId = this.#nextTimer++;
     const func = () => {
-      __privateGet(this, _timers).delete(timerId);
+      this.#timers.delete(timerId);
       _func();
     };
     if (this.paused) {
-      __privateGet(this, _timers).set(timerId, { timer: null, func, time: timeout });
+      this.#timers.set(timerId, { timer: null, func, time: timeout });
     } else {
       const timer = setTimeout(func, timeout);
-      __privateGet(this, _timers).set(timerId, { timer, func, time: getTime2() });
+      this.#timers.set(timerId, { timer, func, time: getTime2() });
     }
     return timerId;
   }
@@ -287085,7 +287040,7 @@ var AbstractProvider = class {
    *  Perform %%func%% on each subscriber.
    */
   _forEachSubscriber(func) {
-    for (const sub of __privateGet(this, _subs).values()) {
+    for (const sub of this.#subs.values()) {
       func(sub.subscriber);
     }
   }
@@ -287126,7 +287081,7 @@ var AbstractProvider = class {
    *  to swap in a [[PollingEventSubscriber]].
    */
   _recoverSubscriber(oldSub, newSub) {
-    for (const sub of __privateGet(this, _subs).values()) {
+    for (const sub of this.#subs.values()) {
       if (sub.subscriber === oldSub) {
         if (sub.started) {
           sub.subscriber.stop();
@@ -287135,39 +287090,59 @@ var AbstractProvider = class {
         if (sub.started) {
           newSub.start();
         }
-        if (__privateGet(this, _pausedState) != null) {
-          newSub.pause(__privateGet(this, _pausedState));
+        if (this.#pausedState != null) {
+          newSub.pause(this.#pausedState);
         }
         break;
       }
     }
   }
+  async #hasSub(event, emitArgs) {
+    let sub = await getSubscription(event, this);
+    if (sub.type === "event" && emitArgs && emitArgs.length > 0 && emitArgs[0].removed === true) {
+      sub = await getSubscription({ orphan: "drop-log", log: emitArgs[0] }, this);
+    }
+    return this.#subs.get(sub.tag) || null;
+  }
+  async #getSub(event) {
+    const subscription = await getSubscription(event, this);
+    const tag = subscription.tag;
+    let sub = this.#subs.get(tag);
+    if (!sub) {
+      const subscriber = this._getSubscriber(subscription);
+      const addressableMap = /* @__PURE__ */ new WeakMap();
+      const nameMap = /* @__PURE__ */ new Map();
+      sub = { subscriber, tag, addressableMap, nameMap, started: false, listeners: [] };
+      this.#subs.set(tag, sub);
+    }
+    return sub;
+  }
   async on(event, listener) {
-    const sub = await __privateMethod(this, _AbstractProvider_instances, getSub_fn).call(this, event);
+    const sub = await this.#getSub(event);
     sub.listeners.push({ listener, once: false });
     if (!sub.started) {
       sub.subscriber.start();
       sub.started = true;
-      if (__privateGet(this, _pausedState) != null) {
-        sub.subscriber.pause(__privateGet(this, _pausedState));
+      if (this.#pausedState != null) {
+        sub.subscriber.pause(this.#pausedState);
       }
     }
     return this;
   }
   async once(event, listener) {
-    const sub = await __privateMethod(this, _AbstractProvider_instances, getSub_fn).call(this, event);
+    const sub = await this.#getSub(event);
     sub.listeners.push({ listener, once: true });
     if (!sub.started) {
       sub.subscriber.start();
       sub.started = true;
-      if (__privateGet(this, _pausedState) != null) {
-        sub.subscriber.pause(__privateGet(this, _pausedState));
+      if (this.#pausedState != null) {
+        sub.subscriber.pause(this.#pausedState);
       }
     }
     return this;
   }
   async emit(event, ...args) {
-    const sub = await __privateMethod(this, _AbstractProvider_instances, hasSub_fn).call(this, event, args);
+    const sub = await this.#hasSub(event, args);
     if (!sub || sub.listeners.length === 0) {
       return false;
     }
@@ -287185,40 +287160,40 @@ var AbstractProvider = class {
       if (sub.started) {
         sub.subscriber.stop();
       }
-      __privateGet(this, _subs).delete(sub.tag);
+      this.#subs.delete(sub.tag);
     }
     return count > 0;
   }
   async listenerCount(event) {
     if (event) {
-      const sub = await __privateMethod(this, _AbstractProvider_instances, hasSub_fn).call(this, event);
+      const sub = await this.#hasSub(event);
       if (!sub) {
         return 0;
       }
       return sub.listeners.length;
     }
     let total = 0;
-    for (const { listeners } of __privateGet(this, _subs).values()) {
+    for (const { listeners } of this.#subs.values()) {
       total += listeners.length;
     }
     return total;
   }
   async listeners(event) {
     if (event) {
-      const sub = await __privateMethod(this, _AbstractProvider_instances, hasSub_fn).call(this, event);
+      const sub = await this.#hasSub(event);
       if (!sub) {
         return [];
       }
       return sub.listeners.map(({ listener }) => listener);
     }
     let result = [];
-    for (const { listeners } of __privateGet(this, _subs).values()) {
+    for (const { listeners } of this.#subs.values()) {
       result = result.concat(listeners.map(({ listener }) => listener));
     }
     return result;
   }
   async off(event, listener) {
-    const sub = await __privateMethod(this, _AbstractProvider_instances, hasSub_fn).call(this, event);
+    const sub = await this.#hasSub(event);
     if (!sub) {
       return this;
     }
@@ -287232,23 +287207,23 @@ var AbstractProvider = class {
       if (sub.started) {
         sub.subscriber.stop();
       }
-      __privateGet(this, _subs).delete(sub.tag);
+      this.#subs.delete(sub.tag);
     }
     return this;
   }
   async removeAllListeners(event) {
     if (event) {
-      const { tag, started, subscriber } = await __privateMethod(this, _AbstractProvider_instances, getSub_fn).call(this, event);
+      const { tag, started, subscriber } = await this.#getSub(event);
       if (started) {
         subscriber.stop();
       }
-      __privateGet(this, _subs).delete(tag);
+      this.#subs.delete(tag);
     } else {
-      for (const [tag, { started, subscriber }] of __privateGet(this, _subs)) {
+      for (const [tag, { started, subscriber }] of this.#subs) {
         if (started) {
           subscriber.stop();
         }
-        __privateGet(this, _subs).delete(tag);
+        this.#subs.delete(tag);
       }
     }
     return this;
@@ -287269,7 +287244,7 @@ var AbstractProvider = class {
    *  the provider.
    */
   get destroyed() {
-    return __privateGet(this, _destroyed);
+    return this.#destroyed;
   }
   /**
    *  Sub-classes may use this to shutdown any sockets or release their
@@ -287279,10 +287254,10 @@ var AbstractProvider = class {
    */
   destroy() {
     this.removeAllListeners();
-    for (const timerId of __privateGet(this, _timers).keys()) {
+    for (const timerId of this.#timers.keys()) {
       this._clearTimeout(timerId);
     }
-    __privateSet(this, _destroyed, true);
+    this.#destroyed = true;
   }
   /**
    *  Whether the provider is currently paused.
@@ -287296,7 +287271,7 @@ var AbstractProvider = class {
    *  provider is unpaused.
    */
   get paused() {
-    return __privateGet(this, _pausedState) != null;
+    return this.#pausedState != null;
   }
   set paused(pause) {
     if (!!pause === this.paused) {
@@ -287314,9 +287289,9 @@ var AbstractProvider = class {
    *  the provider is unpaused.
    */
   pause(dropWhilePaused) {
-    __privateSet(this, _lastBlockNumber, -1);
-    if (__privateGet(this, _pausedState) != null) {
-      if (__privateGet(this, _pausedState) == !!dropWhilePaused) {
+    this.#lastBlockNumber = -1;
+    if (this.#pausedState != null) {
+      if (this.#pausedState == !!dropWhilePaused) {
         return;
       }
       assert(false, "cannot change pause type; resume first", "UNSUPPORTED_OPERATION", {
@@ -287324,8 +287299,8 @@ var AbstractProvider = class {
       });
     }
     this._forEachSubscriber((s27) => s27.pause(dropWhilePaused));
-    __privateSet(this, _pausedState, !!dropWhilePaused);
-    for (const timer of __privateGet(this, _timers).values()) {
+    this.#pausedState = !!dropWhilePaused;
+    for (const timer of this.#timers.values()) {
       if (timer.timer) {
         clearTimeout(timer.timer);
       }
@@ -287336,12 +287311,12 @@ var AbstractProvider = class {
    *  Resume the provider.
    */
   resume() {
-    if (__privateGet(this, _pausedState) == null) {
+    if (this.#pausedState == null) {
       return;
     }
     this._forEachSubscriber((s27) => s27.resume());
-    __privateSet(this, _pausedState, null);
-    for (const timer of __privateGet(this, _timers).values()) {
+    this.#pausedState = null;
+    for (const timer of this.#timers.values()) {
       let timeout = timer.time;
       if (timeout < 0) {
         timeout = 0;
@@ -287350,178 +287325,6 @@ var AbstractProvider = class {
       setTimeout(timer.func, timeout);
     }
   }
-};
-_subs = new WeakMap();
-_plugins2 = new WeakMap();
-_pausedState = new WeakMap();
-_destroyed = new WeakMap();
-_networkPromise = new WeakMap();
-_anyNetwork = new WeakMap();
-_performCache = new WeakMap();
-_lastBlockNumber = new WeakMap();
-_nextTimer = new WeakMap();
-_timers = new WeakMap();
-_disableCcipRead = new WeakMap();
-_requestRate = new WeakMap();
-_requestTimes = new WeakMap();
-_options2 = new WeakMap();
-_AbstractProvider_instances = new WeakSet();
-getDelay_fn = function() {
-  let requestRate = __privateGet(this, _requestRate);
-  if (requestRate === 0) {
-    return 0;
-  }
-  const requests = __privateGet(this, _requestTimes);
-  const now2 = getTime2();
-  requests.push(now2);
-  const scanTime = now2 - 1e3;
-  while (requests.length && requests[0] < scanTime) {
-    requests.shift();
-  }
-  if (requests.length < requestRate) {
-    return 0;
-  }
-  return requests[0] + 1e3 - now2;
-};
-perform_fn = async function(req) {
-  const timeout = __privateGet(this, _options2).cacheTimeout;
-  if (timeout < 0) {
-    const delay = __privateMethod(this, _AbstractProvider_instances, getDelay_fn).call(this);
-    if (delay) {
-      await stall(delay);
-    }
-    return await this._perform(req);
-  }
-  const tag = getTag(req.method, req);
-  let perform = __privateGet(this, _performCache).get(tag);
-  if (!perform) {
-    const delay = __privateMethod(this, _AbstractProvider_instances, getDelay_fn).call(this);
-    if (delay) {
-      await stall(delay);
-    }
-    perform = this._perform(req);
-    __privateGet(this, _performCache).set(tag, perform);
-    setTimeout(() => {
-      if (__privateGet(this, _performCache).get(tag) === perform) {
-        __privateGet(this, _performCache).delete(tag);
-      }
-    }, timeout);
-  }
-  return await perform;
-};
-call_fn = async function(tx, blockTag, attempt) {
-  assert(attempt < MAX_CCIP_REDIRECTS, "CCIP read exceeded maximum redirections", "OFFCHAIN_FAULT", {
-    reason: "TOO_MANY_REDIRECTS",
-    transaction: Object.assign({}, tx, { blockTag, enableCcipRead: true })
-  });
-  const transaction = copyRequest(tx);
-  try {
-    const delay = __privateMethod(this, _AbstractProvider_instances, getDelay_fn).call(this);
-    if (delay) {
-      await stall(delay);
-    }
-    return hexlify(await this._perform({ method: "call", transaction, blockTag }));
-  } catch (error2) {
-    if (!this.disableCcipRead && isCallException(error2) && error2.data && attempt >= 0 && blockTag === "latest" && transaction.to != null && dataSlice(error2.data, 0, 4) === "0x556f1830") {
-      const data = error2.data;
-      const txSender = await resolveAddress(transaction.to, this);
-      let ccipArgs;
-      try {
-        ccipArgs = parseOffchainLookup(dataSlice(error2.data, 4));
-      } catch (error3) {
-        assert(false, error3.message, "OFFCHAIN_FAULT", {
-          reason: "BAD_DATA",
-          transaction,
-          info: { data }
-        });
-      }
-      assert(ccipArgs.sender.toLowerCase() === txSender.toLowerCase(), "CCIP Read sender mismatch", "CALL_EXCEPTION", {
-        action: "call",
-        data,
-        reason: "OffchainLookup",
-        transaction,
-        invocation: null,
-        revert: {
-          signature: "OffchainLookup(address,string[],bytes,bytes4,bytes)",
-          name: "OffchainLookup",
-          args: ccipArgs.errorArgs
-        }
-      });
-      const ccipResult = await this.ccipReadFetch(transaction, ccipArgs.calldata, ccipArgs.urls);
-      assert(ccipResult != null, "CCIP Read failed to fetch data", "OFFCHAIN_FAULT", {
-        reason: "FETCH_FAILED",
-        transaction,
-        info: { data: error2.data, errorArgs: ccipArgs.errorArgs }
-      });
-      const tx2 = {
-        to: txSender,
-        data: concat([ccipArgs.selector, encodeBytes([ccipResult, ccipArgs.extraData])])
-      };
-      this.emit("debug", { action: "sendCcipReadCall", transaction: tx2 });
-      try {
-        const result = await __privateMethod(this, _AbstractProvider_instances, call_fn).call(this, tx2, blockTag, attempt + 1);
-        this.emit("debug", { action: "receiveCcipReadCallResult", transaction: Object.assign({}, tx2), result });
-        return result;
-      } catch (error3) {
-        this.emit("debug", { action: "receiveCcipReadCallError", transaction: Object.assign({}, tx2), error: error3 });
-        throw error3;
-      }
-    }
-    throw error2;
-  }
-};
-checkNetwork_fn = async function(promise) {
-  const { value } = await resolveProperties({
-    network: this.getNetwork(),
-    value: promise
-  });
-  return value;
-};
-getAccountValue_fn = async function(request2, _address, _blockTag) {
-  let address = this._getAddress(_address);
-  let blockTag = this._getBlockTag(_blockTag);
-  if (typeof address !== "string" || typeof blockTag !== "string") {
-    [address, blockTag] = await Promise.all([address, blockTag]);
-  }
-  return await __privateMethod(this, _AbstractProvider_instances, checkNetwork_fn).call(this, __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, Object.assign(request2, { address, blockTag })));
-};
-getBlock_fn = async function(block2, includeTransactions) {
-  if (isHexString(block2, 32)) {
-    return await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, {
-      method: "getBlock",
-      blockHash: block2,
-      includeTransactions
-    });
-  }
-  let blockTag = this._getBlockTag(block2);
-  if (typeof blockTag !== "string") {
-    blockTag = await blockTag;
-  }
-  return await __privateMethod(this, _AbstractProvider_instances, perform_fn).call(this, {
-    method: "getBlock",
-    blockTag,
-    includeTransactions
-  });
-};
-hasSub_fn = async function(event, emitArgs) {
-  let sub = await getSubscription(event, this);
-  if (sub.type === "event" && emitArgs && emitArgs.length > 0 && emitArgs[0].removed === true) {
-    sub = await getSubscription({ orphan: "drop-log", log: emitArgs[0] }, this);
-  }
-  return __privateGet(this, _subs).get(sub.tag) || null;
-};
-getSub_fn = async function(event) {
-  const subscription = await getSubscription(event, this);
-  const tag = subscription.tag;
-  let sub = __privateGet(this, _subs).get(tag);
-  if (!sub) {
-    const subscriber = this._getSubscriber(subscription);
-    const addressableMap = /* @__PURE__ */ new WeakMap();
-    const nameMap = /* @__PURE__ */ new Map();
-    sub = { subscriber, tag, addressableMap, nameMap, started: false, listeners: [] };
-    __privateGet(this, _subs).set(tag, sub);
-  }
-  return sub;
 };
 function _parseString(result, start) {
   try {
@@ -287602,8 +287405,8 @@ function parseOffchainLookup(data) {
     const urlsOffset = getNumber(dataSlice(data, 32, 64));
     const urlsLength = getNumber(dataSlice(data, urlsOffset, urlsOffset + 32));
     const urlsData = dataSlice(data, urlsOffset + 32);
-    for (let u35 = 0; u35 < urlsLength; u35++) {
-      const url = _parseString(urlsData, u35 * 32);
+    for (let u37 = 0; u37 < urlsLength; u37++) {
+      const url = _parseString(urlsData, u37 * 32);
       if (url == null) {
         throw new Error("abort");
       }
@@ -287673,13 +287476,13 @@ async function populate(signer, tx) {
 }
 var AbstractSigner = class {
   /**
+   *  The provider this signer is connected to.
+   */
+  provider;
+  /**
    *  Creates a new Signer connected to %%provider%%.
    */
   constructor(provider) {
-    /**
-     *  The provider this signer is connected to.
-     */
-    __publicField(this, "provider");
     defineProperties(this, { provider: provider || null });
   }
   async getNonce(blockTag) {
@@ -287799,19 +287602,17 @@ var AbstractSigner = class {
     assert(false, "authorization not implemented for this signer", "UNSUPPORTED_OPERATION", { operation: "authorize" });
   }
 };
-var _VoidSigner_instances, throwUnsupported_fn;
-var _VoidSigner = class _VoidSigner extends AbstractSigner {
+var VoidSigner = class _VoidSigner extends AbstractSigner {
+  /**
+   *  The signer address.
+   */
+  address;
   /**
    *  Creates a new **VoidSigner** with %%address%% attached to
    *  %%provider%%.
    */
   constructor(address, provider) {
     super(provider);
-    __privateAdd(this, _VoidSigner_instances);
-    /**
-     *  The signer address.
-     */
-    __publicField(this, "address");
     defineProperties(this, { address });
   }
   async getAddress() {
@@ -287820,21 +287621,19 @@ var _VoidSigner = class _VoidSigner extends AbstractSigner {
   connect(provider) {
     return new _VoidSigner(this.address, provider);
   }
+  #throwUnsupported(suffix, operation) {
+    assert(false, `VoidSigner cannot sign ${suffix}`, "UNSUPPORTED_OPERATION", { operation });
+  }
   async signTransaction(tx) {
-    __privateMethod(this, _VoidSigner_instances, throwUnsupported_fn).call(this, "transactions", "signTransaction");
+    this.#throwUnsupported("transactions", "signTransaction");
   }
   async signMessage(message) {
-    __privateMethod(this, _VoidSigner_instances, throwUnsupported_fn).call(this, "messages", "signMessage");
+    this.#throwUnsupported("messages", "signMessage");
   }
   async signTypedData(domain, types3, value) {
-    __privateMethod(this, _VoidSigner_instances, throwUnsupported_fn).call(this, "typed-data", "signTypedData");
+    this.#throwUnsupported("typed-data", "signTypedData");
   }
 };
-_VoidSigner_instances = new WeakSet();
-throwUnsupported_fn = function(suffix, operation) {
-  assert(false, `VoidSigner cannot sign ${suffix}`, "UNSUPPORTED_OPERATION", { operation });
-};
-var VoidSigner = _VoidSigner;
 
 // ../node_modules/ethers/lib.esm/providers/community.js
 var shown = /* @__PURE__ */ new Set();
@@ -287861,27 +287660,25 @@ function showThrottleMessage(service) {
 function copy3(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
-var _provider4, _filterIdPromise, _poller3, _running3, _network, _hault, _FilterIdSubscriber_instances, poll_fn3, teardown_fn;
 var FilterIdSubscriber = class {
+  #provider;
+  #filterIdPromise;
+  #poller;
+  #running;
+  #network;
+  #hault;
   /**
    *  Creates a new **FilterIdSubscriber** which will used [[_subscribe]]
    *  and [[_emitResults]] to setup the subscription and provide the event
    *  to the %%provider%%.
    */
   constructor(provider) {
-    __privateAdd(this, _FilterIdSubscriber_instances);
-    __privateAdd(this, _provider4);
-    __privateAdd(this, _filterIdPromise);
-    __privateAdd(this, _poller3);
-    __privateAdd(this, _running3);
-    __privateAdd(this, _network);
-    __privateAdd(this, _hault);
-    __privateSet(this, _provider4, provider);
-    __privateSet(this, _filterIdPromise, null);
-    __privateSet(this, _poller3, __privateMethod(this, _FilterIdSubscriber_instances, poll_fn3).bind(this));
-    __privateSet(this, _running3, false);
-    __privateSet(this, _network, null);
-    __privateSet(this, _hault, false);
+    this.#provider = provider;
+    this.#filterIdPromise = null;
+    this.#poller = this.#poll.bind(this);
+    this.#running = false;
+    this.#network = null;
+    this.#hault = false;
   }
   /**
    *  Sub-classes **must** override this to begin the subscription.
@@ -287901,111 +287698,102 @@ var FilterIdSubscriber = class {
   _recover(provider) {
     throw new Error("subclasses must override this");
   }
+  async #poll(blockNumber) {
+    try {
+      if (this.#filterIdPromise == null) {
+        this.#filterIdPromise = this._subscribe(this.#provider);
+      }
+      let filterId = null;
+      try {
+        filterId = await this.#filterIdPromise;
+      } catch (error2) {
+        if (!isError(error2, "UNSUPPORTED_OPERATION") || error2.operation !== "eth_newFilter") {
+          throw error2;
+        }
+      }
+      if (filterId == null) {
+        this.#filterIdPromise = null;
+        this.#provider._recoverSubscriber(this, this._recover(this.#provider));
+        return;
+      }
+      const network2 = await this.#provider.getNetwork();
+      if (!this.#network) {
+        this.#network = network2;
+      }
+      if (this.#network.chainId !== network2.chainId) {
+        throw new Error("chaid changed");
+      }
+      if (this.#hault) {
+        return;
+      }
+      const result = await this.#provider.send("eth_getFilterChanges", [filterId]);
+      await this._emitResults(this.#provider, result);
+    } catch (error2) {
+      console.log("@TODO", error2);
+    }
+    this.#provider.once("block", this.#poller);
+  }
+  #teardown() {
+    const filterIdPromise = this.#filterIdPromise;
+    if (filterIdPromise) {
+      this.#filterIdPromise = null;
+      filterIdPromise.then((filterId) => {
+        if (this.#provider.destroyed) {
+          return;
+        }
+        this.#provider.send("eth_uninstallFilter", [filterId]);
+      });
+    }
+  }
   start() {
-    if (__privateGet(this, _running3)) {
+    if (this.#running) {
       return;
     }
-    __privateSet(this, _running3, true);
-    __privateMethod(this, _FilterIdSubscriber_instances, poll_fn3).call(this, -2);
+    this.#running = true;
+    this.#poll(-2);
   }
   stop() {
-    if (!__privateGet(this, _running3)) {
+    if (!this.#running) {
       return;
     }
-    __privateSet(this, _running3, false);
-    __privateSet(this, _hault, true);
-    __privateMethod(this, _FilterIdSubscriber_instances, teardown_fn).call(this);
-    __privateGet(this, _provider4).off("block", __privateGet(this, _poller3));
+    this.#running = false;
+    this.#hault = true;
+    this.#teardown();
+    this.#provider.off("block", this.#poller);
   }
   pause(dropWhilePaused) {
     if (dropWhilePaused) {
-      __privateMethod(this, _FilterIdSubscriber_instances, teardown_fn).call(this);
+      this.#teardown();
     }
-    __privateGet(this, _provider4).off("block", __privateGet(this, _poller3));
+    this.#provider.off("block", this.#poller);
   }
   resume() {
     this.start();
   }
 };
-_provider4 = new WeakMap();
-_filterIdPromise = new WeakMap();
-_poller3 = new WeakMap();
-_running3 = new WeakMap();
-_network = new WeakMap();
-_hault = new WeakMap();
-_FilterIdSubscriber_instances = new WeakSet();
-poll_fn3 = async function(blockNumber) {
-  try {
-    if (__privateGet(this, _filterIdPromise) == null) {
-      __privateSet(this, _filterIdPromise, this._subscribe(__privateGet(this, _provider4)));
-    }
-    let filterId = null;
-    try {
-      filterId = await __privateGet(this, _filterIdPromise);
-    } catch (error2) {
-      if (!isError(error2, "UNSUPPORTED_OPERATION") || error2.operation !== "eth_newFilter") {
-        throw error2;
-      }
-    }
-    if (filterId == null) {
-      __privateSet(this, _filterIdPromise, null);
-      __privateGet(this, _provider4)._recoverSubscriber(this, this._recover(__privateGet(this, _provider4)));
-      return;
-    }
-    const network2 = await __privateGet(this, _provider4).getNetwork();
-    if (!__privateGet(this, _network)) {
-      __privateSet(this, _network, network2);
-    }
-    if (__privateGet(this, _network).chainId !== network2.chainId) {
-      throw new Error("chaid changed");
-    }
-    if (__privateGet(this, _hault)) {
-      return;
-    }
-    const result = await __privateGet(this, _provider4).send("eth_getFilterChanges", [filterId]);
-    await this._emitResults(__privateGet(this, _provider4), result);
-  } catch (error2) {
-    console.log("@TODO", error2);
-  }
-  __privateGet(this, _provider4).once("block", __privateGet(this, _poller3));
-};
-teardown_fn = function() {
-  const filterIdPromise = __privateGet(this, _filterIdPromise);
-  if (filterIdPromise) {
-    __privateSet(this, _filterIdPromise, null);
-    filterIdPromise.then((filterId) => {
-      if (__privateGet(this, _provider4).destroyed) {
-        return;
-      }
-      __privateGet(this, _provider4).send("eth_uninstallFilter", [filterId]);
-    });
-  }
-};
-var _event;
 var FilterIdEventSubscriber = class extends FilterIdSubscriber {
+  #event;
   /**
    *  Creates a new **FilterIdEventSubscriber** attached to %%provider%%
    *  listening for %%filter%%.
    */
   constructor(provider, filter2) {
     super(provider);
-    __privateAdd(this, _event);
-    __privateSet(this, _event, copy3(filter2));
+    this.#event = copy3(filter2);
   }
   _recover(provider) {
-    return new PollingEventSubscriber(provider, __privateGet(this, _event));
+    return new PollingEventSubscriber(provider, this.#event);
   }
   async _subscribe(provider) {
-    const filterId = await provider.send("eth_newFilter", [__privateGet(this, _event)]);
+    const filterId = await provider.send("eth_newFilter", [this.#event]);
     return filterId;
   }
   async _emitResults(provider, results) {
     for (const result of results) {
-      provider.emit(__privateGet(this, _event), provider._wrapLog(result, provider._network));
+      provider.emit(this.#event, provider._wrapLog(result, provider._network));
     }
   }
 };
-_event = new WeakMap();
 var FilterIdPendingSubscriber = class extends FilterIdSubscriber {
   async _subscribe(provider) {
     return await provider.send("eth_newPendingTransactionFilter", []);
@@ -288061,9 +287849,9 @@ var defaultOptions2 = {
   pollingInterval: 4e3
 };
 var JsonRpcSigner = class extends AbstractSigner {
+  address;
   constructor(provider, address) {
     super(provider);
-    __publicField(this, "address");
     address = getAddress(address);
     defineProperties(this, { address });
   }
@@ -288100,9 +287888,9 @@ var JsonRpcSigner = class extends AbstractSigner {
       })());
     }
     if (tx.to != null) {
-      const _to2 = tx.to;
+      const _to = tx.to;
       promises.push((async () => {
-        tx.to = await resolveAddress(_to2, this.provider);
+        tx.to = await resolveAddress(_to, this.provider);
       })());
     }
     if (promises.length) {
@@ -288172,8 +287960,8 @@ var JsonRpcSigner = class extends AbstractSigner {
       this.address.toLowerCase()
     ]);
   }
-  async signTypedData(domain, types3, _value2) {
-    const value = deepCopy(_value2);
+  async signTypedData(domain, types3, _value) {
+    const value = deepCopy(_value);
     const populated = await TypedDataEncoder.resolveNames(domain, types3, value, async (value2) => {
       const address = await resolveAddress(value2);
       assertArgument(address != null, "TypedData does not support null address", "value", value2);
@@ -288200,42 +287988,99 @@ var JsonRpcSigner = class extends AbstractSigner {
     ]);
   }
 };
-var _options3, _nextId, _payloads, _drainTimer, _notReady, _network2, _pendingDetectNetwork, _JsonRpcApiProvider_instances, scheduleDrain_fn;
 var JsonRpcApiProvider = class extends AbstractProvider {
+  #options;
+  // The next ID to use for the JSON-RPC ID field
+  #nextId;
+  // Payloads are queued and triggered in batches using the drainTimer
+  #payloads;
+  #drainTimer;
+  #notReady;
+  #network;
+  #pendingDetectNetwork;
+  #scheduleDrain() {
+    if (this.#drainTimer) {
+      return;
+    }
+    const stallTime = this._getOption("batchMaxCount") === 1 ? 0 : this._getOption("batchStallTime");
+    this.#drainTimer = setTimeout(() => {
+      this.#drainTimer = null;
+      const payloads = this.#payloads;
+      this.#payloads = [];
+      while (payloads.length) {
+        const batch = [payloads.shift()];
+        while (payloads.length) {
+          if (batch.length === this.#options.batchMaxCount) {
+            break;
+          }
+          batch.push(payloads.shift());
+          const bytes2 = JSON.stringify(batch.map((p17) => p17.payload));
+          if (bytes2.length > this.#options.batchMaxSize) {
+            payloads.unshift(batch.pop());
+            break;
+          }
+        }
+        (async () => {
+          const payload = batch.length === 1 ? batch[0].payload : batch.map((p17) => p17.payload);
+          this.emit("debug", { action: "sendRpcPayload", payload });
+          try {
+            const result = await this._send(payload);
+            this.emit("debug", { action: "receiveRpcResult", result });
+            for (const { resolve: resolve2, reject, payload: payload2 } of batch) {
+              if (this.destroyed) {
+                reject(makeError("provider destroyed; cancelled request", "UNSUPPORTED_OPERATION", { operation: payload2.method }));
+                continue;
+              }
+              const resp = result.filter((r19) => r19.id === payload2.id)[0];
+              if (resp == null) {
+                const error2 = makeError("missing response for request", "BAD_DATA", {
+                  value: result,
+                  info: { payload: payload2 }
+                });
+                this.emit("error", error2);
+                reject(error2);
+                continue;
+              }
+              if ("error" in resp) {
+                reject(this.getRpcError(payload2, resp));
+                continue;
+              }
+              resolve2(resp.result);
+            }
+          } catch (error2) {
+            this.emit("debug", { action: "receiveRpcError", error: error2 });
+            for (const { reject } of batch) {
+              reject(error2);
+            }
+          }
+        })();
+      }
+    }, stallTime);
+  }
   constructor(network2, options) {
     super(network2, options);
-    __privateAdd(this, _JsonRpcApiProvider_instances);
-    __privateAdd(this, _options3);
-    // The next ID to use for the JSON-RPC ID field
-    __privateAdd(this, _nextId);
-    // Payloads are queued and triggered in batches using the drainTimer
-    __privateAdd(this, _payloads);
-    __privateAdd(this, _drainTimer);
-    __privateAdd(this, _notReady);
-    __privateAdd(this, _network2);
-    __privateAdd(this, _pendingDetectNetwork);
-    __privateSet(this, _nextId, 1);
-    __privateSet(this, _options3, Object.assign({}, defaultOptions2, options || {}));
-    __privateSet(this, _payloads, []);
-    __privateSet(this, _drainTimer, null);
-    __privateSet(this, _network2, null);
-    __privateSet(this, _pendingDetectNetwork, null);
+    this.#nextId = 1;
+    this.#options = Object.assign({}, defaultOptions2, options || {});
+    this.#payloads = [];
+    this.#drainTimer = null;
+    this.#network = null;
+    this.#pendingDetectNetwork = null;
     {
       let resolve2 = null;
       const promise = new Promise((_resolve) => {
         resolve2 = _resolve;
       });
-      __privateSet(this, _notReady, { promise, resolve: resolve2 });
+      this.#notReady = { promise, resolve: resolve2 };
     }
     const staticNetwork = this._getOption("staticNetwork");
     if (typeof staticNetwork === "boolean") {
       assertArgument(!staticNetwork || network2 !== "any", "staticNetwork cannot be used on special network 'any'", "options", options);
       if (staticNetwork && network2 != null) {
-        __privateSet(this, _network2, Network.from(network2));
+        this.#network = Network.from(network2);
       }
     } else if (staticNetwork) {
       assertArgument(network2 == null || staticNetwork.matches(network2), "staticNetwork MUST match network object", "options", options);
-      __privateSet(this, _network2, staticNetwork);
+      this.#network = staticNetwork;
     }
   }
   /**
@@ -288244,15 +288089,15 @@ var JsonRpcApiProvider = class extends AbstractProvider {
    *  Sub-classes can use this to inquire about configuration options.
    */
   _getOption(key) {
-    return __privateGet(this, _options3)[key];
+    return this.#options[key];
   }
   /**
    *  Gets the [[Network]] this provider has committed to. On each call, the network
    *  is detected, and if it has changed, the call will reject.
    */
   get _network() {
-    assert(__privateGet(this, _network2), "network is not available yet", "NETWORK_ERROR");
-    return __privateGet(this, _network2);
+    assert(this.#network, "network is not available yet", "NETWORK_ERROR");
+    return this.#network;
   }
   /**
    *  Resolves to the non-normalized value by performing %%req%%.
@@ -288291,32 +288136,32 @@ var JsonRpcApiProvider = class extends AbstractProvider {
     const network2 = this._getOption("staticNetwork");
     if (network2) {
       if (network2 === true) {
-        if (__privateGet(this, _network2)) {
-          return __privateGet(this, _network2);
+        if (this.#network) {
+          return this.#network;
         }
       } else {
         return network2;
       }
     }
-    if (__privateGet(this, _pendingDetectNetwork)) {
-      return await __privateGet(this, _pendingDetectNetwork);
+    if (this.#pendingDetectNetwork) {
+      return await this.#pendingDetectNetwork;
     }
     if (this.ready) {
-      __privateSet(this, _pendingDetectNetwork, (async () => {
+      this.#pendingDetectNetwork = (async () => {
         try {
           const result = Network.from(getBigInt(await this.send("eth_chainId", [])));
-          __privateSet(this, _pendingDetectNetwork, null);
+          this.#pendingDetectNetwork = null;
           return result;
         } catch (error2) {
-          __privateSet(this, _pendingDetectNetwork, null);
+          this.#pendingDetectNetwork = null;
           throw error2;
         }
-      })());
-      return await __privateGet(this, _pendingDetectNetwork);
+      })();
+      return await this.#pendingDetectNetwork;
     }
-    __privateSet(this, _pendingDetectNetwork, (async () => {
+    this.#pendingDetectNetwork = (async () => {
       const payload = {
-        id: __privateWrapper(this, _nextId)._++,
+        id: this.#nextId++,
         method: "eth_chainId",
         params: [],
         jsonrpc: "2.0"
@@ -288325,9 +288170,9 @@ var JsonRpcApiProvider = class extends AbstractProvider {
       let result;
       try {
         result = (await this._send(payload))[0];
-        __privateSet(this, _pendingDetectNetwork, null);
+        this.#pendingDetectNetwork = null;
       } catch (error2) {
-        __privateSet(this, _pendingDetectNetwork, null);
+        this.#pendingDetectNetwork = null;
         this.emit("debug", { action: "receiveRpcError", error: error2 });
         throw error2;
       }
@@ -288336,8 +288181,8 @@ var JsonRpcApiProvider = class extends AbstractProvider {
         return Network.from(getBigInt(result.result));
       }
       throw this.getRpcError(payload, result);
-    })());
-    return await __privateGet(this, _pendingDetectNetwork);
+    })();
+    return await this.#pendingDetectNetwork;
   }
   /**
    *  Sub-classes **MUST** call this. Until [[_start]] has been called, no calls
@@ -288347,15 +288192,15 @@ var JsonRpcApiProvider = class extends AbstractProvider {
    *  Calling it multiple times is safe and has no effect.
    */
   _start() {
-    if (__privateGet(this, _notReady) == null || __privateGet(this, _notReady).resolve == null) {
+    if (this.#notReady == null || this.#notReady.resolve == null) {
       return;
     }
-    __privateGet(this, _notReady).resolve();
-    __privateSet(this, _notReady, null);
+    this.#notReady.resolve();
+    this.#notReady = null;
     (async () => {
-      while (__privateGet(this, _network2) == null && !this.destroyed) {
+      while (this.#network == null && !this.destroyed) {
         try {
-          __privateSet(this, _network2, await this._detectNetwork());
+          this.#network = await this._detectNetwork();
         } catch (error2) {
           if (this.destroyed) {
             break;
@@ -288365,7 +288210,7 @@ var JsonRpcApiProvider = class extends AbstractProvider {
           await stall2(1e3);
         }
       }
-      __privateMethod(this, _JsonRpcApiProvider_instances, scheduleDrain_fn).call(this);
+      this.#scheduleDrain();
     })();
   }
   /**
@@ -288374,10 +288219,10 @@ var JsonRpcApiProvider = class extends AbstractProvider {
    *  established.
    */
   async _waitUntilReady() {
-    if (__privateGet(this, _notReady) == null) {
+    if (this.#notReady == null) {
       return;
     }
-    return await __privateGet(this, _notReady).promise;
+    return await this.#notReady.promise;
   }
   /**
    *  Return a Subscriber that will manage the %%sub%%.
@@ -288404,7 +288249,7 @@ var JsonRpcApiProvider = class extends AbstractProvider {
    *  Returns true only if the [[_start]] has been called.
    */
   get ready() {
-    return __privateGet(this, _notReady) == null;
+    return this.#notReady == null;
   }
   /**
    *  Returns %%tx%% as a normalized JSON-RPC transaction request,
@@ -288436,8 +288281,8 @@ var JsonRpcApiProvider = class extends AbstractProvider {
       result["blobVersionedHashes"] = tx.blobVersionedHashes.map((h20) => h20.toLowerCase());
     }
     if (tx.authorizationList) {
-      result["authorizationList"] = tx.authorizationList.map((_a16) => {
-        const a25 = authorizationify(_a16);
+      result["authorizationList"] = tx.authorizationList.map((_a2) => {
+        const a25 = authorizationify(_a2);
         return {
           address: a25.address,
           nonce: toQuantity(a25.nonce),
@@ -288545,9 +288390,9 @@ var JsonRpcApiProvider = class extends AbstractProvider {
    *  that different nodes return, coercing them into a machine-readable
    *  standardized error.
    */
-  getRpcError(payload, _error2) {
+  getRpcError(payload, _error) {
     const { method } = payload;
-    const { error: error2 } = _error2;
+    const { error: error2 } = _error;
     if (method === "eth_estimateGas" && error2.message) {
       const msg = error2.message;
       if (!msg.match(/revert/i) && msg.match(/insufficient funds/i)) {
@@ -288637,15 +288482,15 @@ var JsonRpcApiProvider = class extends AbstractProvider {
     if (this.destroyed) {
       return Promise.reject(makeError("provider destroyed; cancelled request", "UNSUPPORTED_OPERATION", { operation: method }));
     }
-    const id2 = __privateWrapper(this, _nextId)._++;
+    const id2 = this.#nextId++;
     const promise = new Promise((resolve2, reject) => {
-      __privateGet(this, _payloads).push({
+      this.#payloads.push({
         resolve: resolve2,
         reject,
         payload: { method, params, id: id2, jsonrpc: "2.0" }
       });
     });
-    __privateMethod(this, _JsonRpcApiProvider_instances, scheduleDrain_fn).call(this);
+    this.#scheduleDrain();
     return promise;
   }
   /**
@@ -288689,99 +288534,31 @@ var JsonRpcApiProvider = class extends AbstractProvider {
     return accounts.map((a25) => new JsonRpcSigner(this, a25));
   }
   destroy() {
-    if (__privateGet(this, _drainTimer)) {
-      clearTimeout(__privateGet(this, _drainTimer));
-      __privateSet(this, _drainTimer, null);
+    if (this.#drainTimer) {
+      clearTimeout(this.#drainTimer);
+      this.#drainTimer = null;
     }
-    for (const { payload, reject } of __privateGet(this, _payloads)) {
+    for (const { payload, reject } of this.#payloads) {
       reject(makeError("provider destroyed; cancelled request", "UNSUPPORTED_OPERATION", { operation: payload.method }));
     }
-    __privateSet(this, _payloads, []);
+    this.#payloads = [];
     super.destroy();
   }
 };
-_options3 = new WeakMap();
-_nextId = new WeakMap();
-_payloads = new WeakMap();
-_drainTimer = new WeakMap();
-_notReady = new WeakMap();
-_network2 = new WeakMap();
-_pendingDetectNetwork = new WeakMap();
-_JsonRpcApiProvider_instances = new WeakSet();
-scheduleDrain_fn = function() {
-  if (__privateGet(this, _drainTimer)) {
-    return;
-  }
-  const stallTime = this._getOption("batchMaxCount") === 1 ? 0 : this._getOption("batchStallTime");
-  __privateSet(this, _drainTimer, setTimeout(() => {
-    __privateSet(this, _drainTimer, null);
-    const payloads = __privateGet(this, _payloads);
-    __privateSet(this, _payloads, []);
-    while (payloads.length) {
-      const batch = [payloads.shift()];
-      while (payloads.length) {
-        if (batch.length === __privateGet(this, _options3).batchMaxCount) {
-          break;
-        }
-        batch.push(payloads.shift());
-        const bytes2 = JSON.stringify(batch.map((p17) => p17.payload));
-        if (bytes2.length > __privateGet(this, _options3).batchMaxSize) {
-          payloads.unshift(batch.pop());
-          break;
-        }
-      }
-      (async () => {
-        const payload = batch.length === 1 ? batch[0].payload : batch.map((p17) => p17.payload);
-        this.emit("debug", { action: "sendRpcPayload", payload });
-        try {
-          const result = await this._send(payload);
-          this.emit("debug", { action: "receiveRpcResult", result });
-          for (const { resolve: resolve2, reject, payload: payload2 } of batch) {
-            if (this.destroyed) {
-              reject(makeError("provider destroyed; cancelled request", "UNSUPPORTED_OPERATION", { operation: payload2.method }));
-              continue;
-            }
-            const resp = result.filter((r19) => r19.id === payload2.id)[0];
-            if (resp == null) {
-              const error2 = makeError("missing response for request", "BAD_DATA", {
-                value: result,
-                info: { payload: payload2 }
-              });
-              this.emit("error", error2);
-              reject(error2);
-              continue;
-            }
-            if ("error" in resp) {
-              reject(this.getRpcError(payload2, resp));
-              continue;
-            }
-            resolve2(resp.result);
-          }
-        } catch (error2) {
-          this.emit("debug", { action: "receiveRpcError", error: error2 });
-          for (const { reject } of batch) {
-            reject(error2);
-          }
-        }
-      })();
-    }
-  }, stallTime));
-};
-var _pollingInterval;
 var JsonRpcApiPollingProvider = class extends JsonRpcApiProvider {
+  #pollingInterval;
   constructor(network2, options) {
     super(network2, options);
-    __privateAdd(this, _pollingInterval);
     let pollingInterval = this._getOption("pollingInterval");
     if (pollingInterval == null) {
       pollingInterval = defaultOptions2.pollingInterval;
     }
-    __privateSet(this, _pollingInterval, pollingInterval);
+    this.#pollingInterval = pollingInterval;
   }
   _getSubscriber(sub) {
     const subscriber = super._getSubscriber(sub);
     if (isPollable(subscriber)) {
-      subscriber.pollingInterval = __privateGet(this, _pollingInterval);
+      subscriber.pollingInterval = this.#pollingInterval;
     }
     return subscriber;
   }
@@ -288789,37 +288566,35 @@ var JsonRpcApiPollingProvider = class extends JsonRpcApiProvider {
    *  The polling interval (default: 4000 ms)
    */
   get pollingInterval() {
-    return __privateGet(this, _pollingInterval);
+    return this.#pollingInterval;
   }
   set pollingInterval(value) {
     if (!Number.isInteger(value) || value < 0) {
       throw new Error("invalid interval");
     }
-    __privateSet(this, _pollingInterval, value);
+    this.#pollingInterval = value;
     this._forEachSubscriber((sub) => {
       if (isPollable(sub)) {
-        sub.pollingInterval = __privateGet(this, _pollingInterval);
+        sub.pollingInterval = this.#pollingInterval;
       }
     });
   }
 };
-_pollingInterval = new WeakMap();
-var _connect;
 var JsonRpcProvider = class extends JsonRpcApiPollingProvider {
+  #connect;
   constructor(url, network2, options) {
     if (url == null) {
       url = "http://localhost:8545";
     }
     super(network2, options);
-    __privateAdd(this, _connect);
     if (typeof url === "string") {
-      __privateSet(this, _connect, new FetchRequest(url));
+      this.#connect = new FetchRequest(url);
     } else {
-      __privateSet(this, _connect, url.clone());
+      this.#connect = url.clone();
     }
   }
   _getConnection() {
-    return __privateGet(this, _connect).clone();
+    return this.#connect.clone();
   }
   async send(method, params) {
     await this._start();
@@ -288838,7 +288613,6 @@ var JsonRpcProvider = class extends JsonRpcApiPollingProvider {
     return resp;
   }
 };
-_connect = new WeakMap();
 function spelunkData(value) {
   if (value == null) {
     return null;
@@ -288929,26 +288703,26 @@ function getHost(name2) {
 }
 var AnkrProvider = class _AnkrProvider extends JsonRpcProvider {
   /**
+   *  The API key for the Ankr connection.
+   */
+  apiKey;
+  /**
    *  Create a new **AnkrProvider**.
    *
    *  By default connecting to ``mainnet`` with a highly throttled
    *  API key.
    */
-  constructor(_network3, apiKey) {
-    if (_network3 == null) {
-      _network3 = "mainnet";
+  constructor(_network, apiKey) {
+    if (_network == null) {
+      _network = "mainnet";
     }
-    const network2 = Network.from(_network3);
+    const network2 = Network.from(_network);
     if (apiKey == null) {
       apiKey = defaultApiKey;
     }
     const options = { polling: true, staticNetwork: network2 };
     const request2 = _AnkrProvider.getRequest(network2, apiKey);
     super(request2, network2, options);
-    /**
-     *  The API key for the Ankr connection.
-     */
-    __publicField(this, "apiKey");
     defineProperties(this, { apiKey });
   }
   _getProvider(chainId) {
@@ -289031,17 +288805,17 @@ function getHost2(name2) {
   assertArgument(false, "unsupported network", "network", name2);
 }
 var AlchemyProvider = class _AlchemyProvider extends JsonRpcProvider {
-  constructor(_network3, apiKey) {
-    if (_network3 == null) {
-      _network3 = "mainnet";
+  apiKey;
+  constructor(_network, apiKey) {
+    if (_network == null) {
+      _network = "mainnet";
     }
-    const network2 = Network.from(_network3);
+    const network2 = Network.from(_network);
     if (apiKey == null) {
       apiKey = defaultApiKey2;
     }
     const request2 = _AlchemyProvider.getRequest(network2, apiKey);
     super(request2, network2, { staticNetwork: network2 });
-    __publicField(this, "apiKey");
     defineProperties(this, { apiKey });
   }
   _getProvider(chainId) {
@@ -289131,22 +288905,22 @@ function getHost3(name2) {
 }
 var ChainstackProvider = class _ChainstackProvider extends JsonRpcProvider {
   /**
+   *  The API key for the Chainstack connection.
+   */
+  apiKey;
+  /**
    *  Creates a new **ChainstackProvider**.
    */
-  constructor(_network3, apiKey) {
-    if (_network3 == null) {
-      _network3 = "mainnet";
+  constructor(_network, apiKey) {
+    if (_network == null) {
+      _network = "mainnet";
     }
-    const network2 = Network.from(_network3);
+    const network2 = Network.from(_network);
     if (apiKey == null) {
       apiKey = getApiKey(network2.name);
     }
     const request2 = _ChainstackProvider.getRequest(network2, apiKey);
     super(request2, network2, { staticNetwork: network2 });
-    /**
-     *  The API key for the Chainstack connection.
-     */
-    __publicField(this, "apiKey");
     defineProperties(this, { apiKey });
   }
   _getProvider(chainId) {
@@ -289181,12 +288955,12 @@ var ChainstackProvider = class _ChainstackProvider extends JsonRpcProvider {
 
 // ../node_modules/ethers/lib.esm/providers/provider-cloudflare.js
 var CloudflareProvider = class extends JsonRpcProvider {
-  constructor(_network3) {
-    if (_network3 == null) {
-      _network3 = "mainnet";
+  constructor(_network) {
+    if (_network == null) {
+      _network = "mainnet";
     }
-    const network2 = Network.from(_network3);
-    assertArgument(network2.name === "mainnet", "unsupported network", "network", _network3);
+    const network2 = Network.from(_network);
+    assertArgument(network2.name === "mainnet", "unsupported network", "network", _network);
     super("https://cloudflare-eth.com/", network2, { staticNetwork: network2 });
   }
 };
@@ -289200,15 +288974,15 @@ function isPromise2(value) {
 var EtherscanPluginId = "org.ethers.plugins.provider.Etherscan";
 var EtherscanPlugin = class _EtherscanPlugin extends NetworkPlugin {
   /**
+   *  The Etherscan API base URL.
+   */
+  baseUrl;
+  /**
    *  Creates a new **EtherscanProvider** which will use
    *  %%baseUrl%%.
    */
   constructor(baseUrl4) {
     super(EtherscanPluginId);
-    /**
-     *  The Etherscan API base URL.
-     */
-    __publicField(this, "baseUrl");
     defineProperties(this, { baseUrl: baseUrl4 });
   }
   clone() {
@@ -289217,26 +288991,25 @@ var EtherscanPlugin = class _EtherscanPlugin extends NetworkPlugin {
 };
 var skipKeys = ["enableCcipRead"];
 var nextId = 1;
-var _plugin;
 var EtherscanProvider = class extends AbstractProvider {
+  /**
+   *  The connected network.
+   */
+  network;
+  /**
+   *  The API key or null if using the community provided bandwidth.
+   */
+  apiKey;
+  #plugin;
   /**
    *  Creates a new **EtherscanBaseProvider**.
    */
-  constructor(_network3, _apiKey) {
+  constructor(_network, _apiKey) {
     const apiKey = _apiKey != null ? _apiKey : null;
     super();
-    /**
-     *  The connected network.
-     */
-    __publicField(this, "network");
-    /**
-     *  The API key or null if using the community provided bandwidth.
-     */
-    __publicField(this, "apiKey");
-    __privateAdd(this, _plugin);
-    const network2 = Network.from(_network3);
+    const network2 = Network.from(_network);
     assertArgument(Supported.indexOf(`${network2.chainId}`) >= 0, "unsupported network", "network", network2);
-    __privateSet(this, _plugin, network2.getPlugin(EtherscanPluginId));
+    this.#plugin = network2.getPlugin(EtherscanPluginId);
     defineProperties(this, { apiKey, network: network2 });
   }
   /**
@@ -289252,8 +289025,8 @@ var EtherscanProvider = class extends AbstractProvider {
    *  is left intact but will be removed in the future as it is unused.
    */
   getBaseUrl() {
-    if (__privateGet(this, _plugin)) {
-      return __privateGet(this, _plugin).baseUrl;
+    if (this.#plugin) {
+      return this.#plugin.baseUrl;
     }
     switch (this.network.name) {
       case "mainnet":
@@ -289714,7 +289487,6 @@ var EtherscanProvider = class extends AbstractProvider {
     return this.apiKey == null;
   }
 };
-_plugin = new WeakMap();
 
 // ../node_modules/ethers/lib.esm/providers/ws-browser.js
 function getGlobal2() {
@@ -289732,76 +289504,75 @@ function getGlobal2() {
 var _WebSocket = getGlobal2().WebSocket;
 
 // ../node_modules/ethers/lib.esm/providers/provider-socket.js
-var _provider5, _filter4, _filterId, _paused, _emitPromise;
 var SocketSubscriber = class {
+  #provider;
+  #filter;
+  /**
+   *  The filter.
+   */
+  get filter() {
+    return JSON.parse(this.#filter);
+  }
+  #filterId;
+  #paused;
+  #emitPromise;
   /**
    *  Creates a new **SocketSubscriber** attached to %%provider%% listening
    *  to %%filter%%.
    */
   constructor(provider, filter2) {
-    __privateAdd(this, _provider5);
-    __privateAdd(this, _filter4);
-    __privateAdd(this, _filterId);
-    __privateAdd(this, _paused);
-    __privateAdd(this, _emitPromise);
-    __privateSet(this, _provider5, provider);
-    __privateSet(this, _filter4, JSON.stringify(filter2));
-    __privateSet(this, _filterId, null);
-    __privateSet(this, _paused, null);
-    __privateSet(this, _emitPromise, null);
-  }
-  /**
-   *  The filter.
-   */
-  get filter() {
-    return JSON.parse(__privateGet(this, _filter4));
+    this.#provider = provider;
+    this.#filter = JSON.stringify(filter2);
+    this.#filterId = null;
+    this.#paused = null;
+    this.#emitPromise = null;
   }
   start() {
-    __privateSet(this, _filterId, __privateGet(this, _provider5).send("eth_subscribe", this.filter).then((filterId) => {
+    this.#filterId = this.#provider.send("eth_subscribe", this.filter).then((filterId) => {
       ;
-      __privateGet(this, _provider5)._register(filterId, this);
+      this.#provider._register(filterId, this);
       return filterId;
-    }));
+    });
   }
   stop() {
-    __privateGet(this, _filterId).then((filterId) => {
-      if (__privateGet(this, _provider5).destroyed) {
+    this.#filterId.then((filterId) => {
+      if (this.#provider.destroyed) {
         return;
       }
-      __privateGet(this, _provider5).send("eth_unsubscribe", [filterId]);
+      this.#provider.send("eth_unsubscribe", [filterId]);
     });
-    __privateSet(this, _filterId, null);
+    this.#filterId = null;
   }
   // @TODO: pause should trap the current blockNumber, unsub, and on resume use getLogs
   //        and resume
   pause(dropWhilePaused) {
     assert(dropWhilePaused, "preserve logs while paused not supported by SocketSubscriber yet", "UNSUPPORTED_OPERATION", { operation: "pause(false)" });
-    __privateSet(this, _paused, !!dropWhilePaused);
+    this.#paused = !!dropWhilePaused;
   }
   resume() {
-    __privateSet(this, _paused, null);
+    this.#paused = null;
   }
   /**
    *  @_ignore:
    */
   _handleMessage(message) {
-    if (__privateGet(this, _filterId) == null) {
+    if (this.#filterId == null) {
       return;
     }
-    if (__privateGet(this, _paused) === null) {
-      let emitPromise = __privateGet(this, _emitPromise);
+    if (this.#paused === null) {
+      let emitPromise = this.#emitPromise;
       if (emitPromise == null) {
-        emitPromise = this._emit(__privateGet(this, _provider5), message);
+        emitPromise = this._emit(this.#provider, message);
       } else {
         emitPromise = emitPromise.then(async () => {
-          await this._emit(__privateGet(this, _provider5), message);
+          await this._emit(this.#provider, message);
         });
       }
-      __privateSet(this, _emitPromise, emitPromise.then(() => {
-        if (__privateGet(this, _emitPromise) === emitPromise) {
-          __privateSet(this, _emitPromise, null);
+      this.#emitPromise = emitPromise.then(() => {
+        if (this.#emitPromise === emitPromise) {
+          this.#emitPromise = null;
         }
-      }));
+      });
     }
   }
   /**
@@ -289812,11 +289583,6 @@ var SocketSubscriber = class {
     throw new Error("sub-classes must implemente this; _emit");
   }
 };
-_provider5 = new WeakMap();
-_filter4 = new WeakMap();
-_filterId = new WeakMap();
-_paused = new WeakMap();
-_emitPromise = new WeakMap();
 var SocketBlockSubscriber = class extends SocketSubscriber {
   /**
    *  @_ignore:
@@ -289839,51 +289605,48 @@ var SocketPendingSubscriber = class extends SocketSubscriber {
     provider.emit("pending", message);
   }
 };
-var _logFilter;
 var SocketEventSubscriber = class extends SocketSubscriber {
+  #logFilter;
+  /**
+   *  The filter.
+   */
+  get logFilter() {
+    return JSON.parse(this.#logFilter);
+  }
   /**
    *  @_ignore:
    */
   constructor(provider, filter2) {
     super(provider, ["logs", filter2]);
-    __privateAdd(this, _logFilter);
-    __privateSet(this, _logFilter, JSON.stringify(filter2));
-  }
-  /**
-   *  The filter.
-   */
-  get logFilter() {
-    return JSON.parse(__privateGet(this, _logFilter));
+    this.#logFilter = JSON.stringify(filter2);
   }
   async _emit(provider, message) {
     provider.emit(this.logFilter, provider._wrapLog(message, provider._network));
   }
 };
-_logFilter = new WeakMap();
-var _callbacks, _subs2, _pending;
 var SocketProvider = class extends JsonRpcApiProvider {
+  #callbacks;
+  // Maps each filterId to its subscriber
+  #subs;
+  // If any events come in before a subscriber has finished
+  // registering, queue them
+  #pending;
   /**
    *  Creates a new **SocketProvider** connected to %%network%%.
    *
    *  If unspecified, the network will be discovered.
    */
-  constructor(network2, _options4) {
-    const options = Object.assign({}, _options4 != null ? _options4 : {});
-    assertArgument(options.batchMaxCount == null || options.batchMaxCount === 1, "sockets-based providers do not support batches", "options.batchMaxCount", _options4);
+  constructor(network2, _options) {
+    const options = Object.assign({}, _options != null ? _options : {});
+    assertArgument(options.batchMaxCount == null || options.batchMaxCount === 1, "sockets-based providers do not support batches", "options.batchMaxCount", _options);
     options.batchMaxCount = 1;
     if (options.staticNetwork == null) {
       options.staticNetwork = true;
     }
     super(network2, options);
-    __privateAdd(this, _callbacks);
-    // Maps each filterId to its subscriber
-    __privateAdd(this, _subs2);
-    // If any events come in before a subscriber has finished
-    // registering, queue them
-    __privateAdd(this, _pending);
-    __privateSet(this, _callbacks, /* @__PURE__ */ new Map());
-    __privateSet(this, _subs2, /* @__PURE__ */ new Map());
-    __privateSet(this, _pending, /* @__PURE__ */ new Map());
+    this.#callbacks = /* @__PURE__ */ new Map();
+    this.#subs = /* @__PURE__ */ new Map();
+    this.#pending = /* @__PURE__ */ new Map();
   }
   // This value is only valid after _start has been called
   /*
@@ -289916,19 +289679,19 @@ var SocketProvider = class extends JsonRpcApiProvider {
    *  and generally is unecessary unless extending capabilities.
    */
   _register(filterId, subscriber) {
-    __privateGet(this, _subs2).set(filterId, subscriber);
-    const pending = __privateGet(this, _pending).get(filterId);
+    this.#subs.set(filterId, subscriber);
+    const pending = this.#pending.get(filterId);
     if (pending) {
       for (const message of pending) {
         subscriber._handleMessage(message);
       }
-      __privateGet(this, _pending).delete(filterId);
+      this.#pending.delete(filterId);
     }
   }
   async _send(payload) {
     assertArgument(!Array.isArray(payload), "WebSocket does not support batch send", "payload", payload);
     const promise = new Promise((resolve2, reject) => {
-      __privateGet(this, _callbacks).set(payload.id, { payload, resolve: resolve2, reject });
+      this.#callbacks.set(payload.id, { payload, resolve: resolve2, reject });
     });
     await this._waitUntilReady();
     await this._write(JSON.stringify(payload));
@@ -289955,7 +289718,7 @@ var SocketProvider = class extends JsonRpcApiProvider {
   async _processMessage(message) {
     const result = JSON.parse(message);
     if (result && typeof result === "object" && "id" in result) {
-      const callback = __privateGet(this, _callbacks).get(result.id);
+      const callback = this.#callbacks.get(result.id);
       if (callback == null) {
         this.emit("error", makeError("received result for unknown id", "UNKNOWN_ERROR", {
           reasonCode: "UNKNOWN_ID",
@@ -289963,18 +289726,18 @@ var SocketProvider = class extends JsonRpcApiProvider {
         }));
         return;
       }
-      __privateGet(this, _callbacks).delete(result.id);
+      this.#callbacks.delete(result.id);
       callback.resolve(result);
     } else if (result && result.method === "eth_subscription") {
       const filterId = result.params.subscription;
-      const subscriber = __privateGet(this, _subs2).get(filterId);
+      const subscriber = this.#subs.get(filterId);
       if (subscriber) {
         subscriber._handleMessage(result.params.result);
       } else {
-        let pending = __privateGet(this, _pending).get(filterId);
+        let pending = this.#pending.get(filterId);
         if (pending == null) {
           pending = [];
-          __privateGet(this, _pending).set(filterId, pending);
+          this.#pending.set(filterId, pending);
         }
         pending.push(result.params.result);
       }
@@ -289994,28 +289757,30 @@ var SocketProvider = class extends JsonRpcApiProvider {
     throw new Error("sub-classes must override this");
   }
 };
-_callbacks = new WeakMap();
-_subs2 = new WeakMap();
-_pending = new WeakMap();
 
 // ../node_modules/ethers/lib.esm/providers/provider-websocket.js
-var _connect2, _websocket;
 var WebSocketProvider = class extends SocketProvider {
+  #connect;
+  #websocket;
+  get websocket() {
+    if (this.#websocket == null) {
+      throw new Error("websocket closed");
+    }
+    return this.#websocket;
+  }
   constructor(url, network2, options) {
     super(network2, options);
-    __privateAdd(this, _connect2);
-    __privateAdd(this, _websocket);
     if (typeof url === "string") {
-      __privateSet(this, _connect2, () => {
+      this.#connect = () => {
         return new _WebSocket(url);
-      });
-      __privateSet(this, _websocket, __privateGet(this, _connect2).call(this));
+      };
+      this.#websocket = this.#connect();
     } else if (typeof url === "function") {
-      __privateSet(this, _connect2, url);
-      __privateSet(this, _websocket, url());
+      this.#connect = url;
+      this.#websocket = url();
     } else {
-      __privateSet(this, _connect2, null);
-      __privateSet(this, _websocket, url);
+      this.#connect = null;
+      this.#websocket = url;
     }
     this.websocket.onopen = async () => {
       try {
@@ -290029,25 +289794,17 @@ var WebSocketProvider = class extends SocketProvider {
       this._processMessage(message.data);
     };
   }
-  get websocket() {
-    if (__privateGet(this, _websocket) == null) {
-      throw new Error("websocket closed");
-    }
-    return __privateGet(this, _websocket);
-  }
   async _write(message) {
     this.websocket.send(message);
   }
   async destroy() {
-    if (__privateGet(this, _websocket) != null) {
-      __privateGet(this, _websocket).close();
-      __privateSet(this, _websocket, null);
+    if (this.#websocket != null) {
+      this.#websocket.close();
+      this.#websocket = null;
     }
     super.destroy();
   }
 };
-_connect2 = new WeakMap();
-_websocket = new WeakMap();
 
 // ../node_modules/ethers/lib.esm/providers/provider-infura.js
 var defaultProjectId = "84842078b09946638c03157f83405213";
@@ -290100,6 +289857,17 @@ function getHost4(name2) {
 }
 var InfuraWebSocketProvider = class extends WebSocketProvider {
   /**
+   *  The Project ID for the INFURA connection.
+   */
+  projectId;
+  /**
+   *  The Project Secret.
+   *
+   *  If null, no authenticated requests are made. This should not
+   *  be used outside of private contexts.
+   */
+  projectSecret;
+  /**
    *  Creates a new **InfuraWebSocketProvider**.
    */
   constructor(network2, projectId) {
@@ -290108,17 +289876,6 @@ var InfuraWebSocketProvider = class extends WebSocketProvider {
     assert(!req.credentials, "INFURA WebSocket project secrets unsupported", "UNSUPPORTED_OPERATION", { operation: "InfuraProvider.getWebSocketProvider()" });
     const url = req.url.replace(/^http/i, "ws").replace("/v3/", "/ws/v3/");
     super(url, provider._network);
-    /**
-     *  The Project ID for the INFURA connection.
-     */
-    __publicField(this, "projectId");
-    /**
-     *  The Project Secret.
-     *
-     *  If null, no authenticated requests are made. This should not
-     *  be used outside of private contexts.
-     */
-    __publicField(this, "projectSecret");
     defineProperties(this, {
       projectId: provider.projectId,
       projectSecret: provider.projectSecret
@@ -290130,13 +289887,24 @@ var InfuraWebSocketProvider = class extends WebSocketProvider {
 };
 var InfuraProvider = class _InfuraProvider extends JsonRpcProvider {
   /**
+   *  The Project ID for the INFURA connection.
+   */
+  projectId;
+  /**
+   *  The Project Secret.
+   *
+   *  If null, no authenticated requests are made. This should not
+   *  be used outside of private contexts.
+   */
+  projectSecret;
+  /**
    *  Creates a new **InfuraProvider**.
    */
-  constructor(_network3, projectId, projectSecret) {
-    if (_network3 == null) {
-      _network3 = "mainnet";
+  constructor(_network, projectId, projectSecret) {
+    if (_network == null) {
+      _network = "mainnet";
     }
-    const network2 = Network.from(_network3);
+    const network2 = Network.from(_network);
     if (projectId == null) {
       projectId = defaultProjectId;
     }
@@ -290145,17 +289913,6 @@ var InfuraProvider = class _InfuraProvider extends JsonRpcProvider {
     }
     const request2 = _InfuraProvider.getRequest(network2, projectId, projectSecret);
     super(request2, network2, { staticNetwork: network2 });
-    /**
-     *  The Project ID for the INFURA connection.
-     */
-    __publicField(this, "projectId");
-    /**
-     *  The Project Secret.
-     *
-     *  If null, no authenticated requests are made. This should not
-     *  be used outside of private contexts.
-     */
-    __publicField(this, "projectSecret");
     defineProperties(this, { projectId, projectSecret });
   }
   _getProvider(chainId) {
@@ -290245,22 +290002,22 @@ function getHost5(name2) {
 }
 var QuickNodeProvider = class _QuickNodeProvider extends JsonRpcProvider {
   /**
+   *  The API token.
+   */
+  token;
+  /**
    *  Creates a new **QuickNodeProvider**.
    */
-  constructor(_network3, token) {
-    if (_network3 == null) {
-      _network3 = "mainnet";
+  constructor(_network, token) {
+    if (_network == null) {
+      _network = "mainnet";
     }
-    const network2 = Network.from(_network3);
+    const network2 = Network.from(_network);
     if (token == null) {
       token = defaultToken;
     }
     const request2 = _QuickNodeProvider.getRequest(network2, token);
     super(request2, network2, { staticNetwork: network2 });
-    /**
-     *  The API token.
-     */
-    __publicField(this, "token");
     defineProperties(this, { token });
   }
   _getProvider(chainId) {
@@ -290493,8 +290250,23 @@ function getFuzzyMode(quorum, results) {
   }
   return bestResult;
 }
-var _configs, _height, _initialSyncPromise, _FallbackProvider_instances, getNextConfig_fn, addRunner_fn, initialSync_fn, checkQuorum_fn, waitForQuorum_fn;
 var FallbackProvider = class extends AbstractProvider {
+  /**
+   *  The number of backends that must agree on a value before it is
+   *  accpeted.
+   */
+  quorum;
+  /**
+   *  @_ignore:
+   */
+  eventQuorum;
+  /**
+   *  @_ignore:
+   */
+  eventWorkers;
+  #configs;
+  #height;
+  #initialSyncPromise;
   /**
    *  Creates a new **FallbackProvider** with %%providers%% connected to
    *  %%network%%.
@@ -290504,46 +290276,29 @@ var FallbackProvider = class extends AbstractProvider {
    */
   constructor(providers, network2, options) {
     super(network2, options);
-    __privateAdd(this, _FallbackProvider_instances);
-    /**
-     *  The number of backends that must agree on a value before it is
-     *  accpeted.
-     */
-    __publicField(this, "quorum");
-    /**
-     *  @_ignore:
-     */
-    __publicField(this, "eventQuorum");
-    /**
-     *  @_ignore:
-     */
-    __publicField(this, "eventWorkers");
-    __privateAdd(this, _configs);
-    __privateAdd(this, _height);
-    __privateAdd(this, _initialSyncPromise);
-    __privateSet(this, _configs, providers.map((p17) => {
+    this.#configs = providers.map((p17) => {
       if (p17 instanceof AbstractProvider) {
         return Object.assign({ provider: p17 }, defaultConfig, defaultState);
       } else {
         return Object.assign({}, defaultConfig, p17, defaultState);
       }
-    }));
-    __privateSet(this, _height, -2);
-    __privateSet(this, _initialSyncPromise, null);
+    });
+    this.#height = -2;
+    this.#initialSyncPromise = null;
     if (options && options.quorum != null) {
       this.quorum = options.quorum;
     } else {
-      this.quorum = Math.ceil(__privateGet(this, _configs).reduce((accum, config2) => {
+      this.quorum = Math.ceil(this.#configs.reduce((accum, config2) => {
         accum += config2.weight;
         return accum;
       }, 0) / 2);
     }
     this.eventQuorum = 1;
     this.eventWorkers = 1;
-    assertArgument(this.quorum <= __privateGet(this, _configs).reduce((a25, c32) => a25 + c32.weight, 0), "quorum exceed provider weight", "quorum", this.quorum);
+    assertArgument(this.quorum <= this.#configs.reduce((a25, c32) => a25 + c32.weight, 0), "quorum exceed provider weight", "quorum", this.quorum);
   }
   get providerConfigs() {
-    return __privateGet(this, _configs).map((c32) => {
+    return this.#configs.map((c32) => {
       const result = Object.assign({}, c32);
       for (const key in result) {
         if (key[0] === "_") {
@@ -290601,10 +290356,188 @@ var FallbackProvider = class extends AbstractProvider {
         return await provider.getTransactionResult(req.hash);
     }
   }
+  // Grab the next (random) config that is not already part of
+  // the running set
+  #getNextConfig(running) {
+    const configs = Array.from(running).map((r19) => r19.config);
+    const allConfigs = this.#configs.slice();
+    shuffle(allConfigs);
+    allConfigs.sort((a25, b16) => a25.priority - b16.priority);
+    for (const config2 of allConfigs) {
+      if (config2._lastFatalError) {
+        continue;
+      }
+      if (configs.indexOf(config2) === -1) {
+        return config2;
+      }
+    }
+    return null;
+  }
+  // Adds a new runner (if available) to running.
+  #addRunner(running, req) {
+    const config2 = this.#getNextConfig(running);
+    if (config2 == null) {
+      return null;
+    }
+    const runner = {
+      config: config2,
+      result: null,
+      didBump: false,
+      perform: null,
+      staller: null
+    };
+    const now2 = getTime3();
+    runner.perform = (async () => {
+      try {
+        config2.requests++;
+        const result = await this._translatePerform(config2.provider, req);
+        runner.result = { result };
+      } catch (error2) {
+        config2.errorResponses++;
+        runner.result = { error: error2 };
+      }
+      const dt8 = getTime3() - now2;
+      config2._totalTime += dt8;
+      config2.rollingDuration = 0.95 * config2.rollingDuration + 0.05 * dt8;
+      runner.perform = null;
+    })();
+    runner.staller = (async () => {
+      await stall3(config2.stallTimeout);
+      runner.staller = null;
+    })();
+    running.add(runner);
+    return runner;
+  }
+  // Initializes the blockNumber and network for each runner and
+  // blocks until initialized
+  async #initialSync() {
+    let initialSync = this.#initialSyncPromise;
+    if (!initialSync) {
+      const promises = [];
+      this.#configs.forEach((config2) => {
+        promises.push((async () => {
+          await waitForSync(config2, 0);
+          if (!config2._lastFatalError) {
+            config2._network = await config2.provider.getNetwork();
+          }
+        })());
+      });
+      this.#initialSyncPromise = initialSync = (async () => {
+        await Promise.all(promises);
+        let chainId = null;
+        for (const config2 of this.#configs) {
+          if (config2._lastFatalError) {
+            continue;
+          }
+          const network2 = config2._network;
+          if (chainId == null) {
+            chainId = network2.chainId;
+          } else if (network2.chainId !== chainId) {
+            assert(false, "cannot mix providers on different networks", "UNSUPPORTED_OPERATION", {
+              operation: "new FallbackProvider"
+            });
+          }
+        }
+      })();
+    }
+    await initialSync;
+  }
+  async #checkQuorum(running, req) {
+    const results = [];
+    for (const runner of running) {
+      if (runner.result != null) {
+        const { tag, value } = normalizeResult(req.method, runner.result);
+        results.push({ tag, value, weight: runner.config.weight });
+      }
+    }
+    if (results.reduce((a25, r19) => a25 + r19.weight, 0) < this.quorum) {
+      return void 0;
+    }
+    switch (req.method) {
+      case "getBlockNumber": {
+        if (this.#height === -2) {
+          this.#height = Math.ceil(getNumber(getMedian(this.quorum, this.#configs.filter((c32) => !c32._lastFatalError).map((c32) => ({
+            value: c32.blockNumber,
+            tag: getNumber(c32.blockNumber).toString(),
+            weight: c32.weight
+          })))));
+        }
+        const mode2 = getFuzzyMode(this.quorum, results);
+        if (mode2 === void 0) {
+          return void 0;
+        }
+        if (mode2 > this.#height) {
+          this.#height = mode2;
+        }
+        return this.#height;
+      }
+      case "getGasPrice":
+      case "getPriorityFee":
+      case "estimateGas":
+        return getMedian(this.quorum, results);
+      case "getBlock":
+        if ("blockTag" in req && req.blockTag === "pending") {
+          return getAnyResult(this.quorum, results);
+        }
+        return checkQuorum(this.quorum, results);
+      case "call":
+      case "chainId":
+      case "getBalance":
+      case "getTransactionCount":
+      case "getCode":
+      case "getStorage":
+      case "getTransaction":
+      case "getTransactionReceipt":
+      case "getLogs":
+        return checkQuorum(this.quorum, results);
+      case "broadcastTransaction":
+        return getAnyResult(this.quorum, results);
+    }
+    assert(false, "unsupported method", "UNSUPPORTED_OPERATION", {
+      operation: `_perform(${stringify2(req.method)})`
+    });
+  }
+  async #waitForQuorum(running, req) {
+    if (running.size === 0) {
+      throw new Error("no runners?!");
+    }
+    const interesting = [];
+    let newRunners = 0;
+    for (const runner of running) {
+      if (runner.perform) {
+        interesting.push(runner.perform);
+      }
+      if (runner.staller) {
+        interesting.push(runner.staller);
+        continue;
+      }
+      if (runner.didBump) {
+        continue;
+      }
+      runner.didBump = true;
+      newRunners++;
+    }
+    const value = await this.#checkQuorum(running, req);
+    if (value !== void 0) {
+      if (value instanceof Error) {
+        throw value;
+      }
+      return value;
+    }
+    for (let i17 = 0; i17 < newRunners; i17++) {
+      this.#addRunner(running, req);
+    }
+    assert(interesting.length > 0, "quorum not met", "SERVER_ERROR", {
+      request: "%sub-requests",
+      info: { request: req, results: Array.from(running).map((r19) => stringify2(r19.result)) }
+    });
+    await Promise.race(interesting);
+    return await this.#waitForQuorum(running, req);
+  }
   async _perform(req) {
     if (req.method === "broadcastTransaction") {
-      const results = __privateGet(this, _configs).map((c32) => null);
-      const broadcasts = __privateGet(this, _configs).map(async ({ provider, weight }, index3) => {
+      const results = this.#configs.map((c32) => null);
+      const broadcasts = this.#configs.map(async ({ provider, weight }, index3) => {
         try {
           const result3 = await provider._perform(req);
           results[index3] = Object.assign(normalizeResult(req.method, { result: result3 }), { weight });
@@ -290639,11 +290572,11 @@ var FallbackProvider = class extends AbstractProvider {
       }
       return result2;
     }
-    await __privateMethod(this, _FallbackProvider_instances, initialSync_fn).call(this);
+    await this.#initialSync();
     const running = /* @__PURE__ */ new Set();
     let inflightQuorum = 0;
     while (true) {
-      const runner = __privateMethod(this, _FallbackProvider_instances, addRunner_fn).call(this, running, req);
+      const runner = this.#addRunner(running, req);
       if (runner == null) {
         break;
       }
@@ -290652,7 +290585,7 @@ var FallbackProvider = class extends AbstractProvider {
         break;
       }
     }
-    const result = await __privateMethod(this, _FallbackProvider_instances, waitForQuorum_fn).call(this, running, req);
+    const result = await this.#waitForQuorum(running, req);
     for (const runner of running) {
       if (runner.perform && runner.result == null) {
         runner.config.lateResponses++;
@@ -290661,191 +290594,11 @@ var FallbackProvider = class extends AbstractProvider {
     return result;
   }
   async destroy() {
-    for (const { provider } of __privateGet(this, _configs)) {
+    for (const { provider } of this.#configs) {
       provider.destroy();
     }
     super.destroy();
   }
-};
-_configs = new WeakMap();
-_height = new WeakMap();
-_initialSyncPromise = new WeakMap();
-_FallbackProvider_instances = new WeakSet();
-// Grab the next (random) config that is not already part of
-// the running set
-getNextConfig_fn = function(running) {
-  const configs = Array.from(running).map((r19) => r19.config);
-  const allConfigs = __privateGet(this, _configs).slice();
-  shuffle(allConfigs);
-  allConfigs.sort((a25, b16) => a25.priority - b16.priority);
-  for (const config2 of allConfigs) {
-    if (config2._lastFatalError) {
-      continue;
-    }
-    if (configs.indexOf(config2) === -1) {
-      return config2;
-    }
-  }
-  return null;
-};
-// Adds a new runner (if available) to running.
-addRunner_fn = function(running, req) {
-  const config2 = __privateMethod(this, _FallbackProvider_instances, getNextConfig_fn).call(this, running);
-  if (config2 == null) {
-    return null;
-  }
-  const runner = {
-    config: config2,
-    result: null,
-    didBump: false,
-    perform: null,
-    staller: null
-  };
-  const now2 = getTime3();
-  runner.perform = (async () => {
-    try {
-      config2.requests++;
-      const result = await this._translatePerform(config2.provider, req);
-      runner.result = { result };
-    } catch (error2) {
-      config2.errorResponses++;
-      runner.result = { error: error2 };
-    }
-    const dt8 = getTime3() - now2;
-    config2._totalTime += dt8;
-    config2.rollingDuration = 0.95 * config2.rollingDuration + 0.05 * dt8;
-    runner.perform = null;
-  })();
-  runner.staller = (async () => {
-    await stall3(config2.stallTimeout);
-    runner.staller = null;
-  })();
-  running.add(runner);
-  return runner;
-};
-initialSync_fn = async function() {
-  let initialSync = __privateGet(this, _initialSyncPromise);
-  if (!initialSync) {
-    const promises = [];
-    __privateGet(this, _configs).forEach((config2) => {
-      promises.push((async () => {
-        await waitForSync(config2, 0);
-        if (!config2._lastFatalError) {
-          config2._network = await config2.provider.getNetwork();
-        }
-      })());
-    });
-    __privateSet(this, _initialSyncPromise, initialSync = (async () => {
-      await Promise.all(promises);
-      let chainId = null;
-      for (const config2 of __privateGet(this, _configs)) {
-        if (config2._lastFatalError) {
-          continue;
-        }
-        const network2 = config2._network;
-        if (chainId == null) {
-          chainId = network2.chainId;
-        } else if (network2.chainId !== chainId) {
-          assert(false, "cannot mix providers on different networks", "UNSUPPORTED_OPERATION", {
-            operation: "new FallbackProvider"
-          });
-        }
-      }
-    })());
-  }
-  await initialSync;
-};
-checkQuorum_fn = async function(running, req) {
-  const results = [];
-  for (const runner of running) {
-    if (runner.result != null) {
-      const { tag, value } = normalizeResult(req.method, runner.result);
-      results.push({ tag, value, weight: runner.config.weight });
-    }
-  }
-  if (results.reduce((a25, r19) => a25 + r19.weight, 0) < this.quorum) {
-    return void 0;
-  }
-  switch (req.method) {
-    case "getBlockNumber": {
-      if (__privateGet(this, _height) === -2) {
-        __privateSet(this, _height, Math.ceil(getNumber(getMedian(this.quorum, __privateGet(this, _configs).filter((c32) => !c32._lastFatalError).map((c32) => ({
-          value: c32.blockNumber,
-          tag: getNumber(c32.blockNumber).toString(),
-          weight: c32.weight
-        }))))));
-      }
-      const mode2 = getFuzzyMode(this.quorum, results);
-      if (mode2 === void 0) {
-        return void 0;
-      }
-      if (mode2 > __privateGet(this, _height)) {
-        __privateSet(this, _height, mode2);
-      }
-      return __privateGet(this, _height);
-    }
-    case "getGasPrice":
-    case "getPriorityFee":
-    case "estimateGas":
-      return getMedian(this.quorum, results);
-    case "getBlock":
-      if ("blockTag" in req && req.blockTag === "pending") {
-        return getAnyResult(this.quorum, results);
-      }
-      return checkQuorum(this.quorum, results);
-    case "call":
-    case "chainId":
-    case "getBalance":
-    case "getTransactionCount":
-    case "getCode":
-    case "getStorage":
-    case "getTransaction":
-    case "getTransactionReceipt":
-    case "getLogs":
-      return checkQuorum(this.quorum, results);
-    case "broadcastTransaction":
-      return getAnyResult(this.quorum, results);
-  }
-  assert(false, "unsupported method", "UNSUPPORTED_OPERATION", {
-    operation: `_perform(${stringify2(req.method)})`
-  });
-};
-waitForQuorum_fn = async function(running, req) {
-  if (running.size === 0) {
-    throw new Error("no runners?!");
-  }
-  const interesting = [];
-  let newRunners = 0;
-  for (const runner of running) {
-    if (runner.perform) {
-      interesting.push(runner.perform);
-    }
-    if (runner.staller) {
-      interesting.push(runner.staller);
-      continue;
-    }
-    if (runner.didBump) {
-      continue;
-    }
-    runner.didBump = true;
-    newRunners++;
-  }
-  const value = await __privateMethod(this, _FallbackProvider_instances, checkQuorum_fn).call(this, running, req);
-  if (value !== void 0) {
-    if (value instanceof Error) {
-      throw value;
-    }
-    return value;
-  }
-  for (let i17 = 0; i17 < newRunners; i17++) {
-    __privateMethod(this, _FallbackProvider_instances, addRunner_fn).call(this, running, req);
-  }
-  assert(interesting.length > 0, "quorum not met", "SERVER_ERROR", {
-    request: "%sub-requests",
-    info: { request: req, results: Array.from(running).map((r19) => stringify2(r19.result)) }
-  });
-  await Promise.race(interesting);
-  return await __privateMethod(this, _FallbackProvider_instances, waitForQuorum_fn).call(this, running, req);
 };
 
 // ../node_modules/ethers/lib.esm/providers/default-provider.js
@@ -290957,22 +290710,21 @@ function getDefaultProvider(network2, options) {
 }
 
 // ../node_modules/ethers/lib.esm/providers/signer-noncemanager.js
-var _noncePromise, _delta;
-var _NonceManager = class _NonceManager extends AbstractSigner {
+var NonceManager = class _NonceManager extends AbstractSigner {
+  /**
+   *  The Signer being managed.
+   */
+  signer;
+  #noncePromise;
+  #delta;
   /**
    *  Creates a new **NonceManager** to manage %%signer%%.
    */
   constructor(signer) {
     super(signer.provider);
-    /**
-     *  The Signer being managed.
-     */
-    __publicField(this, "signer");
-    __privateAdd(this, _noncePromise);
-    __privateAdd(this, _delta);
     defineProperties(this, { signer });
-    __privateSet(this, _noncePromise, null);
-    __privateSet(this, _delta, 0);
+    this.#noncePromise = null;
+    this.#delta = 0;
   }
   async getAddress() {
     return this.signer.getAddress();
@@ -290982,11 +290734,11 @@ var _NonceManager = class _NonceManager extends AbstractSigner {
   }
   async getNonce(blockTag) {
     if (blockTag === "pending") {
-      if (__privateGet(this, _noncePromise) == null) {
-        __privateSet(this, _noncePromise, super.getNonce("pending"));
+      if (this.#noncePromise == null) {
+        this.#noncePromise = super.getNonce("pending");
       }
-      const delta = __privateGet(this, _delta);
-      return await __privateGet(this, _noncePromise) + delta;
+      const delta = this.#delta;
+      return await this.#noncePromise + delta;
     }
     return super.getNonce(blockTag);
   }
@@ -290995,15 +290747,15 @@ var _NonceManager = class _NonceManager extends AbstractSigner {
    *  offline transactions.
    */
   increment() {
-    __privateWrapper(this, _delta)._++;
+    this.#delta++;
   }
   /**
    *  Resets the nonce, causing the **NonceManager** to reload the current
    *  nonce from the blockchain on the next transaction.
    */
   reset() {
-    __privateSet(this, _delta, 0);
-    __privateSet(this, _noncePromise, null);
+    this.#delta = 0;
+    this.#noncePromise = null;
   }
   async sendTransaction(tx) {
     const noncePromise = this.getNonce("pending");
@@ -291022,28 +290774,24 @@ var _NonceManager = class _NonceManager extends AbstractSigner {
     return this.signer.signTypedData(domain, types3, value);
   }
 };
-_noncePromise = new WeakMap();
-_delta = new WeakMap();
-var NonceManager = _NonceManager;
 
 // ../node_modules/ethers/lib.esm/providers/provider-browser.js
-var _request2, _providerInfo;
-var _BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider {
+var BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider {
+  #request;
+  #providerInfo;
   /**
    *  Connect to the %%ethereum%% provider, optionally forcing the
    *  %%network%%.
    */
-  constructor(ethereum, network2, _options4) {
-    const options = Object.assign({}, _options4 != null ? _options4 : {}, { batchMaxCount: 1 });
+  constructor(ethereum, network2, _options) {
+    const options = Object.assign({}, _options != null ? _options : {}, { batchMaxCount: 1 });
     assertArgument(ethereum && ethereum.request, "invalid EIP-1193 provider", "ethereum", ethereum);
     super(network2, options);
-    __privateAdd(this, _request2);
-    __privateAdd(this, _providerInfo);
-    __privateSet(this, _providerInfo, null);
-    if (_options4 && _options4.providerInfo) {
-      __privateSet(this, _providerInfo, _options4.providerInfo);
+    this.#providerInfo = null;
+    if (_options && _options.providerInfo) {
+      this.#providerInfo = _options.providerInfo;
     }
-    __privateSet(this, _request2, async (method, params) => {
+    this.#request = async (method, params) => {
       const payload = { method, params };
       this.emit("debug", { action: "sendEip1193Request", payload });
       try {
@@ -291058,10 +290806,10 @@ var _BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider 
         this.emit("debug", { action: "receiveEip1193Error", error: error2 });
         throw error2;
       }
-    });
+    };
   }
   get providerInfo() {
-    return __privateGet(this, _providerInfo);
+    return this.#providerInfo;
   }
   async send(method, params) {
     await this._start();
@@ -291070,7 +290818,7 @@ var _BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider 
   async _send(payload) {
     assertArgument(!Array.isArray(payload), "EIP-1193 does not support batch request", "payload", payload);
     try {
-      const result = await __privateGet(this, _request2).call(this, payload.method, payload.params || []);
+      const result = await this.#request(payload.method, payload.params || []);
       return [{ id: payload.id, result }];
     } catch (e15) {
       return [{
@@ -291111,7 +290859,7 @@ var _BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider 
     }
     if (!await this.hasSigner(address)) {
       try {
-        await __privateGet(this, _request2).call(this, "eth_requestAccounts", []);
+        await this.#request("eth_requestAccounts", []);
       } catch (error2) {
         const payload = error2.payload;
         throw this.getRpcError(payload, { id: payload.id, error: error2 });
@@ -291199,9 +290947,6 @@ var _BrowserProvider = class _BrowserProvider extends JsonRpcApiPollingProvider 
     });
   }
 };
-_request2 = new WeakMap();
-_providerInfo = new WeakMap();
-var BrowserProvider = _BrowserProvider;
 
 // ../node_modules/ethers/lib.esm/providers/provider-blockscout.js
 function getUrl(name2) {
@@ -291234,22 +290979,22 @@ function getUrl(name2) {
 var defaultApiKey3 = "proapi_gwcAAagyQKJ4r2KrAATyyCshiyUEpWfr2x7aKDOWFc56ZY8mBFcT9KZuP5Ce2jIfr_kHzUm";
 var BlockscoutProvider = class _BlockscoutProvider extends JsonRpcProvider {
   /**
+   *  The API key.
+   */
+  apiKey;
+  /**
    *  Creates a new **BlockscoutProvider**.
    */
-  constructor(_network3, apiKey) {
-    if (_network3 == null) {
-      _network3 = "mainnet";
+  constructor(_network, apiKey) {
+    if (_network == null) {
+      _network = "mainnet";
     }
-    const network2 = Network.from(_network3);
+    const network2 = Network.from(_network);
     if (apiKey == null) {
       apiKey = defaultApiKey3;
     }
     const request2 = _BlockscoutProvider.getRequest(network2);
     super(request2, network2, { staticNetwork: network2 });
-    /**
-     *  The API key.
-     */
-    __publicField(this, "apiKey");
     defineProperties(this, { apiKey });
   }
   _getProvider(chainId) {
@@ -291270,8 +291015,8 @@ var BlockscoutProvider = class _BlockscoutProvider extends JsonRpcProvider {
     }
     return resp;
   }
-  getRpcError(payload, _error2) {
-    const error2 = _error2 ? _error2.error : null;
+  getRpcError(payload, _error) {
+    const error2 = _error ? _error.error : null;
     if (error2 && error2.code === -32015 && !isHexString(error2.data || "", true)) {
       const panicCodes = {
         "assert(false)": "01",
@@ -291295,7 +291040,7 @@ var BlockscoutProvider = class _BlockscoutProvider extends JsonRpcProvider {
         error2.message += " (nonce too low)";
       }
     }
-    return super.getRpcError(payload, _error2);
+    return super.getRpcError(payload, _error);
   }
   /**
    *  Returns a prepared request for connecting to %%network%%
@@ -291325,16 +291070,25 @@ function getHost6(name2) {
 }
 var PocketProvider = class _PocketProvider extends JsonRpcProvider {
   /**
+   *  The Application ID for the Pocket connection.
+   */
+  applicationId;
+  /**
+   *  The Application Secret for making authenticated requests
+   *  to the Pocket connection.
+   */
+  applicationSecret;
+  /**
    *  Create a new **PocketProvider**.
    *
    *  By default connecting to ``mainnet`` with a highly throttled
    *  API key.
    */
-  constructor(_network3, applicationId, applicationSecret) {
-    if (_network3 == null) {
-      _network3 = "mainnet";
+  constructor(_network, applicationId, applicationSecret) {
+    if (_network == null) {
+      _network = "mainnet";
     }
-    const network2 = Network.from(_network3);
+    const network2 = Network.from(_network);
     if (applicationId == null) {
       applicationId = defaultApplicationId;
     }
@@ -291344,15 +291098,6 @@ var PocketProvider = class _PocketProvider extends JsonRpcProvider {
     const options = { staticNetwork: network2 };
     const request2 = _PocketProvider.getRequest(network2, applicationId, applicationSecret);
     super(request2, network2, options);
-    /**
-     *  The Application ID for the Pocket connection.
-     */
-    __publicField(this, "applicationId");
-    /**
-     *  The Application Secret for making authenticated requests
-     *  to the Pocket connection.
-     */
-    __publicField(this, "applicationSecret");
     defineProperties(this, { applicationId, applicationSecret });
   }
   _getProvider(chainId) {
@@ -291392,8 +291137,12 @@ var PocketProvider = class _PocketProvider extends JsonRpcProvider {
 var IpcSocketProvider = void 0;
 
 // ../node_modules/ethers/lib.esm/wallet/base-wallet.js
-var _signingKey;
-var _BaseWallet = class _BaseWallet extends AbstractSigner {
+var BaseWallet = class _BaseWallet extends AbstractSigner {
+  /**
+   *  The wallet address.
+   */
+  address;
+  #signingKey;
   /**
    *  Creates a new BaseWallet for %%privateKey%%, optionally
    *  connected to %%provider%%.
@@ -291403,13 +291152,8 @@ var _BaseWallet = class _BaseWallet extends AbstractSigner {
    */
   constructor(privateKey, provider) {
     super(provider);
-    /**
-     *  The wallet address.
-     */
-    __publicField(this, "address");
-    __privateAdd(this, _signingKey);
     assertArgument(privateKey && typeof privateKey.sign === "function", "invalid private key", "privateKey", "[ REDACTED ]");
-    __privateSet(this, _signingKey, privateKey);
+    this.#signingKey = privateKey;
     const address = computeAddress(this.signingKey.publicKey);
     defineProperties(this, { address });
   }
@@ -291419,7 +291163,7 @@ var _BaseWallet = class _BaseWallet extends AbstractSigner {
    *  The [[SigningKey]] used for signing payloads.
    */
   get signingKey() {
-    return __privateGet(this, _signingKey);
+    return this.#signingKey;
   }
   /**
    *  The private key for this wallet.
@@ -291431,7 +291175,7 @@ var _BaseWallet = class _BaseWallet extends AbstractSigner {
     return this.address;
   }
   connect(provider) {
-    return new _BaseWallet(__privateGet(this, _signingKey), provider);
+    return new _BaseWallet(this.#signingKey, provider);
   }
   async signTransaction(tx) {
     tx = copyRequest(tx);
@@ -291500,8 +291244,6 @@ var _BaseWallet = class _BaseWallet extends AbstractSigner {
     return this.signingKey.sign(TypedDataEncoder.hash(populated.domain, types3, populated.value)).serialized;
   }
 };
-_signingKey = new WeakMap();
-var BaseWallet = _BaseWallet;
 
 // ../node_modules/ethers/lib.esm/wordlists/decode-owl.js
 var subsChrs = " !#$%&'()*+,-./<=>?@[]^_`{|}~";
@@ -291547,6 +291289,7 @@ function decodeOwl(data) {
 
 // ../node_modules/ethers/lib.esm/wordlists/wordlist.js
 var Wordlist = class {
+  locale;
   /**
    *  Creates a new Wordlist instance.
    *
@@ -291558,7 +291301,6 @@ var Wordlist = class {
    *  there is no state kept internally, so they are safe to share.
    */
   constructor(locale) {
-    __publicField(this, "locale");
     defineProperties(this, { locale });
   }
   /**
@@ -291583,57 +291325,51 @@ var Wordlist = class {
 };
 
 // ../node_modules/ethers/lib.esm/wordlists/wordlist-owl.js
-var _data4, _checksum, _words, _WordlistOwl_instances, loadWords_fn;
 var WordlistOwl = class extends Wordlist {
+  #data;
+  #checksum;
   /**
    *  Creates a new Wordlist for %%locale%% using the OWL %%data%%
    *  and validated against the %%checksum%%.
    */
   constructor(locale, data, checksum10) {
     super(locale);
-    __privateAdd(this, _WordlistOwl_instances);
-    __privateAdd(this, _data4);
-    __privateAdd(this, _checksum);
-    __privateAdd(this, _words);
-    __privateSet(this, _data4, data);
-    __privateSet(this, _checksum, checksum10);
-    __privateSet(this, _words, null);
+    this.#data = data;
+    this.#checksum = checksum10;
+    this.#words = null;
   }
   /**
    *  The OWL-encoded data.
    */
   get _data() {
-    return __privateGet(this, _data4);
+    return this.#data;
   }
   /**
    *  Decode all the words for the wordlist.
    */
   _decodeWords() {
-    return decodeOwl(__privateGet(this, _data4));
+    return decodeOwl(this.#data);
+  }
+  #words;
+  #loadWords() {
+    if (this.#words == null) {
+      const words2 = this._decodeWords();
+      const checksum10 = id(words2.join("\n") + "\n");
+      if (checksum10 !== this.#checksum) {
+        throw new Error(`BIP39 Wordlist for ${this.locale} FAILED`);
+      }
+      this.#words = words2;
+    }
+    return this.#words;
   }
   getWord(index3) {
-    const words2 = __privateMethod(this, _WordlistOwl_instances, loadWords_fn).call(this);
+    const words2 = this.#loadWords();
     assertArgument(index3 >= 0 && index3 < words2.length, `invalid word index: ${index3}`, "index", index3);
     return words2[index3];
   }
   getWordIndex(word) {
-    return __privateMethod(this, _WordlistOwl_instances, loadWords_fn).call(this).indexOf(word);
+    return this.#loadWords().indexOf(word);
   }
-};
-_data4 = new WeakMap();
-_checksum = new WeakMap();
-_words = new WeakMap();
-_WordlistOwl_instances = new WeakSet();
-loadWords_fn = function() {
-  if (__privateGet(this, _words) == null) {
-    const words2 = this._decodeWords();
-    const checksum10 = id(words2.join("\n") + "\n");
-    if (checksum10 !== __privateGet(this, _checksum)) {
-      throw new Error(`BIP39 Wordlist for ${this.locale} FAILED`);
-    }
-    __privateSet(this, _words, words2);
-  }
-  return __privateGet(this, _words);
 };
 
 // ../node_modules/ethers/lib.esm/wordlists/lang-en.js
@@ -291725,28 +291461,28 @@ function entropyToMnemonic(entropy, wordlist2) {
 var _guard5 = {};
 var Mnemonic = class _Mnemonic {
   /**
+   *  The mnemonic phrase of 12, 15, 18, 21 or 24 words.
+   *
+   *  Use the [[wordlist]] ``split`` method to get the individual words.
+   */
+  phrase;
+  /**
+   *  The password used for this mnemonic. If no password is used this
+   *  is the empty string (i.e. ``""``) as per the specification.
+   */
+  password;
+  /**
+   *  The wordlist for this mnemonic.
+   */
+  wordlist;
+  /**
+   *  The underlying entropy which the mnemonic encodes.
+   */
+  entropy;
+  /**
    *  @private
    */
   constructor(guard, entropy, phrase, password, wordlist2) {
-    /**
-     *  The mnemonic phrase of 12, 15, 18, 21 or 24 words.
-     *
-     *  Use the [[wordlist]] ``split`` method to get the individual words.
-     */
-    __publicField(this, "phrase");
-    /**
-     *  The password used for this mnemonic. If no password is used this
-     *  is the empty string (i.e. ``""``) as per the specification.
-     */
-    __publicField(this, "password");
-    /**
-     *  The wordlist for this mnemonic.
-     */
-    __publicField(this, "wordlist");
-    /**
-     *  The underlying entropy which the mnemonic encodes.
-     */
-    __publicField(this, "entropy");
     if (password == null) {
       password = "";
     }
@@ -292131,7 +291867,7 @@ var CTR = class _CTR extends ModeOfOperation {
     }
   }
   encrypt(plaintext) {
-    var _a16, _b3;
+    var _a2, _b;
     const crypttext = new Uint8Array(plaintext);
     for (let i17 = 0; i17 < crypttext.length; i17++) {
       if (__classPrivateFieldGet4(this, _CTR_remainingIndex, "f") === 16) {
@@ -292139,7 +291875,7 @@ var CTR = class _CTR extends ModeOfOperation {
         __classPrivateFieldSet3(this, _CTR_remainingIndex, 0, "f");
         this.increment();
       }
-      crypttext[i17] ^= __classPrivateFieldGet4(this, _CTR_remaining, "f")[__classPrivateFieldSet3(this, _CTR_remainingIndex, (_b3 = __classPrivateFieldGet4(this, _CTR_remainingIndex, "f"), _a16 = _b3++, _b3), "f"), _a16];
+      crypttext[i17] ^= __classPrivateFieldGet4(this, _CTR_remaining, "f")[__classPrivateFieldSet3(this, _CTR_remainingIndex, (_b = __classPrivateFieldGet4(this, _CTR_remainingIndex, "f"), _a2 = _b++, _b), "f"), _a2];
     }
     return crypttext;
   }
@@ -292485,8 +292221,8 @@ function zpad2(value, length2) {
   }
   return "0x" + result;
 }
-function encodeBase58Check(_value2) {
-  const value = getBytes(_value2);
+function encodeBase58Check(_value) {
+  const value = getBytes(_value);
   const check = dataSlice(sha2562(sha2562(value)), 0, 4);
   const bytes2 = concat([value, check]);
   return encodeBase58(bytes2);
@@ -292532,60 +292268,58 @@ function derivePath(node, path) {
   }
   return result;
 }
-var _HDNodeWallet_instances, account_fn, _HDNodeWallet_static, fromSeed_fn;
-var _HDNodeWallet = class _HDNodeWallet extends BaseWallet {
+var HDNodeWallet = class _HDNodeWallet extends BaseWallet {
+  /**
+   *  The compressed public key.
+   */
+  publicKey;
+  /**
+   *  The fingerprint.
+   *
+   *  A fingerprint allows quick qay to detect parent and child nodes,
+   *  but developers should be prepared to deal with collisions as it
+   *  is only 4 bytes.
+   */
+  fingerprint;
+  /**
+   *  The parent fingerprint.
+   */
+  parentFingerprint;
+  /**
+   *  The mnemonic used to create this HD Node, if available.
+   *
+   *  Sources such as extended keys do not encode the mnemonic, in
+   *  which case this will be ``null``.
+   */
+  mnemonic;
+  /**
+   *  The chaincode, which is effectively a public key used
+   *  to derive children.
+   */
+  chainCode;
+  /**
+   *  The derivation path of this wallet.
+   *
+   *  Since extended keys do not provide full path details, this
+   *  may be ``null``, if instantiated from a source that does not
+   *  encode it.
+   */
+  path;
+  /**
+   *  The child index of this wallet. Values over ``2 *\* 31`` indicate
+   *  the node is hardened.
+   */
+  index;
+  /**
+   *  The depth of this wallet, which is the number of components
+   *  in its path.
+   */
+  depth;
   /**
    *  @private
    */
   constructor(guard, signingKey, parentFingerprint, chainCode, path, index3, depth, mnemonic, provider) {
     super(signingKey, provider);
-    __privateAdd(this, _HDNodeWallet_instances);
-    /**
-     *  The compressed public key.
-     */
-    __publicField(this, "publicKey");
-    /**
-     *  The fingerprint.
-     *
-     *  A fingerprint allows quick qay to detect parent and child nodes,
-     *  but developers should be prepared to deal with collisions as it
-     *  is only 4 bytes.
-     */
-    __publicField(this, "fingerprint");
-    /**
-     *  The parent fingerprint.
-     */
-    __publicField(this, "parentFingerprint");
-    /**
-     *  The mnemonic used to create this HD Node, if available.
-     *
-     *  Sources such as extended keys do not encode the mnemonic, in
-     *  which case this will be ``null``.
-     */
-    __publicField(this, "mnemonic");
-    /**
-     *  The chaincode, which is effectively a public key used
-     *  to derive children.
-     */
-    __publicField(this, "chainCode");
-    /**
-     *  The derivation path of this wallet.
-     *
-     *  Since extended keys do not provide full path details, this
-     *  may be ``null``, if instantiated from a source that does not
-     *  encode it.
-     */
-    __publicField(this, "path");
-    /**
-     *  The child index of this wallet. Values over ``2 *\* 31`` indicate
-     *  the node is hardened.
-     */
-    __publicField(this, "index");
-    /**
-     *  The depth of this wallet, which is the number of components
-     *  in its path.
-     */
-    __publicField(this, "depth");
     assertPrivate(guard, _guard6, "HDNodeWallet");
     defineProperties(this, { publicKey: signingKey.compressedPublicKey });
     const fingerprint2 = dataSlice(ripemd1602(sha2562(this.publicKey)), 0, 4);
@@ -292602,6 +292336,18 @@ var _HDNodeWallet = class _HDNodeWallet extends BaseWallet {
   connect(provider) {
     return new _HDNodeWallet(_guard6, this.signingKey, this.parentFingerprint, this.chainCode, this.path, this.index, this.depth, this.mnemonic, provider);
   }
+  #account() {
+    const account3 = { address: this.address, privateKey: this.privateKey };
+    const m12 = this.mnemonic;
+    if (this.path && m12 && m12.wordlist.locale === "en" && m12.password === "") {
+      account3.mnemonic = {
+        path: this.path,
+        locale: "en",
+        entropy: m12.entropy
+      };
+    }
+    return account3;
+  }
   /**
    *  Resolves to a [JSON Keystore Wallet](json-wallets) encrypted with
    *  %%password%%.
@@ -292610,7 +292356,7 @@ var _HDNodeWallet = class _HDNodeWallet extends BaseWallet {
    *  updates as the encryption process progreses.
    */
   async encrypt(password, progressCallback) {
-    return await encryptKeystoreJson(__privateMethod(this, _HDNodeWallet_instances, account_fn).call(this), password, { progressCallback });
+    return await encryptKeystoreJson(this.#account(), password, { progressCallback });
   }
   /**
    *  Returns a [JSON Keystore Wallet](json-wallets) encryped with
@@ -292623,7 +292369,7 @@ var _HDNodeWallet = class _HDNodeWallet extends BaseWallet {
    *  it is complete, which may be a non-trivial duration.
    */
   encryptSync(password) {
-    return encryptKeystoreJsonSync(__privateMethod(this, _HDNodeWallet_instances, account_fn).call(this), password);
+    return encryptKeystoreJsonSync(this.#account(), password);
   }
   /**
    *  The extended key.
@@ -292682,6 +292428,14 @@ var _HDNodeWallet = class _HDNodeWallet extends BaseWallet {
   derivePath(path) {
     return derivePath(this, path);
   }
+  static #fromSeed(_seed, mnemonic) {
+    assertArgument(isBytesLike(_seed), "invalid seed", "seed", "[REDACTED]");
+    const seed = getBytes(_seed, "seed");
+    assertArgument(seed.length >= 16 && seed.length <= 64, "invalid seed", "seed", "[REDACTED]");
+    const I8 = getBytes(computeHmac("sha512", MasterSecret, seed));
+    const signingKey = new SigningKey(hexlify(I8.slice(0, 32)));
+    return new _HDNodeWallet(_guard6, signingKey, "0x00000000", hexlify(I8.slice(32)), "m", 0, 0, mnemonic, null);
+  }
   /**
    *  Creates a new HD Node from %%extendedKey%%.
    *
@@ -292718,7 +292472,6 @@ var _HDNodeWallet = class _HDNodeWallet extends BaseWallet {
    *  Creates a new random HDNode.
    */
   static createRandom(password, path, wordlist2) {
-    var _a16;
     if (password == null) {
       password = "";
     }
@@ -292729,23 +292482,21 @@ var _HDNodeWallet = class _HDNodeWallet extends BaseWallet {
       wordlist2 = LangEn.wordlist();
     }
     const mnemonic = Mnemonic.fromEntropy(randomBytes3(16), password, wordlist2);
-    return __privateMethod(_a16 = _HDNodeWallet, _HDNodeWallet_static, fromSeed_fn).call(_a16, mnemonic.computeSeed(), mnemonic).derivePath(path);
+    return _HDNodeWallet.#fromSeed(mnemonic.computeSeed(), mnemonic).derivePath(path);
   }
   /**
    *  Create an HD Node from %%mnemonic%%.
    */
   static fromMnemonic(mnemonic, path) {
-    var _a16;
     if (!path) {
       path = defaultPath2;
     }
-    return __privateMethod(_a16 = _HDNodeWallet, _HDNodeWallet_static, fromSeed_fn).call(_a16, mnemonic.computeSeed(), mnemonic).derivePath(path);
+    return _HDNodeWallet.#fromSeed(mnemonic.computeSeed(), mnemonic).derivePath(path);
   }
   /**
    *  Creates an HD Node from a mnemonic %%phrase%%.
    */
   static fromPhrase(phrase, password, path, wordlist2) {
-    var _a16;
     if (password == null) {
       password = "";
     }
@@ -292756,85 +292507,60 @@ var _HDNodeWallet = class _HDNodeWallet extends BaseWallet {
       wordlist2 = LangEn.wordlist();
     }
     const mnemonic = Mnemonic.fromPhrase(phrase, password, wordlist2);
-    return __privateMethod(_a16 = _HDNodeWallet, _HDNodeWallet_static, fromSeed_fn).call(_a16, mnemonic.computeSeed(), mnemonic).derivePath(path);
+    return _HDNodeWallet.#fromSeed(mnemonic.computeSeed(), mnemonic).derivePath(path);
   }
   /**
    *  Creates an HD Node from a %%seed%%.
    */
   static fromSeed(seed) {
-    var _a16;
-    return __privateMethod(_a16 = _HDNodeWallet, _HDNodeWallet_static, fromSeed_fn).call(_a16, seed, null);
+    return _HDNodeWallet.#fromSeed(seed, null);
   }
 };
-_HDNodeWallet_instances = new WeakSet();
-account_fn = function() {
-  const account3 = { address: this.address, privateKey: this.privateKey };
-  const m12 = this.mnemonic;
-  if (this.path && m12 && m12.wordlist.locale === "en" && m12.password === "") {
-    account3.mnemonic = {
-      path: this.path,
-      locale: "en",
-      entropy: m12.entropy
-    };
-  }
-  return account3;
-};
-_HDNodeWallet_static = new WeakSet();
-fromSeed_fn = function(_seed, mnemonic) {
-  assertArgument(isBytesLike(_seed), "invalid seed", "seed", "[REDACTED]");
-  const seed = getBytes(_seed, "seed");
-  assertArgument(seed.length >= 16 && seed.length <= 64, "invalid seed", "seed", "[REDACTED]");
-  const I8 = getBytes(computeHmac("sha512", MasterSecret, seed));
-  const signingKey = new SigningKey(hexlify(I8.slice(0, 32)));
-  return new _HDNodeWallet(_guard6, signingKey, "0x00000000", hexlify(I8.slice(32)), "m", 0, 0, mnemonic, null);
-};
-__privateAdd(_HDNodeWallet, _HDNodeWallet_static);
-var HDNodeWallet = _HDNodeWallet;
 var HDNodeVoidWallet = class _HDNodeVoidWallet extends VoidSigner {
+  /**
+   *  The compressed public key.
+   */
+  publicKey;
+  /**
+   *  The fingerprint.
+   *
+   *  A fingerprint allows quick qay to detect parent and child nodes,
+   *  but developers should be prepared to deal with collisions as it
+   *  is only 4 bytes.
+   */
+  fingerprint;
+  /**
+   *  The parent node fingerprint.
+   */
+  parentFingerprint;
+  /**
+   *  The chaincode, which is effectively a public key used
+   *  to derive children.
+   */
+  chainCode;
+  /**
+   *  The derivation path of this wallet.
+   *
+   *  Since extended keys do not provider full path details, this
+   *  may be ``null``, if instantiated from a source that does not
+   *  enocde it.
+   */
+  path;
+  /**
+   *  The child index of this wallet. Values over ``2 *\* 31`` indicate
+   *  the node is hardened.
+   */
+  index;
+  /**
+   *  The depth of this wallet, which is the number of components
+   *  in its path.
+   */
+  depth;
   /**
    *  @private
    */
   constructor(guard, address, publicKey, parentFingerprint, chainCode, path, index3, depth, provider) {
     super(address, provider);
-    /**
-     *  The compressed public key.
-     */
-    __publicField(this, "publicKey");
-    /**
-     *  The fingerprint.
-     *
-     *  A fingerprint allows quick qay to detect parent and child nodes,
-     *  but developers should be prepared to deal with collisions as it
-     *  is only 4 bytes.
-     */
-    __publicField(this, "fingerprint");
-    /**
-     *  The parent node fingerprint.
-     */
-    __publicField(this, "parentFingerprint");
-    /**
-     *  The chaincode, which is effectively a public key used
-     *  to derive children.
-     */
-    __publicField(this, "chainCode");
-    /**
-     *  The derivation path of this wallet.
-     *
-     *  Since extended keys do not provider full path details, this
-     *  may be ``null``, if instantiated from a source that does not
-     *  enocde it.
-     */
-    __publicField(this, "path");
-    /**
-     *  The child index of this wallet. Values over ``2 *\* 31`` indicate
-     *  the node is hardened.
-     */
-    __publicField(this, "index");
-    /**
-     *  The depth of this wallet, which is the number of components
-     *  in its path.
-     */
-    __publicField(this, "depth");
     assertPrivate(guard, _guard6, "HDNodeVoidWallet");
     defineProperties(this, { publicKey });
     const fingerprint2 = dataSlice(ripemd1602(sha2562(publicKey)), 0, 4);
@@ -292948,8 +292674,7 @@ function stall5(duration) {
     }, duration);
   });
 }
-var _Wallet_static, fromAccount_fn;
-var _Wallet = class _Wallet extends BaseWallet {
+var Wallet = class _Wallet extends BaseWallet {
   /**
    *  Create a new wallet for the private %%key%%, optionally connected
    *  to %%provider%%.
@@ -292989,6 +292714,20 @@ var _Wallet = class _Wallet extends BaseWallet {
     const account3 = { address: this.address, privateKey: this.privateKey };
     return encryptKeystoreJsonSync(account3, password);
   }
+  static #fromAccount(account3) {
+    assertArgument(account3, "invalid JSON wallet", "json", "[ REDACTED ]");
+    if ("mnemonic" in account3 && account3.mnemonic && account3.mnemonic.locale === "en") {
+      const mnemonic = Mnemonic.fromEntropy(account3.mnemonic.entropy);
+      const wallet2 = HDNodeWallet.fromMnemonic(mnemonic, account3.mnemonic.path);
+      if (wallet2.address === account3.address && wallet2.privateKey === account3.privateKey) {
+        return wallet2;
+      }
+      console.log("WARNING: JSON mismatch address/privateKey != mnemonic; fallback onto private key");
+    }
+    const wallet = new _Wallet(account3.privateKey);
+    assertArgument(wallet.address === account3.address, "address/privateKey mismatch", "json", "[ REDACTED ]");
+    return wallet;
+  }
   /**
    *  Creates (asynchronously) a **Wallet** by decrypting the %%json%%
    *  with %%password%%.
@@ -292997,7 +292736,6 @@ var _Wallet = class _Wallet extends BaseWallet {
    *  decryption so that any UI can be updated.
    */
   static async fromEncryptedJson(json, password, progress) {
-    var _a16;
     let account3 = null;
     if (isKeystoreJson(json)) {
       account3 = await decryptKeystoreJson(json, password, progress);
@@ -293012,7 +292750,7 @@ var _Wallet = class _Wallet extends BaseWallet {
         await stall5(0);
       }
     }
-    return __privateMethod(_a16 = _Wallet, _Wallet_static, fromAccount_fn).call(_a16, account3);
+    return _Wallet.#fromAccount(account3);
   }
   /**
    *  Creates a **Wallet** by decrypting the %%json%% with %%password%%.
@@ -293022,7 +292760,6 @@ var _Wallet = class _Wallet extends BaseWallet {
    *  some time.
    */
   static fromEncryptedJsonSync(json, password) {
-    var _a16;
     let account3 = null;
     if (isKeystoreJson(json)) {
       account3 = decryptKeystoreJsonSync(json, password);
@@ -293031,7 +292768,7 @@ var _Wallet = class _Wallet extends BaseWallet {
     } else {
       assertArgument(false, "invalid JSON wallet", "json", "[ REDACTED ]");
     }
-    return __privateMethod(_a16 = _Wallet, _Wallet_static, fromAccount_fn).call(_a16, account3);
+    return _Wallet.#fromAccount(account3);
   }
   /**
    *  Creates a new random [[HDNodeWallet]] using the available
@@ -293057,23 +292794,6 @@ var _Wallet = class _Wallet extends BaseWallet {
     return wallet;
   }
 };
-_Wallet_static = new WeakSet();
-fromAccount_fn = function(account3) {
-  assertArgument(account3, "invalid JSON wallet", "json", "[ REDACTED ]");
-  if ("mnemonic" in account3 && account3.mnemonic && account3.mnemonic.locale === "en") {
-    const mnemonic = Mnemonic.fromEntropy(account3.mnemonic.entropy);
-    const wallet2 = HDNodeWallet.fromMnemonic(mnemonic, account3.mnemonic.path);
-    if (wallet2.address === account3.address && wallet2.privateKey === account3.privateKey) {
-      return wallet2;
-    }
-    console.log("WARNING: JSON mismatch address/privateKey != mnemonic; fallback onto private key");
-  }
-  const wallet = new _Wallet(account3.privateKey);
-  assertArgument(wallet.address === account3.address, "address/privateKey mismatch", "json", "[ REDACTED ]");
-  return wallet;
-};
-__privateAdd(_Wallet, _Wallet_static);
-var Wallet = _Wallet;
 
 // ../node_modules/ethers/lib.esm/wordlists/bit-reader.js
 var Base64 = ")!@#$%^&*(ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
@@ -293122,22 +292842,21 @@ function decodeOwlA(data, accents) {
 }
 
 // ../node_modules/ethers/lib.esm/wordlists/wordlist-owla.js
-var _accent;
 var WordlistOwlA = class extends WordlistOwl {
+  #accent;
   /**
    *  Creates a new Wordlist for %%locale%% using the OWLA %%data%%
    *  and %%accent%% data and validated against the %%checksum%%.
    */
   constructor(locale, data, accent, checksum10) {
     super(locale, data, checksum10);
-    __privateAdd(this, _accent);
-    __privateSet(this, _accent, accent);
+    this.#accent = accent;
   }
   /**
    *  The OWLA-encoded accent data.
    */
   get _accent() {
-    return __privateGet(this, _accent);
+    return this.#accent;
   }
   /**
    *  Decode all the words for the wordlist.
@@ -293146,7 +292865,6 @@ var WordlistOwlA = class extends WordlistOwl {
     return decodeOwlA(this._data, this._accent);
   }
 };
-_accent = new WeakMap();
 
 // ../node_modules/ethers/lib.esm/wordlists/wordlists-browser.js
 var wordlists = {
@@ -293260,6 +292978,7 @@ function permissionsKey(controller17) {
 function allowedCallsKey(controller17) {
   return addressPermissionKey("AllowedCalls", controller17);
 }
+var ANY_LYX_RECIPIENT = "0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF";
 function lyxTransferAllowance(recipient) {
   const entry = ethers_exports.concat([
     "0x00000001",
@@ -293268,6 +292987,38 @@ function lyxTransferAllowance(recipient) {
     "0xffffffff"
   ]);
   return ethers_exports.hexlify(ethers_exports.concat(["0x0020", entry]));
+}
+function lyxRecipients(allowance) {
+  if (!allowance || allowance === "0x") return [];
+  const bytes2 = ethers_exports.getBytes(allowance);
+  const recipients = [];
+  let offset = 0;
+  while (offset + 2 <= bytes2.length) {
+    const length2 = bytes2[offset] << 8 | bytes2[offset + 1];
+    offset += 2;
+    if (length2 < 24 || offset + length2 > bytes2.length) break;
+    const callType = bytes2[offset + 3];
+    const recipient = ethers_exports.getAddress(ethers_exports.hexlify(bytes2.slice(offset + 4, offset + 24)));
+    offset += length2;
+    if ((callType & 3) === 0) continue;
+    recipients.push(recipient);
+  }
+  return recipients;
+}
+function allowsLyxRecipient(allowance, recipient) {
+  const target = ethers_exports.getAddress(recipient);
+  return lyxRecipients(allowance).some(
+    (allowed) => sameAddress(allowed, target) || sameAddress(allowed, ANY_LYX_RECIPIENT)
+  );
+}
+function addLyxRecipient(allowance, recipient) {
+  const target = ethers_exports.getAddress(recipient);
+  if (allowsLyxRecipient(allowance, target)) {
+    return !allowance || allowance === "0x" ? "0x" : allowance;
+  }
+  const entry = lyxTransferAllowance(target);
+  if (!allowance || allowance === "0x") return entry;
+  return ethers_exports.hexlify(ethers_exports.concat([allowance, entry]));
 }
 function lyxTransferPayload(recipient, amount) {
   const iface = new ethers_exports.Interface([
@@ -293401,12 +293152,13 @@ var state27 = null;
 var status = "Reading Nearfield Circuit Genesis on your profile.";
 var account2 = "";
 var replacement = "";
+var payTo = "";
+var payAmount = "";
 var prepared = null;
 var busy = false;
 var setupStep = "read";
 var statusPlace = "setup";
 var CHIP_FEE_LYX = "0.005";
-var CHIP_PROOF_LYX = "0.001";
 var slot3Address = "";
 var slot3PublicKey = "";
 var slot3PasswordOn = false;
@@ -293439,8 +293191,31 @@ function captureFields() {
   }
   const confirm = document.querySelector("#chip-password-confirm");
   const next = document.querySelector("#replacement");
+  const recipient = document.querySelector("#pay-to");
+  const amount = document.querySelector("#pay-amount");
   if (confirm) chipPasswordConfirm = confirm.value;
   if (next) replacement = next.value;
+  if (recipient) payTo = recipient.value;
+  if (amount) payAmount = amount.value;
+}
+function parseLyxAmount(text) {
+  const trimmed = text.trim();
+  if (!/^\d+(\.\d{1,18})?$/.test(trimmed)) {
+    throw new Error("Enter the amount of LYX to send.");
+  }
+  const amount = ethers_exports.parseEther(trimmed);
+  if (amount <= 0n) throw new Error("Enter the amount of LYX to send.");
+  return amount;
+}
+function paymentRecipient() {
+  try {
+    return ethers_exports.getAddress(payTo.trim());
+  } catch {
+    throw new Error("Enter the address that should receive the LYX.");
+  }
+}
+function paymentTarget() {
+  return { recipient: paymentRecipient(), amount: parseLyxAmount(payAmount) };
 }
 function randomEntropy() {
   const bytes2 = new Uint8Array(32);
@@ -293774,13 +293549,18 @@ function render() {
         ${statusHtml("add")}
       </section>
       <section class="card">
-        <h2>Send from the password key</h2>
-        <p>The last payment was sent by the controller already in the Universal Profile app. This step makes the password key the sender. The phone controller first places ${CHIP_FEE_LYX} LYX on that key for the fee. The chip then signs one transaction, and this page sends it. ${CHIP_PROOF_LYX} LYX moves from the profile back to the profile.</p>
+        <h2>Send LYX</h2>
+        <p>Type who should receive the LYX and how much. Allow that address once in the Universal Profile app. The chip then signs the payment, and this page sends it. The password key needs ${CHIP_FEE_LYX} LYX of its own for the fee. The LYX itself comes from the profile.</p>
+        <label for="pay-to">Recipient</label>
+        <input id="pay-to" value="${escapeHtml(payTo)}" placeholder="0x" spellcheck="false" autocapitalize="none" autocorrect="off" />
+        <label for="pay-amount">Amount in LYX</label>
+        <input id="pay-amount" value="${escapeHtml(payAmount)}" inputmode="decimal" placeholder="0.001" spellcheck="false" />
         <label for="test-password">Chip password</label>
         <input id="test-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <div class="actions">
+          <button type="button" id="allow-recipient" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Allow this recipient</button>
           <button type="button" id="fund-chip" ${busy || !state27 || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>Put ${CHIP_FEE_LYX} LYX on the password key</button>
-          <button type="button" id="send-chip" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign and send from the chip</button>
+          <button type="button" id="send-chip" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign and send</button>
         </div>
         ${statusHtml("test")}
       </section>
@@ -293828,6 +293608,9 @@ function render() {
         if (other !== box) other.value = box.value;
       });
     });
+  });
+  document.querySelector("#allow-recipient")?.addEventListener("click", () => {
+    void allowRecipient();
   });
   document.querySelector("#fund-chip")?.addEventListener("click", () => {
     void fundChip();
@@ -294047,6 +293830,54 @@ async function readAllowance(controller17) {
   const raw = await profile2.getData(allowedCallsKey(controller17));
   return raw && raw !== "0x" ? raw.toLowerCase() : "0x";
 }
+async function allowRecipient() {
+  captureFields();
+  hideScanPrompt();
+  let recipient;
+  try {
+    recipient = paymentRecipient();
+  } catch (error2) {
+    placeStatus("test", errorText(error2));
+    render();
+    document.querySelector("#pay-to")?.focus();
+    return;
+  }
+  if (!slot3Address || !slot3PasswordOn) return;
+  busy = true;
+  connectPlace = "test";
+  placeStatus("test", "Confirm this recipient in the Universal Profile app.");
+  render();
+  try {
+    const latest = await refresh();
+    if (!latest.controllers.some((controller17) => sameAddress(controller17, slot3Address))) {
+      throw new Error("Add the password key before allowing a recipient.");
+    }
+    requireSendLyx();
+    const current = await readAllowance(slot3Address);
+    if (allowsLyxRecipient(current, recipient)) {
+      placeStatus("test", `${shortAddress(recipient)} can already receive LYX.`);
+      return;
+    }
+    await connectOnLukso();
+    await sendFromConnectedProfile({
+      to: PROFILE,
+      data: setDataBatchCalldata(
+        [allowedCallsKey(slot3Address)],
+        [addLyxRecipient(current, recipient)]
+      ),
+      gas: 300000n
+    });
+    placeStatus(
+      "test",
+      `${shortAddress(recipient)} can receive LYX. Sign and send when the amount is ready.`
+    );
+  } catch (error2) {
+    placeStatus("test", errorText(error2));
+  } finally {
+    busy = false;
+    render();
+  }
+}
 async function fundChip() {
   hideScanPrompt();
   if (!slot3Address || !slot3PasswordOn) return;
@@ -294095,6 +293926,15 @@ async function sendFromChip() {
     document.querySelector("#test-password")?.focus();
     return;
   }
+  let recipient;
+  let amount;
+  try {
+    ({ recipient, amount } = paymentTarget());
+  } catch (error2) {
+    placeStatus("test", errorText(error2));
+    render();
+    return;
+  }
   const latest = await refresh();
   if (!latest.controllers.some((controller17) => sameAddress(controller17, slot3Address))) {
     placeStatus("test", "Add the password key before sending from it.");
@@ -294108,8 +293948,8 @@ async function sendFromChip() {
     render();
     return;
   }
-  if (await readAllowance(slot3Address) !== lyxTransferAllowance(PROFILE).toLowerCase()) {
-    placeStatus("test", "The password key is not allowed to send LYX back to this profile.");
+  if (!allowsLyxRecipient(await readAllowance(slot3Address), recipient)) {
+    placeStatus("test", "Allow this recipient before the chip signs the payment.");
     render();
     return;
   }
@@ -294128,13 +293968,17 @@ async function sendFromChip() {
         `The password key holds ${ethers_exports.formatEther(balance)} LYX. Put ${CHIP_FEE_LYX} LYX on it first.`
       );
     }
+    const profileBalance = await provider.getBalance(PROFILE);
+    if (profileBalance < amount) {
+      throw new Error(`The profile holds ${ethers_exports.formatEther(profileBalance)} LYX.`);
+    }
     const nonce2 = await provider.getTransactionCount(slot3Address);
     const unsigned = ethers_exports.Transaction.from({
       type: 2,
       chainId: LUKSO_CHAIN_ID,
       nonce: nonce2,
       to: KEY_MANAGER,
-      data: keyManagerExecuteCalldata(lyxTransferPayload(PROFILE, ethers_exports.parseEther(CHIP_PROOF_LYX))),
+      data: keyManagerExecuteCalldata(lyxTransferPayload(recipient, amount)),
       value: 0,
       gasLimit: CHIP_GAS_LIMIT,
       maxFeePerGas,
@@ -294163,7 +294007,7 @@ async function sendFromChip() {
     const sent = await provider.broadcastTransaction(unsigned.serialized);
     const receipt = await sent.wait();
     if (!receipt || receipt.status !== 1) throw new Error("The password key's transaction failed.");
-    status = `The password key ${shortAddress(slot3Address)} sent this transaction: ${sent.hash}.`;
+    status = `The password key ${shortAddress(slot3Address)} sent ${ethers_exports.formatEther(amount)} LYX to ${shortAddress(recipient)}: ${sent.hash}.`;
   } catch (error2) {
     placeStatus("test", haloProblem(error2, chipPassword));
   } finally {

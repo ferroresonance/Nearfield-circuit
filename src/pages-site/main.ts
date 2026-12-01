@@ -15,13 +15,14 @@ import {
   TOKEN,
   TOKEN_NAME,
   TOKEN_SYMBOL,
+  addLyxRecipient,
   allowedCallsKey,
+  allowsLyxRecipient,
   bitsForChoices,
   controllerUpdate,
   encodePermissionBits,
   executeRelayCallCalldata,
   keyManagerExecuteCalldata,
-  lyxTransferAllowance,
   lyxTransferPayload,
   keyManagerContract,
   lsp25Digest,
@@ -64,12 +65,13 @@ let state: CoinState | null = null;
 let status = "Reading Nearfield Circuit Genesis on your profile.";
 let account = "";
 let replacement = "";
+let payTo = "";
+let payAmount = "";
 let prepared: PreparedRecovery | null = null;
 let busy = false;
 let setupStep: SetupStep = "read";
 let statusPlace: StatusPlace = "setup";
 const CHIP_FEE_LYX = "0.005";
-const CHIP_PROOF_LYX = "0.001";
 let slot3Address = "";
 let slot3PublicKey = "";
 let slot3PasswordOn = false;
@@ -118,8 +120,34 @@ function captureFields() {
   }
   const confirm = document.querySelector<HTMLInputElement>("#chip-password-confirm");
   const next = document.querySelector<HTMLInputElement>("#replacement");
+  const recipient = document.querySelector<HTMLInputElement>("#pay-to");
+  const amount = document.querySelector<HTMLInputElement>("#pay-amount");
   if (confirm) chipPasswordConfirm = confirm.value;
   if (next) replacement = next.value;
+  if (recipient) payTo = recipient.value;
+  if (amount) payAmount = amount.value;
+}
+
+function parseLyxAmount(text: string): bigint {
+  const trimmed = text.trim();
+  if (!/^\d+(\.\d{1,18})?$/.test(trimmed)) {
+    throw new Error("Enter the amount of LYX to send.");
+  }
+  const amount = ethers.parseEther(trimmed);
+  if (amount <= 0n) throw new Error("Enter the amount of LYX to send.");
+  return amount;
+}
+
+function paymentRecipient(): string {
+  try {
+    return ethers.getAddress(payTo.trim());
+  } catch {
+    throw new Error("Enter the address that should receive the LYX.");
+  }
+}
+
+function paymentTarget(): { recipient: string; amount: bigint } {
+  return { recipient: paymentRecipient(), amount: parseLyxAmount(payAmount) };
 }
 
 function randomEntropy(): string {
@@ -508,13 +536,18 @@ function render() {
         ${statusHtml("add")}
       </section>
       <section class="card">
-        <h2>Send from the password key</h2>
-        <p>The last payment was sent by the controller already in the Universal Profile app. This step makes the password key the sender. The phone controller first places ${CHIP_FEE_LYX} LYX on that key for the fee. The chip then signs one transaction, and this page sends it. ${CHIP_PROOF_LYX} LYX moves from the profile back to the profile.</p>
+        <h2>Send LYX</h2>
+        <p>Type who should receive the LYX and how much. Allow that address once in the Universal Profile app. The chip then signs the payment, and this page sends it. The password key needs ${CHIP_FEE_LYX} LYX of its own for the fee. The LYX itself comes from the profile.</p>
+        <label for="pay-to">Recipient</label>
+        <input id="pay-to" value="${escapeHtml(payTo)}" placeholder="0x" spellcheck="false" autocapitalize="none" autocorrect="off" />
+        <label for="pay-amount">Amount in LYX</label>
+        <input id="pay-amount" value="${escapeHtml(payAmount)}" inputmode="decimal" placeholder="0.001" spellcheck="false" />
         <label for="test-password">Chip password</label>
         <input id="test-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <div class="actions">
+          <button type="button" id="allow-recipient" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Allow this recipient</button>
           <button type="button" id="fund-chip" ${busy || !state || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>Put ${CHIP_FEE_LYX} LYX on the password key</button>
-          <button type="button" id="send-chip" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign and send from the chip</button>
+          <button type="button" id="send-chip" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign and send</button>
         </div>
         ${statusHtml("test")}
       </section>
@@ -566,6 +599,9 @@ function render() {
         if (other !== box) other.value = box.value;
       });
     });
+  });
+  document.querySelector<HTMLButtonElement>("#allow-recipient")?.addEventListener("click", () => {
+    void allowRecipient();
   });
   document.querySelector<HTMLButtonElement>("#fund-chip")?.addEventListener("click", () => {
     void fundChip();
@@ -801,6 +837,55 @@ async function readAllowance(controller: string): Promise<string> {
   return raw && raw !== "0x" ? raw.toLowerCase() : "0x";
 }
 
+async function allowRecipient() {
+  captureFields();
+  hideScanPrompt();
+  let recipient: string;
+  try {
+    recipient = paymentRecipient();
+  } catch (error) {
+    placeStatus("test", errorText(error));
+    render();
+    document.querySelector<HTMLInputElement>("#pay-to")?.focus();
+    return;
+  }
+  if (!slot3Address || !slot3PasswordOn) return;
+  busy = true;
+  connectPlace = "test";
+  placeStatus("test", "Confirm this recipient in the Universal Profile app.");
+  render();
+  try {
+    const latest = await refresh();
+    if (!latest.controllers.some((controller) => sameAddress(controller, slot3Address))) {
+      throw new Error("Add the password key before allowing a recipient.");
+    }
+    requireSendLyx();
+    const current = await readAllowance(slot3Address);
+    if (allowsLyxRecipient(current, recipient)) {
+      placeStatus("test", `${shortAddress(recipient)} can already receive LYX.`);
+      return;
+    }
+    await connectOnLukso();
+    await sendFromConnectedProfile({
+      to: PROFILE,
+      data: setDataBatchCalldata(
+        [allowedCallsKey(slot3Address)],
+        [addLyxRecipient(current, recipient)],
+      ),
+      gas: 300_000n,
+    });
+    placeStatus(
+      "test",
+      `${shortAddress(recipient)} can receive LYX. Sign and send when the amount is ready.`,
+    );
+  } catch (error) {
+    placeStatus("test", errorText(error));
+  } finally {
+    busy = false;
+    render();
+  }
+}
+
 async function fundChip() {
   hideScanPrompt();
   if (!slot3Address || !slot3PasswordOn) return;
@@ -850,6 +935,15 @@ async function sendFromChip() {
     document.querySelector<HTMLInputElement>("#test-password")?.focus();
     return;
   }
+  let recipient: string;
+  let amount: bigint;
+  try {
+    ({ recipient, amount } = paymentTarget());
+  } catch (error) {
+    placeStatus("test", errorText(error));
+    render();
+    return;
+  }
   const latest = await refresh();
   if (!latest.controllers.some((controller) => sameAddress(controller, slot3Address))) {
     placeStatus("test", "Add the password key before sending from it.");
@@ -863,8 +957,8 @@ async function sendFromChip() {
     render();
     return;
   }
-  if ((await readAllowance(slot3Address)) !== lyxTransferAllowance(PROFILE).toLowerCase()) {
-    placeStatus("test", "The password key is not allowed to send LYX back to this profile.");
+  if (!allowsLyxRecipient(await readAllowance(slot3Address), recipient)) {
+    placeStatus("test", "Allow this recipient before the chip signs the payment.");
     render();
     return;
   }
@@ -883,13 +977,17 @@ async function sendFromChip() {
         `The password key holds ${ethers.formatEther(balance)} LYX. Put ${CHIP_FEE_LYX} LYX on it first.`,
       );
     }
+    const profileBalance = await provider.getBalance(PROFILE);
+    if (profileBalance < amount) {
+      throw new Error(`The profile holds ${ethers.formatEther(profileBalance)} LYX.`);
+    }
     const nonce = await provider.getTransactionCount(slot3Address);
     const unsigned = ethers.Transaction.from({
       type: 2,
       chainId: LUKSO_CHAIN_ID,
       nonce,
       to: KEY_MANAGER,
-      data: keyManagerExecuteCalldata(lyxTransferPayload(PROFILE, ethers.parseEther(CHIP_PROOF_LYX))),
+      data: keyManagerExecuteCalldata(lyxTransferPayload(recipient, amount)),
       value: 0,
       gasLimit: CHIP_GAS_LIMIT,
       maxFeePerGas,
@@ -918,7 +1016,7 @@ async function sendFromChip() {
     const sent = await provider.broadcastTransaction(unsigned.serialized);
     const receipt = await sent.wait();
     if (!receipt || receipt.status !== 1) throw new Error("The password key's transaction failed.");
-    status = `The password key ${shortAddress(slot3Address)} sent this transaction: ${sent.hash}.`;
+    status = `The password key ${shortAddress(slot3Address)} sent ${ethers.formatEther(amount)} LYX to ${shortAddress(recipient)}: ${sent.hash}.`;
   } catch (error) {
     placeStatus("test", haloProblem(error, chipPassword));
   } finally {

@@ -84,6 +84,8 @@ export function allowedCallsKey(controller: string): string {
   return addressPermissionKey("AllowedCalls", controller);
 }
 
+const ANY_LYX_RECIPIENT = "0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF";
+
 export function lyxTransferAllowance(recipient: string): string {
   const entry = ethers.concat([
     "0x00000001",
@@ -92,6 +94,41 @@ export function lyxTransferAllowance(recipient: string): string {
     "0xffffffff",
   ]);
   return ethers.hexlify(ethers.concat(["0x0020", entry]));
+}
+
+export function lyxRecipients(allowance: string): string[] {
+  if (!allowance || allowance === "0x") return [];
+  const bytes = ethers.getBytes(allowance);
+  const recipients: string[] = [];
+  let offset = 0;
+  while (offset + 2 <= bytes.length) {
+    const length = (bytes[offset] << 8) | bytes[offset + 1];
+    offset += 2;
+    if (length < 24 || offset + length > bytes.length) break;
+    const callType = bytes[offset + 3];
+    const recipient = ethers.getAddress(ethers.hexlify(bytes.slice(offset + 4, offset + 24)));
+    offset += length;
+    if ((callType & 0x03) === 0) continue;
+    recipients.push(recipient);
+  }
+  return recipients;
+}
+
+export function allowsLyxRecipient(allowance: string, recipient: string): boolean {
+  const target = ethers.getAddress(recipient);
+  return lyxRecipients(allowance).some(
+    (allowed) => sameAddress(allowed, target) || sameAddress(allowed, ANY_LYX_RECIPIENT),
+  );
+}
+
+export function addLyxRecipient(allowance: string, recipient: string): string {
+  const target = ethers.getAddress(recipient);
+  if (allowsLyxRecipient(allowance, target)) {
+    return !allowance || allowance === "0x" ? "0x" : allowance;
+  }
+  const entry = lyxTransferAllowance(target);
+  if (!allowance || allowance === "0x") return entry;
+  return ethers.hexlify(ethers.concat([allowance, entry]));
 }
 
 export function lyxTransferPayload(recipient: string, amount: bigint): string {
