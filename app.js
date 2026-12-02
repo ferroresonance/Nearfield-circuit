@@ -293440,7 +293440,7 @@ function loadConnector() {
       const connector = await setupLuksoConnector2({
         theme: "light",
         storage: { key: "nearfield-up" },
-        connectors: { upMobile: true, upExtension: false, eoa: false },
+        connectors: { upMobile: true, upExtension: true, eoa: false },
         onConnect: () => {
           void finishConnect();
         },
@@ -293560,7 +293560,7 @@ function render() {
       <p class="lede">Connect the Universal Profile that holds a Near Field Circuit. The page reads that profile's chip. It can then save a password key in slot 3, which signs only when the chip is given the password.</p>
       <section class="card">
         <h2>Universal Profile</h2>
-        <p>Connect the profile that holds the chip. Choose Mobile Application. That opens the UP app from this page.</p>
+        <p>Connect the profile that holds the chip. On a computer, choose Browser Extension. On a phone, choose Mobile Application.</p>
         <div class="actions">
           <button type="button" id="connect" ${busy ? "disabled" : ""}>${account2 ? `Connected ${escapeHtml(shortAddress(account2))}` : "Connect UP"}</button>
         </div>
@@ -293864,7 +293864,7 @@ async function connectProfile() {
   hideScanPrompt();
   busy = true;
   connectPlace = "connect";
-  placeStatus("connect", "Choose Mobile Application in the Universal Profile window.");
+  placeStatus("connect", "On a computer, choose Browser Extension. On a phone, choose Mobile Application.");
   render();
   try {
     await connectOnLukso();
@@ -293883,7 +293883,7 @@ async function addCoin() {
   connectPlace = "add";
   placeStatus(
     "add",
-    account2 ? "Connected. Confirm the selected controls in the Universal Profile app." : "Choose Mobile Application in the Universal Profile window."
+    account2 ? "Connected. Confirm the selected controls in the Universal Profile app." : "On a computer, choose Browser Extension. On a phone, choose Mobile Application."
   );
   render();
   try {
@@ -294221,7 +294221,7 @@ async function submitRecovery() {
   if (!prepared) return;
   busy = true;
   connectPlace = "sign";
-  placeStatus("sign", "Confirm the fee in the Universal Profile window. On this phone, choose Mobile Application.");
+  placeStatus("sign", "Confirm the fee in the Universal Profile window. On a computer, choose Browser Extension. On a phone, choose Mobile Application.");
   render();
   try {
     const connected = await connectOnLukso();
