@@ -293158,6 +293158,7 @@ var prepared = null;
 var busy = false;
 var setupStep = "read";
 var statusPlace = "setup";
+var followStatus = false;
 var CHIP_FEE_LYX = "0.005";
 var slot3Address = "";
 var slot3PublicKey = "";
@@ -293496,6 +293497,10 @@ function render() {
     <main class="page">
       <p class="kicker">Universal Profile</p>
       <h1>Nearfield Circuit Genesis</h1>
+      <figure class="object">
+        <img src="./genesis.jpg" width="1600" height="1352" alt="Nearfield Circuit Genesis, a copper spiral antenna with the chip fixed across the opening" />
+        <figcaption>Edition 01. Hold this copper antenna to the phone.</figcaption>
+      </figure>
       <p class="lede">${TOKEN_NAME} is the ${TOKEN_SYMBOL} token on this profile. The factory key inside the chip signs for anyone who taps it. This page can create a second key, in slot 3, that signs only when the chip is given a password. That second address is the one to add as a controller.</p>
       <section class="card">
         <h2>Nearfield Circuit Genesis</h2>
@@ -293624,7 +293629,9 @@ function render() {
   document.querySelector("#submit")?.addEventListener("click", () => {
     void submitRecovery();
   });
-  document.querySelector(`[data-status="${statusPlace}"]`)?.scrollIntoView({ block: "center" });
+  if (followStatus) {
+    document.querySelector(`[data-status="${statusPlace}"]`)?.scrollIntoView({ block: "center" });
+  }
   const input = document.querySelector("#replacement");
   input?.addEventListener("input", () => {
     replacement = input.value;
@@ -294163,6 +294170,8 @@ refresh().then(() => {
 }).catch((error2) => {
   status = errorText(error2);
   render();
+}).finally(() => {
+  followStatus = true;
 });
 /*! Bundled license information:
 
