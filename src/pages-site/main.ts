@@ -5,12 +5,9 @@ import {
   passwordIssue,
 } from "../lib/chipPassword";
 import {
-  CHIP,
-  KEY_MANAGER,
   LUKSO_CHAIN_ID,
   LUKSO_RPC,
   PERMISSION_CHOICES,
-  PROFILE,
   RECOVERY_PERMISSIONS,
   TOKEN,
   TOKEN_NAME,
@@ -22,6 +19,7 @@ import {
   controllerUpdate,
   encodePermissionBits,
   executeRelayCallCalldata,
+  findOwnedChips,
   keyManagerExecuteCalldata,
   lyxTransferPayload,
   keyManagerContract,
@@ -32,6 +30,7 @@ import {
   setDataBatchCalldata,
   shortAddress,
   type CoinState,
+  type OwnedChip,
 } from "../lib/coinRecovery";
 
 type PreparedRecovery = {
@@ -62,15 +61,17 @@ type HaloResult = {
 };
 
 let state: CoinState | null = null;
-let status = "Reading Nearfield Circuit Genesis on your profile.";
+let status = "Connect a Universal Profile. The page looks up the chip that profile holds.";
 let account = "";
+let ownedChips: OwnedChip[] = [];
+let selectedTokenId = "";
 let replacement = "";
 let payTo = "";
 let payAmount = "";
 let prepared: PreparedRecovery | null = null;
 let busy = false;
 let setupStep: SetupStep = "read";
-let statusPlace: StatusPlace = "setup";
+let statusPlace: StatusPlace = "connect";
 let followStatus = false;
 const CHIP_FEE_LYX = "0.005";
 let slot3Address = "";
@@ -186,10 +187,11 @@ function rememberSlot3(publicKey: string, passwordOn: boolean) {
 }
 
 function saveSlot() {
-  if (typeof sessionStorage === "undefined") return;
+  if (typeof sessionStorage === "undefined" || !state?.chip) return;
   sessionStorage.setItem(
     SLOT_MEMORY,
     JSON.stringify({
+      chip: state.chip,
       address: slot3Address,
       publicKey: slot3PublicKey,
       passwordOn: slot3PasswordOn,
@@ -197,18 +199,31 @@ function saveSlot() {
   );
 }
 
-function loadSlot() {
-  if (typeof sessionStorage === "undefined") return;
+function restoreSlotForChip(chip: string) {
+  if (typeof sessionStorage === "undefined" || slot3Address) return;
   const raw = sessionStorage.getItem(SLOT_MEMORY);
   if (!raw) return;
   const saved = JSON.parse(raw) as {
+    chip?: string;
     address?: string;
     publicKey?: string;
     passwordOn?: boolean;
   };
+  if (!saved.chip || !sameAddress(saved.chip, chip)) return;
   if (saved.address) slot3Address = saved.address;
   if (saved.publicKey) slot3PublicKey = saved.publicKey;
   slot3PasswordOn = Boolean(saved.passwordOn);
+}
+
+function clearSlot() {
+  slot3Address = "";
+  slot3PublicKey = "";
+  slot3PasswordOn = false;
+  pendingPublicKey = "";
+  setupStep = "read";
+  grantedBits = BigInt(0);
+  permissionChoiceTouched = false;
+  prepared = null;
 }
 
 function hideScanPrompt() {
@@ -219,6 +234,7 @@ function hideScanPrompt() {
 function placeStatus(place: StatusPlace, next: string) {
   statusPlace = place;
   status = next;
+  followStatus = true;
 }
 
 function statusHtml(place: StatusPlace): string {
@@ -403,17 +419,25 @@ function loadConnector(): Promise<LuksoHandle> {
       watchConnection(connector.wagmiConfig, {
         onChange(connection) {
           if (!connection.isConnected || !connection.address) return;
-          account = ethers.getAddress(connection.address);
+          const next = ethers.getAddress(connection.address);
+          const changed = !account || !sameAddress(account, next);
+          account = next;
           if (connectWait) {
             void finishConnect();
             return;
           }
-          placeStatus("connect", `Connected ${shortAddress(account)}.`);
+          if (changed) {
+            void lookupConnectedProfile();
+            return;
+          }
           if (!busy) render();
         },
       });
       const existing = await sessionFromWagmi();
-      if (existing) account = existing.account;
+      if (existing) {
+        account = existing.account;
+        void lookupConnectedProfile();
+      }
       return connector;
     })();
   }
@@ -432,16 +456,18 @@ async function connectOnLukso(): Promise<ProfileSession> {
     connector.showSignInModal();
     session = await pending;
   }
-  if (!sameAddress(session.account, PROFILE)) {
-    const { disconnect } = await import("@wagmi/core");
-    await disconnect(connector.wagmiConfig);
-    account = "";
-    throw new Error(
-      `Connect ${shortAddress(PROFILE)}. This wallet is ${shortAddress(session.account)}.`,
-    );
-  }
   account = session.account;
   return session;
+}
+
+function requireProfile(): CoinState {
+  if (!state) {
+    throw new Error("Connect a Universal Profile that holds a Near Field Circuit.");
+  }
+  if (!sameAddress(state.profile, account)) {
+    throw new Error("Connect the profile that holds this chip.");
+  }
+  return state;
 }
 
 function escapeHtml(value: string): string {
@@ -454,12 +480,6 @@ function escapeHtml(value: string): string {
 
 function render() {
   captureFields();
-  const chip = state?.chip ?? CHIP;
-  const owner = !state
-    ? "Reading"
-    : sameAddress(state.tokenOwner, PROFILE)
-      ? "This profile"
-      : state.tokenOwner;
   const passwordKeyOnProfile = Boolean(
     state && slot3Address && state.controllers.some((controller) => sameAddress(controller, slot3Address)),
   );
@@ -472,6 +492,40 @@ function render() {
     : passwordKeyOnProfile
       ? grantedLabels.join(", ")
       : "Password key not added yet";
+  const owner = !state
+    ? ""
+    : sameAddress(state.tokenOwner, state.profile)
+      ? "This profile"
+      : state.tokenOwner;
+  const chipChoices =
+    ownedChips.length > 1
+      ? `<label for="chip-choice">Chip</label><select id="chip-choice">${ownedChips
+          .map(
+            (item) =>
+              `<option value="${item.tokenId}"${item.tokenId === selectedTokenId ? " selected" : ""}>${escapeHtml(shortAddress(item.chip))}</option>`,
+          )
+          .join("")}</select>`
+      : "";
+  const details = !state
+    ? `<p>${
+        account && !busy
+          ? "This profile does not hold a Near Field Circuit."
+          : "Connect a Universal Profile above. The page then reads the chip that profile holds."
+      }</p>`
+    : `${chipChoices}<dl class="row">
+          <dt>Profile</dt>
+          <dd><a href="https://universaleverything.io/${state.profile}">${state.profile}</a></dd>
+          <dt>Token</dt>
+          <dd><a href="https://explorer.execution.mainnet.lukso.network/address/${TOKEN}">${TOKEN_NAME}</a></dd>
+          <dt>Owner</dt>
+          <dd>${escapeHtml(owner)}</dd>
+          <dt>Factory key</dt>
+          <dd>${escapeHtml(state.chip)}</dd>
+          <dt>Password key</dt>
+          <dd>${slot3Address ? escapeHtml(slot3Address) : "Not created yet"}</dd>
+          <dt>Controller</dt>
+          <dd class="${controllerClass}">${controllerText}</dd>
+        </dl>`;
   const chosen = PERMISSION_CHOICES.filter((choice) => permissionChoice[choice.id]);
   const addLabel = passwordKeyOnProfile
     ? "Update the selected controls"
@@ -484,31 +538,18 @@ function render() {
         <img src="./genesis.jpg" width="1600" height="1352" alt="Nearfield Circuit Genesis, a copper spiral antenna with the chip fixed across the opening" />
         <figcaption>Edition 01. Hold this copper antenna to the phone.</figcaption>
       </figure>
-      <p class="lede">${TOKEN_NAME} is the ${TOKEN_SYMBOL} token on this profile. The factory key inside the chip signs for anyone who taps it. This page can create a second key, in slot 3, that signs only when the chip is given a password. That second address is the one to add as a controller.</p>
-      <section class="card">
-        <h2>Nearfield Circuit Genesis</h2>
-        <dl class="row">
-          <dt>Profile</dt>
-          <dd><a href="https://universaleverything.io/${PROFILE}">${PROFILE}</a></dd>
-          <dt>Token</dt>
-          <dd><a href="https://explorer.execution.mainnet.lukso.network/address/${TOKEN}">${TOKEN_NAME}</a></dd>
-          <dt>Owner</dt>
-          <dd>${escapeHtml(owner)}</dd>
-          <dt>Factory key</dt>
-          <dd>${escapeHtml(chip)}</dd>
-          <dt>Password key</dt>
-          <dd>${slot3Address ? escapeHtml(slot3Address) : "Not created yet"}</dd>
-          <dt>Controller</dt>
-          <dd class="${controllerClass}">${controllerText}</dd>
-        </dl>
-      </section>
+      <p class="lede">Connect the Universal Profile that holds a Near Field Circuit. The page reads that profile's chip. It can then save a password key in slot 3, which signs only when the chip is given the password.</p>
       <section class="card">
         <h2>Universal Profile</h2>
-        <p>Connect the profile before adding the password key. Choose Mobile Application. That opens the UP app from this page.</p>
+        <p>Connect the profile that holds the chip. Choose Mobile Application. That opens the UP app from this page.</p>
         <div class="actions">
           <button type="button" id="connect" ${busy ? "disabled" : ""}>${account ? `Connected ${escapeHtml(shortAddress(account))}` : "Connect UP"}</button>
         </div>
         ${statusHtml("connect")}
+      </section>
+      <section class="card">
+        <h2>Nearfield Circuit Genesis</h2>
+        ${details}
       </section>
       <section class="card">
         <h2>Password on the chip</h2>
@@ -518,7 +559,7 @@ function render() {
         <label for="chip-password-confirm">Repeat the password</label>
         <input id="chip-password-confirm" type="password" value="${escapeHtml(chipPasswordConfirm)}" autocomplete="off" spellcheck="false" />
         <div class="actions">
-          <button type="button" id="setup" ${busy ? "disabled" : ""}>${setupLabel()}</button>
+          <button type="button" id="setup" ${busy || !state ? "disabled" : ""}>${setupLabel()}</button>
         </div>
         ${statusHtml("setup")}
         ${
@@ -579,6 +620,24 @@ function render() {
   document.querySelector<HTMLButtonElement>("#connect")?.addEventListener("click", () => {
     void connectProfile();
   });
+  document.querySelector<HTMLSelectElement>("#chip-choice")?.addEventListener("change", (event) => {
+    const next = (event.currentTarget as HTMLSelectElement).value;
+    if (!next || next === selectedTokenId) return;
+    selectedTokenId = next;
+    clearSlot();
+    void refresh()
+      .then(() => {
+        statusPlace = "connect";
+        status = "Showing the selected chip.";
+        followStatus = false;
+      })
+      .catch((error: unknown) => {
+        placeStatus("connect", errorText(error));
+      })
+      .finally(() => {
+        render();
+      });
+  });
   document.querySelector<HTMLButtonElement>("#setup")?.addEventListener("click", () => {
     void advanceSetup();
   });
@@ -630,10 +689,23 @@ function render() {
 }
 
 async function refresh() {
+  if (!account) throw new Error("Connect a Universal Profile first.");
   const provider = new ethers.JsonRpcProvider(LUKSO_RPC);
-  state = await readCoinState(provider);
+  const profile = ethers.getAddress(account);
+  if (!ownedChips.length || !state || !sameAddress(state.profile, profile)) {
+    ownedChips = await findOwnedChips(provider, profile);
+  }
+  if (!ownedChips.length) throw new Error("This profile does not hold a Near Field Circuit.");
+  if (!ownedChips.some((item) => item.tokenId === selectedTokenId)) {
+    selectedTokenId = ownedChips[0].tokenId;
+    clearSlot();
+  }
+  const previousChip = state?.chip ?? "";
+  state = await readCoinState(provider, profile, selectedTokenId);
+  if (previousChip && !sameAddress(previousChip, state.chip)) clearSlot();
+  restoreSlotForChip(state.chip);
   if (slot3Address) {
-    grantedBits = await readPermissionBits(provider, slot3Address);
+    grantedBits = await readPermissionBits(provider, state.profile, slot3Address);
     const onProfile = state.controllers.some((controller) => sameAddress(controller, slot3Address));
     if (onProfile && !permissionChoiceTouched) {
       for (const choice of PERMISSION_CHOICES) {
@@ -644,23 +716,55 @@ async function refresh() {
   return state;
 }
 
+let lookupQueue: Promise<void> = Promise.resolve();
+
+function lookupConnectedProfile(): Promise<void> {
+  const job = lookupQueue.then(() => runLookup());
+  lookupQueue = job.then(
+    () => undefined,
+    () => undefined,
+  );
+  return job;
+}
+
+async function runLookup() {
+  if (!account) return;
+  const requested = account;
+  busy = true;
+  statusPlace = "connect";
+  status = "Looking up the Near Field Circuit on this profile.";
+  render();
+  try {
+    if (state && !sameAddress(state.profile, requested)) {
+      ownedChips = [];
+      selectedTokenId = "";
+      clearSlot();
+      state = null;
+    }
+    await refresh();
+    if (!sameAddress(account, requested)) return;
+    statusPlace = "connect";
+    status =
+      ownedChips.length === 1
+        ? "Found the chip on this profile."
+        : `Found ${ownedChips.length} chips on this profile. Choose one below.`;
+  } catch (error) {
+    if (!sameAddress(account, requested)) return;
+    state = null;
+    ownedChips = [];
+    placeStatus("connect", errorText(error));
+  } finally {
+    busy = false;
+    render();
+  }
+}
+
 function selectedPermissions(): string {
   const bits = bitsForChoices(
     PERMISSION_CHOICES.filter((choice) => permissionChoice[choice.id]).map((choice) => choice.id),
   );
   if (bits === BigInt(0)) throw new Error("Choose at least one control.");
   return encodePermissionBits(bits);
-}
-
-function profileStatus(): string {
-  if (!state) return "Reading Nearfield Circuit Genesis on your profile.";
-  const passwordOnProfile =
-    slot3Address && state.controllers.some((controller) => sameAddress(controller, slot3Address));
-  if (passwordOnProfile) return "The password key is a controller on this profile.";
-  if (state.chipIsController) {
-    return "The factory key is a controller. It can sign without a password.";
-  }
-  return "Nearfield Circuit Genesis is on the profile. The password key is not a controller yet.";
 }
 
 async function advanceSetup() {
@@ -684,7 +788,7 @@ async function advanceSetup() {
     if (setupStep === "read") {
       const keys = await halo({ name: "get_pkeys" });
       const seen = ethers.getAddress(recordValue(keys.etherAddresses, "1"));
-      const expected = state?.chip ?? CHIP;
+      const expected = requireProfile().chip;
       if (!sameAddress(seen, expected)) {
         throw new Error(
           `This device signs as ${shortAddress(seen)}. The token is bound to ${shortAddress(expected)}.`,
@@ -768,8 +872,8 @@ async function connectProfile() {
   placeStatus("connect", "Choose Mobile Application in the Universal Profile window.");
   render();
   try {
-    const connected = await connectOnLukso();
-    placeStatus("connect", `Connected ${shortAddress(connected.account)}.`);
+    await connectOnLukso();
+    await lookupConnectedProfile();
   } catch (error) {
     placeStatus("connect", errorText(error));
   } finally {
@@ -793,12 +897,8 @@ async function addCoin() {
   try {
     const connected = await connectOnLukso();
     account = connected.account;
-    if (!sameAddress(account, PROFILE)) {
-      throw new Error(
-        `Connect ${shortAddress(PROFILE)}. This wallet is ${shortAddress(account)}.`,
-      );
-    }
     const latest = await refresh();
+    requireProfile();
     const update = controllerUpdate({
       controllers: latest.controllers,
       controller: slot3Address,
@@ -808,7 +908,7 @@ async function addCoin() {
     busy = true;
     render();
     await sendFromConnectedProfile({
-      to: PROFILE,
+      to: latest.profile,
       data: setDataBatchCalldata(update.keys, update.values),
       gas: 300_000n,
     });
@@ -835,8 +935,9 @@ function requireSendLyx() {
 
 async function readAllowance(controller: string): Promise<string> {
   const provider = new ethers.JsonRpcProvider(LUKSO_RPC);
+  const holder = requireProfile();
   const profile = new ethers.Contract(
-    PROFILE,
+    holder.profile,
     ["function getData(bytes32 dataKey) view returns (bytes)"],
     provider,
   );
@@ -873,8 +974,9 @@ async function allowRecipient() {
       return;
     }
     await connectOnLukso();
+    const holder = requireProfile();
     await sendFromConnectedProfile({
-      to: PROFILE,
+      to: holder.profile,
       data: setDataBatchCalldata(
         [allowedCallsKey(slot3Address)],
         [addLyxRecipient(current, recipient)],
@@ -910,8 +1012,9 @@ async function fundChip() {
     }
     requireSendLyx();
     await connectOnLukso();
+    const holder = requireProfile();
     await sendFromConnectedProfile({
-      to: PROFILE,
+      to: holder.profile,
       data: lyxTransferPayload(slot3Address, ethers.parseEther(CHIP_FEE_LYX)),
       gas: 300_000n,
     });
@@ -984,7 +1087,8 @@ async function sendFromChip() {
         `The password key holds ${ethers.formatEther(balance)} LYX. Put ${CHIP_FEE_LYX} LYX on it first.`,
       );
     }
-    const profileBalance = await provider.getBalance(PROFILE);
+    const holder = requireProfile();
+    const profileBalance = await provider.getBalance(holder.profile);
     if (profileBalance < amount) {
       throw new Error(`The profile holds ${ethers.formatEther(profileBalance)} LYX.`);
     }
@@ -993,7 +1097,7 @@ async function sendFromChip() {
       type: 2,
       chainId: LUKSO_CHAIN_ID,
       nonce,
-      to: KEY_MANAGER,
+      to: holder.keyManager,
       data: keyManagerExecuteCalldata(lyxTransferPayload(recipient, amount)),
       value: 0,
       gasLimit: CHIP_GAS_LIMIT,
@@ -1088,9 +1192,10 @@ async function signWithCoin() {
     });
     const payload = setDataBatchCalldata(update.keys, update.values);
     const reader = new ethers.JsonRpcProvider(LUKSO_RPC);
-    const nonce = (await keyManagerContract(reader).getNonce(slot3Address, 0)) as bigint;
+    const holder = requireProfile();
+    const nonce = (await keyManagerContract(holder.keyManager, reader).getNonce(slot3Address, 0)) as bigint;
     const digest = lsp25Digest({
-      keyManager: KEY_MANAGER,
+      keyManager: holder.keyManager,
       nonce,
       validityTimestamps: BigInt(0),
       value: BigInt(0),
@@ -1138,14 +1243,15 @@ async function submitRecovery() {
     const connected = await connectOnLukso();
     account = connected.account;
     const reader = new ethers.JsonRpcProvider(LUKSO_RPC);
-    const nonceNow = (await keyManagerContract(reader).getNonce(prepared.chip, 0)) as bigint;
+    const holder = requireProfile();
+    const nonceNow = (await keyManagerContract(holder.keyManager, reader).getNonce(prepared.chip, 0)) as bigint;
     if (nonceNow !== prepared.nonce) {
       throw new Error("The signature is out of date. Sign with Nearfield Circuit Genesis again.");
     }
     placeStatus("sign", "Confirm the relay call in the Universal Profile app.");
     render();
     const hash = await sendFromConnectedProfile({
-      to: KEY_MANAGER,
+      to: holder.keyManager,
       data: executeRelayCallCalldata({
         signature: prepared.signature,
         nonce: prepared.nonce,
@@ -1179,18 +1285,5 @@ function normalizeSignature(
   return ethers.Signature.from(signature.raw).serialized;
 }
 
-loadSlot();
 void loadConnector();
 render();
-refresh()
-  .then(() => {
-    status = profileStatus();
-    render();
-  })
-  .catch((error: unknown) => {
-    status = errorText(error);
-    render();
-  })
-  .finally(() => {
-    followStatus = true;
-  });

@@ -6,8 +6,8 @@ Live page: https://ferroresonance.github.io/Nearfield-circuit/
 
 ## What it does
 
-- Reads the Near Field Circuit token held by `0xa5118f0524c14EF9BFB7CeEC73D5CBDC2838DFe0`.
-- The token contract already stores the chip address, `0x8958Af8E9F9721C52323882d6d18f13098E905e5`.
+- Connects a Universal Profile and reads the Near Field Circuit tokens that profile holds. Each token stores its own chip address.
+- The page uses that chip and that profile. It does not keep one person's chip on screen for everyone else.
 - Can create a second key in slot 3 of the chip and save a password there. The chip then refuses to sign with that key unless the password is sent to it.
 - Connects that profile through the Universal Profile window. On a phone, choose Mobile Application so the UP app opens. The browser extension is the other choice. The slot 3 address is then added as a controller. The factory key in slot 1 is left off the profile, because that key signs for anyone who taps the object.
 - The page asks which controls to grant: add a controller, edit permissions, change profile data, call contracts, send LYX, and sign instructions for a browser wallet. Send LYX starts selected. The others can be added later with the same button. The password key cannot change the profile owner.

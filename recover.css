@@ -161,7 +161,8 @@ body {
   font-size: 0.88rem;
 }
 
-.page input {
+.page input,
+.page select {
   width: 100%;
   box-sizing: border-box;
   margin: 0 0 0.85rem;

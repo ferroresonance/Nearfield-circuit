@@ -3,12 +3,7 @@ import { ethers } from "ethers";
 export const LUKSO_CHAIN_ID = BigInt(42);
 export const LUKSO_RPC = "https://rpc.mainnet.lukso.network";
 
-export const PROFILE = "0xa5118f0524c14EF9BFB7CeEC73D5CBDC2838DFe0";
-export const KEY_MANAGER = "0xe246E30775295EC158F8b803433b0Cbbe83aB53c";
 export const TOKEN = "0x7956f433F7e5A6e084E9A0B1C90958af0842f1Fb";
-export const TOKEN_ID =
-  "0x55f710a08312579d9377a506325df03ac4225849894077ebd973431dff43bef7";
-export const CHIP = "0x8958Af8E9F9721C52323882d6d18f13098E905e5";
 export const TOKEN_NAME = "Near Field Circuit";
 export const TOKEN_SYMBOL = "NFC1";
 
@@ -55,9 +50,12 @@ const PROFILE_ABI = [
 ];
 
 const TOKEN_ABI = [
+  "function tokenIdsOf(address tokenOwner) view returns (bytes32[])",
   "function tokenOwnerOf(bytes32 tokenId) view returns (address)",
   "function tokenIdToChipId(bytes32 tokenId) view returns (address)",
 ];
+
+const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 
 const KEY_MANAGER_ABI = [
   "function getNonce(address from, uint128 channelId) view returns (uint256)",
@@ -239,28 +237,56 @@ export function controllerUpdate(args: {
 
 export async function readPermissionBits(
   provider: ethers.Provider,
+  profileAddress: string,
   controller: string,
 ): Promise<bigint> {
-  const profile = new ethers.Contract(PROFILE, PROFILE_ABI, provider);
+  const profile = new ethers.Contract(profileAddress, PROFILE_ABI, provider);
   const raw = (await profile.getData(permissionsKey(controller))) as string;
   return permissionBits(raw);
 }
 
+export type OwnedChip = {
+  tokenId: string;
+  chip: string;
+};
+
 export type CoinState = {
+  profile: string;
+  keyManager: string;
+  tokenId: string;
   tokenOwner: string;
   chip: string;
   controllers: string[];
   chipIsController: boolean;
 };
 
+export async function findOwnedChips(
+  provider: ethers.Provider,
+  profileAddress: string,
+): Promise<OwnedChip[]> {
+  const token = new ethers.Contract(TOKEN, TOKEN_ABI, provider);
+  const ids = (await token.tokenIdsOf(ethers.getAddress(profileAddress))) as string[];
+  const chips = await Promise.all(
+    ids.map(async (tokenId) => {
+      const chip = (await token.tokenIdToChipId(tokenId)) as string;
+      return { tokenId, chip: ethers.getAddress(chip) };
+    }),
+  );
+  return chips.filter((item) => item.chip.toLowerCase() !== ZERO_ADDRESS);
+}
+
 export async function readCoinState(
   provider: ethers.Provider,
+  profileAddress: string,
+  tokenId: string,
 ): Promise<CoinState> {
-  const profile = new ethers.Contract(PROFILE, PROFILE_ABI, provider);
+  const profileAddressChecked = ethers.getAddress(profileAddress);
+  const profile = new ethers.Contract(profileAddressChecked, PROFILE_ABI, provider);
   const token = new ethers.Contract(TOKEN, TOKEN_ABI, provider);
-  const [tokenOwner, chip, lengthRaw] = await Promise.all([
-    token.tokenOwnerOf(TOKEN_ID) as Promise<string>,
-    token.tokenIdToChipId(TOKEN_ID) as Promise<string>,
+  const [tokenOwner, chip, keyManager, lengthRaw] = await Promise.all([
+    token.tokenOwnerOf(tokenId) as Promise<string>,
+    token.tokenIdToChipId(tokenId) as Promise<string>,
+    profile.owner() as Promise<string>,
     profile.getData(CONTROLLER_ARRAY_KEY) as Promise<string>,
   ]);
   const length = Number(BigInt(lengthRaw));
@@ -270,7 +296,13 @@ export async function readCoinState(
     controllers.push(ethers.getAddress(raw));
   }
   const chipAddress = ethers.getAddress(chip);
+  if (chipAddress.toLowerCase() === ZERO_ADDRESS) {
+    throw new Error("This token does not have a chip.");
+  }
   return {
+    profile: profileAddressChecked,
+    keyManager: ethers.getAddress(keyManager),
+    tokenId,
     tokenOwner: ethers.getAddress(tokenOwner),
     chip: chipAddress,
     controllers,
@@ -281,15 +313,17 @@ export async function readCoinState(
 }
 
 export function profileContract(
+  profileAddress: string,
   signerOrProvider: ethers.Signer | ethers.Provider,
 ) {
-  return new ethers.Contract(PROFILE, PROFILE_ABI, signerOrProvider);
+  return new ethers.Contract(profileAddress, PROFILE_ABI, signerOrProvider);
 }
 
 export function keyManagerContract(
+  keyManager: string,
   signerOrProvider: ethers.Signer | ethers.Provider,
 ) {
-  return new ethers.Contract(KEY_MANAGER, KEY_MANAGER_ABI, signerOrProvider);
+  return new ethers.Contract(keyManager, KEY_MANAGER_ABI, signerOrProvider);
 }
 
 export function shortAddress(address: string): string {
