@@ -293107,6 +293107,37 @@ async function readPermissionBits(provider, profileAddress, controller17) {
 }
 var PASSWORD_KEY_MASK = PERMISSION_CHOICES.reduce((bits, choice) => bits | choice.bit, BigInt(0));
 var PASSWORD_KEY_TRANSFER = PERMISSION_CHOICES.find((choice) => choice.id === "lyx")?.bit ?? BigInt(0);
+var LSP3_PROFILE_KEY = "0x5ef83ad9559033e6e941db7d7c495acdce616347d28e90c7ce47cbfcfcad3bc5";
+function verifiableUri(raw) {
+  if (!raw || raw === "0x") return "";
+  const bytes2 = ethers_exports.getBytes(raw);
+  if (bytes2.length < 8) return "";
+  const hashLength = bytes2[6] << 8 | bytes2[7];
+  const start = 8 + hashLength;
+  if (start >= bytes2.length) return "";
+  return new TextDecoder().decode(bytes2.slice(start));
+}
+function ipfsToHttp(url) {
+  if (!url.startsWith("ipfs://")) return url;
+  const cid = url.slice("ipfs://".length).replace(/^ipfs\//, "");
+  return `https://api.universalprofile.cloud/ipfs/${cid}`;
+}
+async function readProfileIdentity(provider, profileAddress) {
+  const profile2 = new ethers_exports.Contract(profileAddress, PROFILE_ABI, provider);
+  const raw = await profile2.getData(LSP3_PROFILE_KEY);
+  const url = verifiableUri(raw);
+  if (!url) return { name: "", avatar: "" };
+  const response = await fetch(ipfsToHttp(url));
+  if (!response.ok) return { name: "", avatar: "" };
+  const body = await response.json();
+  const lsp3 = body.LSP3Profile ?? body;
+  const images = Array.isArray(lsp3.profileImage) ? lsp3.profileImage : [];
+  const avatar = images.find((image2) => image2?.url)?.url ?? "";
+  return {
+    name: typeof lsp3.name === "string" ? lsp3.name : "",
+    avatar: avatar ? ipfsToHttp(avatar) : ""
+  };
+}
 function passwordKeyRecordKey(chip) {
   return ethers_exports.keccak256(
     ethers_exports.solidityPacked(
@@ -293211,6 +293242,7 @@ function pageRoot() {
 var state27 = null;
 var status = "Connect a Universal Profile. The page looks up the chip that profile holds.";
 var account2 = "";
+var profileCard = null;
 var ownedChips = [];
 var selectedTokenId = "";
 var replacement = "";
@@ -293629,6 +293661,30 @@ function passwordCard(passwordKeyOnProfile) {
         ${state27?.chipIsController ? `<p class="status">The factory key is already a controller. That key can still sign without a password.</p>` : ""}
       </section>`;
 }
+function connectedName(address) {
+  if (profileCard && sameAddress(profileCard.address, address) && profileCard.name) return profileCard.name;
+  return shortAddress(address);
+}
+function profileIdentity(address) {
+  const link5 = `<a href="https://universaleverything.io/${address}">${address}</a>`;
+  if (!profileCard || !sameAddress(profileCard.address, address) || !profileCard.name && !profileCard.avatar) {
+    return link5;
+  }
+  return `<span class="who">${profileCard.avatar ? `<img class="avatar" src="${escapeHtml(profileCard.avatar)}" alt="" />` : ""}<span>${profileCard.name ? `<strong>${escapeHtml(profileCard.name)}</strong>` : ""}${link5}</span></span>`;
+}
+async function loadProfileIdentity(address) {
+  const target = ethers_exports.getAddress(address);
+  if (profileCard && sameAddress(profileCard.address, target) && (profileCard.name || profileCard.avatar)) return;
+  try {
+    const identity3 = await readProfileIdentity(new ethers_exports.JsonRpcProvider(LUKSO_RPC), target);
+    if (!sameAddress(account2, target)) return;
+    profileCard = { address: target, name: identity3.name, avatar: identity3.avatar };
+  } catch {
+    if (!sameAddress(account2, target)) return;
+    profileCard = { address: target, name: "", avatar: "" };
+  }
+  render();
+}
 function quietChipError(error2) {
   return [chipPassword, chipPasswordConfirm, currentPassword, nextPassword, nextPasswordConfirm].reduce(
     (text, secret) => secret ? text.split(secret).join("the password") : text,
@@ -293651,7 +293707,7 @@ function render() {
   ).join("")}</select>` : "";
   const details = !state27 ? `<p>${account2 && !busy ? "This profile does not hold a Near Field Circuit." : "Connect a Universal Profile above. The page then shows the Nearfield Circuit Genesis keys on that profile."}</p>` : `${chipChoices}<dl class="row">
           <dt>Profile</dt>
-          <dd><a href="https://universaleverything.io/${state27.profile}">${state27.profile}</a></dd>
+          <dd>${profileIdentity(state27.profile)}</dd>
           <dt>Token</dt>
           <dd><a href="https://explorer.execution.mainnet.lukso.network/address/${TOKEN}">${TOKEN_NAME}</a></dd>
           <dt>Owner</dt>
@@ -293666,19 +293722,16 @@ function render() {
   const chosen = PERMISSION_CHOICES.filter((choice) => permissionChoice[choice.id]);
   const addLabel = passwordKeyOnProfile ? "Update the selected controls" : "Add the password key";
   pageRoot().innerHTML = `
+    <div class="backdrop" aria-hidden="true"></div>
     <main class="page">
       <p class="kicker">Universal Profile</p>
       <h1>Nearfield Circuit Genesis</h1>
-      <figure class="object">
-        <img src="./genesis.jpg" width="1600" height="1352" alt="Nearfield Circuit Genesis, a copper spiral antenna with the chip fixed across the opening" />
-        <figcaption>Edition 01. Hold this copper antenna to the phone.</figcaption>
-      </figure>
       <p class="lede">Connect the Universal Profile that holds a Near Field Circuit. The page looks up that Nearfield Circuit Genesis and shows its factory key and its password key. The password key signs only when the chip is given the password.</p>
       <section class="card">
         <h2>Universal Profile</h2>
         <p>Connect the profile that holds the chip. On a computer, choose Browser Extension. On a phone, choose Mobile Application.</p>
         <div class="actions">
-          <button type="button" id="connect" ${busy ? "disabled" : ""}>${account2 ? `Connected ${escapeHtml(shortAddress(account2))}` : "Connect UP"}</button>
+          <button type="button" id="connect" ${busy ? "disabled" : ""}>${account2 ? `Connected ${escapeHtml(connectedName(account2))}` : "Connect UP"}</button>
         </div>
         ${statusHtml("connect")}
       </section>
@@ -293867,9 +293920,11 @@ async function runLookup() {
       selectedTokenId = "";
       clearSlot();
       state27 = null;
+      profileCard = null;
     }
     await refresh();
     if (!sameAddress(account2, requested)) return;
+    void loadProfileIdentity(requested);
     statusPlace = "connect";
     const found = ownedChips.length === 1 ? "Found the chip on this profile." : `Found ${ownedChips.length} chips on this profile. Choose one below.`;
     const onProfile = Boolean(

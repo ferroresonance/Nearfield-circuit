@@ -248,6 +248,51 @@ export async function readPermissionBits(
 const PASSWORD_KEY_MASK = PERMISSION_CHOICES.reduce((bits, choice) => bits | choice.bit, BigInt(0));
 const PASSWORD_KEY_TRANSFER = PERMISSION_CHOICES.find((choice) => choice.id === "lyx")?.bit ?? BigInt(0);
 
+const LSP3_PROFILE_KEY =
+  "0x5ef83ad9559033e6e941db7d7c495acdce616347d28e90c7ce47cbfcfcad3bc5";
+
+export function verifiableUri(raw: string): string {
+  if (!raw || raw === "0x") return "";
+  const bytes = ethers.getBytes(raw);
+  if (bytes.length < 8) return "";
+  const hashLength = (bytes[6] << 8) | bytes[7];
+  const start = 8 + hashLength;
+  if (start >= bytes.length) return "";
+  return new TextDecoder().decode(bytes.slice(start));
+}
+
+export function ipfsToHttp(url: string): string {
+  if (!url.startsWith("ipfs://")) return url;
+  const cid = url.slice("ipfs://".length).replace(/^ipfs\//, "");
+  return `https://api.universalprofile.cloud/ipfs/${cid}`;
+}
+
+export type ProfileIdentity = { name: string; avatar: string };
+
+export async function readProfileIdentity(
+  provider: ethers.Provider,
+  profileAddress: string,
+): Promise<ProfileIdentity> {
+  const profile = new ethers.Contract(profileAddress, PROFILE_ABI, provider);
+  const raw = (await profile.getData(LSP3_PROFILE_KEY)) as string;
+  const url = verifiableUri(raw);
+  if (!url) return { name: "", avatar: "" };
+  const response = await fetch(ipfsToHttp(url));
+  if (!response.ok) return { name: "", avatar: "" };
+  const body = (await response.json()) as {
+    LSP3Profile?: { name?: string; profileImage?: { url?: string }[] };
+    name?: string;
+    profileImage?: { url?: string }[];
+  };
+  const lsp3 = body.LSP3Profile ?? body;
+  const images = Array.isArray(lsp3.profileImage) ? lsp3.profileImage : [];
+  const avatar = images.find((image) => image?.url)?.url ?? "";
+  return {
+    name: typeof lsp3.name === "string" ? lsp3.name : "",
+    avatar: avatar ? ipfsToHttp(avatar) : "",
+  };
+}
+
 export function passwordKeyRecordKey(chip: string): string {
   return ethers.keccak256(
     ethers.solidityPacked(

@@ -29,6 +29,7 @@ import {
   lsp25Digest,
   readCoinState,
   readPermissionBits,
+  readProfileIdentity,
   recordedPasswordKey,
   sameAddress,
   setDataBatchCalldata,
@@ -68,6 +69,7 @@ type HaloResult = {
 let state: CoinState | null = null;
 let status = "Connect a Universal Profile. The page looks up the chip that profile holds.";
 let account = "";
+let profileCard: { address: string; name: string; avatar: string } | null = null;
 let ownedChips: OwnedChip[] = [];
 let selectedTokenId = "";
 let replacement = "";
@@ -574,6 +576,35 @@ function passwordCard(passwordKeyOnProfile: boolean): string {
       </section>`;
 }
 
+function connectedName(address: string): string {
+  if (profileCard && sameAddress(profileCard.address, address) && profileCard.name) return profileCard.name;
+  return shortAddress(address);
+}
+
+function profileIdentity(address: string): string {
+  const link = `<a href="https://universaleverything.io/${address}">${address}</a>`;
+  if (!profileCard || !sameAddress(profileCard.address, address) || (!profileCard.name && !profileCard.avatar)) {
+    return link;
+  }
+  return `<span class="who">${
+    profileCard.avatar ? `<img class="avatar" src="${escapeHtml(profileCard.avatar)}" alt="" />` : ""
+  }<span>${profileCard.name ? `<strong>${escapeHtml(profileCard.name)}</strong>` : ""}${link}</span></span>`;
+}
+
+async function loadProfileIdentity(address: string) {
+  const target = ethers.getAddress(address);
+  if (profileCard && sameAddress(profileCard.address, target) && (profileCard.name || profileCard.avatar)) return;
+  try {
+    const identity = await readProfileIdentity(new ethers.JsonRpcProvider(LUKSO_RPC), target);
+    if (!sameAddress(account, target)) return;
+    profileCard = { address: target, name: identity.name, avatar: identity.avatar };
+  } catch {
+    if (!sameAddress(account, target)) return;
+    profileCard = { address: target, name: "", avatar: "" };
+  }
+  render();
+}
+
 function quietChipError(error: unknown): string {
   return [chipPassword, chipPasswordConfirm, currentPassword, nextPassword, nextPasswordConfirm].reduce(
     (text, secret) => (secret ? text.split(secret).join("the password") : text),
@@ -617,7 +648,7 @@ function render() {
       }</p>`
     : `${chipChoices}<dl class="row">
           <dt>Profile</dt>
-          <dd><a href="https://universaleverything.io/${state.profile}">${state.profile}</a></dd>
+          <dd>${profileIdentity(state.profile)}</dd>
           <dt>Token</dt>
           <dd><a href="https://explorer.execution.mainnet.lukso.network/address/${TOKEN}">${TOKEN_NAME}</a></dd>
           <dt>Owner</dt>
@@ -634,19 +665,16 @@ function render() {
     ? "Update the selected controls"
     : "Add the password key";
   pageRoot().innerHTML = `
+    <div class="backdrop" aria-hidden="true"></div>
     <main class="page">
       <p class="kicker">Universal Profile</p>
       <h1>Nearfield Circuit Genesis</h1>
-      <figure class="object">
-        <img src="./genesis.jpg" width="1600" height="1352" alt="Nearfield Circuit Genesis, a copper spiral antenna with the chip fixed across the opening" />
-        <figcaption>Edition 01. Hold this copper antenna to the phone.</figcaption>
-      </figure>
       <p class="lede">Connect the Universal Profile that holds a Near Field Circuit. The page looks up that Nearfield Circuit Genesis and shows its factory key and its password key. The password key signs only when the chip is given the password.</p>
       <section class="card">
         <h2>Universal Profile</h2>
         <p>Connect the profile that holds the chip. On a computer, choose Browser Extension. On a phone, choose Mobile Application.</p>
         <div class="actions">
-          <button type="button" id="connect" ${busy ? "disabled" : ""}>${account ? `Connected ${escapeHtml(shortAddress(account))}` : "Connect UP"}</button>
+          <button type="button" id="connect" ${busy ? "disabled" : ""}>${account ? `Connected ${escapeHtml(connectedName(account))}` : "Connect UP"}</button>
         </div>
         ${statusHtml("connect")}
       </section>
@@ -846,9 +874,11 @@ async function runLookup() {
       selectedTokenId = "";
       clearSlot();
       state = null;
+      profileCard = null;
     }
     await refresh();
     if (!sameAddress(account, requested)) return;
+    void loadProfileIdentity(requested);
     statusPlace = "connect";
     const found =
       ownedChips.length === 1
