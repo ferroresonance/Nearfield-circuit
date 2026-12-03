@@ -277,8 +277,7 @@ function placeStatus(place: StatusPlace, next: string) {
 
 function statusHtml(place: StatusPlace): string {
   if (statusPlace !== place || !status) return "";
-  const connected = account ? ` Connected ${escapeHtml(shortAddress(account))}.` : "";
-  return `<p class="status" data-status="${place}">${escapeHtml(status)}${connected}</p>`;
+  return `<p class="status" data-status="${place}">${escapeHtml(status)}</p>`;
 }
 
 function setupLabel(): string {
@@ -576,19 +575,11 @@ function passwordCard(passwordKeyOnProfile: boolean): string {
       </section>`;
 }
 
-function connectedName(address: string): string {
-  if (profileCard && sameAddress(profileCard.address, address) && profileCard.name) return profileCard.name;
-  return shortAddress(address);
-}
-
 function profileIdentity(address: string): string {
-  const link = `<a href="https://universaleverything.io/${address}">${address}</a>`;
-  if (!profileCard || !sameAddress(profileCard.address, address) || (!profileCard.name && !profileCard.avatar)) {
-    return link;
-  }
-  return `<span class="who">${
-    profileCard.avatar ? `<img class="avatar" src="${escapeHtml(profileCard.avatar)}" alt="" />` : ""
-  }<span>${profileCard.name ? `<strong>${escapeHtml(profileCard.name)}</strong>` : ""}${link}</span></span>`;
+  const known = profileCard && sameAddress(profileCard.address, address) ? profileCard : null;
+  const name = known?.name || shortAddress(address);
+  const avatar = known?.avatar ? `<img class="avatar" src="${escapeHtml(known.avatar)}" alt="" />` : "";
+  return `<div class="who">${avatar}<span><strong>${escapeHtml(name)}</strong><a href="https://universaleverything.io/${address}">${address}</a></span></div>`;
 }
 
 async function loadProfileIdentity(address: string) {
@@ -626,11 +617,10 @@ function render() {
     : passwordKeyOnProfile
       ? grantedLabels.join(", ")
       : "Not added yet";
-  const owner = !state
-    ? ""
-    : sameAddress(state.tokenOwner, state.profile)
-      ? "This profile"
-      : state.tokenOwner;
+  const owner =
+    state && !sameAddress(state.tokenOwner, state.profile)
+      ? `<dt>Owner</dt><dd>${escapeHtml(state.tokenOwner)}</dd>`
+      : "";
   const chipChoices =
     ownedChips.length > 1
       ? `<label for="chip-choice">Chip</label><select id="chip-choice">${ownedChips
@@ -647,16 +637,13 @@ function render() {
           : "Connect a Universal Profile above. The page then shows the Nearfield Circuit Genesis keys on that profile."
       }</p>`
     : `${chipChoices}<dl class="row">
-          <dt>Profile</dt>
-          <dd>${profileIdentity(state.profile)}</dd>
           <dt>Token</dt>
           <dd><a href="https://explorer.execution.mainnet.lukso.network/address/${TOKEN}">${TOKEN_NAME}</a></dd>
-          <dt>Owner</dt>
-          <dd>${escapeHtml(owner)}</dd>
+          ${owner}
           <dt>Factory key</dt>
           <dd>${escapeHtml(state.chip)}</dd>
           <dt>Password key</dt>
-          <dd>${slot3Address ? escapeHtml(slot3Address) : "Not on this profile"}</dd>
+          <dd>${slot3Address ? escapeHtml(slot3Address) : "Not saved yet"}</dd>
           <dt>Controller</dt>
           <dd class="${controllerClass}">${controllerText}</dd>
         </dl>`;
@@ -667,14 +654,21 @@ function render() {
   pageRoot().innerHTML = `
     <div class="backdrop" aria-hidden="true"></div>
     <main class="page">
-      <p class="kicker">Universal Profile</p>
       <h1>Nearfield Circuit Genesis</h1>
-      <p class="lede">Connect the Universal Profile that holds a Near Field Circuit. The page looks up that Nearfield Circuit Genesis and shows its factory key and its password key. The password key signs only when the chip is given the password.</p>
+      ${
+        account
+          ? ""
+          : `<p class="lede">Connect the Universal Profile that holds a Near Field Circuit. The page looks up that Nearfield Circuit Genesis and shows its factory key and its password key. The password key signs only when the chip is given the password.</p>`
+      }
       <section class="card">
-        <h2>Universal Profile</h2>
-        <p>Connect the profile that holds the chip. On a computer, choose Browser Extension. On a phone, choose Mobile Application.</p>
+        ${
+          account
+            ? profileIdentity(account)
+            : `<h2>Universal Profile</h2>
+        <p>Connect the profile that holds the chip. On a computer, choose Browser Extension. On a phone, choose Mobile Application.</p>`
+        }
         <div class="actions">
-          <button type="button" id="connect" ${busy ? "disabled" : ""}>${account ? `Connected ${escapeHtml(connectedName(account))}` : "Connect UP"}</button>
+          <button type="button" id="connect" ${busy ? "disabled" : ""}>${account ? "Connected" : "Connect UP"}</button>
         </div>
         ${statusHtml("connect")}
       </section>
@@ -866,7 +860,7 @@ async function runLookup() {
   const requested = account;
   busy = true;
   statusPlace = "connect";
-  status = "Looking up the Near Field Circuit on this profile.";
+  status = "Looking up the chip.";
   render();
   try {
     if (state && !sameAddress(state.profile, requested)) {
@@ -882,15 +876,15 @@ async function runLookup() {
     statusPlace = "connect";
     const found =
       ownedChips.length === 1
-        ? "Found the chip on this profile."
-        : `Found ${ownedChips.length} chips on this profile. Choose one below.`;
+        ? "Found the chip."
+        : `Found ${ownedChips.length} chips. Choose one below.`;
     const onProfile = Boolean(
       state &&
         slot3Address &&
         state.controllers.some((controller) => sameAddress(controller, slot3Address)),
     );
     const knownKey = !slot3Address
-      ? " No password key is on this profile yet."
+      ? " No password key yet."
       : onProfile
         ? ` Password key ${shortAddress(slot3Address)}.`
         : ` Password key ${shortAddress(slot3Address)}. It has no controls yet.`;
