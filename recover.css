@@ -1,7 +1,8 @@
 body {
   margin: 0;
   background: #f6f3ee;
-  font-family: Oxanium, "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-family: Raleway, "Avenir Next", "Segoe UI", sans-serif;
+  font-weight: 400;
 }
 
 .backdrop {
@@ -37,9 +38,9 @@ body {
 .page h1 {
   margin: 0 0 0.75rem;
   font-size: 2.2rem;
-  font-weight: 600;
+  font-weight: 300;
   text-align: center;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -86,8 +87,8 @@ body {
 .page h2 {
   margin: 0 0 0.7rem;
   font-size: 1.32rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: 0.06em;
 }
 
 .card-head {
@@ -218,7 +219,7 @@ body {
   padding: 0.7rem 0.75rem;
   border: 1px solid #d9d0c6;
   border-radius: 8px;
-  font: 0.95rem Oxanium, "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font: 400 0.95rem Raleway, "Avenir Next", "Segoe UI", sans-serif;
   background: #fff;
 }
 
