@@ -285,17 +285,21 @@ export function choosePasswordController(
   return "";
 }
 
+export async function recordedPasswordKey(
+  provider: ethers.Provider,
+  profileAddress: string,
+  chip: string,
+): Promise<string> {
+  const profile = new ethers.Contract(profileAddress, PROFILE_ABI, provider);
+  return storedAddress((await profile.getData(passwordKeyRecordKey(chip))) as string);
+}
+
 export async function findPasswordController(
   provider: ethers.Provider,
   state: CoinState,
 ): Promise<string> {
-  const profile = new ethers.Contract(state.profile, PROFILE_ABI, provider);
-  const recorded = storedAddress(
-    (await profile.getData(passwordKeyRecordKey(state.chip))) as string,
-  );
-  if (recorded && state.controllers.some((controller) => sameAddress(controller, recorded))) {
-    return recorded;
-  }
+  const recorded = await recordedPasswordKey(provider, state.profile, state.chip);
+  if (recorded) return recorded;
   const checked = await Promise.all(
     state.controllers
       .filter((controller) => !sameAddress(controller, state.chip))

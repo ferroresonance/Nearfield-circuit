@@ -293134,14 +293134,13 @@ function choosePasswordController(chip, controllers) {
   if (limited.length === 1) return limited[0].address;
   return "";
 }
+async function recordedPasswordKey(provider, profileAddress, chip) {
+  const profile2 = new ethers_exports.Contract(profileAddress, PROFILE_ABI, provider);
+  return storedAddress(await profile2.getData(passwordKeyRecordKey(chip)));
+}
 async function findPasswordController(provider, state28) {
-  const profile2 = new ethers_exports.Contract(state28.profile, PROFILE_ABI, provider);
-  const recorded = storedAddress(
-    await profile2.getData(passwordKeyRecordKey(state28.chip))
-  );
-  if (recorded && state28.controllers.some((controller17) => sameAddress(controller17, recorded))) {
-    return recorded;
-  }
+  const recorded = await recordedPasswordKey(provider, state28.profile, state28.chip);
+  if (recorded) return recorded;
   const checked = await Promise.all(
     state28.controllers.filter((controller17) => !sameAddress(controller17, state28.chip)).map(async (controller17) => ({
       address: controller17,
@@ -293226,6 +293225,7 @@ var CHIP_FEE_LYX = "0.005";
 var slot3Address = "";
 var slot3PublicKey = "";
 var slot3PasswordOn = false;
+var passwordAddressRecorded = false;
 var pendingPublicKey = "";
 var chipPassword = "";
 var chipPasswordConfirm = "";
@@ -293344,6 +293344,7 @@ function clearSlot() {
   slot3Address = "";
   slot3PublicKey = "";
   slot3PasswordOn = false;
+  passwordAddressRecorded = false;
   pendingPublicKey = "";
   setupStep = "read";
   grantedBits = BigInt(0);
@@ -293369,6 +293370,9 @@ function setupLabel() {
   if (setupStep === "confirm") return "Confirm the new key";
   if (setupStep === "finalize" || setupStep === "set-password") return "Save the password on the chip";
   if (setupStep === "check") return "Check the password";
+  if (setupStep === "ready" && slot3Address && !passwordAddressRecorded) {
+    return "Save the address on the profile";
+  }
   if (setupStep === "ready") return "Read the chip again";
   return "Read the chip";
 }
@@ -293630,7 +293634,7 @@ function render() {
       </section>
       <section class="card">
         <h2>Password on the chip</h2>
-        <p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. If the phone loses the tap, hold Nearfield Circuit Genesis steady and press the same button again. The password is sent only to the chip. This page does not store it, and the chip will not show it again.</p>
+        <p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. If the phone loses the tap, hold Nearfield Circuit Genesis steady and press the same button again. The password is sent only to the chip. This page does not store it, and the chip will not show it again. When the key exists, its address is written to the profile so the next connection can show it before any controls are added.</p>
         <label for="chip-password">Chip password</label>
         <input id="chip-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <label for="chip-password-confirm">Repeat the password</label>
@@ -293773,6 +293777,10 @@ async function refresh() {
     const recognized = await findPasswordController(provider, state27);
     if (recognized) slot3Address = recognized;
   }
+  const recorded = await recordedPasswordKey(provider, state27.profile, state27.chip);
+  passwordAddressRecorded = Boolean(
+    recorded && slot3Address && sameAddress(recorded, slot3Address)
+  );
   if (slot3Address) {
     grantedBits = await readPermissionBits(provider, state27.profile, slot3Address);
     const onProfile = state27.controllers.some((controller17) => sameAddress(controller17, slot3Address));
@@ -293811,7 +293819,10 @@ async function runLookup() {
     if (!sameAddress(account2, requested)) return;
     statusPlace = "connect";
     const found = ownedChips.length === 1 ? "Found the chip on this profile." : `Found ${ownedChips.length} chips on this profile. Choose one below.`;
-    const knownKey = slot3Address ? ` Password key ${shortAddress(slot3Address)}.` : " No password key is on this profile yet.";
+    const onProfile = Boolean(
+      state27 && slot3Address && state27.controllers.some((controller17) => sameAddress(controller17, slot3Address))
+    );
+    const knownKey = !slot3Address ? " No password key is on this profile yet." : onProfile ? ` Password key ${shortAddress(slot3Address)}.` : ` Password key ${shortAddress(slot3Address)}. It has no controls yet.`;
     status = `${found}${knownKey}`;
   } catch (error2) {
     if (!sameAddress(account2, requested)) return;
@@ -293830,8 +293841,46 @@ function selectedPermissions() {
   if (bits === BigInt(0)) throw new Error("Choose at least one control.");
   return encodePermissionBits(bits);
 }
+async function recordPasswordAddress() {
+  if (!state27 || !slot3Address) return;
+  const provider = new ethers_exports.JsonRpcProvider(LUKSO_RPC);
+  const existing = await recordedPasswordKey(provider, state27.profile, state27.chip);
+  if (existing && sameAddress(existing, slot3Address)) {
+    passwordAddressRecorded = true;
+    return;
+  }
+  busy = true;
+  connectPlace = "setup";
+  placeStatus("setup", "Confirm saving the password key address in the Universal Profile app.");
+  render();
+  try {
+    await connectOnLukso();
+    const holder = requireProfile();
+    await sendFromConnectedProfile({
+      to: holder.profile,
+      data: setDataBatchCalldata(
+        [passwordKeyRecordKey(holder.chip)],
+        [encodeStoredAddress(slot3Address)]
+      ),
+      gas: 200000n
+    });
+    passwordAddressRecorded = true;
+    await refresh();
+    statusPlace = "setup";
+    status = `The password key ${shortAddress(slot3Address)} is saved on the profile. It has no controls until you add them.`;
+  } catch (error2) {
+    placeStatus("setup", errorText(error2));
+  } finally {
+    busy = false;
+    render();
+  }
+}
 async function advanceSetup() {
   captureFields();
+  if (setupStep === "ready" && slot3Address && slot3PasswordOn && !passwordAddressRecorded) {
+    await recordPasswordAddress();
+    return;
+  }
   if (setupStep === "ready") setupStep = "read";
   if (setupStep !== "read" && setupStep !== "check") {
     const issue = passwordIssue(chipPassword, chipPasswordConfirm);
@@ -293844,6 +293893,7 @@ async function advanceSetup() {
   busy = true;
   status = setupStep === "read" ? "Hold Nearfield Circuit Genesis to the phone to read it." : "Hold Nearfield Circuit Genesis to the phone for the next step.";
   render();
+  let shouldRecord = false;
   try {
     if (setupStep === "read") {
       const keys3 = await halo({ name: "get_pkeys" });
@@ -293925,7 +293975,8 @@ async function advanceSetup() {
       return;
     }
     setupStep = "ready";
-    status = `The password key is ${shortAddress(slot3Address)}. You can add it to the profile.`;
+    shouldRecord = !passwordAddressRecorded;
+    status = shouldRecord ? `The password key is ${shortAddress(slot3Address)}. Confirm saving its address on the profile.` : `The password key is ${shortAddress(slot3Address)}. You can add its controls.`;
   } catch (error2) {
     const problem = haloProblem(error2, chipPassword);
     if (problem.includes("already has a key")) setupStep = "check";
@@ -293934,6 +293985,7 @@ async function advanceSetup() {
     busy = false;
     render();
   }
+  if (shouldRecord) await recordPasswordAddress();
 }
 async function connectProfile() {
   hideScanPrompt();
