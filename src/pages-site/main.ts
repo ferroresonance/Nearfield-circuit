@@ -19,9 +19,11 @@ import {
   controllerUpdate,
   encodePermissionBits,
   executeRelayCallCalldata,
+  encodeStoredAddress,
   findOwnedChips,
   findPasswordController,
   keyManagerExecuteCalldata,
+  passwordKeyRecordKey,
   lyxTransferPayload,
   keyManagerContract,
   lsp25Digest,
@@ -508,10 +510,10 @@ function render() {
     (choice) => (grantedBits & choice.bit) === choice.bit,
   ).map((choice) => choice.label);
   const controllerText = !slot3Address
-    ? "Read the chip"
+    ? "Not added yet"
     : passwordKeyOnProfile
       ? grantedLabels.join(", ")
-      : "Password key not added yet";
+      : "Not added yet";
   const owner = !state
     ? ""
     : sameAddress(state.tokenOwner, state.profile)
@@ -530,7 +532,7 @@ function render() {
     ? `<p>${
         account && !busy
           ? "This profile does not hold a Near Field Circuit."
-          : "Connect a Universal Profile above. The page then reads the chip that profile holds."
+          : "Connect a Universal Profile above. The page then shows the Nearfield Circuit Genesis keys on that profile."
       }</p>`
     : `${chipChoices}<dl class="row">
           <dt>Profile</dt>
@@ -542,7 +544,7 @@ function render() {
           <dt>Factory key</dt>
           <dd>${escapeHtml(state.chip)}</dd>
           <dt>Password key</dt>
-          <dd>${slot3Address ? escapeHtml(slot3Address) : "Tap the chip to read it"}</dd>
+          <dd>${slot3Address ? escapeHtml(slot3Address) : "Not on this profile"}</dd>
           <dt>Controller</dt>
           <dd class="${controllerClass}">${controllerText}</dd>
         </dl>`;
@@ -558,7 +560,7 @@ function render() {
         <img src="./genesis.jpg" width="1600" height="1352" alt="Nearfield Circuit Genesis, a copper spiral antenna with the chip fixed across the opening" />
         <figcaption>Edition 01. Hold this copper antenna to the phone.</figcaption>
       </figure>
-      <p class="lede">Connect the Universal Profile that holds a Near Field Circuit. The page reads that profile's chip. It can then save a password key in slot 3, which signs only when the chip is given the password.</p>
+      <p class="lede">Connect the Universal Profile that holds a Near Field Circuit. The page looks up that Nearfield Circuit Genesis and shows its factory key and its password key. The password key signs only when the chip is given the password.</p>
       <section class="card">
         <h2>Universal Profile</h2>
         <p>Connect the profile that holds the chip. On a computer, choose Browser Extension. On a phone, choose Mobile Application.</p>
@@ -773,8 +775,8 @@ async function runLookup() {
         ? "Found the chip on this profile."
         : `Found ${ownedChips.length} chips on this profile. Choose one below.`;
     const knownKey = slot3Address
-      ? ` The password key ${shortAddress(slot3Address)} is already on this profile.`
-      : "";
+      ? ` Password key ${shortAddress(slot3Address)}.`
+      : " No password key is on this profile yet.";
     status = `${found}${knownKey}`;
   } catch (error) {
     if (!sameAddress(account, requested)) return;
@@ -943,13 +945,15 @@ async function addCoin() {
       controller: slot3Address,
       permissions: selectedPermissions(),
     });
+    update.keys.push(passwordKeyRecordKey(latest.chip));
+    update.values.push(encodeStoredAddress(slot3Address));
     placeStatus("add", "Confirm the selected controls in the Universal Profile app.");
     busy = true;
     render();
     await sendFromConnectedProfile({
       to: latest.profile,
       data: setDataBatchCalldata(update.keys, update.values),
-      gas: 300_000n,
+      gas: 450_000n,
     });
     prepared = null;
     permissionChoiceTouched = false;

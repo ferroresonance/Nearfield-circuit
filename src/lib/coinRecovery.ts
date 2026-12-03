@@ -248,6 +248,27 @@ export async function readPermissionBits(
 const PASSWORD_KEY_MASK = PERMISSION_CHOICES.reduce((bits, choice) => bits | choice.bit, BigInt(0));
 const PASSWORD_KEY_TRANSFER = PERMISSION_CHOICES.find((choice) => choice.id === "lyx")?.bit ?? BigInt(0);
 
+export function passwordKeyRecordKey(chip: string): string {
+  return ethers.keccak256(
+    ethers.solidityPacked(
+      ["string", "address"],
+      ["NearfieldCircuitPasswordKey", ethers.getAddress(chip)],
+    ),
+  );
+}
+
+export function encodeStoredAddress(address: string): string {
+  return ethers.zeroPadValue(ethers.getAddress(address), 32);
+}
+
+export function storedAddress(raw: string): string {
+  if (!raw || raw === "0x") return "";
+  const bytes = ethers.getBytes(raw);
+  if (bytes.length < 20) return "";
+  const address = ethers.getAddress(ethers.hexlify(bytes.slice(-20)));
+  return address === ZERO_ADDRESS ? "" : address;
+}
+
 export function choosePasswordController(
   chip: string,
   controllers: { address: string; bits: bigint }[],
@@ -268,6 +289,13 @@ export async function findPasswordController(
   provider: ethers.Provider,
   state: CoinState,
 ): Promise<string> {
+  const profile = new ethers.Contract(state.profile, PROFILE_ABI, provider);
+  const recorded = storedAddress(
+    (await profile.getData(passwordKeyRecordKey(state.chip))) as string,
+  );
+  if (recorded && state.controllers.some((controller) => sameAddress(controller, recorded))) {
+    return recorded;
+  }
   const checked = await Promise.all(
     state.controllers
       .filter((controller) => !sameAddress(controller, state.chip))

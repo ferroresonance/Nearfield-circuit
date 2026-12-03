@@ -293107,6 +293107,24 @@ async function readPermissionBits(provider, profileAddress, controller17) {
 }
 var PASSWORD_KEY_MASK = PERMISSION_CHOICES.reduce((bits, choice) => bits | choice.bit, BigInt(0));
 var PASSWORD_KEY_TRANSFER = PERMISSION_CHOICES.find((choice) => choice.id === "lyx")?.bit ?? BigInt(0);
+function passwordKeyRecordKey(chip) {
+  return ethers_exports.keccak256(
+    ethers_exports.solidityPacked(
+      ["string", "address"],
+      ["NearfieldCircuitPasswordKey", ethers_exports.getAddress(chip)]
+    )
+  );
+}
+function encodeStoredAddress(address) {
+  return ethers_exports.zeroPadValue(ethers_exports.getAddress(address), 32);
+}
+function storedAddress(raw) {
+  if (!raw || raw === "0x") return "";
+  const bytes2 = ethers_exports.getBytes(raw);
+  if (bytes2.length < 20) return "";
+  const address = ethers_exports.getAddress(ethers_exports.hexlify(bytes2.slice(-20)));
+  return address === ZERO_ADDRESS ? "" : address;
+}
 function choosePasswordController(chip, controllers) {
   const limited = controllers.filter(
     (item) => !sameAddress(item.address, chip) && item.bits !== BigInt(0) && (item.bits & ~PASSWORD_KEY_MASK) === BigInt(0)
@@ -293117,6 +293135,13 @@ function choosePasswordController(chip, controllers) {
   return "";
 }
 async function findPasswordController(provider, state28) {
+  const profile2 = new ethers_exports.Contract(state28.profile, PROFILE_ABI, provider);
+  const recorded = storedAddress(
+    await profile2.getData(passwordKeyRecordKey(state28.chip))
+  );
+  if (recorded && state28.controllers.some((controller17) => sameAddress(controller17, recorded))) {
+    return recorded;
+  }
   const checked = await Promise.all(
     state28.controllers.filter((controller17) => !sameAddress(controller17, state28.chip)).map(async (controller17) => ({
       address: controller17,
@@ -293561,12 +293586,12 @@ function render() {
   const grantedLabels = PERMISSION_CHOICES.filter(
     (choice) => (grantedBits & choice.bit) === choice.bit
   ).map((choice) => choice.label);
-  const controllerText = !slot3Address ? "Read the chip" : passwordKeyOnProfile ? grantedLabels.join(", ") : "Password key not added yet";
+  const controllerText = !slot3Address ? "Not added yet" : passwordKeyOnProfile ? grantedLabels.join(", ") : "Not added yet";
   const owner = !state27 ? "" : sameAddress(state27.tokenOwner, state27.profile) ? "This profile" : state27.tokenOwner;
   const chipChoices = ownedChips.length > 1 ? `<label for="chip-choice">Chip</label><select id="chip-choice">${ownedChips.map(
     (item) => `<option value="${item.tokenId}"${item.tokenId === selectedTokenId ? " selected" : ""}>${escapeHtml(shortAddress(item.chip))}</option>`
   ).join("")}</select>` : "";
-  const details = !state27 ? `<p>${account2 && !busy ? "This profile does not hold a Near Field Circuit." : "Connect a Universal Profile above. The page then reads the chip that profile holds."}</p>` : `${chipChoices}<dl class="row">
+  const details = !state27 ? `<p>${account2 && !busy ? "This profile does not hold a Near Field Circuit." : "Connect a Universal Profile above. The page then shows the Nearfield Circuit Genesis keys on that profile."}</p>` : `${chipChoices}<dl class="row">
           <dt>Profile</dt>
           <dd><a href="https://universaleverything.io/${state27.profile}">${state27.profile}</a></dd>
           <dt>Token</dt>
@@ -293576,7 +293601,7 @@ function render() {
           <dt>Factory key</dt>
           <dd>${escapeHtml(state27.chip)}</dd>
           <dt>Password key</dt>
-          <dd>${slot3Address ? escapeHtml(slot3Address) : "Tap the chip to read it"}</dd>
+          <dd>${slot3Address ? escapeHtml(slot3Address) : "Not on this profile"}</dd>
           <dt>Controller</dt>
           <dd class="${controllerClass}">${controllerText}</dd>
         </dl>`;
@@ -293590,7 +293615,7 @@ function render() {
         <img src="./genesis.jpg" width="1600" height="1352" alt="Nearfield Circuit Genesis, a copper spiral antenna with the chip fixed across the opening" />
         <figcaption>Edition 01. Hold this copper antenna to the phone.</figcaption>
       </figure>
-      <p class="lede">Connect the Universal Profile that holds a Near Field Circuit. The page reads that profile's chip. It can then save a password key in slot 3, which signs only when the chip is given the password.</p>
+      <p class="lede">Connect the Universal Profile that holds a Near Field Circuit. The page looks up that Nearfield Circuit Genesis and shows its factory key and its password key. The password key signs only when the chip is given the password.</p>
       <section class="card">
         <h2>Universal Profile</h2>
         <p>Connect the profile that holds the chip. On a computer, choose Browser Extension. On a phone, choose Mobile Application.</p>
@@ -293786,7 +293811,7 @@ async function runLookup() {
     if (!sameAddress(account2, requested)) return;
     statusPlace = "connect";
     const found = ownedChips.length === 1 ? "Found the chip on this profile." : `Found ${ownedChips.length} chips on this profile. Choose one below.`;
-    const knownKey = slot3Address ? ` The password key ${shortAddress(slot3Address)} is already on this profile.` : "";
+    const knownKey = slot3Address ? ` Password key ${shortAddress(slot3Address)}.` : " No password key is on this profile yet.";
     status = `${found}${knownKey}`;
   } catch (error2) {
     if (!sameAddress(account2, requested)) return;
@@ -293946,13 +293971,15 @@ async function addCoin() {
       controller: slot3Address,
       permissions: selectedPermissions()
     });
+    update.keys.push(passwordKeyRecordKey(latest.chip));
+    update.values.push(encodeStoredAddress(slot3Address));
     placeStatus("add", "Confirm the selected controls in the Universal Profile app.");
     busy = true;
     render();
     await sendFromConnectedProfile({
       to: latest.profile,
       data: setDataBatchCalldata(update.keys, update.values),
-      gas: 300000n
+      gas: 450000n
     });
     prepared = null;
     permissionChoiceTouched = false;
