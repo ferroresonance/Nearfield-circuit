@@ -91,6 +91,7 @@ let slot3Address = "";
 let slot3PublicKey = "";
 let slot3PasswordOn = false;
 let passwordAddressRecorded = false;
+let addressSaveFailed = false;
 let pendingPublicKey = "";
 let chipPassword = "";
 let chipPasswordConfirm = "";
@@ -333,6 +334,7 @@ function clearSlot() {
   slot3PublicKey = "";
   slot3PasswordOn = false;
   passwordAddressRecorded = false;
+  addressSaveFailed = false;
   pendingPublicKey = "";
   setupStep = "read";
   grantedBits = BigInt(0);
@@ -361,9 +363,6 @@ function setupLabel(): string {
   if (setupStep === "confirm") return "Confirm the new key";
   if (setupStep === "finalize" || setupStep === "set-password") return "Save the password on the chip";
   if (setupStep === "check") return "Check the password";
-  if (setupStep === "ready" && slot3Address && !passwordAddressRecorded) {
-    return "Save the address on the profile";
-  }
   if (setupStep === "ready") return "Read the chip again";
   return "Read the chip";
 }
@@ -608,7 +607,7 @@ function passwordCard(passwordKeyOnProfile: boolean): string {
     ? `<button type="button" id="password-settings" class="icon-button" aria-label="Change the password" aria-pressed="${passwordSettingsOpen ? "true" : "false"}">${gear}</button>`
     : "";
   const create = showCreate
-    ? `<p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. If the phone loses the tap, hold Nearfield Circuit Genesis steady and press the same button again. The password is sent only to the chip. This page does not store it, and the chip will not show it again. When the key exists, its address is written to the profile so the next connection can show it before any controls are added.</p>
+    ? `<p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. If the phone loses the tap, hold Nearfield Circuit Genesis steady and press the same button again. The password is sent only to the chip. This page does not store it, and the chip will not show it again. When the key is created, its address is written to the profile so the next connection can show it. That write does not add any controls.</p>
         <label for="chip-password">Chip password</label>
         <input id="chip-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <label for="chip-password-confirm">Repeat the password</label>
@@ -618,8 +617,9 @@ function passwordCard(passwordKeyOnProfile: boolean): string {
         </div>`
     : `<p>A password is already saved on this chip.</p>
         ${
-          !passwordAddressRecorded && state && slot3Address
-            ? `<div class="actions"><button type="button" id="save-address" ${busy ? "disabled" : ""}>Save the address on the profile</button></div>`
+          addressSaveFailed && !passwordAddressRecorded && state && slot3Address
+            ? `<p>The key address still needs to be written to the profile, so the next connection can show it. That write does not add any controls.</p>
+        <div class="actions"><button type="button" id="save-address" ${busy ? "disabled" : ""}>Write the key address</button></div>`
             : ""
         }`;
   const changeLabel = changeStep === "set" ? "Save the new password" : "Change the password";
@@ -1079,11 +1079,15 @@ async function recordPasswordAddress() {
   const existing = await recordedPasswordKey(provider, state.profile, state.chip);
   if (existing && sameAddress(existing, slot3Address)) {
     passwordAddressRecorded = true;
+    addressSaveFailed = false;
     return;
   }
   busy = true;
   connectPlace = "setup";
-  placeStatus("setup", "Confirm saving the password key address in the Universal Profile app.");
+  placeStatus(
+    "setup",
+    "Confirm the key address in the Universal Profile app. This only stores the address so the page can show the key. It does not add any controls.",
+  );
   render();
   try {
     await connectOnLukso();
@@ -1097,10 +1101,12 @@ async function recordPasswordAddress() {
       gas: 200_000n,
     });
     passwordAddressRecorded = true;
+    addressSaveFailed = false;
     await refresh();
     statusPlace = "setup";
     status = `The password key ${shortAddress(slot3Address)} is saved on the profile. It has no controls until you add them.`;
   } catch (error) {
+    addressSaveFailed = true;
     placeStatus("setup", errorText(error));
   } finally {
     busy = false;
@@ -1213,7 +1219,7 @@ async function advanceSetup() {
     setupStep = "ready";
     shouldRecord = !passwordAddressRecorded;
     status = shouldRecord
-      ? `The password key is ${shortAddress(slot3Address)}. Confirm saving its address on the profile.`
+      ? `The password key is ${shortAddress(slot3Address)}. Its address is written to the profile next, so this page can show it without adding controls.`
       : `The password key is ${shortAddress(slot3Address)}. You can add its controls.`;
   } catch (error) {
     const problem = haloProblem(error, chipPassword);

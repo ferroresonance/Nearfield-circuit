@@ -293362,6 +293362,7 @@ var slot3Address = "";
 var slot3PublicKey = "";
 var slot3PasswordOn = false;
 var passwordAddressRecorded = false;
+var addressSaveFailed = false;
 var pendingPublicKey = "";
 var chipPassword = "";
 var chipPasswordConfirm = "";
@@ -293550,6 +293551,7 @@ function clearSlot() {
   slot3PublicKey = "";
   slot3PasswordOn = false;
   passwordAddressRecorded = false;
+  addressSaveFailed = false;
   pendingPublicKey = "";
   setupStep = "read";
   grantedBits = BigInt(0);
@@ -293574,9 +293576,6 @@ function setupLabel() {
   if (setupStep === "confirm") return "Confirm the new key";
   if (setupStep === "finalize" || setupStep === "set-password") return "Save the password on the chip";
   if (setupStep === "check") return "Check the password";
-  if (setupStep === "ready" && slot3Address && !passwordAddressRecorded) {
-    return "Save the address on the profile";
-  }
   if (setupStep === "ready") return "Read the chip again";
   return "Read the chip";
 }
@@ -293791,7 +293790,7 @@ function passwordCard(passwordKeyOnProfile) {
   const showCreate = !passwordSaved || creating;
   const gear = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></svg>`;
   const settings2 = passwordSaved ? `<button type="button" id="password-settings" class="icon-button" aria-label="Change the password" aria-pressed="${passwordSettingsOpen ? "true" : "false"}">${gear}</button>` : "";
-  const create4 = showCreate ? `<p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. If the phone loses the tap, hold Nearfield Circuit Genesis steady and press the same button again. The password is sent only to the chip. This page does not store it, and the chip will not show it again. When the key exists, its address is written to the profile so the next connection can show it before any controls are added.</p>
+  const create4 = showCreate ? `<p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. If the phone loses the tap, hold Nearfield Circuit Genesis steady and press the same button again. The password is sent only to the chip. This page does not store it, and the chip will not show it again. When the key is created, its address is written to the profile so the next connection can show it. That write does not add any controls.</p>
         <label for="chip-password">Chip password</label>
         <input id="chip-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <label for="chip-password-confirm">Repeat the password</label>
@@ -293799,7 +293798,8 @@ function passwordCard(passwordKeyOnProfile) {
         <div class="actions">
           <button type="button" id="setup" ${busy || !state27 ? "disabled" : ""}>${setupLabel()}</button>
         </div>` : `<p>A password is already saved on this chip.</p>
-        ${!passwordAddressRecorded && state27 && slot3Address ? `<div class="actions"><button type="button" id="save-address" ${busy ? "disabled" : ""}>Save the address on the profile</button></div>` : ""}`;
+        ${addressSaveFailed && !passwordAddressRecorded && state27 && slot3Address ? `<p>The key address still needs to be written to the profile, so the next connection can show it. That write does not add any controls.</p>
+        <div class="actions"><button type="button" id="save-address" ${busy ? "disabled" : ""}>Write the key address</button></div>` : ""}`;
   const changeLabel = changeStep === "set" ? "Save the new password" : "Change the password";
   const change = passwordSettingsOpen ? `<label for="current-password">Current password</label>
         <input id="current-password" type="password" value="${escapeHtml(currentPassword)}" autocomplete="off" spellcheck="false" ${changeStep === "set" ? "disabled" : ""} />
@@ -294190,11 +294190,15 @@ async function recordPasswordAddress() {
   const existing = await recordedPasswordKey(provider, state27.profile, state27.chip);
   if (existing && sameAddress(existing, slot3Address)) {
     passwordAddressRecorded = true;
+    addressSaveFailed = false;
     return;
   }
   busy = true;
   connectPlace = "setup";
-  placeStatus("setup", "Confirm saving the password key address in the Universal Profile app.");
+  placeStatus(
+    "setup",
+    "Confirm the key address in the Universal Profile app. This only stores the address so the page can show the key. It does not add any controls."
+  );
   render();
   try {
     await connectOnLukso();
@@ -294208,10 +294212,12 @@ async function recordPasswordAddress() {
       gas: 200000n
     });
     passwordAddressRecorded = true;
+    addressSaveFailed = false;
     await refresh();
     statusPlace = "setup";
     status = `The password key ${shortAddress(slot3Address)} is saved on the profile. It has no controls until you add them.`;
   } catch (error2) {
+    addressSaveFailed = true;
     placeStatus("setup", errorText(error2));
   } finally {
     busy = false;
@@ -294319,7 +294325,7 @@ async function advanceSetup() {
     }
     setupStep = "ready";
     shouldRecord = !passwordAddressRecorded;
-    status = shouldRecord ? `The password key is ${shortAddress(slot3Address)}. Confirm saving its address on the profile.` : `The password key is ${shortAddress(slot3Address)}. You can add its controls.`;
+    status = shouldRecord ? `The password key is ${shortAddress(slot3Address)}. Its address is written to the profile next, so this page can show it without adding controls.` : `The password key is ${shortAddress(slot3Address)}. You can add its controls.`;
   } catch (error2) {
     const problem = haloProblem(error2, chipPassword);
     if (problem.includes("already has a key")) setupStep = "check";
