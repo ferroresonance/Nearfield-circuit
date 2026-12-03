@@ -293138,6 +293138,106 @@ async function readProfileIdentity(provider, profileAddress) {
     avatar: avatar ? ipfsToHttp(avatar) : ""
   };
 }
+var PROFILE_INDEX_URL = "https://envio.lukso-mainnet.universal.tech/v1/graphql";
+function profileImageUrl(images) {
+  const image2 = (images ?? []).find((item) => item.error == null && (item.src || item.url));
+  const url = image2?.src || image2?.url || "";
+  return url ? ipfsToHttp(url) : "";
+}
+function profileMatch(row) {
+  if (!row) return null;
+  const profile2 = row.profile ?? row;
+  const raw = String(profile2.id || row.id || "");
+  if (!ethers_exports.isAddress(raw)) return null;
+  const address = ethers_exports.getAddress(raw);
+  const name2 = String(profile2.name || row.name || profile2.fullName || row.fullName || "").trim();
+  return {
+    address,
+    name: name2 || shortAddress(address),
+    avatar: profileImageUrl(profile2.profileImages)
+  };
+}
+function rankProfileMatches(query, rows) {
+  const needle = query.trim().toLowerCase();
+  const found = /* @__PURE__ */ new Map();
+  for (const row of rows) {
+    const match = profileMatch(row);
+    if (!match) continue;
+    const name2 = match.name.toLowerCase();
+    const address = match.address.toLowerCase();
+    if (needle && !ethers_exports.isAddress(query) && !name2.includes(needle) && !address.includes(needle)) continue;
+    const key = address;
+    const existing = found.get(key);
+    if (!existing) {
+      found.set(key, match);
+      continue;
+    }
+    found.set(key, {
+      address: match.address,
+      name: match.name.length >= existing.name.length ? match.name : existing.name,
+      avatar: match.avatar || existing.avatar
+    });
+  }
+  const rank = (name2) => {
+    const value = name2.toLowerCase();
+    if (value === needle) return 0;
+    if (value.startsWith(needle)) return 1;
+    return 2;
+  };
+  return [...found.values()].sort((left, right) => rank(left.name) - rank(right.name) || left.name.localeCompare(right.name)).slice(0, 8);
+}
+async function askProfileIndex(query, variables) {
+  const response = await fetch(PROFILE_INDEX_URL, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ query, variables })
+  });
+  if (!response.ok) throw new Error(`Profile search did not answer (${response.status}).`);
+  return await response.json();
+}
+async function searchProfiles(term) {
+  const search2 = term.trim();
+  if (search2.length < 2) return [];
+  const limit = 30;
+  const queries = [
+    {
+      query: `query ($search: String!, $limit: Int!) {
+        search_profiles(args: { search: $search }, limit: $limit) { id name fullName profileImages { src url error } }
+      }`,
+      variables: { search: search2, limit },
+      rows: (data) => data?.search_profiles ?? []
+    },
+    {
+      query: `query ($search: String!, $limit: Int!) {
+        search_profiles_v2(args: { search_query: $search, limit_count: $limit }) {
+          id name fullName
+          profile { id name fullName profileImages { src url error } }
+        }
+      }`,
+      variables: { search: search2, limit },
+      rows: (data) => data?.search_profiles_v2 ?? []
+    },
+    {
+      query: `query ($query: String!, $limit: Int!) {
+        Profile(where: { _or: [{ name: { _ilike: $query } }, { fullName: { _ilike: $query } }] }, limit: $limit) {
+          id name fullName profileImages { src url error }
+        }
+      }`,
+      variables: { query: `%${search2}%`, limit },
+      rows: (data) => data?.Profile ?? []
+    }
+  ];
+  const settled = await Promise.allSettled(queries.map((item) => askProfileIndex(item.query, item.variables)));
+  const rows = [];
+  let answered = false;
+  settled.forEach((result, index3) => {
+    if (result.status !== "fulfilled") return;
+    answered = true;
+    rows.push(...queries[index3].rows(result.value.data));
+  });
+  if (!answered) throw new Error("Profile search did not answer.");
+  return rankProfileMatches(search2, rows);
+}
 function passwordKeyRecordKey(chip) {
   return ethers_exports.keccak256(
     ethers_exports.solidityPacked(
@@ -293247,6 +293347,10 @@ var ownedChips = [];
 var selectedTokenId = "";
 var replacement = "";
 var payTo = "";
+var recipientHits = [];
+var chosenRecipient = null;
+var recipientTimer = 0;
+var recipientSearch = 0;
 var payAmount = "";
 var prepared = null;
 var busy = false;
@@ -293315,10 +293419,68 @@ function parseLyxAmount(text) {
   return amount;
 }
 function paymentRecipient() {
+  const typed = payTo.trim();
+  if (ethers_exports.isAddress(typed)) return ethers_exports.getAddress(typed);
+  if (chosenRecipient && typed.toLowerCase() === chosenRecipient.name.toLowerCase()) {
+    return chosenRecipient.address;
+  }
+  throw new Error("Choose a profile from the list, or enter an address.");
+}
+function recipientChoices() {
+  if (!recipientHits.length) return "";
+  return `<ul class="hits" id="recipient-hits">${recipientHits.map(
+    (hit) => `<li><button type="button" data-recipient="${hit.address}">${hit.avatar ? `<img class="avatar" src="${escapeHtml(hit.avatar)}" alt="" />` : ""}<span><strong>${escapeHtml(hit.name)}</strong><small>${escapeHtml(shortAddress(hit.address))}</small></span></button></li>`
+  ).join("")}</ul>`;
+}
+function chosenRecipientHtml() {
+  if (!chosenRecipient) return "";
+  return `<p class="chosen" id="recipient-chosen">${chosenRecipient.avatar ? `<img class="avatar" src="${escapeHtml(chosenRecipient.avatar)}" alt="" />` : ""}<span>${escapeHtml(chosenRecipient.name)}</span></p>`;
+}
+function paintRecipientChoices() {
+  const field = document.querySelector("#pay-to");
+  const existing = document.getElementById("recipient-hits");
+  const markup = recipientChoices();
+  if (!markup) existing?.remove();
+  else if (existing) existing.outerHTML = markup;
+  else field?.insertAdjacentHTML("afterend", markup);
+  document.querySelectorAll("#recipient-hits button").forEach((button) => {
+    button.addEventListener("click", () => chooseRecipient(button.dataset.recipient || ""));
+  });
+  const chosen = document.getElementById("recipient-chosen");
+  const chosenMarkup = chosenRecipientHtml();
+  if (!chosenMarkup) {
+    chosen?.remove();
+    return;
+  }
+  if (chosen) {
+    chosen.outerHTML = chosenMarkup;
+    return;
+  }
+  const list = document.getElementById("recipient-hits");
+  if (list) list.insertAdjacentHTML("afterend", chosenMarkup);
+  else field?.insertAdjacentHTML("afterend", chosenMarkup);
+}
+function chooseRecipient(address) {
+  const hit = recipientHits.find((item) => sameAddress(item.address, address));
+  if (!hit) return;
+  chosenRecipient = hit;
+  payTo = hit.name;
+  const field = document.querySelector("#pay-to");
+  if (field) field.value = hit.name;
+  recipientHits = [];
+  paintRecipientChoices();
+}
+async function lookupRecipients(term) {
+  const search2 = ++recipientSearch;
   try {
-    return ethers_exports.getAddress(payTo.trim());
+    const hits = await searchProfiles(term);
+    if (search2 !== recipientSearch || payTo.trim() !== term) return;
+    recipientHits = hits;
+    paintRecipientChoices();
   } catch {
-    throw new Error("Enter the address that should receive the LYX.");
+    if (search2 !== recipientSearch) return;
+    recipientHits = [];
+    paintRecipientChoices();
   }
 }
 function paymentTarget() {
@@ -293745,9 +293907,11 @@ function render() {
       </section>
       <section class="card">
         <h2>Send LYX</h2>
-        <p>Type who should receive the LYX and how much. Allow that address once in the Universal Profile app. The chip then signs the payment, and this page sends it. The password key needs ${CHIP_FEE_LYX} LYX of its own for the fee. The LYX itself comes from the profile.</p>
+        <p>Type a profile name or an address, and how much. Allow that address once in the Universal Profile app. The chip then signs the payment, and this page sends it. The password key needs ${CHIP_FEE_LYX} LYX of its own for the fee. The LYX itself comes from the profile.</p>
         <label for="pay-to">Recipient</label>
-        <input id="pay-to" value="${escapeHtml(payTo)}" placeholder="0x" spellcheck="false" autocapitalize="none" autocorrect="off" />
+        <input id="pay-to" value="${escapeHtml(payTo)}" placeholder="Profile name or 0x address" spellcheck="false" autocapitalize="none" autocorrect="off" />
+        ${recipientChoices()}
+        ${chosenRecipientHtml()}
         <label for="pay-amount">Amount in LYX</label>
         <input id="pay-amount" value="${escapeHtml(payAmount)}" inputmode="decimal" placeholder="0.001" spellcheck="false" />
         <label for="test-password">Chip password</label>
@@ -293851,6 +294015,25 @@ function render() {
   const input = document.querySelector("#replacement");
   input?.addEventListener("input", () => {
     replacement = input.value;
+  });
+  const recipient = document.querySelector("#pay-to");
+  recipient?.addEventListener("input", () => {
+    payTo = recipient.value;
+    const typed = payTo.trim();
+    const stillChosen = chosenRecipient && (typed.toLowerCase() === chosenRecipient.name.toLowerCase() || ethers_exports.isAddress(typed) && sameAddress(typed, chosenRecipient.address));
+    if (!stillChosen) chosenRecipient = null;
+    window.clearTimeout(recipientTimer);
+    if (typed.length < 2 || ethers_exports.isAddress(typed)) {
+      recipientHits = [];
+      paintRecipientChoices();
+      return;
+    }
+    recipientTimer = window.setTimeout(() => {
+      void lookupRecipients(typed);
+    }, 280);
+  });
+  document.querySelectorAll("#recipient-hits button").forEach((button) => {
+    button.addEventListener("click", () => chooseRecipient(button.dataset.recipient || ""));
   });
 }
 async function refresh() {

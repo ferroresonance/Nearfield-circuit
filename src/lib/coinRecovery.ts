@@ -293,6 +293,125 @@ export async function readProfileIdentity(
   };
 }
 
+export type ProfileMatch = { address: string; name: string; avatar: string };
+
+const PROFILE_INDEX_URL = "https://envio.lukso-mainnet.universal.tech/v1/graphql";
+
+type IndexImage = { src?: string | null; url?: string | null; error?: string | null };
+type IndexProfile = {
+  id?: string | null;
+  name?: string | null;
+  fullName?: string | null;
+  profileImages?: IndexImage[] | null;
+  profile?: IndexProfile | null;
+};
+
+function profileImageUrl(images: IndexImage[] | null | undefined): string {
+  const image = (images ?? []).find((item) => item.error == null && (item.src || item.url));
+  const url = image?.src || image?.url || "";
+  return url ? ipfsToHttp(url) : "";
+}
+
+function profileMatch(row: IndexProfile | null | undefined): ProfileMatch | null {
+  if (!row) return null;
+  const profile = row.profile ?? row;
+  const raw = String(profile.id || row.id || "");
+  if (!ethers.isAddress(raw)) return null;
+  const address = ethers.getAddress(raw);
+  const name = String(profile.name || row.name || profile.fullName || row.fullName || "").trim();
+  return {
+    address,
+    name: name || shortAddress(address),
+    avatar: profileImageUrl(profile.profileImages),
+  };
+}
+
+export function rankProfileMatches(query: string, rows: Array<IndexProfile | null | undefined>): ProfileMatch[] {
+  const needle = query.trim().toLowerCase();
+  const found = new Map<string, ProfileMatch>();
+  for (const row of rows) {
+    const match = profileMatch(row);
+    if (!match) continue;
+    const name = match.name.toLowerCase();
+    const address = match.address.toLowerCase();
+    if (needle && !ethers.isAddress(query) && !name.includes(needle) && !address.includes(needle)) continue;
+    const key = address;
+    const existing = found.get(key);
+    if (!existing) {
+      found.set(key, match);
+      continue;
+    }
+    found.set(key, {
+      address: match.address,
+      name: match.name.length >= existing.name.length ? match.name : existing.name,
+      avatar: match.avatar || existing.avatar,
+    });
+  }
+  const rank = (name: string) => {
+    const value = name.toLowerCase();
+    if (value === needle) return 0;
+    if (value.startsWith(needle)) return 1;
+    return 2;
+  };
+  return [...found.values()]
+    .sort((left, right) => rank(left.name) - rank(right.name) || left.name.localeCompare(right.name))
+    .slice(0, 8);
+}
+
+async function askProfileIndex(query: string, variables: Record<string, unknown>) {
+  const response = await fetch(PROFILE_INDEX_URL, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ query, variables }),
+  });
+  if (!response.ok) throw new Error(`Profile search did not answer (${response.status}).`);
+  return (await response.json()) as { data?: Record<string, unknown>; errors?: unknown[] };
+}
+
+export async function searchProfiles(term: string): Promise<ProfileMatch[]> {
+  const search = term.trim();
+  if (search.length < 2) return [];
+  const limit = 30;
+  const queries: Array<{ query: string; variables: Record<string, unknown>; rows: (data: Record<string, unknown> | undefined) => IndexProfile[] }> = [
+    {
+      query: `query ($search: String!, $limit: Int!) {
+        search_profiles(args: { search: $search }, limit: $limit) { id name fullName profileImages { src url error } }
+      }`,
+      variables: { search, limit },
+      rows: (data) => (data?.search_profiles as IndexProfile[]) ?? [],
+    },
+    {
+      query: `query ($search: String!, $limit: Int!) {
+        search_profiles_v2(args: { search_query: $search, limit_count: $limit }) {
+          id name fullName
+          profile { id name fullName profileImages { src url error } }
+        }
+      }`,
+      variables: { search, limit },
+      rows: (data) => (data?.search_profiles_v2 as IndexProfile[]) ?? [],
+    },
+    {
+      query: `query ($query: String!, $limit: Int!) {
+        Profile(where: { _or: [{ name: { _ilike: $query } }, { fullName: { _ilike: $query } }] }, limit: $limit) {
+          id name fullName profileImages { src url error }
+        }
+      }`,
+      variables: { query: `%${search}%`, limit },
+      rows: (data) => (data?.Profile as IndexProfile[]) ?? [],
+    },
+  ];
+  const settled = await Promise.allSettled(queries.map((item) => askProfileIndex(item.query, item.variables)));
+  const rows: IndexProfile[] = [];
+  let answered = false;
+  settled.forEach((result, index) => {
+    if (result.status !== "fulfilled") return;
+    answered = true;
+    rows.push(...queries[index].rows(result.value.data));
+  });
+  if (!answered) throw new Error("Profile search did not answer.");
+  return rankProfileMatches(search, rows);
+}
+
 export function passwordKeyRecordKey(chip: string): string {
   return ethers.keccak256(
     ethers.solidityPacked(

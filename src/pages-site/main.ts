@@ -31,11 +31,13 @@ import {
   readPermissionBits,
   readProfileIdentity,
   recordedPasswordKey,
+  searchProfiles,
   sameAddress,
   setDataBatchCalldata,
   shortAddress,
   type CoinState,
   type OwnedChip,
+  type ProfileMatch,
 } from "../lib/coinRecovery";
 
 type PreparedRecovery = {
@@ -74,6 +76,10 @@ let ownedChips: OwnedChip[] = [];
 let selectedTokenId = "";
 let replacement = "";
 let payTo = "";
+let recipientHits: ProfileMatch[] = [];
+let chosenRecipient: ProfileMatch | null = null;
+let recipientTimer = 0;
+let recipientSearch = 0;
 let payAmount = "";
 let prepared: PreparedRecovery | null = null;
 let busy = false;
@@ -160,10 +166,80 @@ function parseLyxAmount(text: string): bigint {
 }
 
 function paymentRecipient(): string {
+  const typed = payTo.trim();
+  if (ethers.isAddress(typed)) return ethers.getAddress(typed);
+  if (chosenRecipient && typed.toLowerCase() === chosenRecipient.name.toLowerCase()) {
+    return chosenRecipient.address;
+  }
+  throw new Error("Choose a profile from the list, or enter an address.");
+}
+
+function recipientChoices(): string {
+  if (!recipientHits.length) return "";
+  return `<ul class="hits" id="recipient-hits">${recipientHits
+    .map(
+      (hit) =>
+        `<li><button type="button" data-recipient="${hit.address}">${
+          hit.avatar ? `<img class="avatar" src="${escapeHtml(hit.avatar)}" alt="" />` : ""
+        }<span><strong>${escapeHtml(hit.name)}</strong><small>${escapeHtml(shortAddress(hit.address))}</small></span></button></li>`,
+    )
+    .join("")}</ul>`;
+}
+
+function chosenRecipientHtml(): string {
+  if (!chosenRecipient) return "";
+  return `<p class="chosen" id="recipient-chosen">${
+    chosenRecipient.avatar ? `<img class="avatar" src="${escapeHtml(chosenRecipient.avatar)}" alt="" />` : ""
+  }<span>${escapeHtml(chosenRecipient.name)}</span></p>`;
+}
+
+function paintRecipientChoices() {
+  const field = document.querySelector<HTMLInputElement>("#pay-to");
+  const existing = document.getElementById("recipient-hits");
+  const markup = recipientChoices();
+  if (!markup) existing?.remove();
+  else if (existing) existing.outerHTML = markup;
+  else field?.insertAdjacentHTML("afterend", markup);
+  document.querySelectorAll<HTMLButtonElement>("#recipient-hits button").forEach((button) => {
+    button.addEventListener("click", () => chooseRecipient(button.dataset.recipient || ""));
+  });
+  const chosen = document.getElementById("recipient-chosen");
+  const chosenMarkup = chosenRecipientHtml();
+  if (!chosenMarkup) {
+    chosen?.remove();
+    return;
+  }
+  if (chosen) {
+    chosen.outerHTML = chosenMarkup;
+    return;
+  }
+  const list = document.getElementById("recipient-hits");
+  if (list) list.insertAdjacentHTML("afterend", chosenMarkup);
+  else field?.insertAdjacentHTML("afterend", chosenMarkup);
+}
+
+function chooseRecipient(address: string) {
+  const hit = recipientHits.find((item) => sameAddress(item.address, address));
+  if (!hit) return;
+  chosenRecipient = hit;
+  payTo = hit.name;
+  const field = document.querySelector<HTMLInputElement>("#pay-to");
+  if (field) field.value = hit.name;
+  recipientHits = [];
+  paintRecipientChoices();
+}
+
+async function lookupRecipients(term: string) {
+  const search = ++recipientSearch;
   try {
-    return ethers.getAddress(payTo.trim());
+    const hits = await searchProfiles(term);
+    if (search !== recipientSearch || payTo.trim() !== term) return;
+    recipientHits = hits;
+    paintRecipientChoices();
   } catch {
-    throw new Error("Enter the address that should receive the LYX.");
+    if (search !== recipientSearch) return;
+    recipientHits = [];
+    paintRecipientChoices();
   }
 }
 
@@ -692,9 +768,11 @@ function render() {
       </section>
       <section class="card">
         <h2>Send LYX</h2>
-        <p>Type who should receive the LYX and how much. Allow that address once in the Universal Profile app. The chip then signs the payment, and this page sends it. The password key needs ${CHIP_FEE_LYX} LYX of its own for the fee. The LYX itself comes from the profile.</p>
+        <p>Type a profile name or an address, and how much. Allow that address once in the Universal Profile app. The chip then signs the payment, and this page sends it. The password key needs ${CHIP_FEE_LYX} LYX of its own for the fee. The LYX itself comes from the profile.</p>
         <label for="pay-to">Recipient</label>
-        <input id="pay-to" value="${escapeHtml(payTo)}" placeholder="0x" spellcheck="false" autocapitalize="none" autocorrect="off" />
+        <input id="pay-to" value="${escapeHtml(payTo)}" placeholder="Profile name or 0x address" spellcheck="false" autocapitalize="none" autocorrect="off" />
+        ${recipientChoices()}
+        ${chosenRecipientHtml()}
         <label for="pay-amount">Amount in LYX</label>
         <input id="pay-amount" value="${escapeHtml(payAmount)}" inputmode="decimal" placeholder="0.001" spellcheck="false" />
         <label for="test-password">Chip password</label>
@@ -805,6 +883,28 @@ function render() {
   const input = document.querySelector<HTMLInputElement>("#replacement");
   input?.addEventListener("input", () => {
     replacement = input.value;
+  });
+  const recipient = document.querySelector<HTMLInputElement>("#pay-to");
+  recipient?.addEventListener("input", () => {
+    payTo = recipient.value;
+    const typed = payTo.trim();
+    const stillChosen =
+      chosenRecipient &&
+      (typed.toLowerCase() === chosenRecipient.name.toLowerCase() ||
+        (ethers.isAddress(typed) && sameAddress(typed, chosenRecipient.address)));
+    if (!stillChosen) chosenRecipient = null;
+    window.clearTimeout(recipientTimer);
+    if (typed.length < 2 || ethers.isAddress(typed)) {
+      recipientHits = [];
+      paintRecipientChoices();
+      return;
+    }
+    recipientTimer = window.setTimeout(() => {
+      void lookupRecipients(typed);
+    }, 280);
+  });
+  document.querySelectorAll<HTMLButtonElement>("#recipient-hits button").forEach((button) => {
+    button.addEventListener("click", () => chooseRecipient(button.dataset.recipient || ""));
   });
 }
 
