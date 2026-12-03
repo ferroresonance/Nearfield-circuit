@@ -86,6 +86,11 @@ let passwordAddressRecorded = false;
 let pendingPublicKey = "";
 let chipPassword = "";
 let chipPasswordConfirm = "";
+let passwordSettingsOpen = false;
+let changeStep: "unset" | "set" = "unset";
+let currentPassword = "";
+let nextPassword = "";
+let nextPasswordConfirm = "";
 let grantedBits = BigInt(0);
 let permissionChoiceTouched = false;
 const permissionChoice: Record<string, boolean> = {
@@ -127,10 +132,16 @@ function captureFields() {
     chipPassword = "";
   }
   const confirm = document.querySelector<HTMLInputElement>("#chip-password-confirm");
+  const current = document.querySelector<HTMLInputElement>("#current-password");
+  const upcoming = document.querySelector<HTMLInputElement>("#next-password");
+  const upcomingConfirm = document.querySelector<HTMLInputElement>("#next-password-confirm");
   const next = document.querySelector<HTMLInputElement>("#replacement");
   const recipient = document.querySelector<HTMLInputElement>("#pay-to");
   const amount = document.querySelector<HTMLInputElement>("#pay-amount");
   if (confirm) chipPasswordConfirm = confirm.value;
+  if (current) currentPassword = current.value;
+  if (upcoming) nextPassword = upcoming.value;
+  if (upcomingConfirm) nextPasswordConfirm = upcomingConfirm.value;
   if (next) replacement = next.value;
   if (recipient) payTo = recipient.value;
   if (amount) payAmount = amount.value;
@@ -506,6 +517,70 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
+function passwordCard(passwordKeyOnProfile: boolean): string {
+  const creating =
+    setupStep === "generate" ||
+    setupStep === "confirm" ||
+    setupStep === "finalize" ||
+    setupStep === "set-password" ||
+    setupStep === "check";
+  const passwordSaved = slot3PasswordOn || passwordAddressRecorded || passwordKeyOnProfile;
+  const showCreate = !passwordSaved || creating;
+  const gear = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></svg>`;
+  const settings = passwordSaved
+    ? `<button type="button" id="password-settings" class="icon-button" aria-label="Change the password" aria-pressed="${passwordSettingsOpen ? "true" : "false"}">${gear}</button>`
+    : "";
+  const create = showCreate
+    ? `<p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. If the phone loses the tap, hold Nearfield Circuit Genesis steady and press the same button again. The password is sent only to the chip. This page does not store it, and the chip will not show it again. When the key exists, its address is written to the profile so the next connection can show it before any controls are added.</p>
+        <label for="chip-password">Chip password</label>
+        <input id="chip-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
+        <label for="chip-password-confirm">Repeat the password</label>
+        <input id="chip-password-confirm" type="password" value="${escapeHtml(chipPasswordConfirm)}" autocomplete="off" spellcheck="false" />
+        <div class="actions">
+          <button type="button" id="setup" ${busy || !state ? "disabled" : ""}>${setupLabel()}</button>
+        </div>`
+    : `<p>A password is already saved on this chip.</p>
+        ${
+          !passwordAddressRecorded && state && slot3Address
+            ? `<div class="actions"><button type="button" id="save-address" ${busy ? "disabled" : ""}>Save the address on the profile</button></div>`
+            : ""
+        }`;
+  const changeLabel = changeStep === "set" ? "Save the new password" : "Change the password";
+  const change = passwordSettingsOpen
+    ? `<label for="current-password">Current password</label>
+        <input id="current-password" type="password" value="${escapeHtml(currentPassword)}" autocomplete="off" spellcheck="false" ${changeStep === "set" ? "disabled" : ""} />
+        <label for="next-password">New password</label>
+        <input id="next-password" type="password" value="${escapeHtml(nextPassword)}" autocomplete="off" spellcheck="false" />
+        <label for="next-password-confirm">Repeat the new password</label>
+        <input id="next-password-confirm" type="password" value="${escapeHtml(nextPasswordConfirm)}" autocomplete="off" spellcheck="false" />
+        <p>Each press is one tap. The chip removes the current password, then saves the new one. Keep this page open until both taps finish.</p>
+        <div class="actions">
+          <button type="button" id="change-password" ${busy || !state ? "disabled" : ""}>${changeLabel}</button>
+        </div>`
+    : "";
+  return `<section class="card">
+        <div class="card-head">
+          <h2>Password on the chip</h2>
+          ${settings}
+        </div>
+        ${create}
+        ${change}
+        ${statusHtml("setup")}
+        ${
+          state?.chipIsController
+            ? `<p class="status">The factory key is already a controller. That key can still sign without a password.</p>`
+            : ""
+        }
+      </section>`;
+}
+
+function quietChipError(error: unknown): string {
+  return [chipPassword, chipPasswordConfirm, currentPassword, nextPassword, nextPasswordConfirm].reduce(
+    (text, secret) => (secret ? text.split(secret).join("the password") : text),
+    haloProblem(error, ""),
+  );
+}
+
 function render() {
   captureFields();
   const passwordKeyOnProfile = Boolean(
@@ -579,23 +654,7 @@ function render() {
         <h2>Nearfield Circuit Genesis</h2>
         ${details}
       </section>
-      <section class="card">
-        <h2>Password on the chip</h2>
-        <p>Choose a password of 6 to 32 bytes and keep this page open until the chip has saved it. Each button press is one tap. If the phone loses the tap, hold Nearfield Circuit Genesis steady and press the same button again. The password is sent only to the chip. This page does not store it, and the chip will not show it again. When the key exists, its address is written to the profile so the next connection can show it before any controls are added.</p>
-        <label for="chip-password">Chip password</label>
-        <input id="chip-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
-        <label for="chip-password-confirm">Repeat the password</label>
-        <input id="chip-password-confirm" type="password" value="${escapeHtml(chipPasswordConfirm)}" autocomplete="off" spellcheck="false" />
-        <div class="actions">
-          <button type="button" id="setup" ${busy || !state ? "disabled" : ""}>${setupLabel()}</button>
-        </div>
-        ${statusHtml("setup")}
-        ${
-          state?.chipIsController
-            ? `<p class="status">The factory key is already a controller. That key can still sign without a password.</p>`
-            : ""
-        }
-      </section>
+      ${passwordCard(passwordKeyOnProfile)}
       <section class="card">
         <h2>Add the password key</h2>
         <p>Tick the controls to give the password key. Send LYX starts selected so you can test with that alone, then tick the others and press the button again. It cannot change the profile owner.</p>
@@ -668,6 +727,17 @@ function render() {
   });
   document.querySelector<HTMLButtonElement>("#setup")?.addEventListener("click", () => {
     void advanceSetup();
+  });
+  document.querySelector<HTMLButtonElement>("#save-address")?.addEventListener("click", () => {
+    void recordPasswordAddress();
+  });
+  document.querySelector<HTMLButtonElement>("#password-settings")?.addEventListener("click", () => {
+    if (changeStep === "set") return;
+    passwordSettingsOpen = !passwordSettingsOpen;
+    render();
+  });
+  document.querySelector<HTMLButtonElement>("#change-password")?.addEventListener("click", () => {
+    void changePassword();
   });
   document.querySelectorAll<HTMLInputElement>("input[data-permission]").forEach((box) => {
     box.addEventListener("change", () => {
@@ -812,6 +882,71 @@ function selectedPermissions(): string {
   );
   if (bits === BigInt(0)) throw new Error("Choose at least one control.");
   return encodePermissionBits(bits);
+}
+
+async function changePassword() {
+  captureFields();
+  if (changeStep === "unset") {
+    const currentSize = new TextEncoder().encode(currentPassword).length;
+    if (currentSize < 6 || currentSize > 32) {
+      placeStatus("setup", "The current password must be 6 to 32 bytes.");
+      render();
+      return;
+    }
+  }
+  const issue = passwordIssue(nextPassword, nextPasswordConfirm);
+  if (issue) {
+    placeStatus("setup", issue);
+    render();
+    return;
+  }
+  busy = true;
+  placeStatus(
+    "setup",
+    changeStep === "set"
+      ? "Hold Nearfield Circuit Genesis to the phone to save the new password."
+      : "Hold Nearfield Circuit Genesis to the phone to remove the current password.",
+  );
+  render();
+  try {
+    if (!slot3PublicKey) {
+      const info = await halo({ name: "get_key_info", keyNo: 3 });
+      if (!info.publicKey) throw new Error("Slot 3 has no key yet.");
+      rememberSlot3(info.publicKey, Boolean(info.keyState?.isPasswordProtected));
+      if (!slot3PasswordOn) throw new Error("This chip has no password to change.");
+      status = "The chip was read. Tap again to remove the current password.";
+      return;
+    }
+    if (changeStep === "unset") {
+      await halo({
+        name: "unset_password",
+        keyNo: 3,
+        password: currentPassword,
+        publicKeyHex: slot3PublicKey.replace(/^0x/, ""),
+      });
+      changeStep = "set";
+      slot3PasswordOn = false;
+      saveSlot();
+      status = "The current password is removed. Tap again to save the new password. Keep this page open.";
+      return;
+    }
+    await halo({ name: "set_password", keyNo: 3, password: nextPassword });
+    chipPassword = nextPassword;
+    chipPasswordConfirm = nextPassword;
+    currentPassword = "";
+    nextPassword = "";
+    nextPasswordConfirm = "";
+    changeStep = "unset";
+    slot3PasswordOn = true;
+    saveSlot();
+    passwordSettingsOpen = false;
+    status = "The password on the chip is changed.";
+  } catch (error) {
+    status = quietChipError(error);
+  } finally {
+    busy = false;
+    render();
+  }
 }
 
 async function recordPasswordAddress() {
