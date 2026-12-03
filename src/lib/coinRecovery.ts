@@ -245,6 +245,40 @@ export async function readPermissionBits(
   return permissionBits(raw);
 }
 
+const PASSWORD_KEY_MASK = PERMISSION_CHOICES.reduce((bits, choice) => bits | choice.bit, BigInt(0));
+const PASSWORD_KEY_TRANSFER = PERMISSION_CHOICES.find((choice) => choice.id === "lyx")?.bit ?? BigInt(0);
+
+export function choosePasswordController(
+  chip: string,
+  controllers: { address: string; bits: bigint }[],
+): string {
+  const limited = controllers.filter(
+    (item) =>
+      !sameAddress(item.address, chip) &&
+      item.bits !== BigInt(0) &&
+      (item.bits & ~PASSWORD_KEY_MASK) === BigInt(0),
+  );
+  const sending = limited.filter((item) => (item.bits & PASSWORD_KEY_TRANSFER) === PASSWORD_KEY_TRANSFER);
+  if (sending.length === 1) return sending[0].address;
+  if (limited.length === 1) return limited[0].address;
+  return "";
+}
+
+export async function findPasswordController(
+  provider: ethers.Provider,
+  state: CoinState,
+): Promise<string> {
+  const checked = await Promise.all(
+    state.controllers
+      .filter((controller) => !sameAddress(controller, state.chip))
+      .map(async (controller) => ({
+        address: controller,
+        bits: await readPermissionBits(provider, state.profile, controller),
+      })),
+  );
+  return choosePasswordController(state.chip, checked);
+}
+
 export type OwnedChip = {
   tokenId: string;
   chip: string;

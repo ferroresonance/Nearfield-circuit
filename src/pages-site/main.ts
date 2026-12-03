@@ -20,6 +20,7 @@ import {
   encodePermissionBits,
   executeRelayCallCalldata,
   findOwnedChips,
+  findPasswordController,
   keyManagerExecuteCalldata,
   lyxTransferPayload,
   keyManagerContract,
@@ -54,6 +55,7 @@ type SetupStep = "read" | "generate" | "confirm" | "finalize" | "set-password" |
 
 type HaloResult = {
   etherAddresses?: Record<string, string>;
+  publicKeys?: Record<string, string>;
   publicKey?: string;
   needsConfirmPK?: boolean;
   keyState?: { isPasswordProtected?: boolean };
@@ -186,9 +188,24 @@ function rememberSlot3(publicKey: string, passwordOn: boolean) {
   saveSlot();
 }
 
+function slotStore(): Storage | null {
+  try {
+    if (typeof localStorage !== "undefined") return localStorage;
+  } catch {
+    /* private browsing can reject storage */
+  }
+  try {
+    if (typeof sessionStorage !== "undefined") return sessionStorage;
+  } catch {
+    /* storage is unavailable */
+  }
+  return null;
+}
+
 function saveSlot() {
-  if (typeof sessionStorage === "undefined" || !state?.chip) return;
-  sessionStorage.setItem(
+  const store = slotStore();
+  if (!store || !state?.chip || !slot3PublicKey) return;
+  store.setItem(
     SLOT_MEMORY,
     JSON.stringify({
       chip: state.chip,
@@ -200,8 +217,11 @@ function saveSlot() {
 }
 
 function restoreSlotForChip(chip: string) {
-  if (typeof sessionStorage === "undefined" || slot3Address) return;
-  const raw = sessionStorage.getItem(SLOT_MEMORY);
+  if (slot3Address) return;
+  const store = slotStore();
+  const raw =
+    store?.getItem(SLOT_MEMORY) ||
+    (typeof sessionStorage !== "undefined" ? sessionStorage.getItem(SLOT_MEMORY) : "");
   if (!raw) return;
   const saved = JSON.parse(raw) as {
     chip?: string;
@@ -522,7 +542,7 @@ function render() {
           <dt>Factory key</dt>
           <dd>${escapeHtml(state.chip)}</dd>
           <dt>Password key</dt>
-          <dd>${slot3Address ? escapeHtml(slot3Address) : "Not created yet"}</dd>
+          <dd>${slot3Address ? escapeHtml(slot3Address) : "Tap the chip to read it"}</dd>
           <dt>Controller</dt>
           <dd class="${controllerClass}">${controllerText}</dd>
         </dl>`;
@@ -591,9 +611,9 @@ function render() {
         <label for="test-password">Chip password</label>
         <input id="test-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <div class="actions">
-          <button type="button" id="allow-recipient" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Allow this recipient</button>
+          <button type="button" id="allow-recipient" ${busy || !passwordKeyOnProfile || !slot3PasswordOn ? "disabled" : ""}>Allow this recipient</button>
           <button type="button" id="fund-chip" ${busy || !state || !slot3Address || !slot3PasswordOn ? "disabled" : ""}>Put ${CHIP_FEE_LYX} LYX on the password key</button>
-          <button type="button" id="send-chip" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign and send</button>
+          <button type="button" id="send-chip" ${busy || !passwordKeyOnProfile || !slot3PasswordOn || !slot3PublicKey ? "disabled" : ""}>Sign and send</button>
         </div>
         ${statusHtml("test")}
       </section>
@@ -605,8 +625,8 @@ function render() {
         <label for="sign-password">Chip password</label>
         <input id="sign-password" data-chip-password type="password" value="${escapeHtml(chipPassword)}" autocomplete="off" spellcheck="false" />
         <div class="actions">
-          <button type="button" id="sign" ${busy || !passwordKeyOnProfile ? "disabled" : ""}>Sign with the password key</button>
-          <button type="button" id="submit" ${busy || !prepared || !passwordKeyOnProfile ? "disabled" : ""}>Submit the signed call</button>
+          <button type="button" id="sign" ${busy || !passwordKeyOnProfile || !slot3PasswordOn || !slot3PublicKey ? "disabled" : ""}>Sign with the password key</button>
+          <button type="button" id="submit" ${busy || !prepared || !passwordKeyOnProfile || !slot3PasswordOn ? "disabled" : ""}>Submit the signed call</button>
         </div>
         ${statusHtml("sign")}
         ${
@@ -704,6 +724,10 @@ async function refresh() {
   state = await readCoinState(provider, profile, selectedTokenId);
   if (previousChip && !sameAddress(previousChip, state.chip)) clearSlot();
   restoreSlotForChip(state.chip);
+  if (!slot3Address) {
+    const recognized = await findPasswordController(provider, state);
+    if (recognized) slot3Address = recognized;
+  }
   if (slot3Address) {
     grantedBits = await readPermissionBits(provider, state.profile, slot3Address);
     const onProfile = state.controllers.some((controller) => sameAddress(controller, slot3Address));
@@ -744,10 +768,14 @@ async function runLookup() {
     await refresh();
     if (!sameAddress(account, requested)) return;
     statusPlace = "connect";
-    status =
+    const found =
       ownedChips.length === 1
         ? "Found the chip on this profile."
         : `Found ${ownedChips.length} chips on this profile. Choose one below.`;
+    const knownKey = slot3Address
+      ? ` The password key ${shortAddress(slot3Address)} is already on this profile.`
+      : "";
+    status = `${found}${knownKey}`;
   } catch (error) {
     if (!sameAddress(account, requested)) return;
     state = null;
@@ -795,8 +823,19 @@ async function advanceSetup() {
         );
       }
       const third = recordValue(keys.etherAddresses, "3");
+      const thirdKey = recordValue(keys.publicKeys, "3");
       if (third) {
-        slot3Address = ethers.getAddress(third);
+        const found = ethers.getAddress(third);
+        if (!slot3Address || !sameAddress(slot3Address, found)) {
+          slot3PublicKey = "";
+          slot3PasswordOn = false;
+        }
+        slot3Address = found;
+        if (thirdKey) {
+          const hex = thirdKey.startsWith("0x") ? thirdKey : `0x${thirdKey}`;
+          if (sameAddress(addressFromPublicKey(hex), found)) slot3PublicKey = hex;
+        }
+        if (slot3PublicKey) saveSlot();
         setupStep = "check";
         status = "Slot 3 already has a key. Tap again to see whether a password is saved.";
       } else {
