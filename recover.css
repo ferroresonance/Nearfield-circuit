@@ -56,6 +56,11 @@ body {
   align-items: center;
   gap: 0.85rem;
   margin: 0 0 0.9rem;
+  min-width: 0;
+}
+
+.who > span {
+  min-width: 0;
 }
 
 .avatar {
@@ -74,6 +79,8 @@ body {
 }
 
 .who a {
+  display: block;
+  overflow-wrap: anywhere;
   font-size: 0.82rem;
   color: #6d645b;
 }
