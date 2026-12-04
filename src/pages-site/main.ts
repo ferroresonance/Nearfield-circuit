@@ -69,7 +69,7 @@ type HaloResult = {
 };
 
 let state: CoinState | null = null;
-let status = "Connect a Universal Profile. The page looks up the chip that profile holds.";
+let status = "";
 let account = "";
 let profileCard: { address: string; name: string; avatar: string } | null = null;
 let ownedChips: OwnedChip[] = [];

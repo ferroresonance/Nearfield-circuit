@@ -293340,7 +293340,7 @@ function pageRoot() {
   return found;
 }
 var state27 = null;
-var status = "Connect a Universal Profile. The page looks up the chip that profile holds.";
+var status = "";
 var account2 = "";
 var profileCard = null;
 var ownedChips = [];
