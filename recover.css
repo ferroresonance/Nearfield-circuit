@@ -276,3 +276,135 @@ body {
 .page a {
   color: #1c1915;
 }
+
+.hero {
+  min-height: calc(100dvh - 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 0 2rem;
+}
+
+.page.is-ready .hero {
+  min-height: 0;
+  display: block;
+  padding: 1.4rem 0 0.4rem;
+}
+
+.hero .lede {
+  max-width: 28rem;
+  margin: 0 auto 1.35rem;
+  text-align: center;
+  font-weight: 300;
+  font-size: 1.12rem;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+  background: linear-gradient(rgba(28, 25, 21, 0.28), rgba(28, 25, 21, 0.28)) center 0.85rem / 68% 1px no-repeat;
+}
+
+.flow li {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  margin: 0;
+  text-align: center;
+}
+
+.flow i {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-bottom: 0.2rem;
+  border: 1px solid rgba(28, 25, 21, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.86);
+  font-style: normal;
+  font-size: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.flow b {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.flow span {
+  color: #6d645b;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.card-primary {
+  background: rgba(255, 253, 249, 0.86);
+  border-color: rgba(28, 25, 21, 0.18);
+}
+
+.card-primary .actions button {
+  width: 100%;
+  min-height: 3rem;
+  font-size: 1.02rem;
+}
+
+.card-quiet {
+  background: rgba(255, 253, 249, 0.48);
+  border-color: rgba(226, 219, 209, 0.42);
+}
+
+.card-quiet h2 {
+  font-size: 1.08rem;
+  letter-spacing: 0.04em;
+}
+
+.work {
+  display: grid;
+  gap: 0;
+}
+
+.page button:focus-visible,
+.page input:focus-visible,
+.page select:focus-visible,
+.page a:focus-visible {
+  outline: 2px solid #1c1915;
+  outline-offset: 2px;
+}
+
+.status.is-done {
+  animation: arrive 0.55s ease;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .flow {
+    gap: 0.35rem;
+    background-size: 78% 1px;
+  }
+
+  .flow span {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status.is-done {
+    animation: none;
+  }
+}

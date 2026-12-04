@@ -355,7 +355,13 @@ function placeStatus(place: StatusPlace, next: string) {
 
 function statusHtml(place: StatusPlace): string {
   if (statusPlace !== place || !status) return "";
-  return `<p class="status" data-status="${place}">${escapeHtml(status)}</p>`;
+  const done =
+    status.startsWith("The password on the chip is changed") ||
+    status.startsWith("The password key now has the selected controls") ||
+    status.startsWith("Password saved") ||
+    status.startsWith("The password key is ") ||
+    (status.startsWith("The password key ") && status.includes(" sent "));
+  return `<p class="status${done ? " is-done" : ""}" data-status="${place}">${escapeHtml(status)}</p>`;
 }
 
 function setupLabel(): string {
@@ -635,7 +641,7 @@ function passwordCard(passwordKeyOnProfile: boolean): string {
           <button type="button" id="change-password" ${busy || !state ? "disabled" : ""}>${changeLabel}</button>
         </div>`
     : "";
-  return `<section class="card">
+  return `<section class="card card-quiet">
         <div class="card-head">
           <h2>Password on the chip</h2>
           ${settings}
@@ -729,31 +735,35 @@ function render() {
     : "Add the password key";
   pageRoot().innerHTML = `
     <div class="backdrop" aria-hidden="true"></div>
-    <main class="page">
-      <h1>Nearfield Circuit Genesis</h1>
-      ${
-        account
-          ? ""
-          : `<p class="lede">Connect the Universal Profile that holds a Near Field Circuit. The page looks up that Nearfield Circuit Genesis and shows its factory key and its password key. The password key signs only when the chip is given the password.</p>`
-      }
-      <section class="card">
-        ${
-          account
-            ? profileIdentity(account)
-            : `<h2>Universal Profile</h2>
-        <p>Connect the profile that holds the chip. On a computer, choose Browser Extension. On a phone, choose Mobile Application.</p>`
-        }
-        <div class="actions">
-          <button type="button" id="connect" ${busy ? "disabled" : ""}>${account ? "Connected" : "Connect UP"}</button>
-        </div>
-        ${statusHtml("connect")}
-      </section>
-      <section class="card">
+    <main class="page${account ? " is-ready" : ""}">
+      <header class="hero">
+        <h1>Nearfield Circuit Genesis</h1>
+        <p class="lede">Hold the circuit to the phone. The password key signs the send.</p>
+        <ol class="flow" aria-label="How a tap sends">
+          <li><i>1</i><b>Tap</b><span>The phone reads the chip</span></li>
+          <li><i>2</i><b>Sign</b><span>The password key signs</span></li>
+          <li><i>3</i><b>Send</b><span>LYX leaves the profile</span></li>
+        </ol>
+        <section class="card card-primary">
+          ${
+            account
+              ? profileIdentity(account)
+              : `<h2>Universal Profile</h2>
+          <p>Connect the profile that holds this chip.</p>`
+          }
+          <div class="actions">
+            <button type="button" id="connect" ${busy ? "disabled" : ""}>${account ? "Connected" : "Connect UP"}</button>
+          </div>
+          ${statusHtml("connect")}
+        </section>
+      </header>
+      <div class="work">
+      <section class="card card-quiet">
         <h2>Nearfield Circuit Genesis</h2>
         ${details}
       </section>
       ${passwordCard(passwordKeyOnProfile)}
-      <section class="card">
+      <section class="card card-quiet">
         <h2>Add the password key</h2>
         <p>Tick the controls to give the password key. Send LYX starts selected so you can test with that alone, then tick the others and press the button again. It cannot change the profile owner.</p>
         <ul class="choices">
@@ -766,7 +776,7 @@ function render() {
         </div>
         ${statusHtml("add")}
       </section>
-      <section class="card">
+      <section class="card card-quiet">
         <h2>Send LYX</h2>
         <p>Type a profile name or an address, and how much. Allow that address once in the Universal Profile app. The chip then signs the payment, and this page sends it. The password key needs ${CHIP_FEE_LYX} LYX of its own for the fee. The LYX itself comes from the profile.</p>
         <label for="pay-to">Recipient</label>
@@ -784,7 +794,7 @@ function render() {
         </div>
         ${statusHtml("test")}
       </section>
-      <section class="card">
+      <section class="card card-quiet">
         <h2>Add another controller</h2>
         <p>Type the address that should become a controller. Hold Nearfield Circuit Genesis to the phone. The password key signs the instruction, so it needs Add a controller, Edit a controller's permissions, and Sign instructions selected above. Submit opens the Universal Profile app, which pays the LYX fee.</p>
         <label for="replacement">New controller</label>
@@ -802,6 +812,7 @@ function render() {
             : ""
         }
       </section>
+      </div>
     </main>
   `;
   document.querySelector<HTMLButtonElement>("#connect")?.addEventListener("click", () => {
